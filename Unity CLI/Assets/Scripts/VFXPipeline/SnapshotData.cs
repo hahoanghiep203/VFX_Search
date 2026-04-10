@@ -31,6 +31,9 @@ namespace VFXPipeline
         /// <summary>Output image width and height in pixels.</summary>
         public int resolution = 512;
 
+        /// <summary>Number of camera angles to render per sampled frame.</summary>
+        public int viewCount = 8;
+
         /// <summary>Camera distance from origin on Z axis.</summary>
         public float cameraDistance = 5f;
 

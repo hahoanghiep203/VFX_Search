@@ -78,15 +78,29 @@ namespace VFXPipeline
                 float duration = VFXBlackBoxSampler.CalculateDuration(systems, samplingSettings.maxDuration);
                 float[] sampleTimes = VFXBlackBoxSampler.ComputeSampleTimes(duration, samplingSettings.sampleCount);
                 bool useProgressive = VFXBlackBoxSampler.HasSubEmitters(systems);
+                int viewCount = Mathf.Clamp(captureSettings.viewCount, 1, 16);
+
+                Vector3 orbitTarget = Vector3.zero;
+                float orbitDistance = captureSettings.cameraDistance;
+                float orbitHeight = captureSettings.cameraHeight;
 
                 // Auto-frame if enabled: use first mid-point to estimate bounds
                 if (captureSettings.autoFrame)
                 {
-                    AutoFrameEffect(camera, instance, systems, sampleTimes, useProgressive, captureSettings);
+                    AutoFrameEffect(
+                        camera,
+                        instance,
+                        systems,
+                        sampleTimes,
+                        useProgressive,
+                        captureSettings,
+                        out orbitTarget,
+                        out orbitDistance,
+                        out orbitHeight);
                 }
 
                 // Capture each frame
-                var paths = new string[sampleTimes.Length];
+                var paths = new string[sampleTimes.Length * viewCount];
                 for (int i = 0; i < sampleTimes.Length; i++)
                 {
                     float t = sampleTimes[i];
@@ -103,11 +117,22 @@ namespace VFXPipeline
                         SimulateDirectForCapture(systems, t);
                     }
 
-                    // Render the frame
-                    string filename = $"{prefab.name}_frame_{i:D2}.png";
-                    string path = Path.Combine(outputFolder, filename);
-                    RenderFrame(camera, rt, path, captureSettings.resolution);
-                    paths[i] = path;
+                    // Render all requested camera angles for this sampled time.
+                    for (int viewIndex = 0; viewIndex < viewCount; viewIndex++)
+                    {
+                        PositionCameraForView(
+                            camera,
+                            orbitTarget,
+                            orbitDistance,
+                            orbitHeight,
+                            viewIndex,
+                            viewCount);
+
+                        string filename = $"{prefab.name}_frame_{i:D2}_view_{viewIndex:D2}.png";
+                        string path = Path.Combine(outputFolder, filename);
+                        RenderFrame(camera, rt, path, captureSettings.resolution);
+                        paths[(i * viewCount) + viewIndex] = path;
+                    }
                 }
 
                 Debug.Log($"[FrameCapturer] Captured {paths.Length} frames for '{prefab.name}' → {outputFolder}");
@@ -156,8 +181,15 @@ namespace VFXPipeline
             ParticleSystem[] systems,
             float[] sampleTimes,
             bool useProgressive,
-            CaptureSettings settings)
+            CaptureSettings settings,
+            out Vector3 target,
+            out float distance,
+            out float height)
         {
+            target = Vector3.zero;
+            distance = settings.cameraDistance;
+            height = settings.cameraHeight;
+
             // Simulate to the middle time step to get a representative frame
             int midIndex = sampleTimes.Length / 2;
             float midTime = sampleTimes[midIndex];
@@ -183,16 +215,37 @@ namespace VFXPipeline
 
             // Calculate required distance to fit bounds in view
             float maxExtent = Mathf.Max(bounds.extents.x, bounds.extents.y, bounds.extents.z);
-            float distance = maxExtent / Mathf.Tan(camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            distance = maxExtent / Mathf.Tan(camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
             distance *= 1.5f; // Add some padding
+            target = bounds.center;
+            height = bounds.center.y;
 
             // Update camera position
-            float height = bounds.center.y;
-            camera.transform.position = new Vector3(0f, height, -distance);
-            camera.transform.LookAt(bounds.center);
+            PositionCameraForView(camera, target, distance, height, 0, 1);
 
             // Reset systems for actual capture
             VFXBlackBoxSampler.PrepareForSimulation(systems, 42);
+        }
+
+        private static void PositionCameraForView(
+            Camera camera,
+            Vector3 target,
+            float distance,
+            float height,
+            int viewIndex,
+            int viewCount)
+        {
+            float angle = viewCount <= 1
+                ? 0f
+                : (Mathf.PI * 2f * viewIndex) / viewCount;
+
+            var offset = new Vector3(
+                Mathf.Sin(angle) * distance,
+                height - target.y,
+                -Mathf.Cos(angle) * distance);
+
+            camera.transform.position = target + offset;
+            camera.transform.LookAt(target);
         }
 
         // ─── Rendering ─────────────────────────────────────────

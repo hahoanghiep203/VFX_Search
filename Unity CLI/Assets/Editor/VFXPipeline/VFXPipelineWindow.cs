@@ -208,6 +208,9 @@ namespace VFXPipeline.Editor
                 new[] { "256", "512", "1024" },
                 new[] { 256, 512, 1024 });
 
+            _captureSettings.viewCount = EditorGUILayout.IntSlider(
+                "View Count", _captureSettings.viewCount, 1, 16);
+
             _captureSettings.cameraDistance = EditorGUILayout.Slider(
                 "Camera Distance", _captureSettings.cameraDistance, 1f, 20f);
 
