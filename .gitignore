@@ -30,14 +30,6 @@ Unity CLI/*.booproj
 Unity CLI/crashlytics-build.properties
 
 # ═══════════════════════════════════════════════
-# VFX Asset Packs (too large for git, ~2GB)
-# Re-import from .unitypackage or Asset Store
-# ═══════════════════════════════════════════════
-
-Unity CLI/Assets/All VFX component/
-*.unitypackage
-
-# ═══════════════════════════════════════════════
 # Generated Output Data (rebuild via pipeline)
 # ═══════════════════════════════════════════════
 
