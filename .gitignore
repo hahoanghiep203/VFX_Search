@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════
+# Unity — Generated / Cache
+# ═══════════════════════════════════════════════
+
+Unity CLI/Library/
+Unity CLI/Temp/
+Unity CLI/Obj/
+Unity CLI/Build/
+Unity CLI/Builds/
+Unity CLI/Logs/
+Unity CLI/UserSettings/
+Unity CLI/MemoryCaptures/
+
+# IDE / code editor
+Unity CLI/.vscode/
+Unity CLI/.vs/
+Unity CLI/.idea/
+
+# Auto-generated solution/project files
+Unity CLI/*.sln
+Unity CLI/*.csproj
+Unity CLI/*.unityproj
+Unity CLI/*.pidb
+Unity CLI/*.suo
+Unity CLI/*.user
+Unity CLI/*.userprefs
+Unity CLI/*.booproj
+
+# Crashlytics
+Unity CLI/crashlytics-build.properties
+
+# ═══════════════════════════════════════════════
+# VFX Asset Packs (too large for git, ~2GB)
+# Re-import from .unitypackage or Asset Store
+# ═══════════════════════════════════════════════
+
+Unity CLI/Assets/All VFX component/
+*.unitypackage
+
+# ═══════════════════════════════════════════════
+# Generated Output Data (rebuild via pipeline)
+# ═══════════════════════════════════════════════
+
+Unity CLI/VFXData/Snapshots/
+Unity CLI/VFXData/Frames/
+Unity CLI/VFXData/Representations/
+
+# ═══════════════════════════════════════════════
+# Python
+# ═══════════════════════════════════════════════
+
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ═══════════════════════════════════════════════
+# OS
+# ═══════════════════════════════════════════════
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
