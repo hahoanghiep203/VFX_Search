@@ -16,7 +16,7 @@ namespace VFXPipeline
         public int sampleCount = 8;
 
         /// <summary>Maximum duration cap in seconds.</summary>
-        public float maxDuration = 15f;
+        public float maxDuration = 5f;
 
         /// <summary>Deterministic seed for all ParticleSystems.</summary>
         public int randomSeed = 42;

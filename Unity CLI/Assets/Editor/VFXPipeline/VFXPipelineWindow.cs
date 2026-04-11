@@ -180,10 +180,10 @@ namespace VFXPipeline.Editor
             EditorGUI.indentLevel++;
 
             _samplingSettings.sampleCount = EditorGUILayout.IntSlider(
-                "Sample Count", _samplingSettings.sampleCount, 4, 16);
+                "Sample Count", _samplingSettings.sampleCount, 4, 30);
 
             _samplingSettings.maxDuration = EditorGUILayout.Slider(
-                "Max Duration (s)", _samplingSettings.maxDuration, 1f, 30f);
+                "Max Duration (s)", _samplingSettings.maxDuration, 1f, 15f);
 
             _samplingSettings.randomSeed = EditorGUILayout.IntField(
                 "Random Seed", _samplingSettings.randomSeed);
