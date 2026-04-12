@@ -40,9 +40,6 @@ namespace VFXPipeline
         /// <summary>Camera height (Y position).</summary>
         public float cameraHeight = 2f;
 
-        /// <summary>If true, auto-adjust camera to fit effect bounds.</summary>
-        public bool autoFrame = true;
-
         /// <summary>Background color behind the effect.</summary>
         public Color backgroundColor = Color.black;
     }

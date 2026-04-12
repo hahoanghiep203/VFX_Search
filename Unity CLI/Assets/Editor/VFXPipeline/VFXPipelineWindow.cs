@@ -14,7 +14,7 @@ namespace VFXPipeline.Editor
     ///   - Drag-and-drop single prefab slot
     ///   - Batch mode: select folder of prefabs
     ///   - Sampling settings: count, duration cap, seed
-    ///   - Camera/capture settings: resolution, distance, height, auto-frame
+    ///   - Camera/capture settings: resolution, distance, height
     ///   - Action buttons: Sample Single, Capture Frames, Build Full Database
     ///   - Progress bar for batch operations
     ///   - Preview panel shows last result info
@@ -216,9 +216,6 @@ namespace VFXPipeline.Editor
 
             _captureSettings.cameraHeight = EditorGUILayout.Slider(
                 "Camera Height", _captureSettings.cameraHeight, 0f, 10f);
-
-            _captureSettings.autoFrame = EditorGUILayout.Toggle(
-                "Auto-Frame Effect", _captureSettings.autoFrame);
 
             _captureSettings.backgroundColor = EditorGUILayout.ColorField(
                 "Background Color", _captureSettings.backgroundColor);

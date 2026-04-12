@@ -84,21 +84,6 @@ namespace VFXPipeline
                 float orbitDistance = captureSettings.cameraDistance;
                 float orbitHeight = captureSettings.cameraHeight;
 
-                // Auto-frame if enabled: use first mid-point to estimate bounds
-                if (captureSettings.autoFrame)
-                {
-                    AutoFrameEffect(
-                        camera,
-                        instance,
-                        systems,
-                        sampleTimes,
-                        useProgressive,
-                        captureSettings,
-                        out orbitTarget,
-                        out orbitDistance,
-                        out orbitHeight);
-                }
-
                 // Capture each frame
                 var paths = new string[sampleTimes.Length * viewCount];
                 for (int i = 0; i < sampleTimes.Length; i++)
@@ -169,62 +154,6 @@ namespace VFXPipeline
             // Disable unnecessary features
             camera.allowHDR = false;
             camera.allowMSAA = true;
-        }
-
-        /// <summary>
-        /// Automatically adjusts camera distance to fit the effect in frame.
-        /// Simulates to a mid-point, measures particle bounds, then adjusts.
-        /// </summary>
-        private static void AutoFrameEffect(
-            Camera camera,
-            GameObject instance,
-            ParticleSystem[] systems,
-            float[] sampleTimes,
-            bool useProgressive,
-            CaptureSettings settings,
-            out Vector3 target,
-            out float distance,
-            out float height)
-        {
-            target = Vector3.zero;
-            distance = settings.cameraDistance;
-            height = settings.cameraHeight;
-
-            // Simulate to the middle time step to get a representative frame
-            int midIndex = sampleTimes.Length / 2;
-            float midTime = sampleTimes[midIndex];
-
-            if (useProgressive)
-            {
-                VFXBlackBoxSampler.PrepareForSimulation(systems, 42);
-                SimulateProgressiveForCapture(systems, midTime);
-            }
-            else
-            {
-                SimulateDirectForCapture(systems, midTime);
-            }
-
-            // Calculate bounds from all alive particles
-            Bounds bounds = CalculateParticleBounds(systems);
-
-            if (bounds.size.magnitude < 0.01f)
-            {
-                // Fallback: use default distance
-                return;
-            }
-
-            // Calculate required distance to fit bounds in view
-            float maxExtent = Mathf.Max(bounds.extents.x, bounds.extents.y, bounds.extents.z);
-            distance = maxExtent / Mathf.Tan(camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
-            distance *= 1.5f; // Add some padding
-            target = bounds.center;
-            height = bounds.center.y;
-
-            // Update camera position
-            PositionCameraForView(camera, target, distance, height, 0, 1);
-
-            // Reset systems for actual capture
-            VFXBlackBoxSampler.PrepareForSimulation(systems, 42);
         }
 
         private static void PositionCameraForView(
@@ -324,47 +253,5 @@ namespace VFXPipeline
             }
         }
 
-        // ─── Utility ───────────────────────────────────────────
-
-        /// <summary>
-        /// Calculates combined bounds of all alive particles across all systems.
-        /// </summary>
-        private static Bounds CalculateParticleBounds(ParticleSystem[] systems)
-        {
-            var bounds = new Bounds(Vector3.zero, Vector3.zero);
-            bool initialized = false;
-            ParticleSystem.Particle[] buffer = null;
-
-            foreach (var ps in systems)
-            {
-                int count = ps.particleCount;
-                if (count == 0) continue;
-
-                if (buffer == null || buffer.Length < count)
-                    buffer = new ParticleSystem.Particle[count];
-
-                int actual = ps.GetParticles(buffer);
-                bool isLocal = ps.main.simulationSpace == ParticleSystemSimulationSpace.Local;
-
-                for (int i = 0; i < actual; i++)
-                {
-                    Vector3 pos = isLocal
-                        ? ps.transform.TransformPoint(buffer[i].position)
-                        : buffer[i].position;
-
-                    if (!initialized)
-                    {
-                        bounds = new Bounds(pos, Vector3.zero);
-                        initialized = true;
-                    }
-                    else
-                    {
-                        bounds.Encapsulate(pos);
-                    }
-                }
-            }
-
-            return bounds;
-        }
     }
 }
