@@ -12,14 +12,15 @@
 USER INPUT
   │
   ├── Text query: "blue healing circle"
-  ├── Reference prefab (optional): select existing effect
+  ├── K controls (optional): shape, motion, duration dropdowns/slider
   └── Weight slider: semantic ↔ kinematic balance
   │
   ▼
 ┌──────────────────────────────────────┐
 │  QUERY CONSTRUCTION                  │
-│  Build R_query = (S_query, K_query)  │
-│  from whatever input is available    │
+│  Text → LLM expand → embed → S      │
+│  K controls → BuildKFromControls → K │
+│  (or: click result → refine query)   │
 └────┬─────────────────────────────────┘
      │
      ▼
@@ -27,6 +28,7 @@ USER INPUT
 │  DISTANCE COMPUTATION                │
 │  D = wS × D_semantic                │
 │    + wK × D_kinematic               │
+│  (Z-score normalized)                │
 │  for every effect in database        │
 └────┬─────────────────────────────────┘
      │
@@ -48,56 +50,129 @@ USER INPUT
 
 ## Phase 1: Query Construction
 
-### 1.1 — Three Input Modes
+The search system accepts different types of input depending on what
+the user knows about the effect they want. A user starting fresh
+types text (Mode 1). A power user who knows the motion type adds
+K controls (Mode 2). A user refining results clicks "More like this"
+(Mode 3). Each mode constructs the same query format R = (S, K, wS, wK)
+but fills it from different sources.
+
+### 1.1 — Input Modes
 ```
-Mode A: Text Only
+Mode 1: Text Query (primary — most users start here)
   User types: "blue healing circle on ground"
-  ├── S_query ← embed(standardize(text))   // 1536-dim
+  ├── S_query ← embed(LLM_expand(text))   // 1536-dim
   └── K_query ← null
       wS = 1.0, wK = 0.0                   // semantic only
 
-Mode B: Example Effect
-  User selects: existing prefab from project
+Mode 2: Text + K Controls (enable via checkbox)
+  User types: "fire effect"
+  User sets: Shape [sphere▼], Motion [expanding▼], Duration [2.0s]
   │
-  ├── Sample prefab (Phase 1 from Stage 1)
-  ├── S_query ← extract S from prefab
-  └── K_query ← extract K from prefab
-      wS = 0.5, wK = 0.5                   // balanced
+  ├── S_query ← embed(LLM_expand(text))
+  ├── K_query ← BuildKFromControls(shape, motion, duration)
+  └── wS, wK from slider (default 0.5 / 0.5)
 
-Mode C: Text + Reference + Sliders
-  User types: "like this but blue and slower"
-  User selects: reference prefab
-  User adjusts: wS/wK slider
+Mode 3: Refine from Result (click "More like this")
+  User clicks a search result → refines query
   │
-  ├── S_query ← embed("like reference but blue and slower")
-  ├── K_query ← extract K from reference prefab
-  └── wS, wK from slider
+  ├── S_query ← 0.7 × result.S + 0.3 × original.S  // blend
+  ├── K_query ← result.K
+  └── wS, wK preserved from previous search
+
+Mode 4: Image Query (DEFERRED — requires V component)
+  User uploads screenshot/GIF of desired effect
+  → CLIP encode → visual similarity search
 ```
 
-### 1.2 — Query Construction Pseudocode
+### 1.2 — Query Expansion via LLM
+
+**Why this is essential:**
+
+Short queries like "fire" produce poor embeddings because the
+embedding model treats "fire" as a general English word — it's
+equally close to "fire truck", "fire exit", and "camp fire".
+Meanwhile, the database effects were described by Gemma 4
+*with vision* ("dense burst of bright orange sparks expanding
+upward"). The query embedding and database embeddings live in
+completely different regions of the 1536-dim space.
+
+By expanding the query through the same LLM, we map both sides
+into the **same VFX-specific language**, dramatically improving
+cosine similarity between matching query-effect pairs.
 
 ```
-FUNCTION BuildQuery(textInput, referencePrefab, wS, wK):
+FUNCTION LLM_expand(userText):
+    // Stage 1 uses Gemma 4 with vision (frames) to describe effects.
+    // Here we use the same model (text-only) to expand short user queries
+    // into VFX-specific language for better embedding match.
+    prompt ← "The user is searching for a VFX particle effect.
+              Query: {userText}
+              Rewrite as 1-2 sentence VFX description covering:
+              appearance, motion, game context.
+              Be specific to visual effects. Output only the description."
+    expanded ← Gemma 4(prompt, temperature=0.2)
+    RETURN expanded
 
-    // ── Semantic component ──────────────────
-    IF textInput is not empty:
-        standardized ← LLM_standardize(textInput)
-        S_query ← embed(standardized)
-    ELSE IF referencePrefab is not null:
-        S_query ← extract S from referencePrefab
-    ELSE:
-        S_query ← null
-        wS ← 0   // can't use semantic
+// Example:
+//   Input:  "fire"
+//   Expanded: "A warm orange-red flame effect with particles rising
+//              upward from a central point, suitable for campfire
+//              or torch game effects."
+//   → much better embedding for VFX search
+```
 
-    // ── Kinematic component ─────────────────
-    IF referencePrefab is not null:
-        snapshots ← BlackBoxSample(referencePrefab)
-        K_query ← ExtractKinematic(snapshots)
-    ELSE:
+### 1.3 — Motion Templates (for Mode 2)
+
+```
+MOTION_TEMPLATES = {
+    "expanding":  [[0,0,0], [+0.15,0,0], [+0.15,0,0], ...]  // Δr increasing
+    "rising":     [[0,0,0], [0,-0.12,0], [0,-0.12,0], ...]   // Δθ decreasing
+    "spinning":   [[0,0,0], [0,0,+0.20], [0,0,+0.20], ...]   // Δφ increasing
+    "static":     [[0,0,0], [0,0,0],     [0,0,0],     ...]   // no movement
+}
+// Δ values to be calibrated against real database after first batch.
+// Later: add contracting, falling, spiral_up, burst.
+// Later: combinable motions (e.g., rising + expanding).
+
+FUNCTION BuildKFromControls(shape, motion, duration):
+    K.shape ← {type: shape, r: 1.0, h: IF cylinder THEN 2.0 ELSE 0}
+    K.trail ← MOTION_TEMPLATES[motion]
+    K.duration ← duration
+    RETURN K
+```
+
+### 1.4 — Query Construction Pseudocode
+
+```
+FUNCTION BuildQuery(textInput, kControls, previousResult, wS, wK):
+
+    // ── Mode 3: Refine from result ──────────────
+    IF previousResult is not null:
+        S_query ← 0.7 × previousResult.S.embedding
+                 + 0.3 × (previous S_query or embed(textInput))
+        S_query ← normalize(S_query)
+        K_query ← previousResult.K
+
+    // ── Mode 2: Text + K controls ───────────────
+    ELSE IF kControls is enabled:
+        expanded ← LLM_expand(textInput)
+        S_query ← embed(expanded)
+        K_query ← BuildKFromControls(kControls.shape,
+                                     kControls.motion,
+                                     kControls.duration)
+
+    // ── Mode 1: Text only ───────────────────────
+    ELSE IF textInput is not empty:
+        expanded ← LLM_expand(textInput)
+        S_query ← embed(expanded)
         K_query ← null
-        wK ← 0   // can't use kinematic
+        wK ← 0
 
-    // ── Normalize weights ───────────────────
+    ELSE:
+        ERROR "No input provided"
+
+    // ── Normalize weights ───────────────────────
     total ← wS + wK
     IF total > 0:
         wS ← wS / total
@@ -109,6 +184,12 @@ FUNCTION BuildQuery(textInput, referencePrefab, wS, wK):
 ---
 
 ## Phase 2: Distance Computation
+
+**The core design decision:** Different users care about different things.
+Some want an effect that *looks like* fire (semantic). Some want an effect
+that *moves like* an explosion (kinematic). The weighted sum `D = wS×Ds + wK×Dk`
+lets users control this balance. But it only works correctly if both
+distances are on the same scale — see Section 3.2 on Z-score normalization.
 
 ### 2.1 — Overall Distance Formula
 
@@ -137,9 +218,12 @@ FUNCTION SemanticDistance(S_a, S_b):
 
 **Properties:**
 - Fast to compute (dot product of 1536-dim vectors)
-- Captures style, color mood, game context similarity
-- "fire explosion" is close to "flame burst" even though words differ
-- Fails for motion: "spiral upward" ≈ "rising helix" but distance may be large
+- **Strength:** Captures style, color mood, game context similarity
+  - "fire explosion" is close to "flame burst" even though words differ
+  - Works especially well with vision-based descriptions (Stage 1 Phase 3)
+- **Weakness:** Cannot capture motion — "spiral upward" and "rising helix"
+  may have large cosine distance despite meaning the same thing
+  - This is exactly why K (kinematic) exists as a complement
 
 ### 2.3 — Kinematic Distance
 
@@ -256,8 +340,14 @@ FUNCTION Search(R_query, database, topK=8):
 
 ### 3.2 — Dataset-Level Normalization (Z-Score)
 
-Raw D_semantic and D_kinematic are on different scales.
-Without normalization, one may dominate even with equal weights.
+**The problem:** Raw D_semantic and D_kinematic are on different scales.
+For example, if the average Ds = 0.5 but the average Dk = 0.05, then
+even at wS=wK=0.5, semantic distance dominates because its numbers are
+10× bigger. **The user thinks they're giving equal weight, but they're not.**
+
+**The fix:** Z-score normalization transforms both distances to have
+mean=0 and std=1, so the weights actually mean what the user intends.
+This is computed once offline from all pairwise distances in the database.
 
 ```
 FUNCTION NormalizeDistances(database):
@@ -335,16 +425,21 @@ FOR each result in top-K:
            "Preview" button → instantiates in Scene
 ```
 
-### 4.2 — Interactive Refinement
+### 4.2 — Interactive Refinement (Mode 3)
 
 ```
 User flow:
-  1. Type query → get 8 results
-  2. Click one result → becomes new reference
-  3. Adjust wS/wK slider → results re-rank in real time
-  4. Type refinement: "like this but bigger"
-     → S_query updates, K_query stays from reference
+  1. Type query → get 8 results              (Mode 1)
+  2. Optionally enable K controls → re-search (Mode 2)
+  3. Click "More like this" on a result       (Mode 3)
+     → S blended: 0.7 × clicked + 0.3 × original
+     → K from clicked result
+     → re-search automatically
+  4. Adjust wS/wK slider → results re-rank
   5. Repeat until satisfied
+
+The blend preserves original intent while narrowing towards
+the user's preference. Each click refines further.
 ```
 
 ---
@@ -391,7 +486,7 @@ FUNCTION SuggestAdaptation(queryText, retrievedEffect):
         Format: parameter_name: old_value → new_value
         """
 
-    suggestions ← GPT-4o-mini(prompt)
+    suggestions ← Gemma 4(prompt)
     RETURN suggestions
 ```
 
@@ -568,33 +663,39 @@ Study design:
                               │
                         ONLINE (per query)
                               │
-                    ┌─────────┴─────────────┐
-                    │                       │
-                    ▼                       ▼
-              User Text              User Reference
-              "blue fire"            (existing prefab)
-                    │                       │
-                    ▼                       ▼
-                S_query                 K_query
-                    │                       │
-                    └───────┬───────────────┘
-                            │
-                            ▼
-              D = wS×Ds + wK×Dk
-              for each effect in DB
-                            │
-                            ▼
+                    ┌─────────┴──────────────────┐
+                    │                             │
+                    ▼                             ▼
+              User Text                    K Controls (opt.)
+              "blue fire"                  shape, motion, dur
+                    │                             │
+                    ▼                             ▼
+              LLM expand                   BuildKFromControls
+                    │                             │
+                    ▼                             ▼
+                S_query                       K_query
+                    │                             │
+                    └────────┬────────────────────┘
+                             │
+                             ▼
+               D = wS×Ds + wK×Dk (Z-score normalized)
+               for each effect in DB
+                             │
+                             ▼
                     Sort → Top-K results
-                            │
-                            ▼
-                    User selects best match
-                            │
-                            ▼
-                    LLM suggests parameter edits
-                    to close remaining gap
-                            │
-                            ▼
-                    Adapted effect ready to use
+                             │
+                    ┌────────┴────────┐
+                    │                 │
+                    ▼                 ▼
+              User selects      "More like this"
+              best match        → blend S, take K
+                    │            → re-search (Mode 3)
+                    ▼
+              LLM suggests parameter edits
+              to close remaining gap
+                    │
+                    ▼
+              Adapted effect ready to use
 ```
 
 ---
@@ -613,4 +714,4 @@ Study design:
 
 ---
 
-*Stage 2: Search & Adaptation Workflow — April 2026*
+*Stage 2: Search & Adaptation Workflow — Updated April 2026*

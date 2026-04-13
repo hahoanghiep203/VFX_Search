@@ -1,4 +1,4 @@
-# Workflow: Unity VFX → Structured Representation R = (S, K)
+# Stage 1: Unity VFX → Structured Representation R = (S, K)
 
 > **Approach: Black Box Simulation**  
 > We do NOT parse prefab YAML or understand internal structure.  
@@ -23,15 +23,15 @@ Unity Project (.prefab assets)
          │
          │  Output always same format:
          │  positions[], colors[], sizes[] at 8 time steps
-         │
+         │  + PNG frames (for semantic description)
     ┌────┴──────────────────────┐
     │                           │
     ▼                           ▼
 Kinematic Pipeline             Semantic Pipeline
   PCA → symmetry axis            name + artwork context
-  → shape classification         → LLM standardize
-  → spherical trail              → embed → 1536-dim vector
-  → color trajectory           
+  → shape classification         + captured frames (vision)
+  → spherical trail              → LLM describe (Gemma 4)
+  → color trajectory             → embed → 1536-dim vector
     │                           │
     ▼                           ▼
   K = {shape, trail[8×3],     S = {description, embedding}
@@ -175,7 +175,13 @@ Simple smoke (1 system):            snapshots[8], ~50 particles each
 Complex portal (20 systems):        snapshots[8], ~1000 particles each
 ```
 
-### 1.5 — Frame Capture (optional, for V component)
+### 1.5 — Frame Capture (MANDATORY — feeds Semantic Extraction)
+
+Captured frames are used by Phase 3 (Semantic Extraction) to generate
+richer descriptions via Gemma 4 vision. Instead of describing VFX
+from name alone, the LLM can **see** what the effect actually looks like.
+
+Also provides thumbnails for search result display.
 
 ```
 FUNCTION CaptureFrames(prefab, duration, N=8):
@@ -212,6 +218,18 @@ K = { shape, trail[8×3], colorTrail[8], duration }
 
 ### 2.2 — Find Symmetry Axis (PCA)
 
+**Why:** Most VFX effects have a natural axis of symmetry — fire rises
+along Y, a shockwave expands along the ground plane, a vortex spins
+around a central axis. Finding this axis lets us describe motion in a
+coordinate system aligned to the effect itself, making the trail
+representation **rotation-invariant**. A fireball pointing up and the
+same fireball pointing sideways will produce the same trail.
+
+**Method:** Principal Component Analysis on all particle positions across
+all 8 snapshots. The eigenvector with the **smallest** eigenvalue is
+the symmetry axis because particles spread the **least** along it
+(they spread outward *perpendicular* to the axis).
+
 ```
 FUNCTION FindSymmetryAxis(snapshots):
     allPositions ← FLATTEN all positions from all snapshots
@@ -246,6 +264,10 @@ FUNCTION FindSymmetryAxis(snapshots):
 
 ### 2.3 — Find Emission Origin
 
+**Why:** The origin anchors the coordinate system. All positions are
+measured relative to it. Using the centroid of the *first* non-empty
+snapshot approximates where particles are born.
+
 ```
 FUNCTION FindOrigin(snapshots):
     firstNonEmpty ← first snapshot with count > 0
@@ -253,6 +275,15 @@ FUNCTION FindOrigin(snapshots):
 ```
 
 ### 2.4 — Classify Emission Shape
+
+**Why:** Shape type is a coarse but powerful filter. An expanding ring
+(circle) behaves fundamentally differently from a rising column
+(cylinder) or a radiating burst (sphere). This classification lets
+users filter by shape type in Mode 2 and provides a quick visual
+identifier in search results.
+
+**Method:** Compare the axial spread (height along symmetry axis) to the
+radial spread (distance from axis). The ratio determines the shape:
 
 ```
 FUNCTION ClassifyShape(positions, origin, axis):
@@ -278,6 +309,25 @@ FUNCTION ClassifyShape(positions, origin, axis):
 ```
 
 ### 2.5 — Build Trail (8×3 Delta Matrix)
+
+**Why:** The trail is the **most important kinematic feature**. It
+captures *how* the effect moves over time in three dimensions:
+- **Δr** — radial expansion/contraction (explosion vs implosion)
+- **Δθ** — vertical drift (rising fire vs falling rain)
+- **Δφ** — rotational spin (vortex, spiral)
+
+By tracking deltas between consecutive time steps, the trail becomes
+independent of absolute position or scale — only the *pattern of
+movement* matters.
+
+**Boundary 20%:** We only track the *outermost* 20% of particles
+(by radius). These represent the expanding front of the effect,
+which is the most visually distinctive part. Interior particles
+are often chaotic and noisy.
+
+**Scale invariance:** Δr is divided by the initial radius r₀,
+so a small fireball and a large fireball with the same expansion
+pattern produce identical trails.
 
 ```
 FUNCTION BuildTrail(snapshots, origin, axis):
@@ -313,6 +363,16 @@ FUNCTION BuildTrail(snapshots, origin, axis):
 
 ### 2.6 — Build Color Trail
 
+**Why:** Color trajectory distinguishes effects with the *same motion*
+but different appearance — e.g., "fire spiral" (orange→red) vs
+"ice spiral" (blue→white). Without color, those two effects would
+have identical K representations.
+
+**Saturation-weighted hue:** Hue is meaningless for gray/white/black
+particles (low saturation). A white spark and a faint red spark
+should not be treated as "maximally different" in hue. Weighting
+hue by saturation handles this naturally.
+
 ```
 FUNCTION BuildColorTrail(snapshots):
     FOR each snapshot:
@@ -336,32 +396,69 @@ FUNCTION BuildColorTrail(snapshots):
 
 ### 2.7 — Assemble K
 
+The complete kinematic descriptor for one VFX effect:
+
 ```
 K = {
-    shape:      {type, r, h},        // "circle"/"cylinder"/"sphere"
-    trail:      float[8][3],          // Δr, Δθ, Δφ per step
-    colorTrail: {h,s,v,a}[8],        // mean HSV per step
-    duration:   float,                // seconds
-    origin:     float[3],             // emission origin xyz
-    axis:       float[3]              // symmetry axis xyz
+    shape:      {type, r, h},        // "circle"/"cylinder"/"sphere" + dimensions
+    trail:      float[8][3],          // Δr, Δθ, Δφ per step — HOW it moves
+    colorTrail: {h,s,v,a}[8],        // mean color per step — HOW it looks
+    duration:   float,                // seconds — HOW LONG it lasts
+    origin:     float[3],             // emission origin xyz (for reference)
+    axis:       float[3]              // symmetry axis xyz (for reference)
 }
 ```
+
+**What each field contributes to search:**
+
+| K field | Search contribution | Example |
+|---|---|---|
+| shape.type | Coarse filter — circle vs sphere vs cylinder | Ring effect ≠ burst effect |
+| trail | Motion matching — the primary kinematic signal | Expanding = explosion, rising = fire |
+| colorTrail | Appearance matching within same motion type | Fire spiral ≠ ice spiral |
+| duration | Timing similarity | 1s burst ≠ 10s ambient loop |
 
 ---
 
 ## Phase 3: Semantic Extraction — S
 
+**Why vision-based S is critical:**
+
+VFX names are often cryptic (`FX_01b`, `ps_sparkle_v3`, `Effect_New_Final2`).
+Describing effects from names alone produces vague, inaccurate embeddings
+that fail to distinguish visually different effects. By showing captured
+frames to Gemma 4 vision, the LLM can describe what the effect
+*actually looks like* — its colors, shapes, motion patterns, and likely
+game context — producing embeddings that are far more discriminative.
+
+| Input | Name-only S | Vision-based S |
+|---|---|---|
+| `FX_01b` | "A visual effect" | "Bright cyan energy burst expanding radially with electric arc streaks" |
+| `ps_sparkle_v3` | "A sparkle particle effect" | "Gentle golden sparkles drifting downward with soft fade, suitable for loot or magic items" |
+| `FX_Fireball` | "A fire-themed visual effect" | "Dense burst of bright orange sparks expanding upward from a glowing yellow-white core" |
+
+The vision descriptions are **dramatically** more specific, which means
+the embeddings are more spread out in the 1536-dim space, and search
+results are more accurate.
+
 ```
-FUNCTION ExtractSemantic(effectName, artworkName):
+FUNCTION ExtractSemantic(effectName, artworkName, framePaths):
 
     // Step 1: Build raw text from available metadata
     rawText ← "{effectName}. From artwork: {artworkName}"
 
-    // Step 2: Standardize via LLM
-    prompt ← "Given this VFX name, write 1-2 sentence description
-              covering: appearance, motion, game context.
-              Input: {rawText}"
-    description ← GPT-4o-mini(prompt, temperature=0.2)
+    // Step 2: Standardize + describe via LLM with vision
+    //   Send captured frames so the LLM can SEE the effect,
+    //   not just guess from the name.
+    prompt ← "You are given a VFX particle effect name and
+              captured frames showing it at 8 time steps.
+              Write 1-2 sentence description covering:
+              visual appearance, colors, motion behavior,
+              and likely game context.
+              Effect name: {rawText}"
+    images ← select 3-4 representative frames from framePaths
+             (e.g., frames at 25%, 50%, 75% of duration)
+    description ← Gemma 4(prompt, images, temperature=0.2)
 
     // Step 3: Embed
     embedding ← text-embedding-3-small(description)  // 1536-dim
@@ -372,9 +469,18 @@ FUNCTION ExtractSemantic(effectName, artworkName):
 ```
 Example:
   Input:  "FX_Fireball. From artwork: Free Game VFX"
-  Output: "Persistent fireball with dense orange sparks
-           rising from a glowing core with warm aura halos."
+          + 3 frames showing orange particles expanding upward
+
+  Name-only description (old):  "A fire-themed visual effect."
+  Vision description (new):     "Dense burst of bright orange sparks
+                                 expanding upward from a glowing
+                                 yellow-white core, with soft additive
+                                 halo rings. Suits explosion or
+                                 projectile impact in action games."
   → embed → [0.023, -0.041, 0.015, ...]  (1536 floats)
+
+  The vision-based description captures color, shape, motion,
+  and context that the name alone cannot provide.
 ```
 
 ---
@@ -389,15 +495,21 @@ FUNCTION BuildAll(prefabFolder):
         IF prefab.name IN processed: SKIP
 
         IF prefab has no ParticleSystem: SKIP
+        // NOTE: This skips shader-only VFX. When V component is
+        // added later, remove this filter and use frame capture
+        // as the fallback data source for non-particle effects.
 
         // Phase 1: Black box sample
         snapshots ← Sample(prefab, N=8)
 
+        // Phase 1.5: Capture frames (mandatory)
+        framePaths ← CaptureFrames(prefab, duration, N=8)
+
         // Phase 2: Extract K
         K ← ExtractKinematic(snapshots)
 
-        // Phase 3: Extract S
-        S ← ExtractSemantic(prefab.name, artworkName)
+        // Phase 3: Extract S (uses frames for vision-based description)
+        S ← ExtractSemantic(prefab.name, artworkName, framePaths)
 
         // Assemble
         R ← { id: prefab.name, prefabPath, artworkName, S, K }
@@ -413,73 +525,12 @@ FUNCTION BuildAll(prefabFolder):
 
 ## Phase 5: Search
 
-### 5.1 — Distance Functions
-
-```
-FUNCTION SemanticDistance(S_a, S_b):
-    RETURN 1 - cosine_similarity(S_a.embedding, S_b.embedding)
-
-
-FUNCTION KinematicDistance(K_a, K_b):
-    // Trail: mean per-step Euclidean distance in (Δr,Δθ,Δφ) space
-    trailDist ← 0
-    FOR i in 0..N-1:
-        d ← √((Δr_a - Δr_b)² + (Δθ_a - Δθ_b)² + (Δφ_a - Δφ_b)²)
-        trailDist += d
-    trailDist /= N
-
-    // Duration factor (exponential decay)
-    durDist ← 1 - exp(-0.5 × |dur_a - dur_b| / dur_a)
-
-    // Color trail distance (circular hue)
-    colorDist ← 0
-    FOR i in 0..N-1:
-        dH ← MIN(|H_a - H_b|, 1 - |H_a - H_b|)  // circular wrap
-        dS ← |S_a - S_b|
-        dV ← |V_a - V_b|
-        avgSat ← (sat_a + sat_b) / 2
-        colorDist += avgSat × dH + dS + dV
-    colorDist /= N
-
-    RETURN 0.50 × trailDist
-         + 0.15 × durDist
-         + 0.35 × colorDist
-
-
-FUNCTION TotalDistance(R_a, R_b, wS, wK):
-    RETURN wS × SemanticDistance(R_a.S, R_b.S)
-         + wK × KinematicDistance(R_a.K, R_b.K)
-```
-
-### 5.2 — Search Modes
-
-```
-Mode 1: Text-only  → "fire explosion"
-  S ← embed(query), K ← null, wK = 0
-  → pure semantic ranking
-
-Mode 2: Example-based → user picks existing prefab
-  S,K ← extract from prefab
-  → full multimodal ranking
-
-Mode 3: Mixed → text + weight sliders
-  S ← embed(text), K ← from reference
-  → user tunes wS / wK balance
-```
-
-### 5.3 — Search
-
-```
-FUNCTION Search(query_R, database, wS=0.5, wK=0.5, topK=8):
-    FOR each effect in database:
-        d ← TotalDistance(query_R, effect, wS, wK)
-        results.ADD(effect.id, d)
-
-    SORT results by distance ascending
-    RETURN results[0..topK]
-```
-
----
+> See [search_and_adaptation_workflow.md](search_and_adaptation_workflow.md) for full details:
+> - Input modes (text, text + K controls, refine from result)
+> - Distance functions (semantic + kinematic with Z-score normalization)
+> - Query expansion via LLM
+> - Motion templates for K controls
+> - Adaptation via LLM
 
 ## Output JSON Format
 
@@ -555,4 +606,36 @@ Parse YAML:                       Black Box:
 
 ---
 
-*Black Box VFX → R=(S,K) Workflow — April 2026*
+## Future Improvements (deferred)
+
+| Feature | Description | When |
+|---|---|---|
+| **V (visual component)** | Extract motion/color from rendered frames (optical flow, CLIP embedding). Enables shader-only VFX search. | After v1 ships |
+| **Component-based K** | Per-sub-system K extraction instead of global cloud. Enables matching "core" vs "tail" vs "sparks". See details below. | After v1 ships |
+| **Remove ParticleSystem skip** | Allow shader-only VFX into database (requires V). | With V component |
+| **Image query (Mode 4)** | User uploads screenshot → CLIP → visual search. For static images: SAM segmentation → shape inference + dominant HSV. For GIFs: optical flow → Δr + frame-by-frame color trail. | With V component |
+| **More motion templates** | contracting, falling, spiral_up, burst + combinable motions. | After initial testing |
+| **Learned K weights** | Use within-artwork ground truth to optimize inner weights (0.50/0.15/0.35). | After real database |
+| **Auto-weighting** | If query is text-heavy, auto-increase wS. If query has K controls, auto-increase wK. Replace manual slider. | Optional enhancement |
+| **Negative constraints** | "Fireball but NOT red" — subtract the embedding of "red" from S_query. | Optional enhancement |
+
+### Component-Based K — Phased Approach
+
+Instead of treating a prefab as a single particle cloud, analyze it as a hierarchy of components (Core, Tail, Sparks, Decorative). Each component gets its own shape/trail/color.
+
+**Phase B (first upgrade):**
+1. Modify `Sample()` to return snapshots grouped by `systemId`
+2. Run PCA and trail extraction per individual system
+3. Read `renderMode` (Billboard/Mesh/Trail) per system — 1 line, doesn't break black box
+4. Distance: sort components by particle count, compare pairwise (no Hungarian needed)
+
+**Phase C (full version):**
+1. Auto-classify components (Core/Tail/Sparks) based on particle count + velocity + render type
+2. Hungarian matching for optimal component assignment
+3. Lighting/Physics extraction (partially breaks black box — read material properties, infer forces from trajectory curvature)
+
+> ⚠️ Categories C (Lighting) and D (Physics) require reading shader/material data or placing colliders during simulation. These partially break the black-box approach and should be the last features added.
+
+---
+
+*Black Box VFX → R=(S,K) Workflow — Updated April 2026*

@@ -1,0 +1,1762 @@
+--- Page 1 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle
+Effect Exploration and Customization
+Yifei Zhang
+Fudan University
+China
+maglaris1212@gmail.com
+Lin-Ping Yuan∗
+The Hong Kong University of Science
+and Technology
+China
+yuanlp@cse.ust.hk
+Yuheng Zhao
+Fudan University
+China
+yuhengzhaocn@gmail.com
+Jielin Feng
+Fudan University
+China
+jielin0217@gmail.com
+Siming Chen∗
+Fudan University
+China
+simingchen@fudan.edu.cn
+Figure 1: An overview of KinemaFX. KinemaFX supports interactive particle effect exploration and customization through
+three stages: (a) User Intent Input. Users can express their initial exploration intent by combining semantic input (a1) and
+graphical input (a2). (b) Effect Exploration. Kinematic supports particle effects searching based on controllable weights of
+semantic and kinematic similarity (b1). Users iteratively explore the space by selecting satisfying effects, thereby implicitly
+conveying their preferences(b2). (c) Effect Composition. From the explored particle effects, users can select (c1) and control
+individual effects’ transformations and temporal features (c2) to compose effect artworks (c3).
+ABSTRACT
+Particle effects are widely used in games and animation to simulate
+natural phenomena or stylized visual effects. However, creating
+effect artworks is challenging for non-expert users due to their
+lack of specialized skills, particularly in finding particle effects
+with kinematic behaviors that match their intent. To address these
+issues, we propose a conceptual model of particle effects that cap-
+tures both semantic features and kinematic behaviors. Based on
+∗corresponding author
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for components of this work owned by others than the
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+republish, to post on servers or to redistribute to lists, requires prior specific permission
+and/or a fee. Request permissions from permissions@acm.org.
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+© 2025 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+ACM ISBN 979-8-4007-2037-6/2025/09...$15.00
+https://doi.org/10.1145/3746059.3747734
+the model, we present KinemaFX, a kinematic-driven interactive
+system, to assist non-expert users in constructing customized par-
+ticle effect artworks. KinemaFX adopts a workflow powered by
+Large Language Models (LLMs) that supports intent expression
+through combined semantic and kinematic inputs, while enabling
+implicit preference-guided exploration and subsequent creation of
+customized particle effect artworks based on exploration results.
+Additionally, we developed a kinematic-driven method to facili-
+tate efficient interactive particle effect search within KinemaFX
+via structured representation and measurement of particle effects.
+To evaluate KinemaFX, we illustrate usage scenarios and conduct
+a user study employing an ablation approach. Evaluation results
+demonstrate that KinemaFX effectively supports users in efficiently
+and customarily creating particle effect artworks.
+KEYWORDS
+Large language models, particle effect, human-AI co-creation
+arXiv:2507.19782v1  [cs.HC]  26 Jul 2025
+
+--- Page 2 ---
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen
+ACM Reference Format:
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen.
+2025. KinemaFX: A Kinematic-Driven Interactive System for Particle Effect
+Exploration and Customization. In The 38th Annual ACM Symposium on
+User Interface Software and Technology (UIST ’25), September 28-October
+1, 2025, Busan, Republic of Korea. ACM, New York, NY, USA, 17 pages.
+https://doi.org/10.1145/3746059.3747734
+1
+INTRODUCTION
+Particle effects, a technique that simulates complex visual phenom-
+ena through the aggregation of numerous microscopic particles,
+are extensively utilized in domains such as gaming and cinematog-
+raphy to replicate natural occurrences, including flames, smoke,
+and explosions [15, 23]. A particle effect artwork typically consists
+of multiple relatively independent particle effects that need to be
+individually constructed and then combined. These particle effects
+typically possess independent attributes such as position, velocity,
+lifespan, and color, which are managed and rendered via a particle
+system [21, 61]. Currently prevalent particle systems encompass
+Shuriken [44] and Visual Effect Graph [43] within the Unity en-
+gine, as well as Cascade [17] and Niagara [18] in Unreal Engine.
+By embedding powerful particle systems into mainstream game
+engines, these platforms have lowered the barrier for individual
+creators and small teams, thereby amplifying the need for intuitive
+and accessible tools for particle effects creation.
+Many users who need to create particle effects, such as game
+and level designers, indie developers, educators, and content cre-
+ators, lack strong artistic skills or expertise in specialized tools.
+They require accessible solutions to prototype effects, teach visual
+concepts, or enhance multimedia content. However, the particle
+systems are tailored for particle effects specialists, leaving general
+developers lacking the requisite professional skills and aesthetic
+acumen to directly construct particle effects using the application
+programming interface of these particle systems. Moreover, using
+pre-made effect artworks directly often fails to meet developers’
+customization needs. For general developers, a more feasible ap-
+proach involves searching for suitable particle effects to build their
+customized effect artworks. However, relying on existing search
+tools to accomplish this is inefficient and inflexible [11]. Therefore,
+there is a need for a method that does not rely on developers’ spe-
+cialized background in effects to support them in efficiently and
+customarily creating particle effect artworks.
+Large Language Models (LLMs), owing to their exceptional an-
+alytical and creative capabilities after pre-training, are capable of
+providing users with extensive professional knowledge and sup-
+porting flexible interaction modalities, thus being widely employed
+in design tasks [63], including image design [6, 39], 3D scene de-
+sign [16, 48], and animation design [4, 35]. However, the target
+users of these studies are domain experts capable of providing high-
+quality, explicit user inputs, and the design objects do not involve
+entities with complex kinematic behavior, such as particle effects.
+Existing human-AI collaborative approaches for dynamic effect cre-
+ation are predominantly limited to two-dimensional graphics [4, 45].
+The limited capability of LLMs in understanding three-dimensional
+dynamic visual effects constrains the application of these methods
+to the domain of particle effects. Little is known about how to sup-
+port non-expert users in efficiently and customarily constructing
+complex three-dimensional dynamic effects based on LLMs.
+In this work, we aim to fill this gap by developing an interactive
+system based on LLMs to support non-expert users in creating effect
+artworks that align with their intentions. We conducted a formative
+study comprising three parts. Firstly, we collected a dataset contain-
+ing 839 particle effects from the Internet. Secondly, to understand
+the challenges and needs of non-expert users when constructing
+particle effect artworks, we carried out semi-structured interviews
+involving six creators. Thirdly, we performed a qualitative analysis
+of some key characteristics of particle effects. The findings revealed
+that explicitly expressing intentions through semantics and navi-
+gating the exploration process proves challenging. This poses the
+first challenge of supporting users to express their intent flexibly
+and comprehensively while enabling more efficient user-guided
+exploration. Also, we found that particle effects’ kinematic behav-
+ior, though crucial, is difficult to represent semantically or measure
+through LLMs. This presents the second challenge of effectively
+incorporating kinematic behavior into both the representation and
+searching of particle effects.
+We propose a conceptual model of particle effects to capture both
+semantic features and kinematic behaviors. We then propose Kine-
+maFX (Fig. 1), an interactive system for effect artwork exploration
+and customization with a kinematic-driven method to enhance par-
+ticle effect search. KinemaFX supports flexible integration of both
+semantic and kinematic inputs, and an exploration process of the
+particle effect design space guided by users’ implicit preferences. To
+enable efficient and flexible effect search within KinemaFX, we in-
+troduce a structured representation and search method for particle
+effects that combines both semantic and kinematic information.
+To address the first challenge, based on feedback from semi-
+structured interviews and results from qualitative experiments, we
+designed an intent expression module combining semantic text in-
+put with graphical input including simple shapes and arrowed lines.
+To support flexible user guidance of the exploration process, Kine-
+maFX allows implicit preference expression through intermediate
+results. With LLM assistance, this iterative exploration alternates
+between local exploration and directional exploration, enabling effi-
+cient alignment with user preferences while avoiding local optima.
+To solve the second challenge, we abstract the kinematic behav-
+ior of particle effects as dynamic changes of primitive shapes and
+represent them as mathematical expressions in a spherical coordi-
+nate system. We combine this with semantic embeddings to form a
+structured representation of particle effects. This representation,
+working in concert with the LLM, enables flexible distance mea-
+surement combining both semantic and kinematic information, and
+alignment of kinematic behaviors between particle effects. Also,
+the seamless translation of user intent into structured representa-
+tions allows them to serve as an intermediary that connects user
+intentions with concrete particle effect instances.
+To evaluate KinemaFX, we conducted a within-subjects user
+study employing an ablation approach with 16 participants. The
+results demonstrated that KinemaFX effectively supports users in
+expressing intent, exploring diverse effects, and creating satisfying
+particle effect compositions with reduced mental effort.
+The contributions of this work are summarized as follows:
+
+--- Page 3 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle Effect Exploration and Customization
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+• We propose a conceptual model of particle effects and present
+KinemaFX based on it. KinemaFX is an interactive system based
+on LLMs that enhances particle effect exploration and customiza-
+tion by supporting users’ implicit preference expression.
+• We develop a structured representation and distance metric method
+for particle effects to support efficient and flexible interactive
+search and alignment.
+• We validate that KinemaFX facilitates users in particle effect
+exploration and customization through a user study and a gallery
+of created effect artworks.
+2
+RELATED WORK
+In this section, we summarize the related work about visual effect
+creation, human-AI collaborative visual design, and facilitating
+user-guided exploration.
+2.1
+Effect Artwork Creation
+Visual effects are indispensable components of modern digital me-
+dia, film production, and game development. They enhance visual
+expression and user experience by simulating natural phenomena
+or creating surreal effects. Game engines such as Unity and Unreal
+Engine, as well as visual effects software like Houdini and After
+Effects, provide powerful toolkits and flexible frameworks that en-
+able developers to create high-quality effects. Existing research
+systematically introduces the principles of constructing visual ef-
+fects [1, 32, 36], and illustrates examples of building visual effects
+using particle systems [46, 61]. However, even though some profes-
+sional tools such as particle system parametrization with bimanual
+hand gestures [37] and node-based particle systems [30] try to
+lower technical barriers and learning costs, the physical simula-
+tions, mathematical modeling, and artistic design involved in visual
+effects creation still pose significant challenges for non-expert users.
+To address the issue that manually constructing visual effects re-
+quires significant effort and artistic expertise, Energy-Brushes [54]
+supports users in drawing with coarse-scale energy brushes, which
+serve as control gestures to drive detailed flow particles represent-
+ing local velocity fields. MagicalHands [5] further enables gesture-
+based control over behaviors of particle effects in three-dimensional
+virtual space. However, these methods for controlling visual effects
+only provide a few dimensions of control, making them unsuitable
+for constructing more diverse visual effects. Chueca et al. [11] use
+encoding to represent the multi-dimensional parameters of particle
+effects and optimize them through a genetic algorithm that includes
+a fitness function based on human feedback. This approach enables
+rapid exploration, but lacks effective measurement of particle ef-
+fects’ kinematic behaviors and control over iteration directions
+during the process.
+Instead of treating particle effects as parameter vectors, our
+proposed conceptual model abstracts the kinematic behavior of
+particle effects as shape transformations in spherical coordinates,
+enabling computationally efficient measurement that better aligns
+with human visual perception. We integrate this kinematic repre-
+sentation and metric with LLM-processed semantic information to
+facilitate more comprehensive and intuitive interactive exploration
+of particle effects.
+2.2
+Human-AI Collaborative Visual Design
+Human-AI collaborative visual design is a novel design paradigm
+that combines human creativity with artificial intelligence technol-
+ogy, aiming to enhance design efficiency, lower technical barriers,
+and inspire innovative ideas through human-AI collaboration. This
+model has been widely applied in the field of visual design [4, 22, 59].
+Particle effect design involves intricate kinematic behaviors that
+demand precise control, posing challenges for conventional ap-
+proaches like direct manipulation [38] and semantic input [4, 6] to
+be effectively applied in this field. For instance, achieving smooth
+and accurate spatiotemporal motion of multiple objects within a
+3D environment via direct manipulation [31] or sketch-based inter-
+faces [54] requires significant user expertise and effort. Conversely,
+conveying these complex motions through semantic text input of-
+ten leads to imprecise communication of the detailed kinematic
+information. Specifically, human-AI collaborative particle effect de-
+sign faces two challenging issues: how users express visual-related
+intentions and how to align with these intentions.
+For the first issue, Park et al. [33] point out that since people are
+visual thinkers, not verbal thinkers, there are limitations in interact-
+ing with AI through text input for design. To address the limitations
+of textual input, PromptCharm [50] and DesignPrompt [34] facili-
+tate text-to-image creation through multimodal prompt engineering
+and refinement. GenQuery [39] supports vague user intentions by
+generating images as intermediaries for search. PromptPaint [13]
+allows users to go beyond language to mix prompts that express
+challenging concepts. However, these methods essentially provide
+visual examples and construct more effective prompts, lacking the
+ability to freely control the expression of visual intentions. To en-
+able more direct expression of visual intentions, WorldSmith [14]
+and DirectGPT [31] help users express spatial information through
+direct manipulation of visual elements. However, these methods
+only support the expression intentions of simple planar regions
+and cannot handle complex intentions such as 3D dynamics. Logo-
+motion [28] allows for the 2D animation design of multiple objects
+using semantic input; however, this design approach describes the
+motion of each object relatively independently in natural language,
+making it difficult to handle the design of a large number of objects
+with complex 3D motions. To allow users to express intentions
+more naturally, we support users in expressing kinematic-related
+intentions not only through semantic input but also by controlling
+3D graphics.
+For the second issue, to align visual design results with user
+intentions, LayoutPrompter [27] improves visual layout effects by
+measuring and using the input constraints most similar to the user’s
+input as examples. SceneMotifCoder [42] achieves high-quality spa-
+tial layouts by using LLMs to learn the mapping from semantics to
+spatial relationships. However, these works focus on static layout
+problems and cannot address the complex 3D kinematic behavior
+involved in particle effects. Our proposed conceptual model sim-
+plifies the complex 3D dynamic motions of particle effects from a
+visual perspective, thereby supporting intuitive interactive control
+over the exploration of complex kinematic behaviors. We leverage
+LLMs and a proposed kinematic behavior distance metric to support
+the alignment of results. Therefore, KinemaFX better searches for
+
+--- Page 4 ---
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen
+and controls the kinematic behavior of particle effects in a way that
+aligns with human visual intentions.
+2.3
+Facilitating User-guided Exploration
+Visual design often involves a vast design space, necessitating flex-
+ible tools and methods to support users in autonomously explor-
+ing this space. Existing exploration methods include controlling
+category selection [10], adjusting continuous semantic scales via
+sliders [7, 12], and explorable galleries [57, 62]. BO as Assistant [25]
+supports design space exploration by monitoring user preferences
+reflected in sliders and applying Bayesian optimization. However,
+these methods limit options to a constrained set.
+The reasoning and generative capabilities of LLMs enable flexible
+semantic-based exploration of the design space, but also raise the
+challenge of how to support users in conducting efficient and diver-
+gent exploration. 3DALL-E [29] allows users to construct different
+prompts by providing keywords across various dimensions. How-
+ever, this approach is not conducive to rapid, large-scale exploration
+of the design space. To enable more comprehensive exploration,
+Luminate [41] and Prompting for Discovery [2] extract dimensions
+from the design space to structure prompts, facilitating efficient
+dimensional exploration of the LLM output space. However, these
+works lack consideration of user feedback, making them not suitable
+for iterative exploration. AutoSpark [6] assists designers in emo-
+tional need alignment, design intention expression, and prompt
+crafting using generative AI and a semantic network. However,
+users need to actively construct prompts to express their prefer-
+ences, which limits the direct integration of user intentions into the
+iterative process. RoomDreaming [49] supports user preference-
+guided exploration by directly incorporating users’ preferred visual
+solutions into the iterative process. However, users’ preferred visual
+solutions are first converted into text and then reused for text-to-
+image generation. This re-conversion process introduces bias in
+integrating user preferences.
+Unlike these works, KinemaFX enables users to guide the it-
+erative exploration process through intermediate result selection,
+allowing preference integration without the cognitive burden of
+explicitly expressing preference. Furthermore, to address the bias
+introduced by converting visual preferences into text, KinemaFX
+supports the extrapolation of particle effects based on semantics
+and kinematic behavior in the direction of user preferences.
+3
+FORMATIVE STUDY
+We conducted a formative study to better understand the challenges
+for non-expert users in particle effect exploration and customization.
+We first collected a dataset of particle effects from online sources.
+Then, we conducted semi-structured interviews with six creators
+to understand how non-expert users describe, observe, and explore
+particle effects, as well as the challenges they face in the process.
+Based on the feedback from these interviews, we analyzed the key
+characteristics of particle effects and synthesized our findings to
+establish the design goals for our methods.
+3.1
+Asset Collection
+With the widespread use of particle effects in gaming and anima-
+tion, numerous design resources are available online. To ensure the
+Figure 2: Effect artworks from the collected dataset. Our
+dataset consists of 147 particle effect artworks, encompassing
+a total of 839 individual particle effects.
+dataset’s practicality and thematic diversity, we selected the Unity
+Asset Store as our primary source and curated a dataset from Hovl
+Studio and Lana Studio collections. The final dataset consists of
+147 particle effect artworks spanning 19 themes (including Generic
+Area, Backlight, Burst, Fire, Fog, Loot, Orbs, Ranged Attack, Regen-
+eration, States, AoE Effects, Character Auras, Hits and Explosions,
+Magic Circles, Portals, as well as stylistically distinct Shields and
+Slash Effects from two different studios), encompassing a total of
+839 individual particle effects. Our selection criteria were based
+on: 1) The Unity Asset Store’s official review process ensures high-
+quality assets. The two chosen studios specialize in professional
+particle effect design. 2) The broad thematic coverage of the selected
+effects represents commonly used styles and categories in game
+development. We showcase several example effect artworks from
+the collected particle effect assets in Fig. 2.
+3.2
+Semi-Structured Interview
+3.2.1
+Method. We recruited six creators (C1-C6; Age: 19-31; 2
+female and 4 male) for our study. Three creators (C1-C3) were re-
+searchers in 3D and immersive environment development, while
+the other three (C4-C6) had amateur game development experi-
+ence. All creators had some experience with Unity engine, with
+two creators (C2, C3) possessing basic experience in using particle
+effects.
+The study was conducted through individual interviews, either
+in-person or via online meetings, with all sessions recorded after
+obtaining creators’ consent. We first inquired about their familiarity
+with particle effects and their previous creation methods. After
+introducing our research objectives and methods, we asked the
+creators to sequentially complete three tasks to explore how users
+observe and describe particle effects, articulate their intentions for
+particle effects, and explore particle effects: 1) Task 1: Observation
+and description of particle effects. 2) Task 2: Conceptualization and
+description of original particle effects. 3) Task 3: Exploration of
+particle effect dataset.
+For Task 1, we selected 8 effect artworks containing 27 distinct
+particle effects from the dataset collected in Sec. 3.1. Creators ob-
+served these effects sequentially and described them using their
+preferred approach. In Task 2, creators were asked to conceptualize
+an effect artwork and describe each component particle effect. Task
+3 provided access to the particle effect dataset with an LLM-based
+semantic search system, where creators input text descriptions to
+retrieve matching effects through semantic embedding matching.
+
+--- Page 5 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle Effect Exploration and Customization
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Throughout the tasks, we encouraged think-aloud protocols.
+After each task, creators reflected on their thought processes, dis-
+cussing their approaches to expressing intentions and any chal-
+lenges encountered. Additionally, they were asked to identify which
+characteristics they prioritized when observing and searching for
+particle effects and how these features could be effectively com-
+municated. We also reviewed the results with them to discuss how
+retrieved particle effects could be combined into a cohesive effect
+artwork. The session lasted approximately 45 minutes.
+3.2.2
+Findings. F1. Particle effects’ kinematic behavior is cru-
+cial but difficult to represent through semantics. In Task 1, all
+creators (C1-C6) consistently prioritized color attributes, perceived
+emotional qualities, and general motion patterns when describ-
+ing particle effects. The description of perceived effects primarily
+employed two approaches: hypothetical usage scenarios (C1, C3,
+C4, C5) and stylistic interpretations (C1, C4, C6). For instance, C4
+noted: “This effect evokes a magical and mystical sensation, which I
+might employ to highlight special treasure items in a game.” When
+characterizing kinematic behavior, creators adopted a hierarchi-
+cal descriptive approach: first outlining spatial scope and overall
+shape, then specifying movement direction (C1-C6). Typical de-
+scriptions included “a light ring expanding outward from the center”
+(C3) and “stars rising from the bottom” (C1). Some creators provided
+additional trajectory details, such as “spiraling upward” (C2) or
+“emitting along straight paths” (C5). Temporal characteristics were
+conveyed through concise terminology, including duration (“instan-
+taneous” - C1, “lasting approximately 2-3 seconds” - C3) and motion
+sequencing. Creators universally acknowledged the necessity of
+kinematic descriptions, with one remarking: “Relying solely on style
+and emotional impression makes the description too abstract” (C2).
+However, upon reflection, creators recognized their tendency to
+omit kinematic details: “I typically summarize kinematic behavior
+with just one or two words rather than describing specifics” (C6).
+This abstraction resulted in semantic descriptions that could match
+multiple visually distinct particle effects. Notably, creators reported
+substantial difficulties in verbally articulating kinematic behavior:
+“I struggle to describe the dynamic shapes I observe” (C3). The seman-
+tic representation proved particularly inefficient for motion details,
+as one creator explained: “It would require lengthy paragraphs to
+accurately describe the complete motion characteristics” (C5). These
+findings collectively demonstrate the inherent limitations of seman-
+tic representation for capturing particle effects’ kinematic behavior.
+F2. Explicitly expressing intentions is a challenge and
+graphical input is urgently needed. In Task 2, some creators
+quickly formed a relatively clear idea for their special effects design
+(C2, C4, C5), while others only had abstract concepts and frag-
+mented elements (C2, C3, C6). “I have a clear idea of the color palette
+and usage scenario in my design, but the finer details remain vague”
+(C3). When articulating their design concepts verbally, creators en-
+countered a common difficulty: struggling to find the right words. “I
+had to deliberate over many of the terms for my design concept” (C1);
+“I couldn’t think of precise wording—many details are hard to describe
+with language alone” (C2). For example, C5 wanted to design a
+“convergence” effect but later found it challenging to accurately
+convey the starting and ending shapes and scope of this “conver-
+gence” through words. The creators employed non-verbal methods
+to articulate their design concepts, using hand gestures to depict the
+shapes and movements of particle effects (C2), and sketching simple
+diagrams and lines on paper to outline the scope and trajectories of
+particle effects—including circles (C1, C5), spheres (C4, C6), cylin-
+ders (C1, C3), and directional lines (C1, C3, C4, C5, C6). For instance,
+C1 drew a circle to represent the blast radius of an explosion effect
+and several rays at an angle to the horizontal plane to indicate the
+splash direction. Despite having no formal drawing background,
+he could quickly produce such simple sketches, though he noted, “I
+feel it would be much more difficult to describe this idea clearly with
+words alone.” The combination of semantic and graphical input was
+the most widely endorsed method for conveying intent (C1-C6).
+“Particle textures and colors work well with semantic descriptions, but
+shapes and trajectories are better suited to graphical representation”
+(C6). We observed that C2 lacked a clear semantic concept when
+designing the “impact” effect but had a well-defined approach to
+motion design. Conversely, C3 took the opposite approach when
+designing “lightning”. This suggests that semantic input and graph-
+ical input should support flexible prioritization between the two.
+Additionally, creators emphasized that graphical input should be
+intuitive and simple. “I want to quickly sketch the shapes and paths
+in my mind through straightforward operations” (C5).
+F3. Intermediate results are beneficial for expressing pref-
+erences and inspiring ideas. In Task 3, creators commonly be-
+gan by inputting semantic queries to search for particle effects,
+then iteratively refined their inputs to explore more satisfactory
+results. For example, C3 experimented with replacing terms like
+“element,” “energy,” and “lightning” in their search query before
+finding a desirable outcome. However, we identified an alternative
+and more effective exploration method: leveraging intermediate
+results to express user preferences. Creators expressed a strong
+preference for building upon moderately satisfactory results rather
+than repeatedly modifying input queries (C1, C3). For particle ef-
+fects, demonstrating preferences through examples proved more
+accurate and less cognitively demanding than explicit semantic
+descriptions. “It’s easy to point to an effect I like, but much harder to
+describe what I want” (C4). Additionally, intermediate results helped
+stimulate design inspiration and clarify creative intent. During ex-
+ploration, creators often encountered unexpected yet appealing
+effects that diverged from their initial intent (C1, C2, C3, C4). These
+discoveries could spark new design directions—“I originally wanted
+straight trajectories, but after seeing spiral ones, I preferred those in-
+stead” (C1). Visual feedback from intermediate results also assisted
+in rapidly converging vague ideas: “I wasn’t sure how the lightning’s
+path should look, but one of the effects I found worked well—I’d like
+to explore more variations of that trajectory” (C3).
+F4. Creating innovative works by transferring particle ef-
+fects and combining them. After the task, we reviewed the
+results with the creators. We found that some particle effects could
+be effectively transferred to different scenarios to meet their needs.
+For example, C4 repurposed an explosive “flash” effect to convey
+“broken,” while C5 noted that a horizontal “ring” effect originally de-
+signed for skill ranges could express a “portal” effect when rotated
+vertically. C6 pointed out that a “spark” particle effect could repre-
+sent different phenomena—such as embers, electric sparks, or water
+
+--- Page 6 ---
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen
+splashes—simply by altering its color. We observed that, based on
+semantic or kinematic similarities, many particle effects could be
+adapted to other contexts through modifications like color changes,
+translation, rotation, or scaling, expanding creative possibilities.
+Another approach to enhancing creativity was the recombination
+of particle effects. Our dataset consisted of composite effect works
+assembled from individual particle effects. Novel effect artworks
+beyond the original themes of the particle effect dataset have the
+potential to be created through transferring and recombining these
+effects. However, creators expressed concerns about whether the
+combinations of explored particle effects would harmonize well (C3,
+C6). This insight highlighted the need to ensure that features like
+color, shape, and size remain coordinated during the exploration
+process, facilitating the creation of visually cohesive compositions.
+3.3
+Qualitative Analysis
+From semi-structured interviews, we identified that kinematic be-
+havior of particle effects is both crucial and challenging to describe
+by semantics. To better understand these kinematic features and
+develop more efficient representation methods, we conducted a
+qualitative analysis of the 839 particle effects collected in Sec. 3.1.
+Our analysis focused on the following dimensions of particle effects:
+• Duration: The time from when a particle effect appears until it
+completely disappears.
+• Particle Size: The average size of particles during their lifetime.
+• Emission Shape: The approximate visual shape of the region
+where particles are emitted.
+• Emission Trail: The emergent shape of particles after emission.
+• Symmetry: The visual symmetry exhibited by the particle effect.
+• Kinematic Consistency in Effect Composition: The correla-
+tion between individual particle effects within a composite work,
+based on the above features.
+These dimensions were selected due to their strong visual impact,
+as emphasized by creators and previous studies [36, 46]. We analyze
+these dimensions to design a kinematic representation and distance
+metric that more effectively aligns with human visual perception.
+The results of our analysis are presented in Fig. 3.
+Duration. The duration of particle effects spans a wide range.
+Effects with short durations typically exhibit instantaneous appear-
+ances, while those with long durations often demonstrate stable,
+sustained effects. We need to account for duration when represent-
+ing particle effects.
+Particle Size. Particle sizes in effects vary significantly. Effects
+with small particles appear as distributed points, while those with
+larger particles display clearer textures. We need to consider particle
+size when representing effects.
+Emission Shape. The most common emission shapes for par-
+ticles in effects are: Point (we consider areas with radius <0.1 as
+points), Circle, Cylinder, and Sphere (Fig. 4). Our representation
+of particle effects primarily considers these primitive shapes for
+emission regions.
+Emission Trail. We classify emission trails based on emission
+direction (conical emission along an axis or spherical emission) and
+trajectory shape (linear or curved) (Fig. 4). Our representation of
+particle effect emission trails focuses on these common cases.
+Symmetry. While particle behavior during runtime exhibits
+randomness, the underlying distribution follows predictable pat-
+terns. We primarily consider the axial symmetry of these visual
+distributions. Among 839 samples: 817 (97.4%) demonstrated axial
+symmetry along at least one axis, 18 (2.1%) had non-symmetric
+emission regions, and 4 (0.48%) were static images with asymmetric
+patterns. Therefore, our representation mainly considers axially
+symmetric cases.
+Kinematic Consistency in Effect Composition. We com-
+pared kinematic feature differences between multiple effects within
+the same artwork versus across different artworks for the first
+four dimensions. Distance metrics were calculated as: 1) Dura-
+tion/Particle Size: Absolute value difference; 2) Emission Shape: 0
+for identical values, 1 otherwise; 3) Emission Trail: 1 if both direc-
+tion and shape differ, 0.5 if one matches, 0 for identical. Results
+show significantly smaller (significance level 𝑝< 0.001) feature dif-
+ferences (duration, emission shape, emission trail) within artworks
+than between artworks. This suggests that effects with similar kine-
+matic behavior characteristics can be more harmoniously composed.
+Our proposed method incorporates this insight.
+3.4
+Design Goals
+Informed by our formative study, we outlined four goals for the de-
+sign and development of KinemaFX, aiming to support non-expert
+users in flexibly expressing their intent and efficiently exploring
+and customizing particle effects.
+G1. Efficient representation and measurement of kine-
+matic behavior (F1). To address the limitations of semantic de-
+scriptions and LLM-based perception of kinematic behavior, our
+method should provide a more efficient and accurate way to repre-
+sent the kinematic behavior of particle effects. Additionally, it needs
+to support distance metrics between different kinematic behaviors
+to facilitate similarity comparisons among particle effects.
+G2. Flexible intent expression combining semantic and
+graphical inputs (F2). Our approach should accommodate both
+semantic and graphical inputs to help users better articulate their
+intent while reducing mental load. The balance between these input
+modalities should be adjustable, allowing users to flexibly prioritize
+either semantic or kinematic aspects based on their needs.
+G3. Supporting preference-guided exploration through
+intermediate results (F3). The system should leverage user feed-
+back on intermediate results to refine preferences and dynamically
+guide the exploration process in an iterative manner, adapting to
+evolving user intent.
+G4. Coherent transfer and composition of particle effects
+(F4). To facilitate the creation of novel effects, the method should
+support seamless adaptation of particle effects to different scenarios
+through simple transformations, as well as efficient composition.
+These operations should ensure visual coherence to produce satis-
+fying effect artworks.
+4
+KINEMAFX
+Based on the design goals, we proposed KinemaFX, a kinematic-
+driven interactive system to assist non-expert users in constructing
+customized particle effect artworks.
+
+--- Page 7 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle Effect Exploration and Customization
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Figure 3: The distribution of particle effects across key dimensions.
+Figure 4: Common cases of particle effects in terms of emis-
+sion shape and emission trail.
+4.1
+Method Overview
+Informed by the formative study and to support efficiently repre-
+senting complex kinematic behavior in human-AI collaboration, we
+propose a conceptual model of particle effects. Then we developed
+KinemaFX based on the conceptual model.
+4.1.1
+Conceptual Model. Informed by our formative study, we pro-
+pose a conceptual model to describe particle effects. Particle effects
+typically contain both semantic aspects that are easily expressed
+through language, and kinematic characteristics that are more natu-
+rally described through graphical or mathematical representations.
+For example, for a “fire burst” effect, terms like “flame”, “magical”,
+or “realistic” can effectively convey the style, color, and texture,
+while graphical representations (e.g., lines or primitive shapes) can
+be more intuitive and accurate for describing kinematic properties
+such as the burst’s spread range, angle, trajectory, and duration.
+Therefore, our conceptual model explicitly separates these two
+components to capture both the semantic features and kinematic
+behavior of particle effects. The semantic component encodes the
+intended meaning and stylistic qualities, while the kinematic com-
+ponent captures the spatiotemporal structure and particle motion.
+Given that particle effects are homogeneous, multi-object, three-
+dimensional, and dynamic in nature, their kinematic behaviors
+are particularly challenging to describe in a user-friendly way. To
+address this, our core idea is to represent the motion of multiple
+particles as the transformation of a composite shape. Building on
+this idea and guided by an analysis of particle effect assets, we de-
+compose kinematic behavior into three key components: duration,
+emission shape, and emission trail. These elements respectively
+describe the temporal length, initial spatial structure, and dynamic
+transformation of the effect. This formulation strikes a balance
+between expressiveness and usability, capturing complex kinematic
+features while remaining intuitive for interaction and precise for
+design control.
+4.1.2
+Kinematic-driven System Design. Based on the conceptual
+model we proposed, we developed KinemaFX in a kinematic-driven
+approach. Kinematic-driven means that complex kinematic informa-
+tion is fully and precisely captured and communicated throughout
+the human-AI collaborative design process. It is characterized by
+two key features: (1) a structured representation that intuitively and
+comprehensively encodes kinematic information, ensuring fidelity
+and completeness during human-AI interaction; and (2) support
+for efficient computation and comparison, allowing for iterative
+refinement of kinematic features to enable fine-grained, precise
+control.
+KinemaFX enables users to flexibly express their intent and effi-
+ciently explore the design space of particle effects through implicitly
+expressed preferences. It consists of a workflow for particle effect
+exploration and customization, as well as a method to enhance
+particle effect search within the workflow. We present an overview
+of KinemaFX in Fig. 1.
+Implicit user preference-guided exploration workflow. We
+allow users to flexibly express their intent through a combination
+of semantic and graphical inputs (G2). Then, we support users in
+exploring particle effects in an iterative process: in each round,
+users select particle effects of interest, and KinemaFX alternately
+conducts searches either within the neighborhood of user-selected
+intermediate results or along directions relevant to user prefer-
+ences. This iterative exploration is guided by implicit preferences
+expressed through the user’s intermediate selections (G3). Finally,
+we enable users to refine and combine the particle effects selected
+during exploration to create an effect artwork (G4). The details of
+the workflow are elaborated in Sec. 4.2.
+Enhancing particle effect search and alignment through
+structured representation and distance metric. We propose a
+two-stage method to address the limitations of representing and
+comparing the kinematic behavior of particle effects semantically or
+via LLMs, thereby supporting particle effect search and alignment
+during the iterative exploration phase of the workflow. In stage 1,
+we introduce a structured representation for combining semantic
+and kinematic behavior (G1). Specifically, we abstract the kinematic
+
+--- Page 8 ---
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen
+Figure 5: Examples of graphical input. Users can intuitively
+express kinematic-related intentions through graphical in-
+put. The emission shape and emission trail can be flexibly
+manipulated.
+behavior of particle effects as dynamic changes of primitive shapes
+and represent them as mathematical expressions in a spherical
+coordinate system. Then in stage 2, we leverage this representation
+to enable efficient difference measurement between instances and
+promote coordination among particle effects through kinematic
+behavior alignment (G4). The two-stage method is illustrated in
+Fig. 7 and we present the technical details in Sec. 4.3.
+4.2
+Workflow
+The workflow of KinemaFX consists of three stages: initial intent
+input, iterative exploration guided by implicit user preference, and
+effect composition. Within this workflow, the iterative exploration
+alternates between two exploration modes: local exploration and
+directional exploration.
+4.2.1
+Initial Intent Input. We have found that the kinematic be-
+havior of particle effects is crucial yet difficult to effectively and
+intuitively describe using semantics. Users expressed the need for
+both semantic and graphical input, as well as the flexibility to adjust
+the emphasis between the two when articulating their design intent
+for particle effects. Accordingly, KinemaFX supports a flexible com-
+bination of semantic and graphical input for intention expression.
+For semantic input, users describe the particle effects using nat-
+ural language in a text box. User input in natural language will be
+processed by the LLM into more standardized and concise semantic
+descriptions of particle effects, facilitating subsequent conversion
+into embeddings. For graphical input, our design aims to enable
+natural and quick representation of the approximate kinematic be-
+havior of particle effects without requiring specialized skills. Our
+system design is based on the graphical elements used by creators
+during interviews to express their intent, as well as the analysis of
+particle effect assets. We focus on three key features to describe
+kinematic behavior: duration, emission shape, and emission trail.
+The values of these features are constrained within reasonable
+ranges, and users can control them through common interaction
+methods:
+• Duration: The time from when a particle effect appears until it
+completely disappears. Controlled via a slider.
+• Emission Shape: We consider three basic shapes (circle, sphere,
+and cylinder) and control their transformations through translation,
+rotation, and scaling of 3D shapes. We do not consider the point
+shape here, as it essentially represents the aforementioned shapes
+with minimal radius values.
+• Emission Trail: Represented by axisymmetric vectors, con-
+trolled via mouse-drawn lines. Given the difficulty of directly posi-
+tioning points in 3D space with a mouse, we allow users to drag
+to control the projection of the vector endpoint onto the plane
+formed by the vector and the axis of symmetry, while a rotation
+axis controls the spiral of the trajectory.
+The examples of graphical input in KinemaFX are shown in Fig. 5.
+To support users in adjusting the emphasis between semantic and
+graphical input when expressing intent, we provide a slider to
+control the weighting of their combination. Through this input
+method, users articulate their intent as a weighted integration of
+semantic information and structured graphics, which serves as
+input for the subsequent iterative exploration phase.
+4.2.2
+Local Exploration. The purpose of local exploration is to find
+the particle effects that best match the user’s current intent. Ini-
+tially, the user’s input intent serves as the starting point for local
+exploration in the iterative exploration phase. Local exploration
+searches the particle effect database based on the input semantic
+and kinematic information, as well as the user-controlled weighting
+between them, returning the top K most similar results (K is set to 4
+by default in our system). The user then selects the most satisfactory
+result from these K options to proceed with further exploration.
+The similarity of particle effects is calculated as a weighted sum of
+the semantic similarity and the kinematic similarity, based on user-
+adjusted weights. The semantic similarity is computed using the
+cosine similarity of embeddings, while the calculation of the kine-
+matic similarity will be detailed in Sec. 4.3.3. Non-expert users often
+struggle to articulate their intent precisely through semantic input
+or manipulate complex graphical inputs and repeatedly adjusting
+intent expression to explore different results also increases mental
+load. To address this, KinemaFX uses the particle effects selected by
+the user in each iteration as intermediate results to represent their
+evolving intent. The specific representation of particle effects used
+for searching similar results remains transparent to users, thereby
+eliminating the need for them to bear the cognitive load associated
+with learning and explicitly expressing their preferences. As users
+iteratively select preferred effects and continue exploring similar
+results, this progressive process is guided by their implicitly ex-
+pressed preferences through intermediate selections. This approach
+aligns with the user’s intent in real time while reducing the mental
+load of explicit preference expression. We illustrated the process of
+local exploration in Step 2 of Fig. 6 and the implementation details
+of local exploration are elaborated in Sec. 4.3.
+4.2.3
+Directional Exploration. The purpose of directional explo-
+ration is to expand the search along the direction of the user’s
+implicitly expressed preferences. Relying solely on local explo-
+ration may confine users to a small region of the design space
+near their initial intent, leading to local optima. Prior works [2, 41]
+prevent this by conducting structured searches across the design
+space, but such methods fail to account for user intent, making
+them ineffective for high-dimensional or large design spaces. Kine-
+maFX addresses this through directional exploration. The input of
+local exploration is the particle effect the user found interesting
+in the previous step, and the newly selected effect is their current
+preference. The direction of change between these two effects is
+
+--- Page 9 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle Effect Exploration and Customization
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Trail
+Step1: Local Exploration
+Step2: Direct Exploration
+Next round start point
+Figure 6: This case demonstrates the interplay between local and directional exploration: In Step 1, the user begins with a
+particle effect featuring a vertically rising trail. Through local exploration, they discover similar effects and select one with a
+spiraling upward trail. Then, in Step 2, directional exploration is performed based on the initial and newly selected effects.
+This yields a set of particle effects that preserve shared features including the trail semantics and upward movement, while
+introducing variations in the degree of spiraling.
+interpreted as the user’s preferred exploration direction. We then
+search for new effects at varying distances along this direction
+to present potential results for the next step. Directional search
+preserves shared features (semantic and kinematic) between the
+two reference effects while exploring diverse values for differing
+features. The LLM infers multiple particle effect descriptions that
+share common semantic features with the two input effects while
+extending variations at the points of difference. Also, we explore
+additional kinematic behaviors along the target direction by ex-
+trapolating different extrapolation coefficients between the two
+effects’ kinematic representations. Directional exploration allows
+the exploration process to be guided by implicit user preferences,
+enabling more efficient coverage of the design space and preventing
+premature convergence to suboptimal solutions. Implementation
+details are provided in Sec. 4.3. Fig. 6 illustrates an example of
+how local exploration and directional exploration alternate during
+iterative exploration to support efficient particle effect search.
+4.2.4
+Effect Composition. The goal of effect composition is to en-
+able users to assemble collected particle effects from the iterative
+exploration phase into a cohesive effect artwork. To ensure visual
+harmony, adjustments to position, orientation, scale, duration, play-
+back speed, and start delay are often necessary. To minimize manual
+adjustments, KinemaFX incorporates kinematic behavior alignment
+during searching, reducing post-processing effort. Users can thus
+efficiently combine satisfactory particle effects into novel effect
+artworks. KinemaFX supports exporting completed effect artworks.
+4.3
+Particle Effect Search and Alignment
+To enhance particle effect search and alignment, we propose a two-
+stage kinematic-driven method based on our conceptual model: In
+stage 1, we propose a structured representation method for parti-
+cle effects and support transforming different search constraints
+into structured representations. In stage 2, based on the structured
+representations from stage 1, we support efficient particle effect
+search through alignment and distance metrics. Fig. 7 illustrates
+our two-stage method.
+4.3.1
+Structured Representation. A particle effect is represented
+as 𝑅= (𝑆, 𝐾), where 𝑆denotes the semantic component and 𝐾
+represents the kinematic behavior. For the semantic component,
+we use the semantic description of the effect processed by the
+sentence-transformers model to obtain the embedding.
+For the kinematic behavior, based on the findings of our forma-
+tive study, we model the aggregated motion of particles over time as
+the translation, rotation, and scaling of an overall geometric shape.
+This modeling leverages the axisymmetric property commonly ob-
+served in particle effects. We define the kinematic behavior as:
+𝐾= (shape, trail, duration),
+(1)
+where shape describes the emission shape of the particle effect, trail
+represents the temporal transformation of the shape over time, and
+duration denotes the total duration of the particle effect. The shape
+is parameterized as:
+shape = (𝑠,𝑟,ℎ),
+(2)
+where 𝑠∈{circle, cylinder, sphere} indicates the type of shape, 𝑟
+are the outer radii, and ℎis the height (applicable to cylinders). For
+the trail, we map the shape’s trajectory to the spherical coordinate
+changes of the particles at the outer boundary points of the initial
+shape. This allows the kinematic behavior of the particle effect to
+be expressed mathematically in spherical coordinates. Based on
+the axisymmetric property of particle effects (typically along the
+vertical axis), we align the axis of symmetry of the particle effect
+
+--- Page 10 ---
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen
+Figure 7: We propose a two-stage kinematic-driven method to enhance particle effect search and alignment: convert constraints
+into structured representations and search via alignment and distance metric.
+with the polar axis of the spherical coordinate system. The spherical
+coordinates of a particle on the outer boundary of the shape are
+denoted as 𝑝= (𝑟,𝜃,𝜙), where the translation corresponds to the
+change in 𝑟· cos(𝜃), the rotation corresponds to changes in 𝜙, and
+the scaling corresponds to the distance between the projection
+point on the equatorial plane and the pole, 𝑟· sin(𝜃).
+Based on this axisymmetric property, we can describe the shape
+evolution using the changes in the spherical coordinates of the
+initial shape’s outer boundary particles. The trajectory of the shape
+evolution is represented as:
+trail = {(Δ𝑟𝑖, Δ𝜃𝑖, Δ𝜙𝑖)}𝑁
+𝑖=1,
+(3)
+where 𝑁is the number of divisions for the particle’s lifetime (de-
+fault value of 𝑁= 8 in our system), and (Δ𝑟𝑖, Δ𝜃𝑖, Δ𝜙𝑖) represents
+the change in spherical coordinates of the boundary particles in
+the 𝑖-th time period of the particle’s lifecycle. For the duration, we
+define it as the time from the first particle generation to the last
+particle’s dissipation.
+4.3.2
+Convert Constraints into Structured Representations. We in-
+troduced our approach for this stage in Stage 1 of Fig. 7. Our particle
+effect search method represents search constraints as structured
+representations of particle effects, enabling direct matching with
+structured representations of effects stored in the database. To
+support this process, KinemaFX accommodates three types of con-
+straints that can be transformed into structured representations: 1)
+User’s semantic and graphical input – used for the search based on
+the user’s input. 2) A single particle effect instance – used for local
+exploration and for converting existing particle effects from the
+database into structured representations. 3) Extrapolation based on
+two particle effect instances – used for directional exploration.
+For user input transformation, we first process the user’s nat-
+ural language input into more standardized and concise semantic
+descriptions of particle effects using the Gemma 4 model, and
+then generate embeddings of the semantic descriptions using the
+sentence-transformers model all-MiniLM-L6-v2. The graphical in-
+put, including shape, trail, and duration, directly corresponds to
+the kinematic representation format, allowing easy conversion.
+For transforming a particle effect instance, we construct the
+semantic representation by concatenating the textual description
+of the effect with its associated artwork description and encoding
+it into an embedding. The kinematic representation is obtained
+by simulating the particle effect, sampling all particles over their
+lifetimes, and extracting positional, size, and orientation data at
+multiple time steps. These sampled properties are then converted
+into spherical coordinates and averaged to derive the kinematic
+representation parameters, ensuring a visually consistent structured
+representation of the particle effect’s kinematic behavior. Fig. 8
+shows several particle effects with different kinematic behaviors
+and their kinematic representation visualized.
+For expansion based on two particle effect instances, the LLM
+analyzes the commonalities and differences between the two effects
+and generates multiple candidate descriptions of particle effects
+sharing similar properties while extending variations at the points
+of difference. The user’s initial semantic input is incorporated into
+the semantic information of the particle effect as a constraint to
+ensure relevance to the user’s original intent. The kinematic rep-
+resentation is computed through extrapolation between the two
+effects. Specifically, the shape and the trail are extrapolated based
+on three spherical coordinate components: projection along the
+polar axis, rotation around the polar axis, and projection onto the
+
+--- Page 11 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle Effect Exploration and Customization
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+1 Spiral ascending trail
+3 Vertically rising sparks
+2 Upward-rising flame
+4 Contracting circular halo
+6 Static smoke
+5 Spiral-diverging trail
+Figure 8: Example particle effects with different kinematic
+behaviors and their visualized kinematic representations.
+The kinematic representations of the particle effects preserve
+the essential kinematic information.
+equatorial plane relative to the pole. Duration is extrapolated di-
+rectly. To ensure the extrapolation remains within a valid range,
+all extrapolations are performed logarithmically. By combining the
+semantic results from the LLM and the extrapolated kinematic rep-
+resentation, we obtain the structured representation for directional
+exploration.
+4.3.3
+Search via Alignment and Distance Metric. We introduced our
+approach for this stage in Stage 2 of Fig. 7. To retrieve proper parti-
+cle effects from the database, we compute the similarity between
+the structured representation of a search constraint and those of
+existing effects, ranking the results accordingly. The search pro-
+cess incorporates transformations—translation, rotation, scaling
+and duration adjustment—to optimally align particle effects with
+the given constraint. Formally, we define the search objective as:
+𝑅∗= arg
+min
+𝑅𝑖∈D,𝑇∈T 𝐷(𝑅𝑐,𝑇(𝑅𝑖)),
+(4)
+where 𝑅𝑐represents the structured representation of the particle
+effect search constraint, and 𝑅𝑖represents the structured represen-
+tation of a particle effect from the database D. The transformation
+𝑇is applied to 𝑅𝑖, and 𝐷(𝑅𝑐, 𝑅𝑖) measures the distance between the
+two structured representations. This distance is composed of two
+components: the semantic distance 𝐷𝑠(𝑆𝑐,𝑆𝑖), which is computed
+via the cosine similarity of their embeddings, and the kinematic be-
+havior distance 𝐷𝑘(𝐾𝑐, 𝐾𝑖), which quantifies the variation in shape
+evolution over time.
+To compute 𝐷𝑘(𝐾𝑐, 𝐾𝑖), we first apply the transformations along
+the trail to the shape at each discrete time step 𝑡𝑗(where 𝑗=
+1, . . . , 𝑁), yielding transformed shapes shape(𝑗)
+𝑐
+and shape(𝑗)
+𝑖
+. The
+discrepancy at each time step is evaluated using the Hausdorff
+distance 𝐻(·, ·), which captures shape dissimilarities, supplemented
+by a rotation penalty term:
+𝐷(𝑗)
+shape = 𝐻(shape(𝑗)
+𝑐
+, shape(𝑗)
+𝑖
+) + 𝜆(1 −cos(Δ𝜙𝑗)).
+(5)
+Here, shape(𝑗)
+𝑐
+and shape(𝑗)
+𝑖
+are the shapes of the particle effects
+at time step 𝑡𝑗after applying the transformations. 𝐻(·, ·) is the
+Hausdorff distance, which measures the dissimilarity between two
+shapes. The parameter 𝜆controls the weight of the rotation penalty,
+and Δ𝜙𝑗represents the rotation difference between the shapes at
+time step 𝑡𝑗.
+The overall trail distance is computed by summing the shape
+distances across all time steps:
+𝐷trail(trail𝑐, trail𝑖) =
+𝑁
+∑︁
+𝑗=1
+𝐷(𝑗)
+shape.
+(6)
+Additionally, we introduce a non-linear duration adjustment fac-
+tor to measure differences in the visual persistence of particle effects.
+This factor minimizes the impact when the durations are similar
+but amplifies the differences when the durations are significantly
+different. The duration adjustment factor is modeled as:
+𝑓(duration𝑐, duration𝑖) = 1+𝛼
+
+max
+ duration𝑐
+duration𝑖
+, duration𝑖
+duration𝑐
+
+−1
+2
+,
+(7)
+where duration𝑐and duration𝑖are the visual durations of the
+search constraint and the particle effect 𝑃𝑖, respectively, and 𝛼
+is a tunable parameter that controls the weight of the duration
+difference.
+The final kinematic behavior distance is given by:
+𝐷𝑘(𝐾𝑐, 𝐾𝑖) = 𝐷trail(trail𝑐, trail𝑖) · 𝑓(duration𝑐, duration𝑖).
+(8)
+By combining the semantic and kinematic behavior distances
+with appropriate weighting, the search method effectively retrieves
+and ranks particle effects that are visually and semantically similar
+to the user’s query. The incorporation of transformation alignment
+further enhances the searching accuracy, ensuring the selected
+effects maintain high perceptual relevance.
+4.4
+Usage Scenarios
+We demonstrate how KinemaFX can be used to explore and create
+a particle effect artwork through two usage scenarios. The process
+is illustrated in Fig. 9.
+“Charge-explosion” Effect. The user divided this effect tem-
+porally into two parts: “charging” followed by “explosion”, and
+explored them separately. For the charging stage, the user provided
+a brief semantic description and a vague spherical range as input.
+Since the kinematic behavior was unclear, the user steered the ex-
+ploration to rely more on semantic guidance, and subsequently dis-
+covered a set of satisfying results. For the explosion stage, the user
+had a clearer sense of the desired kinematic behavior and relaxed
+the semantic constraints, resulting in effects that were not seman-
+tically labeled as explosions but shared visually similar dynamics.
+The user then selected several particle effects from the exploration
+process and adjusted their transformations and temporal features
+to compose a coherent “charge-explosion” effect artwork.
+“Frost range” Effect. The user divided this effect spatially into
+two parts: an aerial frosty atmosphere and a frost-covered ground
+area, and explored them separately. For the frosty atmosphere, the
+user could not think of a detailed semantic description beyond
+“frost”, so the exploration focused on kinematic input and led to
+the discovery of stylistically diverse effects. For the frost-covered
+ground, the user balanced both semantic and kinematic inputs, re-
+sulting in multiple satisfying particle effects. The user then selected
+
+--- Page 12 ---
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen
+Figure 9: We demonstrate the usage of KinemaFX through two usage scenarios. (a) “Charge-explosion” effect: The user divided
+this effect temporally into two parts—“charging” followed by “explosion.” (b)“Frost range” effect: The user divided this effect
+spatially into two parts—an aerial frosty atmosphere and a frost-covered ground area. In both scenarios, the user explored the
+different parts separately and then composed them into coherent effect artworks.
+a subset of effects from the exploration and composed them by ad-
+justing transformations and temporal features to create a complete
+“frost range” effect artwork.
+5
+USER STUDY
+We conducted a user study employing an ablation approach to
+evaluate two key modules in our system: implicit preference-guided
+exploration and the kinematic-driven search method.
+5.1
+Method
+Study Conditions. We adopted a within-group design in which
+each participant experienced four different experimental conditions.
+These conditions varied based on the presence or absence of the
+two key modules:
+• Baseline: Neither module is used. Participants express their
+intent through semantic input, and the system always recommends
+the particle effects that are semantically closest to the input.
+• Preference-Guided Exploration: The kinematic-driven method
+is not used. Participants express their intent semantically, and the
+system supports iterative exploration based on the participants’
+intermediate selections, guided by semantic information.
+• Kinematic-Driven Search: The implicit preference-guided mod-
+ule is not used. The system combines semantic and kinematic infor-
+mation to search for the particle effect most aligned with the user’s
+input, but does not support implicit preference-guided exploration.
+• KinemaFX: Both modules are enabled, providing the full func-
+tionality of our system.
+Datasets. The dataset used in our user study consists of particle
+effect assets collected in the formative study, including 839 particle
+effects used to compose 147 particle effect artworks.
+Participants. We recruited 16 participants (age: 19–29, 8 male
+and 8 female). None of the participants had a professional back-
+ground in particle effects design or development. Six participants
+had experience with game engines, and all participants had a basic
+understanding of particle effects.
+Procedure. Each participant was asked to create four particle
+effects under the four experimental conditions, with each effect
+corresponding to a distinct theme: Buff, Spell, Attack, and Teleport.
+
+--- Page 13 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle Effect Exploration and Customization
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+P2, S
+P9, KinemaFX
+P11, P
+P15, B
+Buff
+Attack
+Spell
+Teleport
+Custom
+P8, S
+P2, B
+P16, B
+P5, P
+P12, S
+P3, P
+P7, B
+P14, P
+P4, S
+P1, KinemaFX
+P6, KinemaFX
+P10, KinemaFX
+P7, KinemaFX
+P13, KinemaFX
+P14, KinemaFX
+P8, KinemaFX
+Figure 10: Representative effect artworks created by users un-
+der the four study conditions. B denotes Baseline, P denotes
+Preference-Guided Exploration, and S denotes Kinematic-
+Driven Search. Please see the supplementary video for dy-
+namic effects and the complete collection of particle effects
+from our user study.
+Our primary focus was on comparing the different experimental
+conditions; the use of different themes aimed to avoid biases caused
+by a single theme or by participants creating the same theme un-
+der multiple conditions. The order of conditions and the mapping
+between conditions and themes were counterbalanced across par-
+ticipants. At the beginning of the study, researchers introduced the
+purpose and procedure, collected demographic information, and
+provided a tutorial on particle effects and system usage. Participants
+then completed the creation tasks for each condition, and were en-
+couraged to think aloud as they worked. Since we mainly focus on
+the experience and outcome of the creation process, we did not im-
+pose any time constraints during the experiment. After completing
+all four themed tasks, participants filled out a questionnaire and
+took part in a semi-structured interview. Finally, participants used
+the full version of KinemaFX to create a custom effect artwork. The
+entire session lasted approximately 65 minutes. Fig. 10 showcases
+a gallery of particle effect artworks created by users.
+Measures. Based on our system design goals and prior research
+on LLM-assisted exploration tools [41, 51] as well as NASA-TLX [20],
+we designed a questionnaire covering 15 items across seven dimen-
+sions: 1) Intent Expression (Q1-Q2); 2) Convergent Exploration (Q3);
+3) Divergent Exploration (Q4); 4) Kinematic Harmony (Q5-Q7); 5)
+Effect Artworks (Q8-Q10); 6) Effort (Q11-Q13); 7) Experience (Q14-
+Q15). The questionnaire items are listed in Table. 1. Participants
+rated each item using a 7-point Likert scale (1: Strongly Disagree,
+7: Strongly Agree). Additionally, we conducted semi-structured in-
+terviews to gather qualitative feedback on the creation experience
+under each condition. This helped us better understand how the
+two modules influenced participants’ approaches and outcomes in
+particle effect exploration and customization.
+ID
+Question
+Q1
+I was able to clearly express my intent.
+Q2
+I liked the input method for expressing intent.
+Q3
+I was able to effectively influence the iteration direction.
+Q4
+I discovered surprising and satisfying results.
+Q5
+I was satisfied with the shape and motion of the search results.
+Q6
+I didn’t need to manually adjust much when combining effects.
+Q7
+The spatiotemporal relationship of effects was harmonious.
+Q8
+I was satisfied with the effect artwork I created.
+Q9
+The effect artwork contained the core features I intended.
+Q10
+The final effect was diverse beyond the core features.
+Q11
+I did not feel a heavy cognitive load.
+Q12
+I did not feel a heavy physical load.
+Q13
+The system was easy to learn.
+Q14
+The system was easy to use.
+Q15
+I would like to use this tool in the future.
+Table 1: Questionnaire items (Q1–Q15).
+5.2
+Results and Key Findings
+The primary analysis method was a combination of repeated mea-
+sures statistical tests, including ANOVA [40] or Friedman tests [3],
+to compare the different conditions across various metrics. Pairwise
+comparisons between conditions were conducted to identify signif-
+icant differences in performance. Bonferroni correction [52] was
+applied to account for multiple comparisons. Significance levels are
+denoted as follows: (*) for 𝑝< 0.05, (**) for 𝑝< 0.01, and (***) for
+𝑝< 0.001. The results are illustrated in Fig.11. Based on the results
+and qualitative feedback, we summarize the following key findings.
+The combination of semantic and graphical inputs allows
+for a more comprehensive and efficient expression of user
+intent. We found that introducing graphical input benefits users
+in expressing their intent, which aligns with feedback from our for-
+mative study. 12 out of 16 participants mentioned that “describing
+motion trajectories using semantics is challenging,” citing reasons
+such as “requiring a lot of text to describe details” (P2), “inaccurate se-
+mantics” (P5, P13), and “difficulty in finding the right words” (P1, P3,
+P10), among others. P6 further noted that “adjusting visible graphics
+helps better determine one’s intent.” This suggests that graphical
+elements can serve not only as input but also as visual feedback to
+help users clarify their intent.
+Expressing preferences through intermediate results bet-
+ter supports convergent and divergent exploration. We found
+that implicit preference guidance benefits exploration, both with
+and without the kinematic-driven search condition. First, selecting
+satisfactory instances to express preference better supports con-
+vergent exploration. P8 mentioned, “Maybe my initial input was
+
+--- Page 14 ---
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen
+Intent Expression
+Preference-Guided 
+Exploration
+Baseline
+Kinematic-Driven 
+Search
+KinemaFX
+Convergent Exploration
+Divergent Exploration
+Experience
+Kinematic Harmony
+Effect Artworks
+Effort
+Q1
+Q2
+Q3
+Q9
+Q10
+Q11
+Q12
+Q13
+Q14
+Q15
+Q8
+Q4
+Q5
+Q6
+Q7
+Figure 11: Quantitative results of the user study. Significance levels are denoted as follows: (*) for 𝑝< 0.05, (**) for 𝑝< 0.01, and
+(***) for 𝑝< 0.001.
+not accurate, but once I found a satisfactory effect, I could explore
+more similar results in the next round.” P12 noted, “I can just input
+an abstract concept and then clarify my intent further by selecting
+one of the search results.” Meanwhile, directional exploration sup-
+ported divergent thinking. Five participants stated that under such
+exploration conditions they “discovered results they hadn’t thought
+of but really liked.” P11 commented, “Diverse intermediate results
+are very helpful for inspiring design ideas.”
+Kinematic-driven search is beneficial for achieving kine-
+matic harmony across effects. We found that introducing kinematic-
+driven search helps reduce the need for users to manually adjust the
+spatiotemporal properties of particle effects and facilitates harmony
+in combined artworks. On one hand, this approach reduces the need
+for fine-tuning individual effects because “kinematic constraints can
+act like templates to align the search results.” On the other hand, sim-
+ilar kinematic behavior contributes to better kinematic harmony in
+the composed works. P15 mentioned that under the condition with
+kinematic-driven search, “the particle effects look good when placed
+together, with little need for further manual adjustment.” Aligning
+the kinematic behavior during the kinematic-driven search process
+effectively reduces users’ workload.
+KinemaFX effectively supports the creation of satisfying
+effect artworks. The particle effects created using KinemaFX re-
+ceived high praise from participants. P1 stated that KinemaFX “has
+a low entry barrier,” as the flexible balance between semantic and
+kinematic input allows users to “start creation with only a seman-
+tic or kinematic design concept.” This is useful because users often
+encounter situations where they have a clear kinematic design
+but don’t know how to describe it, such as “wanting to express a
+‘tunnel’-like structure but couldn’t find the right term” (P7). Addition-
+ally, simple semantic and graphical inputs can efficiently express
+core intent while preserving diversity in other features. P14 pointed
+out that “simple input can filter out many irrelevant results,” and
+during the iteration process, they could “explore many satisfactory
+results.” This approach helps ensure that final works align with
+users’ core intentions while maintaining diversity in other aspects.
+KinemaFX reduces the mental effort of creation. We found
+that creating effect artworks using KinemaFX involved less mental
+effort compared to other conditions. This is partly because graphical
+input reduces reliance on semantic input, while “constantly coming
+up with proper semantics to express intent is exhausting” (P10). Addi-
+tionally, the iterative process driven by implicit preference guidance
+relieves users from the burden of actively thinking through and
+articulating exploration directions. P3 noted: “I don’t need to express
+it myself — I can determine a new direction based on the search results.”
+This exploration mode makes the creation process more relaxed.
+6
+DISCUSSION
+Based on the development and evaluation process, we primarily
+discussed the following implications and limitations of our work.
+6.1
+Implications
+Enhancing the Flexibility of Kinematic Intent Expression.
+Considering that the target users of our work may not possess pro-
+fessional art skills or an understanding of the kinematic behaviors of
+particle effects, the graphical input used in KinemaFX is simple. The
+trade-off for lowering the entry barrier for graphical input is that it
+limits the flexibility of expressing kinematic intent. Enhancing this
+flexibility could be beneficial when catering to different user groups.
+For example, in our formative study, we found that some creators
+are accustomed to using sketches to express kinematic informa-
+tion. The combination of sketches with computing methods for
+human-computer collaborative creation has already been proven
+effective [8, 19, 56], providing higher flexibility in input for particle
+effect creation. Additionally, controlling particle effects in VR or
+AR environments holds promise, as embodied interaction in 3D
+spaces can lead to more intuitive and natural experiences. Similar
+methods have already been used in animation generation [5, 26, 58]
+and pose control [55, 64]. Moreover, KinemaFX requires users to
+actively construct graphical input, while P2 pointed out that users
+might sometimes “wish for recommended kinematic behaviors.” This
+
+--- Page 15 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle Effect Exploration and Customization
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+inspires us to simplify input for users lacking design experience
+through predefined kinematic templates or intelligent recommen-
+dations. For more experienced users, the system can open more
+precise control features. This flexible, layered interaction strategy
+can enhance kinematic intent expression for users of different skill
+levels while maintaining ease of use.
+Exploring the Transferability of Particle Effects. In our
+user study, we have identified the limitations of using semantics to
+describe particle effects. On the other hand, using semantics to rep-
+resent particle effects may limit their transferability. For example,
+a particle effect that continuously shoots arrows within a range:
+shooting upwards may represent a buff, shooting downwards may
+represent a debuff, shooting horizontally forward may represent an
+attack, and shooting horizontally backward may represent accelera-
+tion. This leads us to the idea that the same particle effect, through
+simple kinematic transformations such as translation, rotation, and
+scaling, can be adapted to different application needs, even though
+these four meanings are significantly different from a semantic per-
+spective. KinemaFX considers kinematic transformations such as
+translation, rotation, scaling, speed control, and color adjustments
+to support the transferability of particle effects. This method is
+effective, but it can be further enhanced. Generative AI has been
+widely used to support the creation of stylized works [53, 60]. By
+modeling the appearance and behavior of particle effects in more
+granular detail and utilizing data-driven methods with generative
+AI, particle effects can intelligently adapt to different usage scenar-
+ios. Furthermore, to address the limitations of semantics in particle
+effect transfer, it is possible to construct cross-semantic mappings
+by analyzing the kinematic features of particle effects under differ-
+ent semantic labels [47]. This transferability allows particle effects
+to fully realize their polymorphic potential, enabling the creation
+of a broader range of diverse works from a limited effect database.
+Explicit and Implicit Preference-Guided Exploration. Our
+work aims to reduce the effort required for non-expert users to ac-
+tively express preferences during the creation process by adopting
+a framework for implicit preference-guided exploration. Implicit
+preference-guided exploration naturally supports heuristic creation
+when user intent is vague. However, when users have very clear
+intentions, what they need is to quickly narrow down to a specific
+area of the design space through explicit and controllable opera-
+tions. Users often “have vague intentions in the early stages of design,
+which gradually become more defined as exploration progresses” (P16).
+This inspires us to combine explicit and implicit preference-guided
+exploration appropriately to provide different support based on the
+user’s needs. Previous works [9, 24, 57] have supported users in
+simultaneously controlling the creation process through implicit
+preferences and explicit intentions, such as expressing implicit pref-
+erences through example images and explicitly selecting semantic
+tags recommended by the system. This collaborative mechanism be-
+tween explicit and implicit guidance can better adapt to the evolving
+goals and cognitive states of users during the creation process.
+6.2
+Generalizability
+While KinemaFX targets the creation of effect artworks, our work
+can generalize to broader domains. At the core of this generalizabil-
+ity is the principle of conveying complex kinematic information
+accurately and intuitively by representing multiple motions as trans-
+formations of a composite shape. This abstraction aligns with how
+designers often perceive and reason about complex motion.
+Our conceptual model applies to other design domains involving
+intricate kinematic behavior, such as character animation (e.g., for
+dance or combat) and embodied interaction design. For instance,
+designing combat animations involves the 3D spatiotemporal coor-
+dination of multiple skeletal joints and requires fine-grained con-
+trol. Similarly, in gesture design, although motions involve multiple
+joint positions, designers typically conceptualize them based on
+the overall configuration and transformation of the hand.
+Beyond design tasks, particle effects have applications that ex-
+tend past aesthetics. Kinematic-driven effects are also used in sci-
+entific visualization, such as representing large-scale particle move-
+ments or simplified fluid dynamics. These use cases share the same
+structural properties: homogeneous multi-object dynamics and a
+need for intuitive, expressive motion control.
+Our conceptual model facilitates such generalization by decom-
+posing motion design into a semantic component for expressing
+intent and a kinematic component for capturing spatial and tempo-
+ral structure. Built on this foundation, our structured representation
+and distance metrics support a preference-guided, iterative work-
+flow. With appropriate adaptation, this framework can extend to
+other domains where complex motion representation and control
+are critical.
+6.3
+Limitations and Future Work
+Experimental results demonstrate that KinemaFX effectively sup-
+ports particle effect exploration and customization. However, dur-
+ing the system implementation and evaluation processes, we iden-
+tified several limitations. We hope to highlight these limitations to
+inform potential future work.
+Guidance for effect design. KinemaFX focuses on user preference-
+guided exploration, and therefore does not provide additional guid-
+ance on how to design a complete effect artwork. Potential guidance
+could include suggesting the components of an effect composition
+or recommending spatial-temporal layouts for combining multiple
+particle effects.
+Better support for particle effect composition. KinemaFX
+provides basic control over the spatial and temporal attributes of
+particle effects to support harmonious combination. However, the
+creation of more complex effects may rely on more fine-grained
+interaction mechanisms during the composition process, as well as
+consideration of hierarchical relationships and logical dependencies
+among particle effects.
+Further evaluation. Results and feedback from the user study
+show that relying solely on LLMs for semantic processing limits
+effective expression of kinematic information in human-AI collabo-
+ration. However, we did not independently evaluate LLM perfor-
+mance or compare different LLM models. Regarding computational
+performance, structured representations and rule-based metrics en-
+able much faster processing than LLM-based reasoning. Kinematic
+extraction and semantic data processing can be done offline, so the
+main real-time bottleneck is the LLM response time for user seman-
+tic input and preferences. We plan to evaluate these performance
+aspects systematically in future work.
+
+--- Page 16 ---
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+Yifei Zhang, Lin-Ping Yuan, Yuheng Zhao, Jielin Feng, and Siming Chen
+7
+CONCLUSION
+We presented KinemaFX, a kinematic-driven interactive system to
+assist non-expert users in constructing customized particle effect
+artworks. KinemaFX combines semantic and kinematic information
+to support implicit preference-guided exploration of particle effects.
+We also developed a kinematic-driven method to support more
+efficient and intent-aligned particle effect search within KinemaFX.
+We validated the effectiveness of KinemaFX through a user study
+involving 16 participants. We also discuss the scalability and limita-
+tions of KinemaFX, hoping our findings will inspire future research
+in creative support tools.
+ACKNOWLEDGMENTS
+The authors would like to thank the reviewers for their constructive
+feedback. This work is supported by the Natural Science Foundation
+of China (NSFC No.62472099) and Ji Hua Laboratory S&T Program
+(X250881UG250).
+REFERENCES
+[1] Matias Acuña. 2024. Visual Effects for Stilized Video Games. (2024).
+[2] Shm Garanganao Almeda, JD Zamfirescu-Pereira, Kyu Won Kim, Pradeep
+Mani Rathnam, and Bjoern Hartmann. 2024. Prompting for Discovery: Flex-
+ible Sense-Making for AI Art-Making with Dreamsheets. In Proceedings of the
+CHI Conference on Human Factors in Computing Systems. 1–17.
+[3] Milton
+Friedman
+and.
+1937.
+The
+Use
+of
+Ranks
+to
+Avoid
+the
+Assumption
+of
+Normality
+Implicit
+in
+the
+Analysis
+of
+Variance.
+J.
+Amer.
+Statist.
+Assoc.
+32,
+200
+(1937),
+675–701.
+arXiv:https://www.tandfonline.com/doi/pdf/10.1080/01621459.1937.10503522
+doi:10.1080/01621459.1937.10503522
+[4] Tyler Angert, Miroslav Suzara, Jenny Han, Christopher Pondoc, and Hariharan
+Subramonyam. 2023. Spellburst: A node-based interface for exploratory creative
+coding with natural language prompts. In Proceedings of the 36th Annual ACM
+Symposium on User Interface Software and Technology. 1–22.
+[5] Rahul Arora, Rubaiat Habib Kazi, Danny M Kaufman, Wilmot Li, and Karan Singh.
+2019. Magicalhands: Mid-air hand gestures for animating in vr. In Proceedings
+of the 32nd annual ACM symposium on user interface software and technology.
+463–477.
+[6] Liuqing Chen, Qianzhi Jing, Yixin Tsang, Qianyi Wang, Ruocong Liu, Duowei
+Xia, Yunzhan Zhou, and Lingyun Sun. 2024. AutoSpark: Supporting Automobile
+Appearance Design Ideation with Kansei Engineering and Generative AI. In
+Proceedings of the 37th Annual ACM Symposium on User Interface Software and
+Technology. 1–19.
+[7] Chia-Hsing Chiu, Yuki Koyama, Yu-Chi Lai, Takeo Igarashi, and Yonghao Yue.
+2020. Human-in-the-loop differential subspace search in high-dimensional latent
+space. ACM Transactions on Graphics (TOG) 39, 4 (2020), 85–1.
+[8] Byungkuk Choi, Roger Blanco i Ribera, John P Lewis, Yeongho Seol, Seokpyo
+Hong, Haegwang Eom, Sunjin Jung, and Junyong Noh. 2016. SketchiMo: sketch-
+based motion editing for articulated characters. ACM Transactions on Graphics
+(ToG) 35, 4 (2016), 1–12.
+[9] DaEun Choi, Sumin Hong, Jeongeon Park, John Joon Young Chung, and Juho
+Kim. 2024. CreativeConnect: Supporting Reference Recombination for Graphic
+Design Ideation with Generative AI. In Proceedings of the CHI Conference on
+Human Factors in Computing Systems. 1–25.
+[10] Yunjey Choi, Minje Choi, Munyoung Kim, Jung-Woo Ha, Sunghun Kim, and
+Jaegul Choo. 2018. Stargan: Unified generative adversarial networks for multi-
+domain image-to-image translation. In Proceedings of the IEEE conference on
+computer vision and pattern recognition. 8789–8797.
+[11] Jorge Chueca, Carlos Cetina, Oscar Pastor, and Jaime Font. 2024. Search-based
+co-creation of software models: The case of particle systems for video games.
+Information and Software Technology 171 (2024), 107466.
+[12] John Joon Young Chung and Eytan Adar. 2023. Artinter: AI-Powered Boundary
+Objects for Commissioning Visual Arts. In Proceedings of the 2023 ACM Designing
+Interactive Systems Conference. 1997–2018.
+[13] John Joon Young Chung and Eytan Adar. 2023. Promptpaint: Steering text-to-
+image generation through paint medium-like interactions. In Proceedings of the
+36th Annual ACM Symposium on User Interface Software and Technology. 1–17.
+[14] Hai Dang, Frederik Brudy, George Fitzmaurice, and Fraser Anderson. 2023. World-
+Smith: Iterative and Expressive Prompting for World Building with a Generative
+AI. In Proceedings of the 36th Annual ACM Symposium on User Interface Software
+and Technology. 1–17.
+[15] Charles Finance and Susan Zwerman. 2015. The visual effects producer: under-
+standing the art and business of VFX. Routledge.
+[16] Rao Fu, Zehao Wen, Zichen Liu, and Srinath Sridhar. 2024. Anyhome: Open-
+vocabulary generation of structured and textured 3d homes. In European Confer-
+ence on Computer Vision. Springer, 52–70.
+[17] Epic Games. 2023.
+Cascade Particle System.
+https://dev.epicgames.
+com/documentation/en-us/unreal-engine/cascade-particle-editor-
+reference?application_version=4.27.
+[18] Epic Games. 2023.
+Niagara Particle System.
+https://dev.epicgames.com/
+documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-
+engine.
+[19] Martin Guay, Rémi Ronfard, Michael Gleicher, and Marie-Paule Cani. 2015. Space-
+time sketching of character animation. ACM Transactions on Graphics (ToG) 34,
+4 (2015), 1–10.
+[20] Sandra G Hart and Lowell E Staveland. 1988. Development of NASA-TLX (Task
+Load Index): Results of empirical and theoretical research. In Advances in psy-
+chology. Vol. 52. Elsevier, 139–183.
+[21] Erin J Hastings, Ratan K Guha, and Kenneth O Stanley. 2008. Interactive evolution
+of particle systems for computer graphics and animation. IEEE Transactions on
+Evolutionary Computation 13, 2 (2008), 418–432.
+[22] Rong Huang, Haichuan Lin, Chuanzhang Chen, Kang Zhang, and Wei Zeng. 2024.
+PlantoGraphy: Incorporating iterative design process into generative artificial
+intelligence for landscape rendering. In Proceedings of the CHI Conference on
+Human Factors in Computing Systems. 1–19.
+[23] VES Jeffrey Okun and VES Susan Zwerman. 2020. The VES handbook of visual
+effects: industry standard VFX practices and procedures. Routledge.
+[24] Janin Koch, Nicolas Taffin, Michel Beaudouin-Lafon, Markku Laine, Andrés
+Lucero, and Wendy E Mackay. 2020. Imagesense: An intelligent collaborative
+ideation tool to support diverse human-computer partnerships. Proceedings of
+the ACM on human-computer interaction 4, CSCW1 (2020), 1–27.
+[25] Yuki Koyama and Masataka Goto. 2022. BO as assistant: Using Bayesian opti-
+mization for asynchronously generating design suggestions. In Proceedings of the
+35th Annual ACM Symposium on User Interface Software and Technology. 1–14.
+[26] Boyu Li, Linping Yuan, Zhe Yan, Qianxi Liu, Yulin Shen, and Zeyu Wang. 2024.
+Anicraft: Crafting everyday objects as physical proxies for prototyping 3d char-
+acter animation in mixed reality. In Proceedings of the Annual ACM Symposium
+on User Interface Software and Technology. 1–14.
+[27] Jiawei Lin, Jiaqi Guo, Shizhao Sun, Zijiang Yang, Jian-Guang Lou, and Dongmei
+Zhang. 2023. Layoutprompter: awaken the design ability of large language models.
+Advances in Neural Information Processing Systems 36 (2023), 43852–43879.
+[28] Vivian Liu, Rubaiat Habib Kazi, Li-Yi Wei, Matthew Fisher, Timothy Langlois, Seth
+Walker, and Lydia Chilton. 2025. Logomotion: Visually-grounded code synthesis
+for creating and editing animation. In Proceedings of the 2025 CHI Conference on
+Human Factors in Computing Systems. 1–16.
+[29] Vivian Liu, Jo Vermeulen, George Fitzmaurice, and Justin Matejka. 2023. 3DALL-
+E: Integrating text-to-image AI in 3D design workflows. In Proceedings of the
+2023 ACM designing interactive systems conference. 1955–1977.
+[30] Aitor Luque Bodet. 2022. Node-based particle system. B.S. thesis. Universitat
+Politècnica de Catalunya.
+[31] Damien Masson, Sylvain Malacria, Géry Casiez, and Daniel Vogel. 2024. Direct-
+gpt: A direct manipulation interface to interact with large language models. In
+Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems.
+1–16.
+[32] Meri Mattila. 2018. Visual effects for a 3D action game. (2018).
+[33] Hyerim Park, Joscha Eirich, Andre Luckow, and Michael Sedlmair. 2024. " We Are
+Visual Thinkers, Not Verbal Thinkers!": A Thematic Analysis of How Professional
+Designers Use Generative AI Image Generation Tools. In Proceedings of the 13th
+Nordic Conference on Human-Computer Interaction. 1–14.
+[34] Xiaohan Peng, Janin Koch, and Wendy E Mackay. 2024. Designprompt: Using
+multimodal interaction for design exploration with generative ai. In Proceedings
+of the 2024 ACM Designing Interactive Systems Conference. 804–818.
+[35] Wanli Qian, Chenfeng Gao, Anup Sathya, Ryo Suzuki, and Ken Nakagaki. 2024.
+SHAPE-IT: Exploring Text-to-Shape-Display for Generative Shape-Changing
+Behaviors with LLMs. In Proceedings of the 37th Annual ACM Symposium on User
+Interface Software and Technology. 1–29.
+[36] Joona Raappana. 2018. Great Particles and How to Make Them: Development of
+guidelines for the Unity Particle System. (2018).
+[37] Rintar¯o Sat¯o and Michael Cohen. 2022. Particle System Parametrization with
+Bimanual Hand Gestures. In SHS Web of Conferences, Vol. 139. EDP Sciences,
+03023.
+[38] Xinyu Shi, Yinghou Wang, Ryan Rossi, and Jian Zhao. 2025. Brickify: Enabling
+Expressive Design Intent Specification through Direct Manipulation on Design
+Tokens. In Proceedings of the CHI Conference on Human Factors in Computing
+Systems. 1–20.
+[39] Kihoon Son, DaEun Choi, Tae Soo Kim, Young-Ho Kim, and Juho Kim. 2024. Gen-
+query: Supporting expressive visual search with generative models. In Proceedings
+of the CHI Conference on Human Factors in Computing Systems. 1–19.
+
+--- Page 17 ---
+KinemaFX: A Kinematic-Driven Interactive System for Particle Effect Exploration and Customization
+UIST ’25, September 28-October 1, 2025, Busan, Republic of Korea
+[40] Lars St, Svante Wold, et al. 1989. Analysis of variance (ANOVA). Chemometrics
+and intelligent laboratory systems 6, 4 (1989), 259–272.
+[41] Sangho Suh, Meng Chen, Bryan Min, Toby Jia-Jun Li, and Haijun Xia. 2024.
+Luminate: Structured Generation and Exploration of Design Space with Large
+Language Models for Human-AI Co-Creation. In Proceedings of the CHI Conference
+on Human Factors in Computing Systems. 1–26.
+[42] Hou In Ivan Tam, Hou In Derek Pun, Austin T Wang, Angel X Chang, and
+Manolis Savva. 2024. SceneMotifCoder: Example-driven visual program learning
+for generating 3D object arrangements. arXiv preprint arXiv:2408.02211 (2024).
+[43] Unity Technologies. [n. d.]. Visual Effect Graph. https://unity.com/features/visual-
+effect-graph.
+[44] Unity Technologies. 2023. Shuriken Particle System. https://docs.unity3d.com/
+355/Documentation/Components/class-ParticleSystem.html.
+[45] Tiffany Tseng, Ruijia Cheng, and Jeffrey Nichols. 2024. Keyframer: Empowering
+animation design using large language models. arXiv preprint arXiv:2402.06071
+(2024).
+[46] Tero Vääräniemi. 2016. Example Solutions of Visual Effects in Fantasy Games.
+(2016).
+[47] Cheng Wang, Haojin Yang, and Christoph Meinel. 2015. Deep semantic mapping
+for cross-modal retrieval. In 2015 IEEE 27th International conference on tools with
+artificial intelligence (ICTAI). IEEE, 234–241.
+[48] Can Wang, Hongliang Zhong, Menglei Chai, Mingming He, Dongdong Chen, and
+Jing Liao. 2024. Chat2Layout: Interactive 3D furniture layout with a multimodal
+LLM. arXiv preprint arXiv:2407.21333 (2024).
+[49] Shun-Yu Wang, Wei-Chung Su, Serena Chen, Ching-Yi Tsai, Marta Misztal, Kather-
+ine M Cheng, Alwena Lin, Yu Chen, and Mike Y Chen. 2024. RoomDreaming:
+Generative-AI Approach to Facilitating Iterative, Preliminary Interior Design
+Exploration. In Proceedings of the CHI Conference on Human Factors in Computing
+Systems. 1–20.
+[50] Zhijie Wang, Yuheng Huang, Da Song, Lei Ma, and Tianyi Zhang. 2024.
+PromptCharm: Text-to-Image Generation through Multi-modal Prompting and
+Refinement. In Proceedings of the CHI Conference on Human Factors in Computing
+Systems. 1–21.
+[51] Zhan Wang, Lin-Ping Yuan, Liangwei Wang, Bingchuan Jiang, and Wei Zeng.
+2024. Virtuwander: Enhancing multi-modal interaction for virtual tour guidance
+through large language models. In Proceedings of the 2024 CHI Conference on
+Human Factors in Computing Systems. 1–20.
+[52] Eric W Weisstein. 2004. Bonferroni correction. https://mathworld. wolfram. com/
+(2004).
+[53] Shishi Xiao, Liangwei Wang, Xiaojuan Ma, and Wei Zeng. 2024. TypeDance:
+Creating semantic typographic logos from image through personalized genera-
+tion. In Proceedings of the 2024 CHI Conference on Human Factors in Computing
+Systems. 1–18.
+[54] Jun Xing, Rubaiat Habib Kazi, Tovi Grossman, Li-Yi Wei, Jos Stam, and George
+Fitzmaurice. 2016. Energy-brushes: Interactive tools for illustrating stylized
+elemental dynamics. In Proceedings of the 29th Annual Symposium on User Interface
+Software and Technology. 755–766.
+[55] Hui Ye, Kin Chung Kwan, Wanchao Su, and Hongbo Fu. 2020. ARAnimator:
+In-situ character animation in mobile AR with user-defined motion gestures.
+ACM Transactions on Graphics (TOG) 39, 4 (2020), 83–1.
+[56] Emilie Yu, Kevin Blackburn-Matzen, Cuong Nguyen, Oliver Wang, Rubaiat
+Habib Kazi, and Adrien Bousseau. 2023. Videodoodles: Hand-drawn anima-
+tions on videos with scene-aware canvases. ACM Transactions on Graphics (TOG)
+42, 4 (2023), 1–12.
+[57] Lin-Ping Yuan, John J Dudley, Per Ola Kristensson, and Huamin Qu. 2025. Per-
+sonalized Dual-Level Color Grading for 360-degree Images in Virtual Reality.
+IEEE Transactions on Visualization and Computer Graphics (2025).
+[58] Lin-Ping Yuan, Feilin Han, Liwenhan Xie, Junjie Zhang, Jian Zhao, and Huamin
+Qu. 2025. " You’ll Be Alice Adventuring in Wonderland!" Processes, Challenges,
+and Opportunities of Creating Animated Virtual Reality Stories. In Proceedings
+of the CHI Conference on Human Factors in Computing Systems. 1–21.
+[59] Lin-Ping Yuan, Ziqi Zhou, Jian Zhao, Yiqiu Guo, Fan Du, and Huamin Qu. 2021.
+Infocolorizer: Interactive recommendation of color palettes for infographics. IEEE
+Transactions on Visualization and Computer Graphics 28, 12 (2021), 4252–4266.
+[60] Xingchen Zeng, Ziyao Gao, Yilin Ye, and Wei Zeng. 2024. IntentTuner: an
+interactive framework for integrating human intentions in fine-tuning text-to-
+image generative models. In Proceedings of the 2024 CHI Conference on Human
+Factors in Computing Systems. 1–18.
+[61] Bingqing Zhang and Wenfeng Hu. 2017. Game special effect simulation based
+on particle system of Unity3D. In 2017 IEEE/ACIS 16th International Conference
+on Computer and Information Science (ICIS). IEEE, 595–598.
+[62] Enhao Zhang and Nikola Banovic. 2021. Method for exploring generative adver-
+sarial networks (gans) via automatically generated image galleries. In Proceedings
+of the 2021 CHI Conference on Human Factors in Computing Systems. 1–15.
+[63] Hao Zhou, Chengming Hu, Ye Yuan, Yufei Cui, Yili Jin, Can Chen, Haolun Wu,
+Dun Yuan, Li Jiang, Di Wu, et al. 2024. Large language model (llm) for telecom-
+munications: A comprehensive survey on principles, key techniques, and oppor-
+tunities. IEEE Communications Surveys & Tutorials (2024).
+[64] Qian Zhou, David Ledo, George Fitzmaurice, and Fraser Anderson. 2024. TimeTun-
+nel: Integrating Spatial and Temporal Motion Editing for Character Animation
+in Virtual Reality. In Proceedings of the 2024 CHI Conference on Human Factors in
+Computing Systems. 1–17.
+

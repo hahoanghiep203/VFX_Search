@@ -67,7 +67,7 @@ tasks_a = [
     ("section", "A0: Setup", ""),
     ("A0.1", "Install Unity 2021.3+ LTS", "Editor environment"),
     ("A0.2", "Install Newtonsoft JSON", "com.unity.nuget.newtonsoft-json"),
-    ("A0.3", "Get OpenAI API key", "For GPT-4o-mini + embedding"),
+    ("A0.3", "Get OpenAI API key", "For Gemma 4 + embedding"),
     ("A0.4", "Create folder structure", "Assets/Editor/VFXPipeline/, VFXData/"),
     ("A0.5", "Collect VFX prefab assets", "Place in Assets/Effects/"),
 
@@ -100,7 +100,7 @@ tasks_a = [
     ("section", "A3: Semantic Extraction (S)", ""),
     ("A3.1", "Write SemanticClient.cs", "API client for OpenAI"),
     ("A3.2", "API key via EditorPrefs", "Not hardcoded"),
-    ("A3.3", "Text standardization", "GPT-4o-mini prompt"),
+    ("A3.3", "Text standardization", "Gemma 4 prompt"),
     ("A3.4", "Text embedding", "text-embedding-3-small → 1536-dim"),
     ("A3.5", "✅ TEST: S on FX_Fireball", "Verify description + embedding length"),
 

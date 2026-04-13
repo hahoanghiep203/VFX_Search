@@ -56,7 +56,7 @@ then swap in real data once Person A delivers.
 | **A0** | **Setup** | | |
 | A0.1 | Install Unity 2021.3+ LTS | Editor environment | `[ ]` |
 | A0.2 | Install Newtonsoft JSON package | `com.unity.nuget.newtonsoft-json` | `[ ]` |
-| A0.3 | Get OpenAI API key | For GPT-4o-mini + embedding | `[ ]` |
+| A0.3 | Get OpenAI API key | For Gemma 4 + embedding | `[ ]` |
 | A0.4 | Create folder structure | `Assets/Editor/VFXPipeline/`, `VFXData/` | `[ ]` |
 | A0.5 | Collect VFX prefab assets | Place in `Assets/Effects/` | `[ ]` |
 | | | | |
@@ -70,7 +70,7 @@ then swap in real data once Person A delivers.
 | A1.7 | Sub-emitter detection | Auto-switch to progressive simulation | `[ ]` |
 | A1.8 | ✅ Test on 1 prefab (FX_Fireball) | Verify non-zero particle counts | `[ ]` |
 | | | | |
-| **A1b** | **Frame Capture (optional)** | | |
+| **A1b** | **Frame Capture (MANDATORY)** | Feeds Phase 3 Semantic | |
 | A1b.1 | Write `FrameCapturer.cs` | Camera setup, render to PNG | `[ ]` |
 | A1b.2 | Auto-frame camera | Position based on effect bounds | `[ ]` |
 | A1b.3 | ✅ Test capture on 1 prefab | Verify PNG output | `[ ]` |
@@ -89,9 +89,9 @@ then swap in real data once Person A delivers.
 | **A3** | **Semantic Extraction (S)** | | |
 | A3.1 | Write `SemanticClient.cs` | API client for OpenAI | `[ ]` |
 | A3.2 | API key via EditorPrefs | Not hardcoded | `[ ]` |
-| A3.3 | Text standardization | GPT-4o-mini prompt | `[ ]` |
+| A3.3 | Vision-based description | Gemma 4 + 3-4 captured frames | `[ ]` |
 | A3.4 | Text embedding | text-embedding-3-small → 1536-dim | `[ ]` |
-| A3.5 | ✅ Test S on "FX_Fireball" | Verify description + embedding | `[ ]` |
+| A3.5 | ✅ Test S on "FX_Fireball" | Verify vision description + embedding | `[ ]` |
 | | | | |
 | **A4** | **Database Build** | | |
 | A4.1 | Write `RepresentationBuilder.cs` | Batch orchestrator | `[ ]` |
@@ -131,10 +131,13 @@ then swap in real data once Person A delivers.
 | B0.4 | Get OpenAI API key | For query embedding | `[ ]` |
 | | | | |
 | **B1** | **Query Construction** | | |
-| B1.1 | Text-only query mode | Embed user text → S_query, K=null | `[ ]` |
-| B1.2 | Example-based query mode | Sample prefab → S + K | `[ ]` |
-| B1.3 | Mixed query mode | Text + reference + slider | `[ ]` |
-| B1.4 | Weight normalization | Ensure wS + wK = 1.0 | `[ ]` |
+| B1.1 | Text query mode (Mode 1) | LLM_expand(text) → embed → S_query, K=null | `[ ]` |
+| B1.2 | LLM query expansion | LLM_expand: rewrite query as VFX description | `[ ]` |
+| B1.3 | Text + K controls mode (Mode 2) | Dropdowns → BuildKFromControls → K_query | `[ ]` |
+| B1.4 | Define MOTION_TEMPLATES | 4 patterns: expanding, rising, spinning, static | `[ ]` |
+| B1.5 | BuildKFromControls() function | Map dropdown values → K struct | `[ ]` |
+| B1.6 | Refine from result mode (Mode 3) | Blend S: 0.7×clicked + 0.3×original, K from result | `[ ]` |
+| B1.7 | Weight normalization | Ensure wS + wK = 1.0 | `[ ]` |
 | | | | |
 | **B2** | **Distance Functions** | | |
 | B2.1 | Write `VFXSearch.cs` | All distance + search logic | `[ ]` |
@@ -160,11 +163,12 @@ then swap in real data once Person A delivers.
 | B5.1 | Write `VFXSearchWindow.cs` | EditorWindow for search | `[ ]` |
 | B5.2 | Text input field | Natural language query box | `[ ]` |
 | B5.3 | wS / wK slider | Semantic ↔ Kinematic balance | `[ ]` |
-| B5.4 | Reference prefab slot | Drag & drop for example-based | `[ ]` |
-| B5.5 | Results list display | Name, distance breakdown, thumbnail | `[ ]` |
-| B5.6 | Click to preview | Instantiate in Scene view | `[ ]` |
-| B5.7 | Click to select | Highlight in Project window | `[ ]` |
-| B5.8 | Iterative refinement | Click result → new reference | `[ ]` |
+| B5.4 | K controls panel | Shape dropdown, motion dropdown, duration slider | `[ ]` |
+| B5.5 | K controls checkbox | Enable/disable K controls (toggles Mode 1↔2) | `[ ]` |
+| B5.6 | Results list display | Name, distance breakdown, thumbnail | `[ ]` |
+| B5.7 | Click to preview | Instantiate in Scene view | `[ ]` |
+| B5.8 | Click to select | Highlight in Project window | `[ ]` |
+| B5.9 | "More like this" button | Per result → triggers Mode 3 refinement | `[ ]` |
 | | | | |
 | **B6** | **Adaptation** | | |
 | B6.1 | Build LLM adaptation prompt | Effect K context + user intent | `[ ]` |
@@ -184,7 +188,7 @@ then swap in real data once Person A delivers.
 | B8.2 | Recompute Z-score normalization | With real distribution | `[ ]` |
 | B8.3 | ✅ End-to-end test | Real query → real results | `[ ]` |
 
-**Person B total: 38 tasks**
+**Person B total: 42 tasks**
 
 ---
 
@@ -225,11 +229,11 @@ B:      Setup +     Distance    Search +    Search UI   Adaptation  Validation
 | | Person A | Person B |
 |---|---|---|
 | Setup | 5 | 4 |
-| Core implementation | 24 | 19 |
-| UI | 1 | 8 |
+| Core implementation | 24 | 22 |
+| UI | 1 | 9 |
 | Testing/Validation | 6 | 7+3 |
-| **Total** | **36** | **38** |
+| **Total** | **36** | **42** |
 
 ---
 
-*2-Person Checklist — April 2026*
+*2-Person Checklist — Updated April 2026*
