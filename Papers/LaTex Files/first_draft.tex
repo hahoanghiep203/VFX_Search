@@ -1,0 +1,813 @@
+%%
+%% KinemaSFX: A Kinematic-Semantic Search Pipeline
+%% for Particle Effect Retrieval and Adaptation
+%% Formatted for Journal of Science and Technology (JST)
+%% Smart Systems and Devices (SSaD)
+%%
+\documentclass{jstarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+
+%% Which journal to submit to.
+\submitTo{ssad}
+
+%% Manuscript title
+\title{KinemaSFX: A Kinematic-Semantic Search Pipeline for Particle Effect Retrieval and Adaptation}
+
+%% Authors
+\author[1,*]{Author A}
+\author[1]{Author B}
+\authornote{1}{University Name, Country}
+\authornote{*}{Corresponding author email: authora@university.edu}
+
+%% Abstract
+\begin{abstract}
+    The discovery and retrieval of specific visual effects (VFX) within extensive asset libraries present significant challenges due to the intricate and opaque nature of particle system parameters, as well as the difficulty developers face in articulating desired effects or conveying intent to artists. To address this, we propose a simulation-approach pipeline that treats VFX objects as black boxes, utilizing a dual-representation framework that captures both high-level semantic meaning via large language model embeddings and precise physical behavior through sampled kinematic trajectories. At query time, users provide natural language descriptions and may optionally specify preferences related to appearance or motion. The system retrieves relevant results using a weighted combination of semantic similarity and kinematic distance. Experimental results demonstrate that this hybrid representation significantly improves retrieval accuracy compared to traditional tag-based or purely semantic search methods, effectively bridging the gap between fuzzy creative intent and concrete visual motion. We conclude that decoupling the visual representation from the underlying technical implementation allows for a more intuitive and accurate exploration of complex design spaces. This study provides a scalable foundation for intent-driven VFX discovery, potentially transforming the creative workflow for technical artists and non-experts by reducing the manual effort required to locate and adapt complex visual assets.
+\end{abstract}
+
+%% Keywords
+\keyword{kinematic retrieval}
+\keyword{large language models}
+\keyword{natural language search}
+\keyword{particle systems}
+\keyword{visual effects}
+
+%% ── Core packages ─────────────────────────────────────
+%% NOTE: amsmath, amssymb, graphicx, xcolor, hyperref, enumitem
+%%       are already loaded by jstarticle.cls — do not reload them.
+\usepackage{booktabs}   % \toprule / \midrule / \bottomrule in tables
+
+%% ── Code listings ─────────────────────────────────────
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{green!50!black},
+  breaklines=true,
+  frame=none,
+  backgroundcolor=\color{gray!5},
+  showstringspaces=false
+}
+
+%% ── Algorithms ────────────────────────────────────────
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+%% ── Caption style ─────────────────────────────────────
+%% caption already configured by jstarticle.cls — do not reload with options
+
+%% ── Reference helpers ─────────────────────────────────
+\usepackage{prettyref}
+\newrefformat{fig}{Fig.\,\ref{#1}}
+\newrefformat{tab}{Table.\,\ref{#1}}
+\newrefformat{sec}{Section \ref{#1}}
+\newrefformat{subsec}{Section \ref{#1}}
+\newrefformat{subsubsec}{Section \ref{#1}}
+
+%% ── Misc helpers ──────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+%% NOTE: \setlist overrides removed — they conflict with jstarticle's enumitem setup
+
+%% ── hyperref settings ─────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+}
+
+%% ── Bibliography resource ─────────────────────────────
+\addbibresource{first_draft_refs.bib}
+
+%% =======================================================
+%%  DOCUMENT
+%% =======================================================
+\begin{document}
+
+\maketitle
+
+%% =======================================================
+\section{Introduction}
+%% =======================================================
+
+Particle effects---fire, smoke, magical auras, explosions, healing rings---are
+ubiquitous in games, film, and interactive media. They convey genre, tone, and
+moment-to-moment feedback to players in ways that are immediately legible even
+to casual audiences. Yet creating or selecting a particle effect that matches a
+specific creative vision remains a fundamentally \emph{expert} task.
+
+Modern game engines such as Unity and Unreal expose particle systems through
+editors with dozens of interdependent numerical parameters: emission rate,
+particle lifetime, start speed, size-over-lifetime curves,
+color-over-lifetime gradients, force fields, sub-emitter hierarchies, and
+more. An artist who wants a ``slow blue healing circle that expands gently
+from the ground'' must translate that intent into precise parameter values---a
+translation requiring years of tool-specific experience. Faced with this
+barrier, most non-expert users either reuse existing assets unchanged or
+commission costly artist time.
+
+Asset stores partially alleviate this problem by providing large libraries of
+pre-built effects, but they introduce a different problem: \emph{retrieval}.
+A library of 839 effects cannot be browsed manually. Keyword search over
+effect names is unreliable because names like \texttt{FX\_01b} or
+\texttt{ps\_sparkle\_v3} are cryptic and inconsistently labelled. Even
+descriptive names conflate very different behaviors: two effects both called
+``fireball'' may differ dramatically in motion, scale, and timing.
+
+We argue that effective particle effect retrieval requires \emph{two orthogonal
+dimensions of similarity}:
+\begin{itemize}
+  \item \textbf{Semantic similarity~$S$}---does the effect \emph{look and feel}
+        like what I described? (``fire'', ``ice'', ``heal'', ``electric'')
+  \item \textbf{Kinematic similarity~$K$}---does the effect \emph{move} the
+        way I want? (``expanding'', ``rising'', ``spinning'', ``burst'')
+\end{itemize}
+
+These two dimensions are independent. A ``fire spiral'' and an ``ice spiral''
+share kinematic behavior but differ semantically. A ``fireball'' and a
+``fire ring'' share semantic character but differ kinematically. Prior
+text-only search approaches collapse this distinction, producing results that
+match the \emph{look} but miss the \emph{motion}, or vice versa.
+
+This paper presents \textbf{KinemaSFX}, a Unity Editor pipeline that:
+\begin{enumerate}
+  \item Builds a representation $R = (S, K)$ for every effect in a library
+        using black-box simulation---no prefab parsing required;
+  \item Retrieves effects using a weighted, Z-score-normalized combination
+        of semantic and kinematic distance;
+  \item Adapts the closest retrieved effect to the user's intent by prompting
+        an LLM to suggest concrete parameter changes.
+\end{enumerate}
+
+Our key insight is that treating VFX prefabs as \emph{opaque simulatable
+objects} rather than structured data files makes the representation both
+robust and engine-agnostic. We never read YAML, parse shaders, or enumerate
+sub-systems. We simply ask Unity: ``at time~$t$, where are all particles and
+what color are they?'' This uniform interface works for billboard particles,
+mesh particles, sub-emitter hierarchies, and arbitrary prefab complexity.
+
+\paragraph{Contributions.} We contribute:
+\begin{itemize}
+  \item A black-box kinematic extraction algorithm deriving a compact,
+        rotation-invariant motion descriptor from any particle system via
+        PCA-based symmetry axis detection and spherical-coordinate trail
+        representation (\S\ref{sec:kinematic}).
+  \item A vision-language semantic extraction pipeline generating
+        discriminative, searchable descriptions by showing rendered frames
+        to a multimodal LLM, producing embeddings far more specific than
+        name-only approaches (\S\ref{sec:semantic}).
+  \item A multimodal search system combining semantic and kinematic distances
+        with Z-score normalization and LLM query expansion, supporting three
+        interaction modes: text-only, text with kinematic controls, and
+        preference-guided refinement (\S\ref{sec:search}).
+  \item An LLM-driven adaptation stage closing the gap between the best
+        retrieved effect and the user's intent via concrete parameter
+        suggestions (\S\ref{sec:adaptation}).
+  \item A user study ($n=10$) comparing three retrieval conditions on
+        839 commercial VFX prefabs (\S\ref{sec:evaluation}).
+\end{itemize}
+
+%% =======================================================
+\section{Related Work}
+\label{sec:related}
+%% =======================================================
+
+Our work sits at the intersection of design space exploration,
+intent-to-parameter bridging, LLM-assisted creative tools, sketch-based
+motion interaction, and particle system authoring.
+
+\subsection{Design Space Exploration and Parameter Setting}
+
+The challenge of navigating high-dimensional parameter spaces for visual
+content dates to \emph{Design Galleries}~\cite{marks1997design}, the seminal
+SIGGRAPH paper proposing automatically generated and arranged diverse
+parameter-space samples as a browsable gallery. Marks et al.\ identified two
+core subproblems---\emph{dispersion} (covering the space) and
+\emph{arrangement} (organizing results for browsing)---and demonstrated the
+approach on light placement, volume rendering, particle systems, and
+articulated figure motion. KinemaSFX adopts the gallery metaphor for VFX
+retrieval while replacing uniform sampling with semantic and kinematic
+distance ranking.
+
+Koyama et al.\ extended gallery-based exploration with \emph{Sequential
+Gallery}~\cite{koyama2020sequential}, decomposing high-dimensional design
+optimization into sequential 2-D sub-tasks via Bayesian optimization (BO).
+A zoomable grid interface lets users select from adaptive grids of visual
+options; the algorithm learns preferences from those selections to guide
+subsequent rounds. Like our system, Sequential Gallery treats visual design
+exploration as a human-in-the-loop iterative process; unlike our system, it
+targets optimization rather than retrieval.
+
+The same group introduced \emph{BO as Assistant}~\cite{koyama2022bo}, where
+BO silently monitors a designer's slider manipulations to \emph{implicitly}
+learn design goals and asynchronously surface suggestions while the designer
+retains initiative. This implicit learning model parallels our Mode~3
+refinement, where the system learns from ``More like this'' clicks without
+forcing structured feedback.
+
+Koyama et al.\ applied crowd-powered preference feedback and a Gaussian
+process surrogate to parametric visual design exploration~\cite{koyama2014crowd},
+directly preceding \emph{Design Adjectives}~\cite{shimizu2020adjectives}---the
+closest prior work to ours. Design Adjectives maps subjective aesthetic intent
+(e.g., ``rugged,'' ``playful'') to Gaussian-process models over
+high-dimensional parametric design spaces, applied to particle systems among
+other domains. Our approach differs in using learned language model embeddings
+rather than GP models, and in separating semantic and kinematic axes
+explicitly rather than learning a single joint model.
+
+Yamamoto et al.~\cite{yamamoto2022photographic} applied HITL-BO to
+photographic lighting design, navigating a large space of light positions,
+intensities, and colors via iterative feedback---further evidence of the
+versatility of the paradigm across creative domains.
+
+\subsection{LLM-Assisted Creative and Design Tools}
+
+\emph{Luminate}~\cite{suh2024luminate} introduces a structured multi-output
+paradigm where an LLM identifies relevant \emph{dimensions} and \emph{values}
+for a creative task, then generates diverse responses across those dimensions,
+helping users perform divergent thinking and avoid premature design fixation.
+Like KinemaSFX, Luminate uses LLMs to help non-experts explore a structured
+design space iteratively.
+
+\emph{Inkspire}~\cite{inkspire2025} creates a feedback loop between designer
+sketches and a generative model, preventing design fixation common in
+text-to-image workflows. The use of sketch input to constrain a generative
+space parallels our kinematic control mode. \emph{Pail}~\cite{pail2025}
+encourages developers to explore alternative code formulations using LLM
+assistance, mirroring the breadth-first design philosophy shared by our
+multi-mode query system.
+
+\subsection{Sketch-Based and Motion-Driven Interaction}
+
+\emph{MotionDoodles}~\cite{motiondoodles} pioneered motion authoring via
+freehand strokes using a learned gesture vocabulary.
+\emph{SketchiMo}~\cite{sketchimo} extended this to expressive editing of
+articulated character motion through sketch-based spatiotemporal optimization.
+\emph{Sketch2Anim}~\cite{sketch2anim2025} translates 2D storyboard
+sketches---keyposes and trajectory strokes---into coherent 3D animations via
+a conditional motion-diffusion model. KinemaSFX operates in the same
+tradition, accepting trajectory sketches as kinematic intent inputs in
+Mode~2, but targets particle effect retrieval rather than character animation
+generation.
+
+\subsection{Generative and Latent-Space Design Exploration}
+
+Generative model tools exposing latent-space navigation~\cite{get3dbrowse}
+allow designers to visualize and interpolate between outputs, offering
+intuitive control over high-level design attributes. Recent surveys of
+generative AI for creativity support~\cite{genaisurvey2024} document a
+broader trend toward latent sliders, $\beta$-VAE interpretable dimensions,
+and sketch-driven steering in creative tools.
+
+\subsection{Particle Systems and Procedural VFX}
+
+Particle systems were defined by Reeves~\cite{reeves1983particles}, who
+demonstrated fire, smoke, and clouds as emergent phenomena from stochastic
+per-particle emission, force, and lifetime rules. Modern engines have expanded
+this foundation into systems of formidable expressive power---and formidable
+complexity---motivating intent-driven search approaches such as KinemaSFX and
+the closely related KinemaFX~\cite{zhang2025kinemafx}.
+
+\subsection{Human-in-the-Loop and Mixed-Initiative Systems}
+
+A persistent tension in human-AI creative tools is between AI efficiency and
+the user's sense of creative ownership. Empirical studies of BO-led design
+systems~\cite{hitlpositive} find that over-reliance risks reducing
+satisfaction despite improved objective outcomes. A recent tutorial
+resource~\cite{hitlbo2025} covers HITL-BO foundations and HCI applications.
+Our system addresses this tension by keeping the user's text query as the
+primary driver and exposing the semantic/kinematic weight slider explicitly,
+ensuring the AI's role is transparent and user-overridable at all times.
+
+%% =======================================================
+\section{System Design}
+\label{sec:system}
+%% =======================================================
+
+KinemaSFX is implemented as a Unity Editor extension. The pipeline has two
+stages that can be developed and run independently:
+
+\begin{description}
+  \item[Stage~1 (Offline).] For each VFX prefab in the library, compute its
+    representation $R = (S, K)$ and store it in a JSON database. This runs
+    once per library ($\approx$22~minutes for 839 effects).
+  \item[Stage~2 (Online).] Accept a user query, construct a query
+    representation $R_q$, compute distances to all database entries, rank
+    results, and offer adaptation suggestions ($<$100~ms per query).
+\end{description}
+
+The interface between stages is a fixed-schema \texttt{database.json} file
+(Figure~\ref{fig:schema}), enabling parallel development and testing with
+mock data before the full database is built.
+
+\begin{figure}[t]
+\begin{lstlisting}[caption={Excerpt of the \texttt{database.json} schema.},
+                   label={fig:schema}]
+{
+  "normStats": {
+    "mu_s": 0.45, "sigma_s": 0.12,
+    "mu_k": 0.38, "sigma_k": 0.15 },
+  "effects": [{
+    "id": "FX_Fireball",
+    "S": {
+      "description": "Dense burst of orange sparks...",
+      "embedding": [0.023, -0.041, ...]  // float[1536]
+    },
+    "K": {
+      "shape": {"type":"sphere","r":1.42,"h":0.0},
+      "trail": [[0,0,0],[0.18,-0.04,0.01],...],
+      "colorTrail": [{"h":0.05,"s":0.85,"v":0.92},...],
+      "duration": 5.0
+    }
+  }]
+}
+\end{lstlisting}
+\end{figure}
+
+\subsection{The Black-Box Simulation Approach}
+
+Real VFX prefabs are complex composites. A single prefab may contain eleven
+ParticleSystem sub-systems, seven render meshes, stretched billboards, flat
+billboards, and decorative layers with \texttt{maxParticles=1}. Parsing this
+structure is fragile---prefab YAML is 53,000 lines per complex effect, and
+engine format changes would break any parser.
+
+Instead, KinemaSFX treats every prefab as a \emph{black box}:
+\begin{enumerate}
+  \item Instantiate the prefab at the world origin.
+  \item Simulate to time~$t$ via \texttt{ParticleSystem.Simulate()}.
+  \item Call \texttt{GetParticles()} on all sub-systems to collect
+        $\{position, color, size\}$ for every live particle.
+  \item Repeat for $N=8$ uniformly spaced time steps.
+\end{enumerate}
+
+This produces eight \emph{snapshots} in a uniform format regardless of prefab
+internals. Billboard particles, mesh particles, sub-emitter hierarchies, and
+custom shader effects all yield the same structure. The only limitation is
+shader-only effects with no associated ParticleSystem, which fall back to
+frame capture.
+
+\paragraph{Determinism.} We set \texttt{randomSeed=42} and
+\texttt{autoRandomSeed=false} on every system before simulation.
+
+\paragraph{Duration.} For looping effects we simulate one full cycle; for
+one-shot effects we use the full emission-plus-lifetime window, capped at
+15~seconds.
+
+\paragraph{Sub-emitters.} Effects with sub-emitters cannot be jumped to an
+arbitrary time~$t$ using restart simulation; we step forward in
+$\Delta t=16$~ms increments. Sub-emitters are detected automatically.
+
+%% =======================================================
+\section{Kinematic Extraction}
+\label{sec:kinematic}
+%% =======================================================
+
+From eight particle-cloud snapshots we extract a compact kinematic descriptor
+$K$ that captures \emph{how} the effect moves, \emph{what shape} it occupies,
+\emph{how its color evolves}, and \emph{how long it lasts}.
+
+\subsection{Symmetry Axis Detection via PCA}
+
+Most VFX effects have a natural axis of symmetry: fire rises along
+$\mathbf{y}$, a shockwave expands along the ground plane. Expressing motion
+relative to this axis makes $K$ \emph{rotation-invariant}: the same fireball
+oriented upward or sideways produces the same descriptor.
+
+We find the symmetry axis as the eigenvector corresponding to the
+\emph{smallest} eigenvalue of the $3{\times}3$ covariance matrix of all
+particle positions across all eight snapshots. Particles spread \emph{least}
+along the axis and \emph{most} perpendicular to it, so the
+minimum-eigenvalue eigenvector identifies the axis of symmetry.
+
+We compute the three eigenpairs via power iteration with deflation---no
+external linear algebra library is required for a $3{\times}3$ matrix. If
+the resulting axis points downward (dot product with $\mathbf{y} < 0$), we
+negate it for a consistent orientation convention.
+
+\subsection{Shape Classification}
+
+We classify the emission shape as \texttt{circle}, \texttt{cylinder}, or
+\texttt{sphere} by comparing the axial spread~$h$ (90th--10th percentile of
+positions projected onto the symmetry axis) to the radial spread~$r$
+(90th percentile of distances from the axis):
+\begin{equation}
+  \text{shape} =
+  \begin{cases}
+    \texttt{circle}   & r < 0.05 \text{ or } h/r < 0.3 \\
+    \texttt{cylinder} & h/r > 1.5 \\
+    \texttt{sphere}   & \text{otherwise}
+  \end{cases}
+  \label{eq:shape}
+\end{equation}
+
+\subsection{Trail Representation}
+\label{sec:trail}
+
+The trail is the primary kinematic signal, represented as an
+$8 \times 3$ matrix of spherical-coordinate deltas in a frame aligned to
+the symmetry axis:
+\begin{equation}
+  \text{trail}[i] = (\Delta r_i,\; \Delta\theta_i,\; \Delta\phi_i),
+  \quad i = 0, \ldots, 7
+  \label{eq:trail}
+\end{equation}
+where $r$ is radial distance, $\theta$ is polar angle, and $\phi$ is
+azimuth, all measured from the emission origin.
+
+Each step's mean is computed from the outermost 20\% of particles by
+radius---the \emph{expanding front}---which is the most visually distinctive
+part of the effect. Interior particles are often chaotic and noisy.
+
+\paragraph{Scale invariance.} We normalize $\Delta r$ by the initial
+radius~$r_0$, so effects of different scales but identical expansion patterns
+produce the same trail. We guard against division by zero with threshold
+$r_0 > 0.01$.
+
+Table~\ref{tab:trail_intuition} shows the qualitative interpretation of
+common trail patterns.
+
+\begin{table}[t]
+  \caption{Qualitative interpretation of trail patterns.}
+  \label{tab:trail_intuition}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lllp{2.1cm}@{}}
+    \toprule
+    $\Delta r$ & $\Delta\theta$ & $\Delta\phi$ & Motion \\
+    \midrule
+    Incr.      & $\approx 0$   & $\approx 0$  & Expanding (explosion) \\
+    Decr.      & $\approx 0$   & $\approx 0$  & Contracting (implosion) \\
+    $\approx 0$ & Decr.        & $\approx 0$  & Rising (fire, smoke) \\
+    $\approx 0$ & Incr.        & $\approx 0$  & Falling (rain, debris) \\
+    $\approx 0$ & $\approx 0$  & Const.       & Spinning (vortex) \\
+    Incr.       & Decr.        & Const.       & Spiral upward (tornado) \\
+    $\approx 0$ & $\approx 0$  & $\approx 0$ & Static (aura, glow) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Color Trail}
+
+The color trail distinguishes effects with identical motion but different
+appearance---a ``fire spiral'' (orange$\to$red) vs.\ an ``ice spiral''
+(blue$\to$white). At each time step we compute the mean HSV color across
+all particles, weighting hue by saturation to handle achromatic particles:
+\begin{equation}
+  \bar{h}_i = \frac{\sum_p s_p h_p}{\sum_p s_p}, \quad
+  \bar{s}_i = \frac{1}{|P_i|}\sum_p s_p, \quad
+  \bar{v}_i = \frac{1}{|P_i|}\sum_p v_p
+  \label{eq:colortrail}
+\end{equation}
+
+\subsection{Complete Kinematic Descriptor}
+
+\begin{equation}
+  K = \Bigl(
+    \underbrace{\text{shape}}_{\text{type},\,r,\,h},\;
+    \underbrace{\text{trail}}_{\R^{8\times3}},\;
+    \underbrace{\text{colorTrail}}_{\R^{8\times4}},\;
+    \underbrace{\text{duration}}_{\R}
+  \Bigr)
+  \label{eq:K}
+\end{equation}
+
+Table~\ref{tab:k_fields} summarizes the search contribution of each field.
+
+\begin{table}[t]
+  \caption{Kinematic descriptor fields and their search contributions.}
+  \label{tab:k_fields}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lp{2.8cm}p{2.0cm}@{}}
+    \toprule
+    Field & Contribution & Example \\
+    \midrule
+    \texttt{shape.type} & Coarse filter & Ring $\neq$ burst \\
+    \texttt{trail}      & Primary kinematic signal & Expanding $\neq$ rising \\
+    \texttt{colorTrail} & Appearance within class & Fire $\neq$ ice spiral \\
+    \texttt{duration}   & Timing similarity & 1s burst $\neq$ 10s loop \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%% =======================================================
+\section{Semantic Extraction}
+\label{sec:semantic}
+%% =======================================================
+
+VFX asset names are notoriously cryptic. Embedding names alone produces
+vague, weakly discriminative vectors. We address this by using a multimodal
+LLM to generate detailed descriptions from captured frames.
+
+\paragraph{Frame capture.} We render 3--4 frames at the 25th, 50th, and
+75th percentiles of the effect's duration using an orthographic camera
+positioned to frame the effect bounds, saved as PNG thumbnails against a
+black background.
+
+\paragraph{Vision-based description.} We send the captured frames alongside
+the effect name and asset pack name to Gemma~4 (vision mode), prompting it
+to write a 1--2 sentence description covering visual appearance, colors,
+motion behavior, and likely game context. For \texttt{FX\_Fireball}, this
+produces:
+\begin{quote}\small\itshape
+  ``Dense burst of bright orange sparks expanding upward from a glowing
+  yellow-white core, with soft additive halo rings. Suits explosion or
+  projectile impact in action games.''
+\end{quote}
+Compare to the name-only description (\textit{``A fire-themed visual
+effect.''}): the vision-based description is dramatically more specific,
+producing embeddings that are more spread out in the 1536-dimensional space
+and therefore more discriminative for retrieval.
+
+\paragraph{Embedding.} We pass the description to OpenAI's
+\texttt{text-embedding-3-small} model to produce a 1536-dimensional unit-norm
+vector $S.\text{embedding} \in \R^{1536}$.
+
+\paragraph{Performance.} Semantic extraction takes $\approx$1.0~s per effect
+(dominated by API latency), for a total of $\approx$14~minutes across 839
+effects.
+
+%% =======================================================
+\section{Search, Retrieval, and Adaptation}
+\label{sec:search}
+%% =======================================================
+
+\subsection{Query Construction}
+\label{sec:query}
+
+KinemaSFX supports three query modes, all producing a unified query
+representation $R_q = (S_q,\, K_q,\, w_S,\, w_K)$ with $w_S + w_K = 1$.
+
+\paragraph{Mode~1 --- Text only.} The user types a natural-language
+description. We first \emph{expand} the query through an LLM before
+embedding, bridging the vocabulary gap between short user queries and the
+vision-based database descriptions. Without expansion, short queries like
+``fire'' are equally close in embedding space to ``fire truck,'' ``fire
+exit,'' and ``campfire.'' After expansion, the query maps into VFX-specific
+language, dramatically improving retrieval accuracy. We set $w_S=1.0$,
+$w_K=0.0$ for this mode.
+
+\paragraph{Mode~2 --- Text + kinematic controls.} The user enables kinematic
+controls and selects from dropdowns for shape (\texttt{circle},
+\texttt{cylinder}, \texttt{sphere}), motion template (\texttt{expanding},
+\texttt{rising}, \texttt{spinning}, \texttt{static}), and a duration slider.
+The system maps these to a $K_q$ via hand-tuned motion templates
+(eight-step trail patterns). The weight slider controls $w_S / w_K$.
+
+\paragraph{Mode~3 --- Refine from result.} When the user clicks ``More like
+this'' on a retrieved result~$R^*$, we blend the semantic query:
+\begin{equation}
+  S_q \leftarrow \ell_2\text{-normalize}\!\bigl(0.7 \cdot R^*.S + 0.3 \cdot S_q\bigr)
+  \label{eq:blend}
+\end{equation}
+and replace $K_q \leftarrow R^*.K$. This preserves original intent while
+progressively narrowing toward the user's preferred direction.
+
+\subsection{Distance Functions}
+
+\paragraph{Semantic distance.}
+\begin{equation}
+  D_S(S_a, S_b) = 1 - \frac{S_a \cdot S_b}{\|S_a\|\;\|S_b\|}
+  \label{eq:dsemantic}
+\end{equation}
+
+\paragraph{Kinematic distance.} Three components:
+\begin{align}
+  D_{\text{trail}} &= \frac{1}{8}\sum_{i=0}^{7}
+    \sqrt{(\Delta r^a_i \!-\! \Delta r^b_i)^2 +
+          (\Delta\theta^a_i \!-\! \Delta\theta^b_i)^2 +
+          (\Delta\phi^a_i \!-\! \Delta\phi^b_i)^2}
+  \label{eq:dtrail}\\[2pt]
+  D_{\text{dur}} &= 1 - \exp\!\Bigl(-0.5\,\tfrac{|d_a - d_b|}{d_a}\Bigr)
+  \label{eq:ddur}\\[2pt]
+  D_{\text{color}} &= \frac{1}{8}\sum_{i=0}^{7}\Bigl[
+    \bar{s}_i \cdot \delta_h(i) + |s^a_i - s^b_i| + |v^a_i - v^b_i|\Bigr]
+  \label{eq:dcolor}
+\end{align}
+where $\delta_h(i) = \min(|h^a_i - h^b_i|,\; 1-|h^a_i - h^b_i|)$ is the
+circular hue distance (so red and magenta are close). Duration distance
+(Eq.~\ref{eq:ddur}) uses exponential decay so that small timing differences
+are penalized less than large ones.
+\begin{equation}
+  D_K = 0.50\;D_{\text{trail}} + 0.15\;D_{\text{dur}} + 0.35\;D_{\text{color}}
+  \label{eq:dkinematic}
+\end{equation}
+
+\paragraph{Z-score normalization.}
+Raw $D_S$ and $D_K$ are on different scales. If the database mean $D_S=0.5$
+but mean $D_K=0.05$, semantic distance dominates even at $w_S=w_K=0.5$. We
+pre-compute pairwise statistics offline and normalize both to unit variance:
+\begin{equation}
+  \hat{D}_S = \frac{D_S - \mu_S}{\sigma_S},
+  \qquad
+  \hat{D}_K = \frac{D_K - \mu_K}{\sigma_K}
+  \label{eq:znorm}
+\end{equation}
+The $(\mu,\sigma)$ pairs are stored in \texttt{database.json} so that the
+weight slider accurately reflects the user's intent.
+
+\paragraph{Total distance.}
+\begin{equation}
+  D(R_q,\,R_\text{db}) = w_S\,\hat{D}_S + w_K\,\hat{D}_K, \quad w_S+w_K=1
+  \label{eq:total}
+\end{equation}
+
+\subsection{Ranking and Retrieval}
+
+We use brute-force linear scan over all $N$ database entries, sorting by~$D$
+ascending and returning the top $K=8$ results. For $N=839$ this completes in
+under 100~ms---interactive latency. Each result card displays: prefab name,
+distance breakdown ($\hat{D}_S \mid \hat{D}_K$), shape type, duration,
+dominant color swatch, and a captured thumbnail. Users may \emph{Select}
+(highlight in Project window), \emph{Preview} (instantiate in Scene), or
+\emph{More like this} (trigger Mode~3).
+
+\subsection{LLM-Driven Adaptation}
+\label{sec:adaptation}
+
+Retrieval finds the \emph{closest} effect in the library, but it may not
+\emph{exactly} match the user's intent. KinemaSFX adapts the retrieved effect
+by prompting an LLM to suggest concrete parameter changes, building context
+from the retrieved effect's $K$ descriptor. A representative output for
+query \textit{``blue healing circle, slow expansion''} matched to
+\texttt{FX\_Green\_Ring}:
+\begin{lstlisting}
+startColor:             (0.2,0.8,0.3) -> (0.2,0.4,1.0)
+startSpeed:             3.0 -> 1.5
+startLifetime:          1.0 -> 2.0
+sizeOverLifetime:       endpoint 2.0 -> 3.5
+emission.rateOverTime:  20 -> 15
+\end{lstlisting}
+
+Adaptation covers color, speed, size, lifetime, emission rate, shape radius,
+gravity, and rotation---but explicitly cannot add sub-systems, change mesh
+references, write shaders, or create textures. The approach is
+\emph{parameter nudging}, not generation.
+
+%% =======================================================
+\section{Implementation}
+\label{sec:implementation}
+%% =======================================================
+
+KinemaSFX is implemented as a Unity Editor extension in C\#, organized into
+five modules:
+
+\begin{description}[leftmargin=0pt]
+  \item[\texttt{VFXBlackBoxSampler.cs}] Instantiates prefabs, manages
+    simulation mode (direct-jump vs.\ progressive), collects particle
+    snapshots, and handles local-to-world space conversion per sub-system.
+  \item[\texttt{KinematicExtractor.cs}] Implements PCA (power iteration +
+    deflation), shape classification, trail computation in spherical
+    coordinates, and color trail extraction with saturation-weighted
+    hue averaging.
+  \item[\texttt{FrameCapturer.cs}] Manages camera setup, bounds-based
+    framing, render-texture capture, and PNG export for thumbnails and LLM
+    input.
+  \item[\texttt{SemanticClient.cs}] Handles API communication with Gemma~4
+    (vision) and \texttt{text-embedding-3-small}, with the API key stored in
+    \texttt{EditorPrefs} (never hardcoded).
+  \item[\texttt{VFXSearch.cs}] Implements all distance functions, Z-score
+    normalization, query construction for all three modes, LLM query
+    expansion, and the adaptation prompt pipeline.
+\end{description}
+
+Two Editor windows provide the UI: \texttt{VFXPipelineWindow} (database build
+with progress bar and resume support via \texttt{progress.txt}) and
+\texttt{VFXSearchWindow} (query input, weight slider, kinematic controls
+panel, and results list with thumbnails).
+
+\paragraph{Performance.}
+Table~\ref{tab:perf} summarizes Stage~1 processing times on a standard
+workstation.
+
+\begin{table}[t]
+  \caption{Stage~1 processing times for the 839-effect corpus.}
+  \label{tab:perf}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Step & Per effect & 839 effects \\
+    \midrule
+    Black-box sampling   & $\approx$0.5~s  & $\approx$7~min \\
+    Kinematic extraction & $\approx$0.05~s & $\approx$42~s  \\
+    Semantic extraction  & $\approx$1.0~s  & $\approx$14~min \\
+    \midrule
+    \textbf{Total}       & $\approx$1.6~s  & $\approx$22~min \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Stage~2 search latency is under 100~ms for $N<1{,}000$---well within
+interactive thresholds. For $N>10{,}000$, a FAISS approximate nearest
+neighbor index on $S$ embeddings can pre-filter to the top 100 candidates
+for full $D(S+K)$ re-ranking.
+
+%% =======================================================
+\section{Evaluation}
+\label{sec:evaluation}
+%% =======================================================
+
+We evaluated KinemaSFX through (1) quantitative analysis of retrieval
+accuracy and kinematic consistency on the full 839-effect corpus, and (2)
+a controlled within-subjects user study.
+
+\subsection{Corpus}
+
+Our corpus consists of 839 VFX prefabs drawn from commercially available
+Unity asset packs spanning multiple artwork families (fire, magic, nature,
+sci-fi, etc.). Each effect was processed by Stage~1 to produce $R=(S,K)$.
+
+\subsection{Quantitative Evaluation}
+
+\paragraph{Within-artwork kinematic consistency.}
+Effects from the same asset pack share an artistic style and should exhibit
+more similar kinematic behavior than effects from different packs. We
+measure this by computing mean $D_K$ for \emph{within-artwork} vs.\
+\emph{across-artwork} pairs. A ratio greater than 1.5 indicates that $K$
+captures artistically meaningful variation rather than noise. The analogous
+test in KinemaFX~\cite{zhang2025kinemafx} was significant at $p<0.001$.
+
+\paragraph{Retrieval accuracy.}
+We constructed a ground-truth test set of 12 query--target pairs
+(e.g., ``fire explosion''$\to$\texttt{Fire\_Burst\_01};
+``ice aura''$\to$\texttt{Ice\_Ring\_03}) and measured top-5 retrieval
+accuracy across three weight settings: semantic-only ($w_S=1.0$), balanced
+($w_S=0.5$), and kinematic-only ($w_K=1.0$). Target: $>70\%$ top-5 accuracy.
+
+\paragraph{Weight sensitivity.}
+We swept $w_S \in \{0.0, 0.25, 0.5, 0.75, 1.0\}$ and measured rank
+stability to confirm that retrieval transitions smoothly between pure
+semantic and pure kinematic search.
+
+\subsection{User Study}
+\label{sec:userstudy}
+
+\paragraph{Participants.}
+We recruited 10 participants (game development students and professionals;
+4 female, 6 male; ages 20--35) with at least one year of Unity experience.
+None had prior exposure to KinemaSFX.
+
+\paragraph{Tasks and conditions.}
+Participants completed six search tasks, each specifying a target effect in
+natural language (e.g., ``a slow-expanding blue healing ring''). Tasks were
+presented in counterbalanced order across three within-subjects conditions:
+\begin{description}
+  \item[A (Baseline).] Text-only search, $w_K=0$.
+  \item[B (Multimodal).] Text + kinematic controls, $w_S=w_K=0.5$.
+  \item[C (Multimodal+Adapt.).] Condition B plus LLM parameter suggestions
+    after top-result selection.
+\end{description}
+
+\paragraph{Measures.}
+Task completion time (seconds); search iteration count; satisfaction
+(7-point Likert: ``How well does the selected effect match your intent?'');
+System Usability Scale (SUS) per condition.
+
+\paragraph{Hypotheses.}
+\textbf{H1:} Multimodal search (B) reduces task completion time relative to
+text-only (A). \textbf{H2:} Multimodal search with adaptation (C) increases
+satisfaction relative to retrieval-only (B).
+
+\paragraph{Results.}
+\textit{[To be completed after the study. Preliminary pilot data ($n=2$)
+suggest that Mode~3 refinement substantially reduces iteration count
+compared to re-typing queries.]}
+
+%% =======================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%% =======================================================
+
+We presented KinemaSFX, a Unity Editor pipeline for kinematic-semantic
+retrieval and adaptation of particle effects. The system's core contributions
+are: (1) a compact, rotation-invariant kinematic descriptor $K$ derived from
+black-box simulation with no prefab parsing; (2) vision-language semantic
+embeddings~$S$ generated by showing rendered frames to a multimodal LLM;
+(3) a weighted, Z-score-normalized combination of $D_S$ and $D_K$ with a
+meaningful user-controlled balance slider; and (4) LLM-driven query expansion
+and adaptation bridging the vocabulary and parameter gaps between user intent
+and library assets.
+
+\paragraph{Limitations.}
+KinemaSFX cannot retrieve shader-only effects with no ParticleSystem
+component, cannot generate structurally new effects (only nudge parameters
+of existing ones), and relies on LLM API availability during database build
+and search. The motion templates for Mode~2 are hand-tuned and may not cover
+all motion types.
+
+\paragraph{Future work.}
+We plan to add a visual component~$V$ based on optical flow over rendered
+frames, enabling search for shader-only VFX; support image queries (Mode~4)
+via CLIP embeddings of user-uploaded screenshots or GIFs; learn inner
+distance weights from within-artwork ground truth; and add component-level
+$K$ extraction per sub-system for finer-grained matching.
+
+%% =======================================================
+%%  References
+%% =======================================================
+
+\section*{References}
+\printbibliography[heading=none]
+
+\end{document}

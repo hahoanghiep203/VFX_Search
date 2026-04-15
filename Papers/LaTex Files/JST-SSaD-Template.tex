@@ -1,0 +1,450 @@
+\documentclass{jstarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+
+
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{green!50!black},
+  breaklines=true,
+  frame=none,        % <-- không đóng khung
+  backgroundcolor=\color{gray!5}, % thêm nền nhẹ (tuỳ chọn)
+  showstringspaces=false
+}
+
+% If you have long equations
+% \documentclass[mathindent=1ex]{jstarticle}
+
+% Which journal to submit to.
+% - "ssad": Smart Systems and Devices
+% - "etsd": Engineering and Technology for Sustainable Development
+% - "ds-ai": Data Science and Artificial Intelligence
+% Default is "ssad".
+\submitTo{ssad}
+
+% Manuscript title
+\title{Preparation of Papers for Journal of Science and Technology}
+
+% Authors
+\author[1,2]{First A. Author}
+\author[3]{Second B. Author}
+\author[1,*]{Third C. Author}
+\authornote{1}{Hanoi University of Science and Technology, Ha Noi, Vietnam}
+\authornote{2}{Vietnam Atomic Energy Institute, Ha Noi, Vietnam}
+\authornote{3}{Power Systems Laboratory, ETH Z\"{u}rich, Z\"{u}rich, Switzerland}
+\authornote{*}{Corresponding author email: abc@hust.edu.vn}
+
+% Abstract
+\begin{abstract}
+    The abstract must be a concise yet comprehensive reflection of what is in your article. It should briefly summarize the essence of the paper and address the following areas without using specific subsection titles. The objectives of the research should briefly state the problem or issue addressed, in language accessible to a general scientific audience. The technology or method area should briefly summarize the technological innovation or method used to address the problem. The result area provides a brief summary of the results and findings. The conclusions give brief concluding remarks on your outcomes. The impact, if any, may comment on the translational aspect of the work presented in the paper and its potential impact. Detailed discussion of these aspects should be provided in the main body of the paper. The abstract must be between 200 – 300 words. Be sure that you adhere to these limits; otherwise, you will need to edit your abstract accordingly. The abstract must be written as one paragraph and should not contain displayed mathematical equations or tabular material. Ensure that your abstract reads well and is grammatically correct.
+\end{abstract}
+
+% Keywords
+\keyword{include three to five different keywords}
+\keyword{phrases in alphabetical order}
+\keyword{separated by commas}
+
+% Bibliography
+% \usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{refs.bib}
+
+% Other settings
+% These settings are document specific.
+\usepackage{tabularray}
+
+\usepackage{xcolor}
+\definecolor{customgray}{gray}{0.9}
+\usepackage{tabularx}
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily}
+\let\Code\lstinline
+
+\usepackage{prettyref}
+\newrefformat{fig}{Fig.\,\ref{#1}}
+\newrefformat{tab}{Table.\,\ref{#1}}
+\newrefformat{sec}{Section \ref{#1}}
+\newrefformat{subsec}{Section \ref{#1}}
+\newrefformat{subsubsec}{Section \ref{#1}}
+
+
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+This template contains instructions for preparing the manuscript to be submitted to the Journal of Science and Technology (JST). 
+
+The Journal of Science and Technology publishes research works with novel scientific and practical values in scientific research. The work described must not have been published in or submitted to other scientific journals. 
+
+All manuscripts will be double-blind reviewed. Authors need to ensure that their manuscripts are prepared in a way that does not give away their identity. 
+
+The contribution and affiliation of each author in a paper should be clarified. The submitting author should be assigned as the corresponding author. 
+
+Publications of results from research projects must obtain permission from the funding agencies and should include a conforming acknowledgment. 
+
+Changes in author information and acknowledgment after submission should be consented to in writing by all authors to the Editorial Board.
+
+
+\subsection{Publishing Policy}
+The JST policy requires that authors should only submit original work that has neither appeared elsewhere for publication nor is under review for another refereed publication. 
+
+The author must disclose all prior publication(s) and current submissions when submitting a manuscript. Do not publish “preliminary” data or results. The corresponding author is responsible for obtaining the agreement of all co-authors and any consent required from employers or sponsors before submitting an article. The JST strongly discourages courtesy authorship; it is the obligation of the authors to cite only relevant prior work.
+
+The JST can publish articles related to conferences that have undergone rigorous peer review. Minimally, two reviews are required for every article submitted for peer review.
+
+
+\subsection{Publication Principles}
+The two types of content of that published are: 1) peer-reviewed and 2) archival. The JST publishes scholarly articles of archival value as well as tutorial expositions and critical reviews of classical subjects and topics of current interest.
+
+Authors should consider the following points:
+
+\begin{enumerate}
+	\item Technical papers submitted for publication must advance the state of knowledge and must cite relevant prior work.
+	\item The length of a submitted paper should be commensurate with the importance, or appropriate to the complexity, of the work. For example, an obvious extension of previously published work might not be appropriate for publication or might be adequately treated in just a few pages.
+	\item Authors must convince both peer reviewers and editors of the scientific and technical merit of a paper; the standards of proof are higher when extraordinary or unexpected results are reported.
+	\item Because replication is required for scientific progress, papers submitted for publication must provide sufficient information to allow readers to perform similar experiments or calculations and use the reported results. Although not everything needs to be disclosed, a paper must contain new, useable, and fully described information. For example, a specimen’s chemical composition need not be reported if the main purpose of a paper is to introduce a new measurement technique. Authors should expect to be challenged by reviewers if the results are not supported by adequate data and critical details.
+\end{enumerate}
+
+Papers that describe ongoing work or announce the latest technical achievement, which are suitable for presentation at a professional conference, may not be appropriate for publication.
+
+\subsection{Copyright form}
+Upon submission of an article, authors will be asked to complete a `Copyright Transfer Form'. By completing this form, the corresponding author, on behalf of all the authors grants the JST the unlimited, worldwide, irrevocable permission, and right to use his/her paper as part of the publication, advertisement, distribution, and release JST from any claim based on right of privacy or publicity.
+
+Permission of the Publisher is required for resale or distribution outside the institution and for all other derivative works, including compilations and translations. If the acceptance from other copyrighted works are included, the author(s) must obtain written permission from the copyright owners and credit the source(s) in the article.
+
+\subsection{Response to Reviewers}
+When submitting a revised version of the paper, the authors are requested to reply to the reviewers’ comments and address all the questions raised in both the first and second rounds of review.
+
+\subsection{General Format Guidelines}
+The manuscript must be typewritten in A4 size and prepared according to the journal’s template. Submit your manuscript in Word and PDF format through a Web manuscript submission system. Authors should use the proper picture size to avoid large files. Authors are requested to follow the review progress electronically by using the online submission system on the journal’s website.
+
+The recommended standard length of manuscript is 8 pages. Extra lengths, from the 9th page up to 12 pages, are accepted with an additional fee. The submission fee is 80\$ for standard page length up to 8 pages. Extra page length charge is 15\$/page.
+
+Paper titles should be written using sentence case. Avoid parentheses and avoid using special symbols or long formulas with subscripts in the title; short formulas that identify the elements are fine (e.g., ``Nd–Fe–B"). 
+
+In the author field, full names and affiliations of authors are preferred. Put a space between authors’ initials. The contribution and role of each author in the article should be clarified. Only one author is assigned as the corresponding author who will directly interact with and contact the JST. The information of the corresponding author in the JST online system should coincide with the information written in the manuscript.
+
+The footnote will contain the ISSN and DOI number, which will be filled in by the journal editor. Please do not erase the footnote foreseen on the first page of the template. 
+
+The paper is presented in a two-column format with a column spacing of 0.7 cm. The paper size is A4, ~~~~~~~portrait. Page setups are with margins of Top: 3 cm, Bottom: 2.5 cm, Left: 2.5 cm, Right: 2 cm; Header: ~~~~~~~1.27 cm, Footer: 1.27 cm. First line indent: 0.5 cm (at the beginning of each paragraph except for main headings and figures), and Line spacing: Single.
+
+Text is written in Time New Roman font, size ~~~~~~~~~~~~10 point, normal, and justified. Space before paragraphs is 0 pt, after paragraphs is 6 pt. 
+
+The sections and sub-sections must not exceed 3 heading levels, their number and format are shown in Table \ref{tab1}.
+
+All tables, figures, and equations should be numbered in sequence from 1 to \textit{n} and referred to in the main text. Special technical terms such as algorithm, lemma, claim, remark, theorem, and corollary… should be numbered in sequence from 1 to \textit{n} like to do with the tables, figures, and equations. Poorly organized of these items may lead to rejection or rework.
+
+Use numbered or bulleted lists only when necessary. Use numbered lists only when the sequence or count of items is important. Use parallel sentence construction for list items. Write list items to have approximately similar line lengths.
+
+\begin{table*}[t]
+    \caption{Font and paragraph format – an example of a format for a large table or figure.}
+    \label{tab1}
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\extrarowheight}{2pt}
+    \begin{tabularx}{\textwidth}{XXcXX}
+        \hline
+        \textbf{Item} & \textbf{Font} & \textbf{Font size} & \textbf{Font style} & \textbf{Alignment} \\
+        \hline
+        Paper Title & Times New Roman & 14pt & \textbf{Bold} & Centered \\
+        Author & Times New Roman & 12pt & \textbf{\textit{Bold Italic}} & Centered \\
+        Affiliation & Times New Roman & 10pt & \textit{Italic} & Centered \\
+        Abstract & Times New Roman & 9pt & \textit{Italic} & Justified \\
+        Keywords & Times New Roman & 9pt & Normal & Justified \\
+        Heading 1 & Times New Roman & 10pt & \textbf{Bold} & Justified \\
+        Heading 1.2 & Times New Roman & 10pt & \textbf{\textit{Bold Italic}} & Justified \\
+        Heading 1.3 & Times New Roman & 10pt & \textit{Italic} & Justified \\
+        Text & Times New Roman & 10pt & Normal & Justified \\
+        Figure caption & Times New Roman & 10pt & Normal & Justified, below figure \\
+        Table caption & Times New Roman & 10pt & Normal & Justified, above table \\
+        Reference & Times New Roman & 9pt & Normal & Justified \\
+        \hline
+    \end{tabularx}
+\end{table*}
+
+
+\section{Guidelines for Manuscript Preparation}
+
+\subsection{Abbreviations and Acronyms}
+Define abbreviations and acronyms the first time they are used in the text, even after they have already been defined in the abstract. Abbreviations that incorporate periods should not have spaces: write ``C.N.R.S”, not ~~~~~~~~~``C. N. R. S”. Do not use abbreviations in the title unless they are unavoidable.
+
+\subsection{Other Recommendations}
+Use one space after periods and colons. Hyphenate complex modifiers: ``zero-field-cooled magnetization''. Avoid dangling participles, such as, ``Using (\ref{1}), the potential was calculated''. [It is not clear who or what used (\ref{1})]. Write instead, ``The potential was calculated by using (\ref{1}),'' or ``Using (\ref{1}), we calculated the potential".
+
+Use a zero before decimal points: ``0.25", not ``.25". Use ``cm\textsuperscript{3}", not ``cc". Indicate sample dimensions as ``0.1 cm $\times$ 0.2 cm", not ``0.1 $\times$ 0.2 cm$^2$". The abbreviation for ``seconds" is ``s", not ``sec". Use ``Wb/m\textsuperscript{2}" or ``webers per square meter", not ``webers/m\textsuperscript{2}". When expressing a range of values, write ``7 to 9" or ``7 - 9", not ``7 $\sim$ 9". 
+
+A parenthetical statement at the end of a sentence is punctuated outside of the closing parenthesis (like this). Periods and commas are outside quotation marks, like ``this period". Avoid contractions; for example, write ``do not" instead of ``don’t". The serial comma is preferred: ``A, B, and C” instead of ``A, B and C".
+
+Sentences written in the first person singular or plural and use the active voice are accepted, such as ``I observed that ..." or ``We observed that ..." instead of ``It was observed that ..." to show the subject of the research. Spelling check and proofread is a must, preferably by a native English. 
+
+\section{Math}
+If you are using \textit{Word}, use either the Microsoft Equation Editor or the \textit{MathType} add-on (http://www.mathtype.com) for equations in your paper. Equations should be placed in line with the text.
+
+\subsection{Equations}
+Number equations consecutively with equation numbers in parentheses and align these equation numbers in the right, as in (\ref{1}).
+
+First, use the equation editor to create the equation. Then, select the ``Equation" markup style. Press the tab key and write the equation number in parentheses.
+
+To make your equations more compact, you may use the solidus (/), the \textit{exp} function, or appropriate exponents. Use parentheses to avoid ambiguities in denominators.
+\begin{equation}
+    \rho = \frac{\vec{E}}{J_C (T=\text{const.}) \cdot \left( P \cdot \left( \frac{\vec{E}}{E_C} \right)^m + (1 - P) \right)}\label{1}
+\end{equation}
+
+Be sure that the symbols in your equation have been defined before the equation appears or immediately following. Italicize all symbols. Refer to ``(\ref{1})", not ``Eq. (\ref{1})" or ``equation (\ref{1})", except at the beginning of a sentence: ``Equation (\ref{1}) is ....".
+
+\subsection{Units}
+Use either SI (MKS) or CGS as primary units. (SI units are strongly encouraged.) English units may be used as secondary units (in parentheses). This applies to papers in data storage. For example, write ``15 Gb/cm\textsuperscript{2} (100 Gb/in\textsuperscript{2})." 
+
+An exception is when English units are used as identifiers in trade, such as ``3½-in disk drive". Authors should clearly state the units for each quantity in an equation. Avoid combining SI and CGS units.
+
+\section{Some Common Mistakes}
+The word ``data'' is plural, not singular. The subscript for the permeability of vacuum $\mu_0$ is zero, not a lowercase letter ``o". The term for residual magnetization is ``remanence"; the adjective is ``remanent"; do not write ``remnance15" or ``remnant". Use the word ``micrometre" instead of ``micron". A graph within a graph is an ``inset", not an ``insert". The word ``alternatively" is preferred to the word ``alternately" (unless you are referring to simultaneous events). Use the word ``whereas" instead of ``while" (unless you are referring to simultaneous events). Do not use the word ``essentially" to mean ``approximately" or ``effectively". Do not use the word ``issue" as a euphemism for ``problem". When compositions are not specified, separate chemical symbols by en-dashes; for example, ``NiMn" indicates the intermetallic compound $\text{Ni}_{0.5}\text{Mn}_{0.5}$ whereas ``Ni--Mn" indicates an alloy of some composition $\text{Ni}_x\text{Mn}_{1-x}$.
+
+Be aware of the different meanings of the homophones ``affect" (usually a verb) and ``effect" (usually a noun), ``complement" and ``compliment", ``discreet" and ``discrete", ``principal" (e.g., ``principal investigator") and ``principle" (e.g., ``principle of measurement"). Do not confuse ``imply" and ``infer".
+
+Prefixes such as ``non", ``sub", ``micro", ``multi", and ``ultra" are not independent words; they should be joined to the words they modify, usually without a hyphen. There is no period after the ``et" in the Latin abbreviation ``\textit{et al.}" (it is also italicized). The abbreviation ``i.e.," means ``that is", and the abbreviation ``e.g.," means ``for example" (these abbreviations are not italicized).
+
+\section{Graphics Preparation}
+\subsection{Types of Graphics}
+The following list outlines the different types of graphics published in journals. They are categorized based on their construction, and use of shades of gray:
+
+\subsubsection{Grayscale figures}
+Figures that are meant to appear in shades of black/gray. Such figures may include photographs, illustrations, graphs, and flowcharts.
+
+\subsubsection{Line Art figures}
+Figures that are composed of only black lines and shapes. These figures should have no shades or half-tones of grey, only black and white.
+
+\subsubsection{Tables}
+Data charts are typically black and white.
+
+\subsection{Multipart Figures}
+Figures compiled of more than one subfigure presented side-by-side or stacked. If a multipart figure is made up of multiple figure types (one part is line art, and another is grayscale) the figure should meet the stricter guidelines.
+
+\subsection{File Formats for Graphics}
+Format and save your graphics using a suitable graphics processing program that will allow you to create the images as PostScript (PS), Encapsulated PostScript (.EPS), Tagged Image File Format (.TIFF), Portable Document Format (.PDF), or Portable Network Graphics (.PNG) sizes them, and adjusts the resolution settings. If you created your source files in one of the following programs you will be able to submit the graphics without converting to a PS, EPS, TIFF, PDF, or PNG file: Microsoft Word, Microsoft PowerPoint, or Microsoft Excel. Though it is not required, it is strongly recommended that these files be saved in PDF format rather than DOC, XLS, or PPT. Doing so will protect your figures from common font and arrow stroke issues that occur when working on the files across multiple platforms.
+
+\subsection{Sizing of Graphics}
+Most charts, graphs, and tables are one column wide (3.5 inches/88 millimetres/21 picas) or page wide (7.16 inches/181 millimetres/43 picas). The maximum depth a graphic can be is 8.5 inches (216 millimetres/54 picas). When choosing the depth of a graphic, please allow space for a caption. Figures can be sized between column and page widths if the author chooses, however it is recommended that figures are not sized less than the column width unless necessary.
+
+\subsection{Resolution}
+The proper resolution of your figures will depend on the type of figure it is as defined in the ``Types of Figures" section. Author photographs, colour, and grayscale figures should be at least 300 dpi. Line art, including tables should be a minimum of 600 dpi.
+
+\subsection{Vector Art}
+To preserve the integrity of the figures across multiple computer platforms, we accept files in the following formats: .EPS/.PDF/.PS. All fonts must be embedded or text converted to outlines to achieve the best quality results.
+
+\subsection{Figures and Tables}
+Large tables and large figures may span both columns of the paper. Table \ref{tab1} is an example of a single-column format for a large table; otherwise, the sample in Table \ref{tab2} is commonly used. Caption length should not exceed one line. All captions are justified. Place figure captions below the figures; place table titles above the tables. If your figure has two parts, include the labels ``(a)" and ``(b)" as part of the artwork. Please verify that the figures and tables you mention actually exist in the text. Do not include captions as part of the figures. Do not put captions in ``text boxes" linked to the figures. Do not put borders around the outside of your figures. Use the abbreviation ``Fig." even at the beginning of a sentence. Do not abbreviate ``Table." Tables are numbered with Roman numerals.
+
+\subsubsection{Figure Axis labels}
+Figure axis labels are often a source of confusion. Use words rather than symbols. As an example, write the quantity ``Magnetization", or ``Magnetization M", not just ``M". Put units in parentheses. Do not label axes only with units. As in Fig. \ref{fig1}, for example, write ``Magnetization (A/m)" or ``Magnetization (A $\cdot$ m$^{-1}$)", not just ``A/m". Do not label axes with a ratio of quantities and units. For example, write ``Temperature (K)", not ``Temperature/K".
+
+Multipliers can be especially confusing. Write ``Magnetization (kA/m)" or ``Magnetization (10\textsuperscript{3}A/m)". Do not write ``Magnetization (A/m) $\times$ 1000" because the reader would not know whether the top axis label in Fig. \ref{fig1} meant 16000 A/m or 0.016 A/m.
+
+Figure labels and all text within figures (axis labels, legends, annotations) must be legible (approximately 8–10 points) and use Times New Roman, consistent with the manuscript text, to ensure uniformity and readability.
+
+\begin{table}[H]
+    \centering
+    \caption{An example of a table.}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\columnwidth}{Xcc}
+        \hline
+        Column heading & Column A & Column B \\
+                                & \textit{(t)} & \textit{(T)} \\
+        \hline
+        And an entry       & 1 & 2 \\
+        And another entry  & 3 & 4 \\
+        And another entry  & 5 & 6 \\
+        And another entry  & 0 & 0 \\
+        \hline
+    \end{tabularx}
+    \label{tab2}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Figure/example-figure.png}  
+    \caption{Magnetization as a function of applied field.}
+    \label{fig1}
+\end{figure}
+
+Note that “Fig.” is abbreviated. There is a period after the figure number. It is good practice to explain the significance of the figure in the caption.
+
+
+\subsubsection{Subfigure Labels in Multipart Figures and Tables}
+Multipart figures should be combined and labelled before final submission. Labels should appear centered below each subfigure in 8 points Times New Roman font in the format of (a) (b) (c). 
+
+\section{Conclusion}
+Although a conclusion may review the main points of the paper, do not replicate the abstract as the conclusion. Consider elaborating on the translational importance of the work or suggest applications and extensions. Authors are requested to highlight the contribution of the research presented in this part.
+
+\section*{Acknowledgments}
+Use the singular heading even if you have many acknowledgments. Avoid expressions such as ``One of us (S.B.A.) would like to thank ..." Instead, write ``F. A. Author thanks ..."
+
+It will also contain support information, including sponsor and financial support acknowledgment. For example, ``This work was supported by the ... under the Grant T2020-PC000".
+
+
+\section*{Reference}
+Reference style should be strictly followed by the guidance in the examples below. References should be numbered in sequence and cited in the main text, and must be arranged in the order they are cited in the main text. When cited, the reference should appear on the line, in square brackets, inside the punctuation, with the reference number such as \cite{BookTemplate}. In case, it is necessary to cite more than one reference, write them as \cite{BookTemplate, ArticleTemplate, ReportTemplate} or \cite{BookTemplate, HanbookTemplate, ReportHanbookOnlineTemplate}. Please do not use automatic endnotes in \textit{Word}, rather, type the reference list at the end of the paper using the “References” style. All other contents remain unchanged. The first line indent of 0.75 cm applies only to the reference list.
+
+Reference numbers are set flush left and form a column of their own, hanging out beyond the body of the reference. The reference numbers are on the line, enclosed in square brackets. In all references, the given name of the author or editor is abbreviated to the initial only and precedes the last name. Use commas around Jr., Sr., in names. Abbreviate conference titles. When referencing a patent, provide the day and the month of issue, or application. References may not include all information; please obtain and include relevant information. Do not combine references. There must be only one reference with each number. If there is a URL included with the print reference, it can be included at the end of the reference. In this case, a DOI number for the full text is recommended to use.
+
+References in other languages should be translated into English and follow the JST following reference format and the title in original languages need to be provided, Example: N. T. Nguyen, T. H. Tran, and L. Q. Pham, Impact of the Fourth Industrial Revolution on Vietnam’s textile and garment industry], Journal of Science and Technology, vol. 58, no. 3, pp. 45–56, 2023. [In Vietnames]: Ảnh hưởng của Cách mạng công nghiệp lần thứ tư đến ngành dệt may Việt Nam.
+
+Other than books, capitalize only the first word in a paper title, except for proper nouns and element symbols. For papers published in translation journals, please give the English citation first, followed by the original foreign-language citation. See the end of this document for formats and examples of common references.
+
+\begin{itemize}
+
+  \item \textit{\textbf{Basic format for books:}} \cite{BookTemplate}
+  \begin{lstlisting}[language=TeX]
+@book{BookTemplate,
+    author = {Author, J. K.},
+    title = {Title of His Published Book},
+    chapter = {x},
+    section = {x},
+    chaptertitle = {Title of chapter in the book},
+    edition = {n},
+    location = {City of Publisher, Country},
+    publisher = {Abbrev. of Publisher},
+    address = {City of Publisher, Country},
+    date = {1970},
+    pages = {xx--yy},
+    pagetotal = {ppp},
+    keywords = {template},
+}
+  \end{lstlisting}
+
+  \item \textit{\textbf{Basic format for periodicals:}} \cite{ArticleTemplate}
+  \begin{lstlisting}[language=TeX]
+@article{ArticleTemplate,
+    keywords = {template},
+    author = {Author, J. K.},
+    title = {Name of paper},
+    journal = {Abbrev. title of periodical},
+    volume = {11},
+    number = {2},
+    pages = {123-456},
+    month = {1},
+    year = {2024},
+    doi = {https://doi.org/10.1109. xx.123456},
+}
+  \end{lstlisting}
+
+  \item \textit{\textbf{Basic format for reports:}} \cite{ReportTemplate}
+  \begin{lstlisting}[language=TeX]
+@report{ReportTemplate,
+    author = {Author, J. K.},
+    title = {Title of report},
+    institution = {Name of Co.},
+    address = {City of Co., Abbrev. State, Country},
+    year = {2024},
+}
+  \end{lstlisting}
+
+\newpage
+  \item \textit{\textbf{Basic format for handbooks:}} \cite{HanbookTemplate}
+  \begin{lstlisting}[language=TeX]
+@book{HanbookTemplate,
+    author    = {Author Name(s)},
+    title     = {Title of the Handbook},
+    edition   = {Edition (if applicable)},
+    year      = {Year of Publication},
+    publisher = {Publisher Name},
+    address   = {Publisher Location},
+    isbn      = {ISBN Number (if available)}
+}
+  \end{lstlisting}
+
+  \item \textit{\textbf{Basic format for reports and handbooks (when available online):}} \cite{ReportHanbookOnlineTemplate}
+  \begin{lstlisting}[language=TeX]
+@techreport{ReportHanbookOnlineTemplate,
+    author    = {Author Name(s)},
+    title     = {Title of the Report/Handbook},
+    institution = {Institution/Organization Name},
+    year      = {Year of Publication},
+    number    = {Report Number (if applicable)},
+    type      = {Report Type (e.g., Technical Report)},
+    url       = {URL},
+    note      = {Accessed: Month Day, Year}
+}
+  \end{lstlisting}
+
+  \item \textit{\textbf{Basic format for computer programs and electronic documents (when available online):}} \cite{MISCTemplate}
+  \begin{lstlisting}[language=TeX]
+@misc{MISCTemplate,
+    author    = {Author Name(s) or Organization},
+    title     = {Title of the Software or Document},
+    year      = {Year of Release or Update},
+    url       = {URL},
+    note      = {Version number, Accessed: Month Day, Year}
+}
+  \end{lstlisting}
+
+\newpage
+  \item \textit{\textbf{Example for papers presented at conferences (unpublished):}} \cite{InproceedingTemplate}
+  \begin{lstlisting}[language=TeX]
+@inproceedings{InproceedingTemplate,
+    keywords = {template},
+    author = {Author, J. K.},
+    title = {Title of paper},
+    booktitle = {Abbreviated Name of Conf.},
+    location = {City of Conf., Abbrev. State (if given), Country},
+    date = {1970},
+    pages = {xx-xx},
+}
+  \end{lstlisting}
+
+  \item \textit{\textbf{Basic format for patents:}} \cite{PatentTemplate}
+  \begin{lstlisting}[language=TeX]
+@patent{PatentTemplate,
+    author = {Author, J. K.},
+    title = {Title of patent},
+    type = {U. S. Patent},
+    number = {xx},
+    date = {1970-12-31},
+}
+  \end{lstlisting}
+
+  \item \textit{\textbf{Basic format for theses (M.S.) and dissertations (Ph.D.):}} \cite{MasterThesisTemplate}, \cite{PhDThesisTemplate}
+  \begin{lstlisting}[language=TeX]
+@mastersthesis{MasterThesisTemplate,
+    author = {Author, J. K.},
+    title = {Title of thesis},
+    institution = {Abbrev. Dept, Abbrev. Univ.},
+    school = {Abbrev. Dept, Abbrev. Univ.},
+    location = {City of Univ., Abbrev. State},
+    date = {1970},
+    sortkey = {1},
+}
+  \end{lstlisting}
+
+  \begin{lstlisting}[language=TeX]
+@phdthesis{PhDThesisTemplate,
+    author = {Author, J. K.},
+    title = {Title of dissertation},
+    institution = {Abbrev. Dept, Abbrev. Univ.},
+    school = {Abbrev. Dept, Abbrev. Univ.},
+    location = {City of Univ., Abbrev. State},
+    date = {1970},
+    sortkey = {2},
+}
+  \end{lstlisting}
+
+  \item \textit{\textbf{Basic formats for standards:}} \cite{IEEE:Standard308}
+  \begin{lstlisting}[language=TeX]
+@standard{IEEE:Standard308,
+    author = {IEEE},
+    title = {IEEE Criteria for Class IE Electric Systems},
+    number = {IEEE Standard 308},
+    year = {1969},
+}
+  \end{lstlisting}
+
+\end{itemize}
+
+\printbibliography[heading=none]
+% \printbibliography
+\end{document} 
