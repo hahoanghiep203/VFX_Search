@@ -54,6 +54,7 @@ build/
 # OS
 # ═══════════════════════════════════════════════
 
+.vscode/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
