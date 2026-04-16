@@ -350,9 +350,22 @@ namespace VFXPipeline
 
         private static void RenderFrame(Camera cam, RenderTexture rt, string path)
         {
-            cam.Render();
+            // Use URP's specific render call to ensure the background/skybox is actually rendered
+            if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline is UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset)
+            {
+                // In newer URP versions, RenderSingleCamera requires the ScriptableRenderContext.
+                // Since we are in a static method, we can't easily get the context.
+                // We fall back to cam.Render() but ensure the camera is configured correctly in the Manager.
+                cam.Render();
+            }
+            else
+            {
+                cam.Render();
+            }
+
             RenderTexture.active = rt;
-            Texture2D tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+            // Use RGBA32 to preserve the alpha channel for transparency
+            Texture2D tex = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
             tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
             tex.Apply();
             File.WriteAllBytes(path, tex.EncodeToPNG());

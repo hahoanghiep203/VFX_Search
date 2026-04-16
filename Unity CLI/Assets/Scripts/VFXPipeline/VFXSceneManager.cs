@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine.VFX;
+using UnityEngine.Rendering.Universal;
 using VFXPipeline;
 
 public class VFXSceneManager : MonoBehaviour
@@ -14,6 +15,7 @@ public class VFXSceneManager : MonoBehaviour
     [Header("Pipeline Settings")]
     public string outputRoot = "VFXData";
     public string prefabFolderPath = "Assets/VFX Prefabs";
+    public float simulationSpeed = 1f;
     public SamplingSettings samplingSettings = new SamplingSettings();
     public CaptureSettings captureSettings = new CaptureSettings();
 
@@ -35,13 +37,46 @@ public class VFXSceneManager : MonoBehaviour
         // Cleanup previous
         if (activeInstance != null) Destroy(activeInstance);
 
-        Vector3 pos = spawnPoint != null ? spawnPoint.position : Vector3.zero;
-        Quaternion rot = spawnPoint != null ? spawnPoint.rotation : Quaternion.identity;
+        Vector3 pos = Vector3.zero;
+        Quaternion rot = Quaternion.identity;
 
         activeInstance = Instantiate(currentPrefab, pos, rot);
         activeInstance.name = $"VFX_Instance_{currentPrefab.name}";
+
+        // Scale down the instance so that its max dimension is 4
+        float maxDim = 0f;
+        var samplingResult = VFXCore.SampleInstance(activeInstance, samplingSettings);
         
-        Debug.Log($"[VFXManager] Loaded {currentPrefab.name} into scene.");
+        if (samplingResult != null && samplingResult.snapshots.Count > 0)
+        {
+            foreach (var snapshot in samplingResult.snapshots)
+            {
+                foreach (var p in snapshot.positions)
+                {
+                    Vector3 v = p.ToVector3();
+                    maxDim = Mathf.Max(maxDim, Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z));
+                }
+            }
+        }
+        else
+        {
+            // Fallback for VFX Graph: Use Renderer bounds
+            var renderer = activeInstance.GetComponentInChildren<Renderer>();
+            if (renderer != null)
+            {
+                Vector3 size = renderer.bounds.size;
+                maxDim = Mathf.Max(size.x, size.y, size.z);
+            }
+        }
+
+        if (maxDim > 4f)
+        {
+            float scaleFactor = 4f / maxDim;
+            activeInstance.transform.localScale = Vector3.one * scaleFactor;
+            Debug.Log($"[VFXManager] Scaled {currentPrefab.name} by {scaleFactor:F2} to fit max dimension of 4 (MaxDim: {maxDim:F2}).");
+        }
+        
+        Debug.Log($"[VFXManager] Loaded {currentPrefab.name} into scene at (0,0,0).");
     }
 
     public void RecordKinematic()
@@ -62,19 +97,35 @@ public class VFXSceneManager : MonoBehaviour
         StartCoroutine(CaptureFramesRoutine());
     }
 
+    private (Camera cam, RenderTexture rt) SetupCaptureCamera()
+    {
+        var camGO = new GameObject("__VFXCam__");
+        var cam = camGO.AddComponent<Camera>();
+        
+        // URP Specific Setup
+        var urpData = cam.GetUniversalAdditionalCameraData();
+        if (urpData != null)
+        {
+            urpData.renderPostProcessing = true; // Enable for better skybox blending
+        }
+        
+        cam.clearFlags = CameraClearFlags.Skybox;
+        cam.farClipPlane = 1000f; 
+        
+        // Use HDR format to better capture skybox colors
+        var rt = new RenderTexture(captureSettings.resolution, captureSettings.resolution, 24, RenderTextureFormat.DefaultHDR);
+        cam.targetTexture = rt;
+        
+        return (cam, rt);
+    }
+
     private IEnumerator CaptureFramesRoutine()
     {
         string absolutePath = Path.Combine(Application.dataPath, "..", outputRoot);
         string folder = Path.Combine(absolutePath, "Frames", activeInstance.name);
         Directory.CreateDirectory(folder);
 
-        // Setup Camera and RT
-        var camGO = new GameObject("__VFXCam__");
-        var cam = camGO.AddComponent<Camera>();
-        cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = captureSettings.backgroundColor;
-        var rt = new RenderTexture(captureSettings.resolution, captureSettings.resolution, 24);
-        cam.targetTexture = rt;
+        var (cam, rt) = SetupCaptureCamera();
 
         // Start VFX
         var allVFX = activeInstance.GetComponentsInChildren<Component>(true);
@@ -92,7 +143,6 @@ public class VFXSceneManager : MonoBehaviour
             float targetTime = timeStep * (i + 0.5f);
             
             // Wait until the VFX has reached the target time
-            // We use Time.time since the VFX started
             float startTime = Time.time;
             while (Time.time - startTime < targetTime)
             {
@@ -107,7 +157,7 @@ public class VFXSceneManager : MonoBehaviour
             }
         }
 
-        UnityEngine.Object.DestroyImmediate(camGO);
+        UnityEngine.Object.DestroyImmediate(cam.gameObject);
         UnityEngine.Object.DestroyImmediate(rt);
         Debug.Log($"[VFXManager] Images captured to {folder}");
     }
@@ -152,7 +202,7 @@ public class VFXSceneManager : MonoBehaviour
     {
         #if UNITY_EDITOR
         float originalTimeScale = Time.timeScale;
-        Time.timeScale = 10f; // Speed up simulation by 10x
+        Time.timeScale = simulationSpeed; // Use custom speed variable
 
         string[] guids = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { prefabFolderPath });
         if (guids.Length == 0)
@@ -162,7 +212,7 @@ public class VFXSceneManager : MonoBehaviour
             yield break;
         }
 
-        Debug.Log($"[VFXManager] Starting batch process for {guids.Length} prefabs (TimeScale: 10x)...");
+        Debug.Log($"[VFXManager] Starting batch process for {guids.Length} prefabs (TimeScale: {simulationSpeed}x)...");
 
         foreach (var guid in guids)
         {
@@ -191,21 +241,30 @@ public class VFXSceneManager : MonoBehaviour
             string frameFolder = Path.Combine(absoluteOutputPath, "Frames", prefab.name);
             Directory.CreateDirectory(frameFolder);
             
-            // Setup Camera and RT for batch
-            var camGO = new GameObject("__VFXCam__");
-            var cam = camGO.AddComponent<Camera>();
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = captureSettings.backgroundColor;
-            var rt = new RenderTexture(captureSettings.resolution, captureSettings.resolution, 24);
-            cam.targetTexture = rt;
+            var (cam, rt) = SetupCaptureCamera();
 
             // Start VFX
+            float currentBatchScale = Time.timeScale;
+            Time.timeScale = 1.0f; // Force 1x speed during capture to prevent "skipping" short effects
+
             var allVFX = activeInstance.GetComponentsInChildren<Component>(true);
             foreach (var comp in allVFX)
             {
-                if (comp is ParticleSystem ps) ps.Play();
-                else if (comp is VisualEffect vfx) vfx.Play();
+                if (comp is ParticleSystem ps) 
+                {
+                    ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    ps.Play();
+                }
+                else if (comp is VisualEffect vfx) 
+                {
+                    vfx.Stop();
+                    vfx.Play();
+                }
             }
+
+            // IMPORTANT: Wait a few frames for the VFX to actually start emitting
+            // This prevents the "first frame is empty" issue
+            for(int w = 0; w < 5; w++) yield return null;
 
             List<string> framePathsList = new List<string>();
             float timeStep = samplingSettings.maxDuration / samplingSettings.sampleCount;
@@ -230,8 +289,9 @@ public class VFXSceneManager : MonoBehaviour
                 }
             }
             
+            Time.timeScale = currentBatchScale; // Restore batch speed
             string[] framePaths = framePathsList.ToArray();
-            UnityEngine.Object.DestroyImmediate(camGO);
+            UnityEngine.Object.DestroyImmediate(cam.gameObject);
             UnityEngine.Object.DestroyImmediate(rt);
 
             // 4. Process K and S

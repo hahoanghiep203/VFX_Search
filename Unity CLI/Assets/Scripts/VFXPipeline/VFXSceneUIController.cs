@@ -40,42 +40,42 @@ public class VFXSceneUIController : MonoBehaviour
             return;
         }
 
-        if (activeInstance != null) Destroy(activeInstance);
-
-        Vector3 pos = spawnPoint != null ? spawnPoint.position : Vector3.zero;
-        Quaternion rot = spawnPoint != null ? spawnPoint.rotation : Quaternion.identity;
-
-        activeInstance = Instantiate(prefabToLoad, pos, rot);
-        activeInstance.name = $"VFX_Instance_{prefabToLoad.name}";
-        Debug.Log($"[VFX UI] Loaded {prefabToLoad.name}");
+        VFXSceneManager manager = FindFirstObjectByType<VFXSceneManager>();
+        if (manager != null)
+        {
+            manager.currentPrefab = prefabToLoad;
+            manager.LoadPrefab();
+            // Sync the active instance back to the UI controller for other buttons
+            activeInstance = manager.GetComponentInChildren<VFXSceneManager>().currentPrefab != null ? 
+                GameObject.Find($"VFX_Instance_{prefabToLoad.name}") : null;
+        }
+        else
+        {
+            Debug.LogError("[VFX UI] No VFXSceneManager found in scene to handle loading.");
+        }
     }
 
     public void RecordKinematic()
     {
-        if (activeInstance == null) { Debug.LogError("Load a prefab first!"); return; }
+        VFXSceneManager manager = FindFirstObjectByType<VFXSceneManager>();
+        if (manager == null) { Debug.LogError("No VFXSceneManager found!"); return; }
         
-        var result = VFXCore.SampleInstance(activeInstance, samplingSettings);
-        if (result != null)
-        {
-            var kRep = VFXCore.ProcessKinematic(result);
-            SaveKRepresentation(kRep);
-        }
+        manager.RecordKinematic();
     }
 
     public void CaptureImages()
     {
-        if (activeInstance == null) { Debug.LogError("Load a prefab first!"); return; }
+        if (prefabToLoad == null)
+        {
+            Debug.LogError("Please assign a prefab to load!");
+            return;
+        }
 
         VFXSceneManager manager = FindFirstObjectByType<VFXSceneManager>();
         if (manager != null)
         {
-            // Use the manager's coroutine-based capture to ensure VFX Graph simulation
-            // We need to make sure the manager is using the same instance
-            // For simplicity, we'll just trigger the manager's capture if it's set up
-            // or we can implement a similar coroutine here.
-            // Better: Let's just call the manager's CaptureImages which now uses a Coroutine.
-            manager.currentPrefab = prefabToLoad; // Sync prefab
-            manager.LoadPrefab(); // Ensure instance is synced
+            manager.currentPrefab = prefabToLoad; 
+            manager.LoadPrefab(); 
             manager.CaptureImages();
         }
         else
