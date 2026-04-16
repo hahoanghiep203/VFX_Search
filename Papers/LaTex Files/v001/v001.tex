@@ -1,0 +1,143 @@
+\documentclass{jstarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+
+
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{green!50!black},
+  breaklines=true,
+  frame=none,        % <-- không đóng khung
+  backgroundcolor=\color{gray!5}, % thêm nền nhẹ (tuỳ chọn)
+  showstringspaces=false
+}
+
+% If you have long equations
+% \documentclass[mathindent=1ex]{jstarticle}
+
+% Which journal to submit to.
+% - "ssad": Smart Systems and Devices
+% - "etsd": Engineering and Technology for Sustainable Development
+% - "ds-ai": Data Science and Artificial Intelligence
+% Default is "ssad".
+\submitTo{ssad}
+
+% Manuscript title
+\title{AI-Powered Retrieval Pipeline of Complex Visual Effects}
+
+% Authors
+\author[1]{Ha Hoang Hiep}
+\author[1]{Doan Nguyen Nam}
+
+\authornote{1}{Hanoi University of Science and Technology, Ha Noi, Vietnam}
+
+% Abstract
+\begin{abstract}
+    The discovery and retrieval of specific visual effects (VFX) within extensive asset libraries present significant challenges due to the intricate and opaque nature of particle system parameters, as well as the difficulty developers face in articulating desired effects or conveying intent to artists. To address this, we propose a simulation-approach pipeline that treats VFX objects as black boxes, utilizing a dual-representation framework that captures both high-level semantic meaning via large language model embeddings and precise physical behavior through sampled kinematic trajectories. At query time, users provide natural language descriptions and may optionally specify preferences related to appearance or motion. The system retrieves relevant results using a weighted combination of semantic similarity and kinematic distance. Experimental results demonstrate that this hybrid representation significantly improves retrieval accuracy compared to traditional tag-based or purely semantic search methods, effectively bridging the gap between fuzzy creative intent and concrete visual motion. We conclude that decoupling the visual representation from the underlying technical implementation allows for a more intuitive and accurate exploration of complex design spaces. This study provides a scalable foundation for intent-driven VFX discovery, potentially transforming the creative workflow for technical artists and non-experts by reducing the manual effort required to locate and adapt complex visual assets.
+\end{abstract}
+
+% Keywords
+\keyword{computer graphics}
+\keyword{information retrieval}
+\keyword{large language models}
+\keyword{visual effects}
+
+% Bibliography
+% \usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{refs.bib}
+
+% Other settings
+% These settings are document specific.
+\usepackage{tabularray}
+
+\usepackage{xcolor}
+\definecolor{customgray}{gray}{0.9}
+\usepackage{tabularx}
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily}
+\let\Code\lstinline
+
+\usepackage{prettyref}
+\newrefformat{fig}{Fig.\,\ref{#1}}
+\newrefformat{tab}{Table.\,\ref{#1}}
+\newrefformat{sec}{Section \ref{#1}}
+\newrefformat{subsec}{Section \ref{#1}}
+\newrefformat{subsubsec}{Section \ref{#1}}
+
+
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and Motivation}
+Visual effects (VFX), encompassing elements such as fire, smoke, magical auras, and explosions, are prevalent in games, films, and interactive media, serving as crucial indicators of genre, tone, and immediate audience feedback. Despite their widespread presence and communicative significance, the creation or selection of a visual effect that accurately embodies a specific creative intent remains a task necessitating expert proficiency. Contemporary real-time VFX authoring environments, including traditional particle systems~\cite{reeves1983particles} in modern engines, shader graph animators, and GPU-accelerated simulation frameworks, present effects through extensive sets of interdependent numerical parameters (e.g., emission rate, particle lifetime, initial speed, force fields, and sub-emitter hierarchies). Translating a natural-language description, such as \textit{``a slow blue healing circle that expands gently from the ground,''} into precise parameter configurations requires domain-specific expertise acquired through years of tool-specific practice, a long-recognized bottleneck in high-dimensional procedural design~\cite{marks1997design, shimizu2020adjectives}. Confronted with this technical challenge, non-expert users predominantly resort to reusing existing assets without modification or commissioning expensive labor from artists. 
+
+While recent paradigm shifts in generative AI offer promising text-driven synthesis of 3D objects~\cite{poole2022dreamfusion, lin2022magic3d} and layered 2D visual effects~\cite{bartal2022text2live}, creating production-ready, interactive, and temporally complex 3D particle systems that satisfy strict physical boundaries and engine constraints remains an open challenge. Consequently, the retrieval and adaptation of high-quality authored effects from existing libraries continues to be a vital workflow for creators. Asset marketplaces offer a partial solution to this issue by consolidating extensive libraries of pre-constructed effects; however, they present a unique challenge of large-scale retrieval. A library comprising thousands of effects renders manual browsing impractical, and keyword searches based on asset names are unreliable for two interrelated reasons. First, asset identifiers such as \textit{FX\_01b} or \textit{ps\_sparkle\_v3} are often cryptic and inconsistently labeled. Second, descriptive names tend to conflate effects that are perceptually and behaviorally distinct; two assets both labeled ``fireball'' may exhibit significant differences in motion, scale, and timing.
+
+\subsection{Representational Dimensions}
+We argue that effective VFX retrieval requires two orthogonal representational dimensions:
+\begin{enumerate}
+    \item Semantic similarity ($S$) --- the degree to which an effect's visual appearance and phenomenological character match a description (e.g., fire, ice, heal, electric).
+    \item Kinematic similarity ($K$) --- the degree to which an effect's spatiotemporal motion structure matches a description (e.g., expanding, rising, spinning, burst).
+\end{enumerate}
+
+The dimensions under consideration are inherently independent. A fire spiral and an ice spiral exhibit similar kinematic structures while differing in semantic content; conversely, a fireball and a fire ring share semantic characteristics but differ kinematically. Previous text-only retrieval methodologies have tended to conflate these dimensions, resulting in outcomes that align with appearance but fail to capture motion, or vice versa. 
+
+\subsection{Proposed Approach}
+This paper introduces a versatile VFX retrieval pipeline, implemented as a Unity Editor extension, which: 
+\begin{enumerate}
+    \item Constructs a representation $R = (S, K)$ for each library effect through black-box simulation eschewing the parsing of prefab files, shaders, or sub-system hierarchies; 
+    \item Retrieves effects utilizing a weighted, Z-score-normalized amalgamation of semantic and kinematic distances; and 
+    \item Adapts the nearest retrieved effect to align with user intent by prompting a large language model (LLM) to generate specific parameter modifications.
+\end{enumerate}
+
+Our primary insight is that conceptualizing visual effects (VFX) assets as opaque, simulatable objects, rather than as structured data files, yields representations that are both robust and independent of specific engines. Instead of interpreting YAML configurations, parsing shader graphs, or enumerating subsystem topologies, we employ a uniform query to the engine: \textit{"At time t, what are the positions and colors of all active particles?"} This interface is capable of accommodating billboard particles, mesh particles, arbitrarily nested sub-emitter hierarchies, and effects of arbitrary complexity.
+
+\subsection{Contributions}
+This paper makes four main contributions:
+\begin{enumerate}
+    \item A black-box kinematic extraction algorithm that derives a compact, rotation-invariant motion descriptor from any visual effect via PCA-based symmetry axis detection and spherical-coordinate trail representation.
+    \item A vision-language semantic extraction pipeline that generates discriminative, searchable descriptions by presenting rendered effect frames to a multimodal LLM, producing embeddings substantially more specific than name-only baselines.
+    \item A multimodal search system combining semantic and kinematic distances with Z-score normalization and LLM-based query expansion, supporting three interaction modes: text-only retrieval, text with explicit kinematic controls, and preference-guided iterative refinement.
+    \item An LLM-driven adaptation stage that bridges the gap between the highest-ranked retrieved effect and user intent via concrete, actionable parameter suggestions.
+\end{enumerate}
+
+%% =======================================================
+\section{Related Work}
+\label{sec:related}
+%% =======================================================
+
+Our research pertains to three domains: design space exploration for visual content, vision-language models for content description, and VFX authoring and retrieval. 
+
+\subsection{Design Space Exploration and Intent-Driven Retrieval}
+
+The challenge of navigating high-dimensional parameter spaces for visual content can be traced back to \emph{Design Galleries}~\cite{marks1997design}, which proposed the automatic generation and arrangement of diverse parameter-space samples into a browsable gallery. Our system adopts this gallery metaphor, substituting uniform sampling with ranked retrieval based on semantic and kinematic distance. 
+
+\emph{Sequential Gallery}~\cite{koyama2020sequential} decomposes design optimization into sequential 2-D sub-tasks via Bayesian optimization, allowing users to iteratively select from adaptive grids. \emph{Design Adjectives}~\cite{shimizu2020adjectives} is the most closely related prior work in terms of problem framing: it maps subjective aesthetic intent (e.g., ``rugged,'' ``playful'') to Gaussian-process models over high-dimensional parametric spaces, applied to particle systems among other domains. Our approach replaces GP models with pre-trained LLM embeddings, eliminates the per-session annotation burden, and explicitly separates semantic and kinematic axes.
+
+On the LLM side, \emph{Luminate}~\cite{suh2024luminate} employs language models to identify relevant design dimensions and generate diverse responses, aiding users in exploring structured creative spaces iteratively---a goal shared by our multi-mode query system.
+
+\subsection{Multimodal Language Models and Vision-Language Understanding}
+
+A central contribution of our pipeline is the utilization of a vision-language model (VLM) to generate semantic descriptions directly from rendered VFX frame sequences, thereby bypassing reliance on cryptic asset names. Gemma~4~\cite{gemmateam2026} is an open-weight multimodal model family from Google DeepMind that natively supports interleaved text and image inputs and performs video understanding by analyzing sequences of frames---making it directly applicable to ordered VFX renderings sampled at multiple time steps. Its 256K-token context window accommodates long image sequences, and its Apache 2.0 license permits research and commercial use. 
+
+CLIP~\cite{radford2021clip} aligns image and text embeddings in a shared space and is widely used for image retrieval and zero-shot classification. Our pipeline extends this direction by combining VLM-generated natural language descriptions with a dedicated text embedding model, producing representations that are richer and interference resilient than direct visual embeddings---critical for VFX, where temporal appearance dynamics are as significant as any single frame.
+
+\subsection{Visual Effects, Particle Systems, and Procedural Content}
+
+Particle systems were defined by Reeves~\cite{reeves1983particles} as a technique for modeling stochastic phenomena such as fire, smoke, and clouds. Modern real-time engines have expanded this foundation---Unity's Shuriken and Visual Effect Graph, Unreal's Niagara---into systems of formidable complexity, creating a significant authoring and retrieval barrier for non-expert users. 
+
+\emph{KinemaFX}~\cite{zhang2025kinemafx} is the most closely related prior work, combining natural language queries with graphical trajectory sketches to drive VFX exploration and customization via LLMs. Our work differs in three key ways: (1)~we adopt a \emph{black-box simulation} approach requiring no knowledge of internal asset structure, making the method applicable to any renderable VFX format; (2)~we use a \emph{vision-language} model on rendered frame sequences rather than name-based prompting, producing substantially more discriminative semantic descriptors; and (3)~retrieval is grounded in a dual-distance metric with Z-score normalization, ensuring the user-controlled semantic/kinematic balance is consistent and interpretable.
+
+
+\section*{References}
+\printbibliography[heading=none]
+
+\end{document}
