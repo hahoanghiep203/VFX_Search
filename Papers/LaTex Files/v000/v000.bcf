@@ -2200,23 +2200,13 @@
   <bcf:section number="0">
     <bcf:citekey order="1" intorder="1">marks1997design</bcf:citekey>
     <bcf:citekey order="2" intorder="1">koyama2020sequential</bcf:citekey>
-    <bcf:citekey order="3" intorder="1">koyama2022bo</bcf:citekey>
-    <bcf:citekey order="4" intorder="1">koyama2014crowd</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">shimizu2020adjectives</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">yamamoto2022photographic</bcf:citekey>
-    <bcf:citekey order="7" intorder="1">suh2024luminate</bcf:citekey>
-    <bcf:citekey order="8" intorder="1">inkspire2025</bcf:citekey>
-    <bcf:citekey order="9" intorder="1">pail2025</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">motiondoodles</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">sketchimo</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">sketch2anim2025</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">get3dbrowse</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">genaisurvey2024</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">reeves1983particles</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">zhang2025kinemafx</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">hitlpositive</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">hitlbo2025</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">zhang2025kinemafx</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">shimizu2020adjectives</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">suh2024luminate</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">gemmateam2026</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">radford2021clip</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">reeves1983particles</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">zhang2025kinemafx</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">zhang2025kinemafx</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

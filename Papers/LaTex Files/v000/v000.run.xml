@@ -41,13 +41,13 @@
   >
 ]>
 <requests version="1.0">
-  <internal package="biblatex" priority="9" active="0">
+  <internal package="biblatex" priority="9" active="1">
     <generic>latex</generic>
     <provides type="dynamic">
-      <file>first_draft.bcf</file>
+      <file>v000.bcf</file>
     </provides>
     <requires type="dynamic">
-      <file>first_draft.bbl</file>
+      <file>v000.bbl</file>
     </requires>
     <requires type="static">
       <file>blx-dm.def</file>
@@ -59,23 +59,23 @@
       <file>english.lbx</file>
     </requires>
   </internal>
-  <external package="biblatex" priority="5" active="0">
+  <external package="biblatex" priority="5" active="1">
     <generic>biber</generic>
     <cmdline>
       <binary>biber</binary>
-      <infile>first_draft</infile>
+      <infile>v000</infile>
     </cmdline>
     <input>
-      <file>first_draft.bcf</file>
+      <file>v000.bcf</file>
     </input>
     <output>
-      <file>first_draft.bbl</file>
+      <file>v000.bbl</file>
     </output>
     <provides type="dynamic">
-      <file>first_draft.bbl</file>
+      <file>v000.bbl</file>
     </provides>
     <requires type="dynamic">
-      <file>first_draft.bcf</file>
+      <file>v000.bcf</file>
     </requires>
     <requires type="editable">
       <file>first_draft_refs.bib</file>
