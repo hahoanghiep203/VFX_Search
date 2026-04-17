@@ -777,7 +777,8 @@ MonoBehaviour:
   btnCaptureImages: {fileID: 1047267617}
   btnToggleVFX: {fileID: 1387753631}
   btnProcessFolder: {fileID: 1263477521}
-  prefabToLoad: {fileID: 0}
+  prefabToLoad: {fileID: 4058001950661704484, guid: 0524b0f2cfda8c94991287eeec308e60,
+    type: 3}
   spawnPoint: {fileID: 0}
   outputRoot: VFXData
   samplingSettings:

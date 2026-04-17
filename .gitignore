@@ -50,6 +50,11 @@ dist/
 build/
 *.egg
 
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
 # ═══════════════════════════════════════════════
 # OS
 # ═══════════════════════════════════════════════
@@ -62,3 +67,5 @@ $RECYCLE.BIN/
 .DS_Store
 .AppleDouble
 .LSOverride
+
+research writing/

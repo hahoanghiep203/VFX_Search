@@ -1,15 +1,79 @@
 import json
+import os
 import requests
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 class LLMTranslator:
     """
     Translates natural language queries into synthetic Kinematic (K) parameters
-    using Gemma 4 via Ollama API.
+    using either local Ollama or Google AI Studio.
     """
-    def __init__(self, model_name: str = "gemma4:e4b"):
+    def __init__(
+        self,
+        model_name: str = "gemma4:e4b",
+        provider: str = "ollama",
+        timeout_seconds: int = 120,
+        max_retries: int = 2,
+        google_api_key: str = "",
+    ):
         self.model_name = model_name
+        self.provider = provider.lower()
+        self.timeout_seconds = timeout_seconds
+        self.max_retries = max_retries
         self.api_url = "http://localhost:11434/api/generate"
+        self.google_api_key = google_api_key or os.getenv("GOOGLE_API_KEY", "")
+        self.google_base_url = "https://generativelanguage.googleapis.com/v1beta/models"
+
+    def _generate_with_ollama(self, prompt: str) -> str:
+        payload = {
+            "model": self.model_name,
+            "prompt": prompt,
+            "stream": False
+        }
+        response = requests.post(self.api_url, json=payload, timeout=self.timeout_seconds)
+        response.raise_for_status()
+        return response.json().get("response", "").strip()
+
+    def _generate_with_google_ai_studio(self, prompt: str) -> str:
+        if not self.google_api_key:
+            raise ValueError("GOOGLE_API_KEY is missing. Set it as an environment variable.")
+
+        url = f"{self.google_base_url}/{self.model_name}:generateContent?key={self.google_api_key}"
+        payload = {
+            "contents": [
+                {
+                    "parts": [
+                        {"text": prompt}
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.2
+            }
+        }
+
+        response = requests.post(url, json=payload, timeout=self.timeout_seconds)
+        response.raise_for_status()
+
+        data = response.json()
+        candidates = data.get("candidates", [])
+        if not candidates:
+            raise ValueError(f"No candidates returned from Google AI Studio: {data}")
+
+        parts = candidates[0].get("content", {}).get("parts", [])
+        text_chunks = [p.get("text", "") for p in parts if isinstance(p, dict)]
+        raw_text = "\n".join([c for c in text_chunks if c]).strip()
+        if not raw_text:
+            raise ValueError(f"Google AI Studio returned empty text: {data}")
+        return raw_text
+
+    def _clean_llm_output(self, raw_output: str) -> str:
+        output = raw_output.strip()
+        if "```json" in output:
+            output = output.split("```json", 1)[1].split("```", 1)[0].strip()
+        elif "```" in output:
+            output = output.split("```", 1)[1].split("```", 1)[0].strip()
+        return output
 
     def translate_text_to_k(self, text: str) -> Dict[str, Any]:
         prompt = f"""
@@ -40,32 +104,26 @@ class LLMTranslator:
         Return ONLY the JSON.
         """
         
-        max_retries = 2
-        for attempt in range(max_retries):
+        for attempt in range(self.max_retries):
             try:
-                payload = {
-                    "model": self.model_name,
-                    "prompt": prompt,
-                    "stream": False
-                }
-                # Increased timeout to 120s to handle model loading/heavy load
-                response = requests.post(self.api_url, json=payload, timeout=600)
-                response.raise_for_status()
-                
-                raw_output = response.json().get('response', '').strip()
-                print(f"\n--- RAW GEMMA 4 OUTPUT (Attempt {attempt+1}) ---\n{raw_output}\n---------------------------\n")
-                
-                # Clean the output in case the LLM adds markdown code blocks
-                output = raw_output
-                if "```json" in output:
-                    output = output.split("```json")[1].split("```")[0].strip()
-                elif "```" in output:
-                    output = output.split("```")[1].split("```")[0].strip()
-                    
+                if self.provider == "google_ai_studio":
+                    raw_output = self._generate_with_google_ai_studio(prompt)
+                elif self.provider == "ollama":
+                    raw_output = self._generate_with_ollama(prompt)
+                else:
+                    raise ValueError(f"Unsupported provider '{self.provider}'. Use 'ollama' or 'google_ai_studio'.")
+
+                print(
+                    f"\n--- RAW {self.provider.upper()} OUTPUT (Attempt {attempt + 1}) ---\n"
+                    f"{raw_output}\n"
+                    "---------------------------\n"
+                )
+
+                output = self._clean_llm_output(raw_output)
                 return json.loads(output)
             except requests.exceptions.Timeout:
                 print(f"Attempt {attempt+1}: LLM request timed out. Retrying...")
-                if attempt == max_retries - 1:
+                if attempt == self.max_retries - 1:
                     print("Max retries reached. Using fallback.")
             except Exception as e:
                 print(f"LLM Translation Error: {e}")
