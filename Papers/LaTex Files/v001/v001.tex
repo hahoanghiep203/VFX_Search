@@ -68,6 +68,9 @@
 \newrefformat{subsec}{Section \ref{#1}}
 \newrefformat{subsubsec}{Section \ref{#1}}
 
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
 
 
 \begin{document}
@@ -134,8 +137,133 @@ CLIP~\cite{radford2021clip} aligns image and text embeddings in a shared space a
 
 Particle systems were defined by Reeves~\cite{reeves1983particles} as a technique for modeling stochastic phenomena such as fire, smoke, and clouds. Modern real-time engines have expanded this foundation---Unity's Shuriken and Visual Effect Graph, Unreal's Niagara---into systems of formidable complexity, creating a significant authoring and retrieval barrier for non-expert users. 
 
-\emph{KinemaFX}~\cite{zhang2025kinemafx} is the most closely related prior work, combining natural language queries with graphical trajectory sketches to drive VFX exploration and customization via LLMs. Our work differs in three key ways: (1)~we adopt a \emph{black-box simulation} approach requiring no knowledge of internal asset structure, making the method applicable to any renderable VFX format; (2)~we use a \emph{vision-language} model on rendered frame sequences rather than name-based prompting, producing substantially more discriminative semantic descriptors; and (3)~retrieval is grounded in a dual-distance metric with Z-score normalization, ensuring the user-controlled semantic/kinematic balance is consistent and interpretable.
+\emph{KinemaFX}~\cite{zhang2025kinemafx} is the most closely related prior work, combining natural language queries with graphical trajectory sketches to drive VFX exploration and customization via LLMs. Our work differs in three key ways: (1)~we adopt a \emph{black-box simulation} approach that does not require trajectory sketch input or any parsing of prefab internals; instead, we query only engine-level runtime states (particle position, color, size, and activity) at fixed time steps, making the method applicable to any renderable VFX format; (2)~we use a \emph{vision-language} model on rendered frame sequences rather than name-based prompting, producing substantially more discriminative semantic descriptors; and (3)~retrieval is grounded in a dual-distance metric with Z-score normalization, ensuring the user-controlled semantic/kinematic balance is consistent and interpretable.
 
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=8mm and 8mm,
+    box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, minimum width=28mm, font=\footnotesize},
+    stage/.style={draw, rounded corners=3pt, inner sep=4pt},
+    arr/.style={->, thick}
+]
+    % Offline stage
+    \node[stage, label={[font=\small\bfseries]above:Stage 1 (Offline Indexing)}] (s1) {
+        \begin{tikzpicture}[node distance=6mm and 6mm]
+            \node[box] (a1) {VFX Prefab\\Input};
+            \node[box, right=of a1] (a2) {Black-Box Runtime\\Sampling (No Parsing)};
+            \node[box, right=of a2] (a3) {Frame Capture\\+ Particle States};
+            \node[box, right=of a3] (a4) {Build S and K\\(Gemma E4B + Kinematics)};
+            \node[box, right=of a4] (a5) {Store\\\texttt{database.json}};
+            \draw[arr] (a1) -- (a2);
+            \draw[arr] (a2) -- (a3);
+            \draw[arr] (a3) -- (a4);
+            \draw[arr] (a4) -- (a5);
+        \end{tikzpicture}
+    };
+
+    % Online stage
+    \node[stage, below=10mm of s1, label={[font=\small\bfseries]above:Stage 2 (Online Retrieval and Adaptation)}] (s2) {
+        \begin{tikzpicture}[node distance=6mm and 6mm]
+            \node[box] (b1) {User Query\\(text / controls)};
+            \node[box, right=of b1] (b2) {Encode Query\\Sq, Kq};
+            \node[box, right=of b2] (b3) {Compute\\dS, dK};
+            \node[box, right=of b3] (b4) {Normalize + Fuse\\final score};
+            \node[box, right=of b4] (b5) {Top-k Results\\+ LLM Edits};
+            \draw[arr] (b1) -- (b2);
+            \draw[arr] (b2) -- (b3);
+            \draw[arr] (b3) -- (b4);
+            \draw[arr] (b4) -- (b5);
+            \draw[arr, dashed, bend left=5] (b5.south) to node[below, font=\scriptsize] {refine} (b1.south);
+        \end{tikzpicture}
+    };
+\end{tikzpicture}
+}
+\caption{VFX retrieval and adaptation pipeline.}
+\label{fig:pipeline1}
+\end{figure*}
+
+%% =======================================================
+\section{Methodology}
+\label{sec:method}
+%% =======================================================
+
+This section outlines the detailed retrieval and adaptation pipelines. Let ${V}=\{v_i\}_{i=1}^N$ denote a VFX library. For each effect $v_i$, a dual representation $R$ was created:
+\begin{equation}
+R_i=(S_i, K_i),
+\end{equation}
+consisting of a semantic embedding $S_i$ derived from the rendered frames and a kinematic descriptor $K_i$ derived from the simulated particle trajectories. When a user query $q$ is received, the system returns a ranked list of candidates and suggests parameter modifications for optimal matching.
+
+\subsection{Pipeline Overview}
+
+The method comprises two stages:
+\begin{enumerate}
+    \item \textbf{Offline indexing}: where each effect is simulated in Unity, rendered at fixed time intervals, and transformed into semantic and kinematic descriptors.
+    \item \textbf{Online retrieval and adaptation}: where the user query is encoded, distances are computed across both modalities, scores are normalized and integrated, and a large language model (LLM) generates concrete edit suggestions for the top result.
+\end{enumerate}
+
+This bifurcation ensures a low query time latency while maintaining a physically grounded representation.
+
+As shown in \prettyref{fig:pipeline1}, the system separates expensive representation construction from lightweight query-time scoring, enabling practical latency while preserving physically grounded descriptors.
+
+\subsection{Black-Box Simulation and Data Acquisition}
+
+Each asset is treated as a black box, with interactions limited to engine-level runtime APIs. In contrast to approaches that rely on explicit user trajectory sketches or effect-internal graph inspection, our method queries only observable runtime state from the simulator. Snapshots are recorded at specific times $t_k=k\Delta t$ for a predetermined simulation horizon $T$ and sampling interval $\Delta t$. At each time step, the collected data included:
+\begin{enumerate}
+    \item particle states (position, velocity, size, color, and lifetime),
+    \item global effect statistics (active count, spatial extent, and centroid),
+    \item one or more rendered images from predefined camera viewpoints.
+\end{enumerate}
+
+Trajectory-based feature extraction follows established motion capture and kinematic analysis methodologies. The uniform interface used for all assets ensures the method's independence from the prefab internals, emitter nesting, and shader implementation.
+
+\subsection{Semantic Representation $S$}
+
+For each effect $v_i$, a sequence of rendered frames $I_i^{1:m}$ is processed by the Gemma E4B vision-language model configuration (Gemma~4 family)~\cite{gemmateam2026} to generate a concise textual description emphasizing visible attributes (material impression, color palette, temporal rhythm, perceived intensity, and high-level intent tags). This frame-to-text embedding approach builds upon recent advances in video-language understanding~\cite{tsang2021clip2video, zhang2022clipguide, wang2024unified}. The generated text is then embedded using a text embedding model to produce a fixed-length semantic vector:
+\begin{equation}
+S_i = f_{\text{embed}}\!\left(g_{\text{vlm}}\!\left(I_i^{1:m}\right)\right).
+\end{equation}
+
+At query time, the user prompt may be expanded into paraphrases and style synonyms, which are subsequently embedded into the same space as $S_q$. The semantic distance was quantified using cosine distance:
+\begin{equation}
+d_S(i,q)=1-\cos\!\left(S_i,S_q\right).
+\end{equation}
+
+\subsection{Kinematic Representation $K$}
+
+From the particle trajectories, a compact descriptor was constructed to capture the spatiotemporal motion independent of appearance. Initially, all sampled positions are centered at the effect origin and aligned to a canonical frame via principal-axis estimation~\cite{jolliffe2002pca}. Let $\mathbf{p}_{n,k}$ be the position of particle $n$ at time index $k$ after alignment. The per-time-step statistics were computed over the radial spread, vertical displacement, angular dispersion, velocity magnitude, and acceleration trend. Concatenating and temporally pooling these features yielded a kinematic descriptor following recent motion retrieval methodologies~\cite{zhu2023remodiffuse, jiang2025kinmo, wang2025wamo}:
+\begin{equation}
+K_i \in \mathbb{R}^{d_K}.
+\end{equation}
+
+For user control, optional kinematic constraints (e.g., \textit{expanding}, \textit{rising}, \textit{spiraling}, and \textit{bursting}) are mapped to a query descriptor $K_q$. The kinematic distance is calculated using dynamic time warping with normalized Euclidean distance~\cite{sakoe1978dtw}:
+\begin{equation}
+d_K(i,q)=\left\|\tilde{K}_i-\tilde{K}_q\right\|_2,
+\end{equation}
+where $\tilde{K}$ denotes feature-wise standardized vectors.
+
+\subsection{Score Normalization and Fusion}
+
+The raw semantic and kinematic distances are not directly comparable. Therefore, Z-score normalization was applied to the candidate set:
+\begin{equation}
+z_S(i)=\frac{d_S(i,q)-\mu_S}{\sigma_S}, \qquad
+z_K(i)=\frac{d_K(i,q)-\mu_K}{\sigma_K}.
+\end{equation}
+
+The final ranking score employs a weighted fusion strategy~\cite{cormack2009fusion}, where lower scores indicate better matches:
+\begin{equation}
+\mathrm{score}(i \mid q)=\alpha z_S(i)+(1-\alpha) z_K(i), \qquad \alpha\in[0,1].
+\end{equation}
+A parameter $\alpha$ governs the semantic-kinematic trade-off and can be adjusted per query mode.
+
+\subsection{LLM-Based Adaptation}
+
+After retrieval, the top-ranked candidate $v^*$ is refined to better align with user intent, utilizing recent advances in motion-guided generation~\cite{ho2026dancematch, liu2026mobind, chen2026dreamrunner}. A structured prompt is created, incorporating the user query, semantic and kinematic summaries of the leading candidate, and adjustable engine parameters such as emission, lifetime, speed, force, color over time, size over lifetime, and sub-emitter toggles. The LLM generates a list of specific parameter modifications, each accompanied by justifications. Before implementation in the Unity editor, each recommendation is validated against parameter limits and dependency constraints. This adaptation phase transforms retrieval from a simple lookup process into a mechanism for actionable asset customization. 
+
+\subsection{Complexity and Practical Considerations}
+
+The cost of offline indexing is proportional to the number of assets and sampled frames. Online scoring is $O(Nd)$, where $d$ is the fused descriptor dimensionality, and is efficient for typical asset library sizes used in game production. In practice, preprocessing mainly affects runtime, while query-time interaction remains nearly instantaneous. The black-box design further enhances portability: changing the rendering backend or simulation engine does not alter the retrieval formulation, as long as particle states and frame snapshots remain accessible.
 
 \section*{References}
 \printbibliography[heading=none]
