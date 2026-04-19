@@ -555,6 +555,7 @@
       \strng{authornamehash}{3c1307f04a2326d8574987ac3a9ef4db}
       \strng{authorfullhash}{3b4c85a8778f6d22533417d898312655}
       \strng{authorfullhashraw}{3b4c85a8778f6d22533417d898312655}
+      \field{extraname}{1}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -562,6 +563,394 @@
       \field{booktitle}{Proc.\ UIST}
       \field{title}{{KinemaFX}: {A} kinematic-driven interactive system for particle effect exploration and customization}
       \field{year}{2025}
+    \endentry
+    \entry{tsang2021clip2video}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{hash=cb27757d0b3ca35a97700aac6c5b68d7}{%
+           family={Tsang},
+           familyi={T\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{352c839d06c6c2f5942ed5ab5b8ca188}
+      \strng{fullhash}{352c839d06c6c2f5942ed5ab5b8ca188}
+      \strng{fullhashraw}{352c839d06c6c2f5942ed5ab5b8ca188}
+      \strng{bibnamehash}{352c839d06c6c2f5942ed5ab5b8ca188}
+      \strng{authorbibnamehash}{352c839d06c6c2f5942ed5ab5b8ca188}
+      \strng{authornamehash}{352c839d06c6c2f5942ed5ab5b8ca188}
+      \strng{authorfullhash}{352c839d06c6c2f5942ed5ab5b8ca188}
+      \strng{authorfullhashraw}{352c839d06c6c2f5942ed5ab5b8ca188}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc.\ ICCV}
+      \field{title}{{CLIP2Video}: Mastering Video-Text Retrieval via Image CLIP}
+      \field{year}{2021}
+    \endentry
+    \entry{zhang2022clipguide}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{hash=32e563370422457790db030ab2c13183}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=66d548e0e670e107fc4a80dc0c3825b3}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{a7bdfe934c877ee9b78d04fed4e61189}
+      \strng{fullhash}{8d1ca4bd6b1080ecc6ceec913eb2d1a8}
+      \strng{fullhashraw}{8d1ca4bd6b1080ecc6ceec913eb2d1a8}
+      \strng{bibnamehash}{8d1ca4bd6b1080ecc6ceec913eb2d1a8}
+      \strng{authorbibnamehash}{8d1ca4bd6b1080ecc6ceec913eb2d1a8}
+      \strng{authornamehash}{a7bdfe934c877ee9b78d04fed4e61189}
+      \strng{authorfullhash}{8d1ca4bd6b1080ecc6ceec913eb2d1a8}
+      \strng{authorfullhashraw}{8d1ca4bd6b1080ecc6ceec913eb2d1a8}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint}
+      \field{title}{The {H}itchhiker's {G}uide to Efficient Video-Text Retrieval with {CLIP}}
+      \field{year}{2022}
+    \endentry
+    \entry{wang2024unified}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{hash=cc4aadc875d7abdbaf96dfa4a83d8b77}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Z.},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{3deddfd5334afe8de95e47549d6b5a86}
+      \strng{fullhash}{3deddfd5334afe8de95e47549d6b5a86}
+      \strng{fullhashraw}{3deddfd5334afe8de95e47549d6b5a86}
+      \strng{bibnamehash}{3deddfd5334afe8de95e47549d6b5a86}
+      \strng{authorbibnamehash}{3deddfd5334afe8de95e47549d6b5a86}
+      \strng{authornamehash}{3deddfd5334afe8de95e47549d6b5a86}
+      \strng{authorfullhash}{3deddfd5334afe8de95e47549d6b5a86}
+      \strng{authorfullhashraw}{3deddfd5334afe8de95e47549d6b5a86}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc.\ CVPR}
+      \field{title}{Unified Video-Language Pre-training with Contrastive Learning}
+      \field{year}{2024}
+    \endentry
+    \entry{jolliffe2002pca}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=52e21501d20cb537e349fb16dca2c1f2}{%
+           family={Jolliffe},
+           familyi={J\bibinitperiod},
+           given={I.\bibnamedelimi T.},
+           giveni={I\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer-Verlag}%
+      }
+      \strng{namehash}{52e21501d20cb537e349fb16dca2c1f2}
+      \strng{fullhash}{52e21501d20cb537e349fb16dca2c1f2}
+      \strng{fullhashraw}{52e21501d20cb537e349fb16dca2c1f2}
+      \strng{bibnamehash}{52e21501d20cb537e349fb16dca2c1f2}
+      \strng{authorbibnamehash}{52e21501d20cb537e349fb16dca2c1f2}
+      \strng{authornamehash}{52e21501d20cb537e349fb16dca2c1f2}
+      \strng{authorfullhash}{52e21501d20cb537e349fb16dca2c1f2}
+      \strng{authorfullhashraw}{52e21501d20cb537e349fb16dca2c1f2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Principal Component Analysis}
+      \field{year}{2002}
+    \endentry
+    \entry{zhu2023remodiffuse}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{hash=280dc4c18f682e47f79d502f0e89f614}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{490fd5b4d6cd60f752d5a619716f7eee}
+      \strng{fullhash}{490fd5b4d6cd60f752d5a619716f7eee}
+      \strng{fullhashraw}{490fd5b4d6cd60f752d5a619716f7eee}
+      \strng{bibnamehash}{490fd5b4d6cd60f752d5a619716f7eee}
+      \strng{authorbibnamehash}{490fd5b4d6cd60f752d5a619716f7eee}
+      \strng{authornamehash}{490fd5b4d6cd60f752d5a619716f7eee}
+      \strng{authorfullhash}{490fd5b4d6cd60f752d5a619716f7eee}
+      \strng{authorfullhashraw}{490fd5b4d6cd60f752d5a619716f7eee}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc.\ CVPR}
+      \field{title}{{ReMoDiffuse}: Retrieval-Augmented Motion Diffusion for Motion Generation}
+      \field{year}{2023}
+    \endentry
+    \entry{jiang2025kinmo}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=1a962a4f7c0a27be339dc3f616dc7970}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=24007f156eb06261431b2b25b64844f8}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5ecc04ab7cd8350e63b66dc42451fa3e}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{c53d57de2a950688dd144e400cdb3bdf}
+      \strng{fullhash}{ca58ab881ee7a0bcb3b86dd75ee03094}
+      \strng{fullhashraw}{ca58ab881ee7a0bcb3b86dd75ee03094}
+      \strng{bibnamehash}{ca58ab881ee7a0bcb3b86dd75ee03094}
+      \strng{authorbibnamehash}{ca58ab881ee7a0bcb3b86dd75ee03094}
+      \strng{authornamehash}{c53d57de2a950688dd144e400cdb3bdf}
+      \strng{authorfullhash}{ca58ab881ee7a0bcb3b86dd75ee03094}
+      \strng{authorfullhashraw}{ca58ab881ee7a0bcb3b86dd75ee03094}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc.\ ICCV}
+      \field{title}{{KinMo}: Kinematic Motion Retrieval with Learned Distance Metrics}
+      \field{year}{2025}
+    \endentry
+    \entry{wang2025wamo}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=bbe869383a7d3458b82c516a21e4482c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={X.},
+           giveni={X\bibinitperiod}}}%
+        {{hash=ce084360cc68e7db4fe6cae1287b3adf}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=7148de383baa80de3a6b13dd22492adc}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{acd9e82ae33177dd4a8978b3c1ffba56}
+      \strng{fullhash}{1eb2a3e66271801bd18c24ef91e7159d}
+      \strng{fullhashraw}{1eb2a3e66271801bd18c24ef91e7159d}
+      \strng{bibnamehash}{1eb2a3e66271801bd18c24ef91e7159d}
+      \strng{authorbibnamehash}{1eb2a3e66271801bd18c24ef91e7159d}
+      \strng{authornamehash}{acd9e82ae33177dd4a8978b3c1ffba56}
+      \strng{authorfullhash}{1eb2a3e66271801bd18c24ef91e7159d}
+      \strng{authorfullhashraw}{1eb2a3e66271801bd18c24ef91e7159d}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:2501.xxxxx}
+      \field{title}{{WaMo}: Weighted Motion Fusion for Retrieval-Based Animation Synthesis}
+      \field{year}{2025}
+    \endentry
+    \entry{sakoe1978dtw}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=ecf63397bec1e9c473d7e597c6f4a9e0}{%
+           family={Sakoe},
+           familyi={S\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=9cbeb3007a97f4c56eaf15bd9b5b4b8b}{%
+           family={Chiba},
+           familyi={C\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{9e9f3142dd10af4fcfd043e984320c0a}
+      \strng{fullhash}{175cb18462014b326d29d45bdb72f43e}
+      \strng{fullhashraw}{175cb18462014b326d29d45bdb72f43e}
+      \strng{bibnamehash}{175cb18462014b326d29d45bdb72f43e}
+      \strng{authorbibnamehash}{175cb18462014b326d29d45bdb72f43e}
+      \strng{authornamehash}{9e9f3142dd10af4fcfd043e984320c0a}
+      \strng{authorfullhash}{175cb18462014b326d29d45bdb72f43e}
+      \strng{authorfullhashraw}{175cb18462014b326d29d45bdb72f43e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Trans.\ Acoust., Speech, Signal Process.}
+      \field{number}{1}
+      \field{title}{Dynamic programming algorithm optimization for spoken word recognition}
+      \field{volume}{26}
+      \field{year}{1978}
+      \field{pages}{43\bibrangedash 49}
+      \range{pages}{7}
+    \endentry
+    \entry{cormack2009fusion}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=06eb569619c47565f3338472d33276a4}{%
+           family={Cormack},
+           familyi={C\bibinitperiod},
+           given={G.\bibnamedelimi V.},
+           giveni={G\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=47d83ac1e4f16f6b43e172eb702ff32c}{%
+           family={Clarke},
+           familyi={C\bibinitperiod},
+           given={C.\bibnamedelimi L.\bibnamedelimi A.},
+           giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=18d95f3b4c211f040a1e3a71d89351ec}{%
+           family={Buettcher},
+           familyi={B\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{ef4e044dbbf68a34eff4ac3c59fdaf68}
+      \strng{fullhash}{0e65d4a49959cb83cc0baa2c17a639bb}
+      \strng{fullhashraw}{0e65d4a49959cb83cc0baa2c17a639bb}
+      \strng{bibnamehash}{0e65d4a49959cb83cc0baa2c17a639bb}
+      \strng{authorbibnamehash}{0e65d4a49959cb83cc0baa2c17a639bb}
+      \strng{authornamehash}{ef4e044dbbf68a34eff4ac3c59fdaf68}
+      \strng{authorfullhash}{0e65d4a49959cb83cc0baa2c17a639bb}
+      \strng{authorfullhashraw}{0e65d4a49959cb83cc0baa2c17a639bb}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proc.\ SIGIR}
+      \field{title}{Reciprocal rank fusion outperforms condorcet and individual rank learning methods}
+      \field{year}{2009}
+      \field{pages}{758\bibrangedash 759}
+      \range{pages}{2}
+    \endentry
+    \entry{ho2026dancematch}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=a9fd18ee2491e5984b60cb2ad16a2cb9}{%
+           family={Ho},
+           familyi={H\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=a751353273269dd04e3592da348ed973}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=20b4de09eb2c0f6fbdf0febbafea948d}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{1da1fcebd1fb8a248432426774e755d4}
+      \strng{fullhash}{52215c021676d19d60bbf965ebe4891b}
+      \strng{fullhashraw}{52215c021676d19d60bbf965ebe4891b}
+      \strng{bibnamehash}{52215c021676d19d60bbf965ebe4891b}
+      \strng{authorbibnamehash}{52215c021676d19d60bbf965ebe4891b}
+      \strng{authornamehash}{1da1fcebd1fb8a248432426774e755d4}
+      \strng{authorfullhash}{52215c021676d19d60bbf965ebe4891b}
+      \strng{authorfullhashraw}{52215c021676d19d60bbf965ebe4891b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc.\ CVPR}
+      \field{title}{{DANCEMATCH}: Dynamic Alignment of Motion via Contrastive Embedding}
+      \field{year}{2026}
+    \endentry
+    \entry{liu2026mobind}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=0c12ae96450bf90f74282991aa068345}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=82a54dcd8adfe1dbaa1df514f4a3ca89}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={X.},
+           giveni={X\bibinitperiod}}}%
+        {{hash=c67619924cd2ecb1e99e1432d09d6dbd}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{826e24c781879eb1bc2b587aa8839b98}
+      \strng{fullhash}{7d9828f185510c48ec616d3c39c623d6}
+      \strng{fullhashraw}{7d9828f185510c48ec616d3c39c623d6}
+      \strng{bibnamehash}{7d9828f185510c48ec616d3c39c623d6}
+      \strng{authorbibnamehash}{7d9828f185510c48ec616d3c39c623d6}
+      \strng{authornamehash}{826e24c781879eb1bc2b587aa8839b98}
+      \strng{authorfullhash}{7d9828f185510c48ec616d3c39c623d6}
+      \strng{authorfullhashraw}{7d9828f185510c48ec616d3c39c623d6}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc.\ CVPR}
+      \field{title}{{MoBind}: Motion-Based Binding for Cross-Modal Retrieval and Generation}
+      \field{year}{2026}
+    \endentry
+    \entry{chen2026dreamrunner}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=2bdd48dc68b3d7c9d63e3844f2459fd6}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={W.},
+           giveni={W\bibinitperiod}}}%
+        {{hash=ae6f64f7b429f6425fbe070323390f1b}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Z.},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=3702f1c146e64a6c91fc47b81ea59fc7}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{9386c4836787c69b59806b702c08f865}
+      \strng{fullhash}{4eb2e97b8a15c1701b56f7cc1c33b2f8}
+      \strng{fullhashraw}{4eb2e97b8a15c1701b56f7cc1c33b2f8}
+      \strng{bibnamehash}{4eb2e97b8a15c1701b56f7cc1c33b2f8}
+      \strng{authorbibnamehash}{4eb2e97b8a15c1701b56f7cc1c33b2f8}
+      \strng{authornamehash}{9386c4836787c69b59806b702c08f865}
+      \strng{authorfullhash}{4eb2e97b8a15c1701b56f7cc1c33b2f8}
+      \strng{authorfullhashraw}{4eb2e97b8a15c1701b56f7cc1c33b2f8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc.\ AAAI}
+      \field{title}{{DreamRunner}: Motion Generation via Diffusion Models and Retrieval Augmentation}
+      \field{year}{2026}
     \endentry
   \enddatalist
 \endrefsection
