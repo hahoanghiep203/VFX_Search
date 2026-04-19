@@ -782,8 +782,8 @@ MonoBehaviour:
   spawnPoint: {fileID: 0}
   outputRoot: VFXData
   samplingSettings:
-    sampleCount: 8
-    maxDuration: 2
+    sampleCount: 20
+    maxDuration: 1
     randomSeed: 42
   captureSettings:
     resolution: 512
@@ -1860,8 +1860,8 @@ MonoBehaviour:
   prefabFolderPath: Assets/VFX Prefabs
   simulationSpeed: 1
   samplingSettings:
-    sampleCount: 8
-    maxDuration: 2
+    sampleCount: 20
+    maxDuration: 1
     randomSeed: 42
   captureSettings:
     resolution: 512

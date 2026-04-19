@@ -54,6 +54,15 @@ namespace VFXPipeline
     }
 
     [Serializable]
+    public class ComponentSamplingResult
+    {
+        public string componentId;
+        public string systemName;
+        public List<ParticleSnapshot> snapshots = new List<ParticleSnapshot>();
+        public float averageParticleCount;
+    }
+
+    [Serializable]
     public class SamplingResult
     {
         public string prefabName;
@@ -63,6 +72,7 @@ namespace VFXPipeline
         public int snapshotCount;
         public bool usedProgressiveMode;
         public List<ParticleSnapshot> snapshots = new List<ParticleSnapshot>();
+        public List<ComponentSamplingResult> componentSamples = new List<ComponentSamplingResult>();
         public float averageParticleCount;
         public string sampledAt;
     }
@@ -84,6 +94,19 @@ namespace VFXPipeline
         public List<Color> colorTrail = new List<Color>();
         public float duration;
         public Vector3 origin;
+        public List<KinematicComponentRepresentation> components = new List<KinematicComponentRepresentation>();
+    }
+
+    [Serializable]
+    public class KinematicComponentRepresentation
+    {
+        public string id;
+        public ShapeData shape;
+        public Vector3 symmetryAxis;
+        public List<Vector3> centerTrail = new List<Vector3>();
+        public List<Color> colorTrail = new List<Color>();
+        public Vector3 origin;
+        public float averageParticleCount;
     }
 
     [Serializable]
@@ -161,14 +184,50 @@ namespace VFXPipeline
             float[] sampleTimes = ComputeSampleTimes(totalDuration, settings.sampleCount);
 
             var snapshots = new List<ParticleSnapshot>();
+            var componentSamples = new List<ComponentSamplingResult>();
+            for (int i = 0; i < systems.Length; i++)
+            {
+                var system = systems[i];
+                componentSamples.Add(new ComponentSamplingResult
+                {
+                    componentId = BuildComponentId(instance.transform, system.transform, i),
+                    systemName = system.name,
+                });
+            }
+
             float totalParticles = 0f;
 
             for (int i = 0; i < sampleTimes.Length; i++)
             {
                 float t = sampleTimes[i];
-                var snapshot = CollectSnapshot(systems, t, useProgressive);
+
+                var snapshot = new ParticleSnapshot { time = t };
+                for (int c = 0; c < systems.Length; c++)
+                {
+                    var compSnapshot = CollectSnapshot(systems[c], t, useProgressive);
+                    componentSamples[c].snapshots.Add(compSnapshot);
+
+                    snapshot.particleCount += compSnapshot.particleCount;
+                    snapshot.positions.AddRange(compSnapshot.positions);
+                    snapshot.colors.AddRange(compSnapshot.colors);
+                    snapshot.sizes.AddRange(compSnapshot.sizes);
+                }
+
                 snapshots.Add(snapshot);
                 totalParticles += snapshot.particleCount;
+            }
+
+            foreach (var comp in componentSamples)
+            {
+                if (comp.snapshots.Count == 0)
+                {
+                    comp.averageParticleCount = 0f;
+                    continue;
+                }
+
+                float compTotal = 0f;
+                foreach (var s in comp.snapshots) compTotal += s.particleCount;
+                comp.averageParticleCount = compTotal / comp.snapshots.Count;
             }
 
             return new SamplingResult
@@ -180,6 +239,7 @@ namespace VFXPipeline
                 snapshotCount = snapshots.Count,
                 usedProgressiveMode = useProgressive,
                 snapshots = snapshots,
+                componentSamples = componentSamples,
                 averageParticleCount = snapshots.Count > 0 ? totalParticles / snapshots.Count : 0f,
                 sampledAt = System.DateTime.UtcNow.ToString("o")
             };
@@ -224,23 +284,42 @@ namespace VFXPipeline
             return times;
         }
 
-        private static ParticleSnapshot CollectSnapshot(ParticleSystem[] systems, float t, bool progressive)
+        private static string BuildComponentId(Transform root, Transform node, int index)
+        {
+            var parts = new List<string>();
+            var current = node;
+            while (current != null && current != root)
+            {
+                var safeName = current.name.Replace(" ", "_").Replace("/", "_");
+                parts.Add(safeName);
+                current = current.parent;
+            }
+
+            parts.Reverse();
+            string path = string.Join(".", parts);
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                path = $"Component_{index}";
+            }
+            return path;
+        }
+
+        private static ParticleSnapshot CollectSnapshot(ParticleSystem ps, float t, bool progressive)
         {
             var snapshot = new ParticleSnapshot { time = t };
-            foreach (var ps in systems)
+
+            if (progressive) { /* Simplified for brevity: in real use, step simulation */ }
+            ps.Simulate(t, false);
+            var particles = new ParticleSystem.Particle[ps.main.maxParticles];
+            int count = ps.GetParticles(particles);
+            snapshot.particleCount += count;
+            for (int i = 0; i < count; i++)
             {
-                if (progressive) { /* Simplified for brevity: in real use, step simulation */ }
-                ps.Simulate(t, true);
-                var particles = new ParticleSystem.Particle[ps.main.maxParticles];
-                int count = ps.GetParticles(particles);
-                snapshot.particleCount += count;
-                for (int i = 0; i < count; i++)
-                {
-                    snapshot.positions.Add(new SerializableVector3(ps.transform.TransformPoint(particles[i].position)));
-                    snapshot.colors.Add(new SerializableColor(particles[i].startColor));
-                    snapshot.sizes.Add(particles[i].startSize);
-                }
+                snapshot.positions.Add(new SerializableVector3(ps.transform.TransformPoint(particles[i].position)));
+                snapshot.colors.Add(new SerializableColor(particles[i].startColor));
+                snapshot.sizes.Add(particles[i].startSize);
             }
+
             return snapshot;
         }
 
@@ -254,6 +333,44 @@ namespace VFXPipeline
         {
             if (res == null || res.snapshots.Count == 0) return null;
             var k = new KinematicRepresentation { duration = res.duration };
+
+            if (res.componentSamples != null)
+            {
+                foreach (var sample in res.componentSamples)
+                {
+                    if (sample == null || sample.snapshots == null || sample.snapshots.Count == 0) continue;
+
+                    var comp = new KinematicComponentRepresentation
+                    {
+                        id = string.IsNullOrWhiteSpace(sample.componentId) ? "Main" : sample.componentId,
+                        averageParticleCount = sample.averageParticleCount,
+                    };
+
+                    var firstComp = sample.snapshots.FirstOrDefault(s => s.particleCount > 0);
+                    comp.origin = firstComp != null ? ComputeCenterOfMass(firstComp) : Vector3.zero;
+
+                    foreach (var s in sample.snapshots)
+                    {
+                        comp.centerTrail.Add(ComputeCenterOfMass(s));
+                        comp.colorTrail.Add(ComputeAverageColor(s));
+                    }
+
+                    var mergedComp = MergeSnapshots(sample.snapshots);
+                    if (mergedComp.particleCount > 3)
+                    {
+                        var pcaComp = ComputePCA(mergedComp);
+                        comp.symmetryAxis = pcaComp.axis;
+                        comp.shape = ClassifyShape(mergedComp, comp.origin, comp.symmetryAxis);
+                    }
+                    else
+                    {
+                        comp.symmetryAxis = EstimateAxisFromTrail(comp.centerTrail, Vector3.up);
+                        comp.shape = BuildFallbackShapeFromTrail(comp.centerTrail, comp.origin);
+                    }
+
+                    k.components.Add(comp);
+                }
+            }
             
             var first = res.snapshots.FirstOrDefault(s => s.particleCount > 0);
             k.origin = first != null ? ComputeCenterOfMass(first) : Vector3.zero;
@@ -264,13 +381,34 @@ namespace VFXPipeline
                 k.colorTrail.Add(ComputeAverageColor(s));
             }
 
-            var main = res.snapshots.OrderByDescending(s => s.particleCount).First();
-            if (main.particleCount > 3)
+            var merged = MergeSnapshots(res.snapshots);
+            if (merged.particleCount > 3)
             {
-                var pca = ComputePCA(main);
+                var pca = ComputePCA(merged);
                 k.symmetryAxis = pca.axis;
-                k.shape = ClassifyShape(main, k.origin, k.symmetryAxis);
+                k.shape = ClassifyShape(merged, k.origin, k.symmetryAxis);
             }
+            else
+            {
+                k.symmetryAxis = EstimateAxisFromTrail(k.centerTrail, Vector3.up);
+                k.shape = BuildFallbackShapeFromTrail(k.centerTrail, k.origin);
+            }
+
+            // Backward compatible fallback when component extraction failed.
+            if (k.components.Count == 0)
+            {
+                k.components.Add(new KinematicComponentRepresentation
+                {
+                    id = "Main",
+                    shape = k.shape,
+                    symmetryAxis = k.symmetryAxis,
+                    centerTrail = new List<Vector3>(k.centerTrail),
+                    colorTrail = new List<Color>(k.colorTrail),
+                    origin = k.origin,
+                    averageParticleCount = res.averageParticleCount,
+                });
+            }
+
             return k;
         }
 
@@ -288,6 +426,56 @@ namespace VFXPipeline
             float r=0, g=0, b=0, a=0;
             foreach (var c in s.colors) { r+=c.r; g+=c.g; b+=c.b; a+=c.a; }
             return new Color(r/s.particleCount, g/s.particleCount, b/s.particleCount, a/s.particleCount);
+        }
+
+        private static ParticleSnapshot MergeSnapshots(List<ParticleSnapshot> snapshots)
+        {
+            var merged = new ParticleSnapshot();
+            if (snapshots == null || snapshots.Count == 0) return merged;
+
+            foreach (var s in snapshots)
+            {
+                if (s == null || s.particleCount == 0) continue;
+                merged.particleCount += s.particleCount;
+                merged.positions.AddRange(s.positions);
+                merged.colors.AddRange(s.colors);
+                merged.sizes.AddRange(s.sizes);
+                merged.time = s.time;
+            }
+
+            return merged;
+        }
+
+        private static Vector3 EstimateAxisFromTrail(List<Vector3> trail, Vector3 fallback)
+        {
+            if (trail == null || trail.Count < 2) return fallback;
+
+            Vector3 net = Vector3.zero;
+            for (int i = 1; i < trail.Count; i++)
+                net += (trail[i] - trail[i - 1]);
+
+            return net.sqrMagnitude > 1e-6f ? net.normalized : fallback;
+        }
+
+        private static ShapeData BuildFallbackShapeFromTrail(List<Vector3> trail, Vector3 origin)
+        {
+            if (trail == null || trail.Count == 0)
+                return new ShapeData { type = "sphere", radius = 0f, height = 0f };
+
+            float maxR = 0f;
+            float maxH = 0f;
+
+            foreach (var point in trail)
+            {
+                Vector3 rel = point - origin;
+                float radial = Mathf.Sqrt(rel.x * rel.x + rel.z * rel.z);
+                maxR = Mathf.Max(maxR, radial);
+                maxH = Mathf.Max(maxH, Mathf.Abs(rel.y));
+            }
+
+            float ratio = maxH / (maxR + 0.001f);
+            string type = ratio < 0.3f ? "circle" : (ratio > 1.5f ? "cylinder" : "sphere");
+            return new ShapeData { type = type, radius = maxR, height = maxH };
         }
 
         private static (Vector3 axis, float var) ComputePCA(ParticleSnapshot s)

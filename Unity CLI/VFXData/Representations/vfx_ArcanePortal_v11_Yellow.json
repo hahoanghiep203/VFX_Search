@@ -2,7 +2,7 @@
     "prefabName": "vfx_ArcanePortal_v11_Yellow",
     "prefabPath": "Assets/VFX Prefabs/vfx_ArcanePortal_v11_Yellow.prefab",
     "S": {
-        "description": "VFX vfx_ArcanePortal_v11_Yellow captured in 64 frames.",
+        "description": "VFX vfx_ArcanePortal_v11_Yellow captured in 160 frames.",
         "embedding": [
             0.0,
             0.0,
@@ -1560,7 +1560,8 @@
             "x": 0.0,
             "y": 0.0,
             "z": 0.0
-        }
+        },
+        "components": []
     },
-    "timestamp": "2026-04-17T15:21:38.1027832Z"
+    "timestamp": "2026-04-18T20:12:48.1860916Z"
 }

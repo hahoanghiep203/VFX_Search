@@ -2,8 +2,11 @@ import json
 import os
 import glob
 import colorsys
+import hashlib
+import math
+import re
 import numpy as np
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Set
 from translator import LLMTranslator
 
 class VFXSearchEngine:
@@ -74,15 +77,75 @@ class VFXSearchEngine:
             out.append(0.0)
         return out
 
+    def _has_nonzero_embedding(self, embedding: Any, eps: float = 1e-12) -> bool:
+        if not isinstance(embedding, list):
+            return False
+        for value in embedding:
+            try:
+                if abs(float(value)) > eps:
+                    return True
+            except (TypeError, ValueError):
+                continue
+        return False
+
+    def _hashed_embedding(self, text: str, dim: int = 1536) -> List[float]:
+        tokens = re.findall(r"[a-z0-9_]+", (text or "").lower())
+        vec = [0.0] * dim
+        if not tokens:
+            return vec
+
+        for token in tokens:
+            digest = hashlib.sha256(token.encode("utf-8")).digest()
+            idx = int.from_bytes(digest[:4], "big") % dim
+            sign = 1.0 if digest[4] % 2 == 0 else -1.0
+            vec[idx] += sign
+
+        norm = math.sqrt(sum(v * v for v in vec))
+        if norm > 1e-9:
+            vec = [v / norm for v in vec]
+        return vec
+
     def _normalize_trail(self, trail: Any) -> List[List[float]]:
         if not isinstance(trail, list):
             return [[0.0, 0.0, 0.0] for _ in range(8)]
         out: List[List[float]] = []
         for step in trail[:8]:
-            out.append(self._to_vec3(step))
+            v = self._to_vec3(step)
+            out.append(
+                [
+                    float(np.clip(v[0], -2.0, 2.0)),
+                    float(np.clip(v[1], -2.0, 2.0)),
+                    float(np.clip(v[2], -2.0, 2.0)),
+                ]
+            )
         while len(out) < 8:
             out.append(out[-1] if out else [0.0, 0.0, 0.0])
         return out
+
+    def _normalize_shape_name(self, shape_value: Any, default: str = "sphere") -> str:
+        if isinstance(shape_value, dict):
+            shape_value = shape_value.get("type", default)
+        return str(shape_value or default).lower()
+
+    def _extract_stage1_k(self, effect: Dict[str, Any]) -> Dict[str, Any]:
+        k = effect.get("K")
+        if isinstance(k, dict):
+            return k
+
+        # Support instance K-only files where fields are at top-level.
+        k_keys = {"shape", "symmetryAxis", "centerTrail", "colorTrail", "duration", "origin", "components"}
+        if any(key in effect for key in k_keys):
+            return effect
+        return {}
+
+    def _to_component_weight(self, component: Dict[str, Any]) -> float:
+        for key in ("weight", "averageParticleCount"):
+            if key in component:
+                try:
+                    return max(0.1, float(component.get(key, 1.0)))
+                except (TypeError, ValueError):
+                    pass
+        return 1.0
 
     def _hue_from_color(self, color_value: Any) -> float:
         if isinstance(color_value, dict):
@@ -114,6 +177,260 @@ class VFXSearchEngine:
         while len(out) < 8:
             out.append(out[-1] if out else {"h": 0.0})
         return out
+
+    def _default_k_tags(self) -> Dict[str, List[str]]:
+        return {
+            "type": [],
+            "element": [],
+            "motion": [],
+            "shape": [],
+            "color": [],
+            "speed": [],
+        }
+
+    def _has_any_tags(self, tags: Dict[str, List[str]]) -> bool:
+        return any(bool(v) for v in tags.values())
+
+    def _normalize_k_tags(self, tags: Any) -> Dict[str, List[str]]:
+        out = self._default_k_tags()
+        if not isinstance(tags, dict):
+            return out
+
+        key_alias = {
+            "type": "type",
+            "types": "type",
+            "element": "element",
+            "elements": "element",
+            "motion": "motion",
+            "motions": "motion",
+            "style": "motion",
+            "shape": "shape",
+            "shapes": "shape",
+            "color": "color",
+            "colors": "color",
+            "palette": "color",
+            "speed": "speed",
+            "tempo": "speed",
+        }
+
+        for raw_key, raw_value in tags.items():
+            key = key_alias.get(str(raw_key).strip().lower())
+            if not key:
+                continue
+
+            values = raw_value if isinstance(raw_value, list) else [raw_value]
+            for value in values:
+                item = str(value).strip().lower()
+                if item and item not in out[key]:
+                    out[key].append(item)
+
+        return out
+
+    def _merge_k_tags(self, base: Dict[str, List[str]], extra: Dict[str, List[str]]) -> Dict[str, List[str]]:
+        out = self._normalize_k_tags(base)
+        add = self._normalize_k_tags(extra)
+        for key in out:
+            for value in add[key]:
+                if value not in out[key]:
+                    out[key].append(value)
+        return out
+
+    def _hue_to_color_name(self, h: float) -> str:
+        x = float(h) % 1.0
+        if x < 0.03 or x >= 0.97:
+            return "red"
+        if x < 0.10:
+            return "orange"
+        if x < 0.18:
+            return "yellow"
+        if x < 0.40:
+            return "green"
+        if x < 0.55:
+            return "cyan"
+        if x < 0.72:
+            return "blue"
+        if x < 0.86:
+            return "purple"
+        return "pink"
+
+    def _infer_motion_tags_from_trail(self, trail: List[List[float]]) -> List[str]:
+        t = np.array(self._normalize_trail(trail), dtype=float)
+        speeds = np.linalg.norm(t, axis=1)
+        avg_speed = float(np.mean(speeds))
+
+        tags: List[str] = []
+        if avg_speed < 0.01:
+            tags.append("static")
+        elif avg_speed > 0.25:
+            tags.extend(["burst", "trail"])
+        else:
+            tags.append("trail")
+
+        cumulative = np.cumsum(t, axis=0)
+        radius = np.linalg.norm(cumulative, axis=1)
+        radial_change = float(radius[-1] - radius[0])
+        if radial_change > 0.2:
+            tags.append("expand")
+        elif radial_change < -0.2:
+            tags.append("contract")
+
+        dirs: List[np.ndarray] = []
+        for step in t:
+            mag = np.linalg.norm(step)
+            if mag > 1e-6:
+                dirs.append(step / mag)
+        turns = 0
+        for i in range(1, len(dirs)):
+            if float(np.dot(dirs[i - 1], dirs[i])) < 0.2:
+                turns += 1
+        if turns >= 2:
+            tags.append("swirl")
+
+        # Preserve insertion order while deduplicating.
+        return list(dict.fromkeys(tags))
+
+    def _extract_text_tags(self, text: str) -> Dict[str, List[str]]:
+        txt = (text or "").lower()
+        out = self._default_k_tags()
+
+        explicit = re.findall(r"(type|element|motion|shape|color|speed)\s*:\s*([a-z0-9_\-]+)", txt)
+        for key, value in explicit:
+            if value not in out[key]:
+                out[key].append(value)
+
+        for tag in re.findall(r"#([a-z0-9_\-]+)", txt):
+            if tag not in out["type"]:
+                out["type"].append(tag)
+
+        keyword_map = {
+            "type": {
+                "explosion": ["explosion", "blast", "impact", "hit"],
+                "beam": ["beam", "laser", "ray", "pillar"],
+                "projectile": ["projectile", "orb", "bolt", "fireball"],
+                "aura": ["aura", "heal", "buff", "support", "ring"],
+                "shield": ["shield", "barrier"],
+            },
+            "element": {
+                "fire": ["fire", "flame", "burn", "ember", "lava"],
+                "ice": ["ice", "frost", "snow", "cold"],
+                "electric": ["electric", "lightning", "thunder", "shock"],
+                "poison": ["poison", "toxic", "acid", "venom"],
+                "water": ["water", "aqua", "splash"],
+                "wind": ["wind", "air", "storm", "gust"],
+                "earth": ["earth", "rock", "stone", "dust"],
+                "holy": ["holy", "divine", "light"],
+                "shadow": ["shadow", "dark", "void", "curse"],
+                "arcane": ["arcane", "magic", "mystic"],
+            },
+            "motion": {
+                "swirl": ["swirl", "spiral", "vortex", "orbit", "whirl"],
+                "expand": ["expand", "expanding", "burst", "explode"],
+                "contract": ["contract", "implode", "collapse"],
+                "trail": ["trail", "streak", "dash"],
+                "pulse": ["pulse", "pulsing", "wave"],
+            },
+            "shape": {
+                "circle": ["circle", "ring", "halo"],
+                "sphere": ["sphere", "orb", "ball"],
+                "cylinder": ["cylinder", "beam", "pillar", "column", "line"],
+            },
+            "color": {
+                "red": ["red", "scarlet", "crimson"],
+                "orange": ["orange", "amber"],
+                "yellow": ["yellow", "gold"],
+                "green": ["green", "lime"],
+                "cyan": ["cyan", "teal"],
+                "blue": ["blue", "azure"],
+                "purple": ["purple", "violet"],
+                "pink": ["pink", "magenta"],
+                "white": ["white"],
+                "black": ["black"],
+            },
+            "speed": {
+                "fast": ["fast", "quick", "rapid", "instant"],
+                "slow": ["slow", "gentle", "linger", "lingering"],
+            },
+        }
+
+        for cat, mapping in keyword_map.items():
+            for tag, words in mapping.items():
+                if any(w in txt for w in words) and tag not in out[cat]:
+                    out[cat].append(tag)
+
+        if not out["speed"]:
+            out["speed"].append("medium")
+
+        return out
+
+    def _infer_k_tags(
+        self,
+        name_hint: str,
+        description: str,
+        duration: float,
+        components: List[Dict[str, Any]],
+        existing_tags: Any,
+    ) -> Dict[str, List[str]]:
+        tags = self._normalize_k_tags(existing_tags)
+
+        for comp in components:
+            shape = self._normalize_shape_name(comp.get("shape", "sphere"))
+            if shape and shape not in tags["shape"]:
+                tags["shape"].append(shape)
+
+            hues = [float(c.get("h", 0.0)) for c in comp.get("colorTrail", []) if isinstance(c, dict)]
+            if hues:
+                color_name = self._hue_to_color_name(float(np.mean(hues)))
+                if color_name not in tags["color"]:
+                    tags["color"].append(color_name)
+
+            for motion in self._infer_motion_tags_from_trail(comp.get("trail", [])):
+                if motion not in tags["motion"]:
+                    tags["motion"].append(motion)
+
+            comp_id_tags = self._extract_text_tags(str(comp.get("id", "")))
+            tags = self._merge_k_tags(tags, comp_id_tags)
+
+        text_tags = self._extract_text_tags(f"{name_hint} {description}")
+        tags = self._merge_k_tags(tags, text_tags)
+
+        if not tags["speed"]:
+            if duration <= 1.8:
+                tags["speed"].append("fast")
+            elif duration >= 4.5:
+                tags["speed"].append("slow")
+            else:
+                tags["speed"].append("medium")
+
+        if not tags["type"]:
+            tags["type"].append("generic")
+
+        return tags
+
+    def _flatten_tag_tokens(self, tags: Dict[str, List[str]]) -> Set[str]:
+        tokens: Set[str] = set()
+        for category, values in tags.items():
+            for value in values:
+                v = str(value).strip().lower()
+                if not v:
+                    continue
+                tokens.add(v)
+                tokens.add(f"{category}:{v}")
+        return tokens
+
+    def _calculate_tag_distance(self, k1: Dict[str, Any], k2: Dict[str, Any]) -> float:
+        t1 = self._flatten_tag_tokens(self._normalize_k_tags(k1.get("tags", {})))
+        t2 = self._flatten_tag_tokens(self._normalize_k_tags(k2.get("tags", {})))
+
+        if not t1 and not t2:
+            return 0.0
+        if not t1 or not t2:
+            return 1.0
+
+        overlap = len(t1 & t2)
+        union = len(t1 | t2)
+        if union == 0:
+            return 1.0
+        return 1.0 - (overlap / union)
 
     def _build_trail_from_center_trail(self, center_trail: Any) -> List[List[float]]:
         if not isinstance(center_trail, list) or len(center_trail) == 0:
@@ -149,6 +466,11 @@ class VFXSearchEngine:
         k = effect.get("K", {}) if isinstance(effect.get("K"), dict) else {}
         components = k.get("components", []) if isinstance(k.get("components"), list) else []
 
+        effect_id = effect.get("id")
+        if not effect_id:
+            prefab_path = effect.get("prefabPath", "")
+            effect_id = effect.get("prefabName") or os.path.splitext(os.path.basename(prefab_path))[0] or "unknown"
+
         components_out: List[Dict[str, Any]] = []
         for component in components:
             if not isinstance(component, dict):
@@ -156,9 +478,10 @@ class VFXSearchEngine:
             components_out.append(
                 {
                     "id": component.get("id", "Main"),
-                    "shape": str(component.get("shape", "sphere")).lower(),
+                    "shape": self._normalize_shape_name(component.get("shape", "sphere")),
                     "trail": self._normalize_trail(component.get("trail", [])),
                     "colorTrail": self._normalize_color_trail(component.get("colorTrail", [])),
+                    "weight": self._to_component_weight(component),
                 }
             )
 
@@ -169,13 +492,18 @@ class VFXSearchEngine:
                     "shape": "sphere",
                     "trail": [[0.0, 0.0, 0.0] for _ in range(8)],
                     "colorTrail": [{"h": 0.0} for _ in range(8)],
+                    "weight": 1.0,
                 }
             ]
 
-        effect_id = effect.get("id")
-        if not effect_id:
-            prefab_path = effect.get("prefabPath", "")
-            effect_id = effect.get("prefabName") or os.path.splitext(os.path.basename(prefab_path))[0] or "unknown"
+        duration = float(k.get("duration", 1.0) or 1.0)
+        tags = self._infer_k_tags(
+            name_hint=f"{effect_id} {effect.get('prefabPath', '')}",
+            description=s.get("description", ""),
+            duration=duration,
+            components=components_out,
+            existing_tags=k.get("tags", {}),
+        )
 
         return {
             "id": effect_id,
@@ -187,26 +515,62 @@ class VFXSearchEngine:
                 "rawText": s.get("rawText", s.get("description", "")),
             },
             "K": {
-                "duration": float(k.get("duration", 1.0) or 1.0),
+                "duration": duration,
                 "components": components_out,
+                "origin": self._to_vec3(k.get("origin", [0.0, 0.0, 0.0])),
+                "axis": self._to_vec3(k.get("axis", k.get("symmetryAxis", [0.0, 1.0, 0.0]))),
+                "tags": tags,
             },
         }
 
     def _convert_stage1_effect(self, effect: Dict[str, Any]) -> Dict[str, Any]:
         s = effect.get("S", {}) if isinstance(effect.get("S"), dict) else {}
-        k = effect.get("K", {}) if isinstance(effect.get("K"), dict) else {}
-        shape = k.get("shape", {}) if isinstance(k.get("shape"), dict) else {}
+        k = self._extract_stage1_k(effect)
 
-        component = {
-            "id": "Main",
-            "shape": str(shape.get("type", "sphere")).lower(),
-            "trail": self._build_trail_from_center_trail(k.get("centerTrail", [])),
-            "colorTrail": self._normalize_color_trail(k.get("colorTrail", [])),
-        }
+        components_out: List[Dict[str, Any]] = []
+        raw_components = k.get("components", []) if isinstance(k.get("components"), list) else []
+        for idx, comp in enumerate(raw_components):
+            if not isinstance(comp, dict):
+                continue
+
+            center_trail = comp.get("centerTrail")
+            if isinstance(center_trail, list) and center_trail:
+                trail = self._build_trail_from_center_trail(center_trail)
+            else:
+                trail = self._normalize_trail(comp.get("trail", []))
+
+            components_out.append(
+                {
+                    "id": comp.get("id", f"Component_{idx + 1}"),
+                    "shape": self._normalize_shape_name(comp.get("shape", "sphere")),
+                    "trail": trail,
+                    "colorTrail": self._normalize_color_trail(comp.get("colorTrail", [])),
+                    "weight": self._to_component_weight(comp),
+                }
+            )
+
+        if not components_out:
+            components_out = [
+                {
+                    "id": "Main",
+                    "shape": self._normalize_shape_name(k.get("shape", {})),
+                    "trail": self._build_trail_from_center_trail(k.get("centerTrail", [])),
+                    "colorTrail": self._normalize_color_trail(k.get("colorTrail", [])),
+                    "weight": 1.0,
+                }
+            ]
 
         prefab_path = effect.get("prefabPath", "")
         fallback_id = os.path.splitext(os.path.basename(prefab_path))[0] if prefab_path else "unknown"
         effect_id = effect.get("prefabName", fallback_id)
+        duration = float(k.get("duration", 1.0) or 1.0)
+        tags = self._infer_k_tags(
+            name_hint=f"{effect_id} {prefab_path}",
+            description=s.get("description", ""),
+            duration=duration,
+            components=components_out,
+            existing_tags=k.get("tags", {}),
+        )
 
         return {
             "id": effect_id,
@@ -218,8 +582,11 @@ class VFXSearchEngine:
                 "rawText": s.get("rawText", s.get("description", "")),
             },
             "K": {
-                "duration": float(k.get("duration", 1.0) or 1.0),
-                "components": [component],
+                "duration": duration,
+                "components": components_out,
+                "origin": self._to_vec3(k.get("origin", [0.0, 0.0, 0.0])),
+                "axis": self._to_vec3(k.get("symmetryAxis", [0.0, 1.0, 0.0])),
+                "tags": tags,
             },
         }
 
@@ -250,15 +617,22 @@ class VFXSearchEngine:
         dur1 = k1.get('duration', 1.0)
         dur2 = k2.get('duration', 1.0)
         dur_dist = 1.0 - np.exp(-0.5 * abs(dur1 - dur2) / (dur1 + 1e-6))
+        tag_dist = self._calculate_tag_distance(k1, k2)
 
         comps1 = k1.get('components', [])
         comps2 = k2.get('components', [])
 
+        query_has_tags = self._has_any_tags(self._normalize_k_tags(k1.get("tags", {})))
+        target_has_tags = self._has_any_tags(self._normalize_k_tags(k2.get("tags", {})))
+
         if not comps1 or not comps2:
+            if query_has_tags or target_has_tags:
+                return 0.35 * dur_dist + 0.65 * tag_dist
             return 1.0 # Max distance if components are missing
 
         # Greedy Component Matching
-        total_comp_dist = 0
+        total_comp_dist = 0.0
+        total_comp_weight = 0.0
         matched_indices = set()
         
         for c1 in comps1:
@@ -288,13 +662,19 @@ class VFXSearchEngine:
                     best_idx = idx
             
             if best_idx != -1:
-                total_comp_dist += best_dist
+                w = self._to_component_weight(c1)
+                total_comp_dist += best_dist * w
+                total_comp_weight += w
                 matched_indices.add(best_idx)
             else:
-                total_comp_dist += 1.0 # Penalty for unmatched component
+                w = self._to_component_weight(c1)
+                total_comp_dist += 1.0 * w # Penalty for unmatched component
+                total_comp_weight += w
+        avg_comp_dist = total_comp_dist / max(total_comp_weight, 1e-6)
 
-        avg_comp_dist = total_comp_dist / max(len(comps1), len(comps2))
-        return 0.3 * dur_dist + 0.7 * avg_comp_dist
+        count_penalty = abs(len(comps1) - len(comps2)) / max(len(comps1), len(comps2), 1)
+        comp_term = 0.85 * avg_comp_dist + 0.15 * count_penalty
+        return 0.20 * dur_dist + 0.45 * comp_term + 0.35 * tag_dist
 
     def search(
         self,
@@ -310,6 +690,10 @@ class VFXSearchEngine:
         llm_max_retries: int = 2,
         google_api_key: str = "",
     ):
+        w_s = max(0.0, float(w_s))
+        w_k = max(0.0, float(w_k))
+        query_text_tags = self._extract_text_tags(query_text or "") if query_text else self._default_k_tags()
+
         # 1. Handle Text Query via LLM
         if query_text and not query_k:
             print(
@@ -324,26 +708,111 @@ class VFXSearchEngine:
                 google_api_key=google_api_key,
             )
             query_k = translator.translate_text_to_k(query_text)
-            # If we have text, we should also have a semantic embedding. 
-            # In a real system, we'd call an embedding API here.
-            # For this MVP, if query_s is missing, we use a neutral one.
+            # Build deterministic query embedding from text so semantic channel remains usable.
             if query_s is None:
-                query_s = [0.0] * 1536
+                query_s = self._hashed_embedding(query_text, dim=1536)
+
+        query_s_vec: List[float] | None = None
+        if query_s is not None:
+            normalized_query_s = self._normalize_embedding(query_s)
+            if self._has_nonzero_embedding(normalized_query_s):
+                query_s_vec = normalized_query_s
+
+        semantic_available = query_s_vec is not None
+        kinematic_available = query_k is not None
+
+        eff_w_s = w_s if semantic_available else 0.0
+        eff_w_k = w_k if kinematic_available else 0.0
+        if eff_w_s <= 0.0 and eff_w_k <= 0.0:
+            if semantic_available:
+                eff_w_s = 1.0
+            elif kinematic_available:
+                eff_w_k = 1.0
+
+        weight_sum = eff_w_s + eff_w_k
+        if weight_sum > 0.0:
+            eff_w_s /= weight_sum
+            eff_w_k /= weight_sum
+
+        # 2. Normalize/augment query K for stable tag-aware matching.
+        if query_k:
+            try:
+                duration = float(query_k.get("duration", 3.0))
+            except (TypeError, ValueError):
+                duration = 3.0
+
+            raw_components = query_k.get("components", []) if isinstance(query_k.get("components"), list) else []
+            components_out: List[Dict[str, Any]] = []
+            for idx, component in enumerate(raw_components):
+                if not isinstance(component, dict):
+                    continue
+                components_out.append(
+                    {
+                        "id": component.get("id", f"Q_{idx + 1}"),
+                        "shape": self._normalize_shape_name(component.get("shape", "sphere")),
+                        "trail": self._normalize_trail(component.get("trail", [])),
+                        "colorTrail": self._normalize_color_trail(component.get("colorTrail", [])),
+                        "weight": self._to_component_weight(component),
+                    }
+                )
+
+            if not components_out:
+                components_out = [
+                    {
+                        "id": "Main",
+                        "shape": "sphere",
+                        "trail": [[0.0, 0.0, 0.0] for _ in range(8)],
+                        "colorTrail": [{"h": 0.0} for _ in range(8)],
+                        "weight": 1.0,
+                    }
+                ]
+
+            tags = self._infer_k_tags(
+                name_hint=query_text or "query",
+                description=query_text or "",
+                duration=duration,
+                components=components_out,
+                existing_tags=query_k.get("tags", {}),
+            )
+            if self._has_any_tags(query_text_tags):
+                tags = self._merge_k_tags(tags, query_text_tags)
+
+            query_k = {
+                "duration": duration,
+                "components": components_out,
+                "tags": tags,
+            }
+        elif query_text and self._has_any_tags(query_text_tags):
+            # Tag-only search fallback when no translator K exists.
+            query_k = {
+                "duration": 3.0,
+                "components": [
+                    {
+                        "id": "Main",
+                        "shape": "sphere",
+                        "trail": [[0.0, 0.0, 0.0] for _ in range(8)],
+                        "colorTrail": [{"h": 0.0} for _ in range(8)],
+                        "weight": 1.0,
+                    }
+                ],
+                "tags": query_text_tags,
+            }
 
         results = []
         
         for effect in self.database:
             # Semantic Distance - Only calculate if query_s is provided
             s_dist = 0.0
-            if query_s is not None:
-                s_dist = 1.0 - self.cosine_similarity(query_s, effect['S']['embedding'])
+            if semantic_available:
+                # Rescale cosine distance to [0, 1] to align with score conversion.
+                s_dist = 0.5 * (1.0 - self.cosine_similarity(query_s_vec, effect['S']['embedding']))
             
             # Kinematic Distance
-            k_dist = 1.0 # Default if no K query
-            if query_k:
+            k_dist = 0.0
+            if kinematic_available:
                 k_dist = self.calculate_kinematic_distance(query_k, effect['K'])
             
-            total_dist = float((w_s * s_dist) + (w_k * k_dist))
+            total_dist = float((eff_w_s * s_dist) + (eff_w_k * k_dist))
             results.append({
                 "id": effect['id'],
                 "distance": total_dist,

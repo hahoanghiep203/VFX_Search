@@ -2,7 +2,7 @@
     "prefabName": "Shield01_Blue",
     "prefabPath": "Assets/VFX Prefabs/Shield01_Blue.prefab",
     "S": {
-        "description": "VFX Shield01_Blue captured in 64 frames.",
+        "description": "VFX Shield01_Blue captured in 160 frames.",
         "embedding": [
             0.0,
             0.0,
@@ -1560,7 +1560,8 @@
             "x": 0.0,
             "y": 0.0,
             "z": 0.0
-        }
+        },
+        "components": []
     },
-    "timestamp": "2026-04-17T15:21:29.7327980Z"
+    "timestamp": "2026-04-18T20:12:37.4823174Z"
 }

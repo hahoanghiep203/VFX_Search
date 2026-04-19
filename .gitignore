@@ -34,6 +34,8 @@ Unity CLI/crashlytics-build.properties
 # ═══════════════════════════════════════════════
 
 Unity CLI/VFXData/Snapshots/
+Unity CLI/VFXData/Frames/
+Unity CLI/VFXData/Representations/
 
 # ═══════════════════════════════════════════════
 # Python
@@ -67,3 +69,5 @@ $RECYCLE.BIN/
 .LSOverride
 
 research writing/
+
+test1/

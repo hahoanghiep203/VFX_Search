@@ -2,7 +2,7 @@
     "prefabName": "vfx_FireTornadoTest_v1",
     "prefabPath": "Assets/VFX Prefabs/vfx_FireTornadoTest_v1.prefab",
     "S": {
-        "description": "VFX vfx_FireTornadoTest_v1 captured in 64 frames.",
+        "description": "VFX vfx_FireTornadoTest_v1 captured in 160 frames.",
         "embedding": [
             0.0,
             0.0,
@@ -1560,7 +1560,8 @@
             "x": 0.0,
             "y": 0.0,
             "z": 0.0
-        }
+        },
+        "components": []
     },
-    "timestamp": "2026-04-17T15:22:02.9161018Z"
+    "timestamp": "2026-04-18T20:13:19.7360072Z"
 }
