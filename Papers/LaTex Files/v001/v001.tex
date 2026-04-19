@@ -68,6 +68,8 @@
 \newrefformat{subsec}{Section \ref{#1}}
 \newrefformat{subsubsec}{Section \ref{#1}}
 
+\usepackage{placeins}
+
 \usepackage{tikz}
 \usetikzlibrary{positioning}
 
@@ -97,8 +99,8 @@ The dimensions under consideration are inherently independent. A fire spiral and
 This paper introduces a versatile VFX retrieval pipeline, implemented as a Unity Editor extension, which: 
 \begin{enumerate}
     \item Constructs a representation $R = (S, K)$ for each library effect through black-box simulation eschewing the parsing of prefab files, shaders, or sub-system hierarchies; 
-    \item Retrieves effects utilizing a weighted, Z-score-normalized amalgamation of semantic and kinematic distances; and 
-    \item Adapts the nearest retrieved effect to align with user intent by prompting a large language model (LLM) to generate specific parameter modifications.
+    \item Retrieves effects using a weighted fusion of semantic and kinematic distances with channel-aware runtime weight normalization; and 
+    \item Supports a roadmap for LLM-assisted post-retrieval adaptation toward user intent.
 \end{enumerate}
 
 Our primary insight is that conceptualizing visual effects (VFX) assets as opaque, simulatable objects, rather than as structured data files, yields representations that are both robust and independent of specific engines. Instead of interpreting YAML configurations, parsing shader graphs, or enumerating subsystem topologies, we employ a uniform query to the engine: \textit{"At time t, what are the positions and colors of all active particles?"} This interface is capable of accommodating billboard particles, mesh particles, arbitrarily nested sub-emitter hierarchies, and effects of arbitrary complexity.
@@ -108,8 +110,8 @@ This paper makes four main contributions:
 \begin{enumerate}
     \item A black-box kinematic extraction algorithm that derives a compact, rotation-invariant motion descriptor from any visual effect via PCA-based symmetry axis detection and spherical-coordinate trail representation.
     \item A vision-language semantic extraction pipeline that generates discriminative, searchable descriptions by presenting rendered effect frames to a multimodal LLM, producing embeddings substantially more specific than name-only baselines.
-    \item A multimodal search system combining semantic and kinematic distances with Z-score normalization and LLM-based query expansion, supporting three interaction modes: text-only retrieval, text with explicit kinematic controls, and preference-guided iterative refinement.
-    \item An LLM-driven adaptation stage that bridges the gap between the highest-ranked retrieved effect and user intent via concrete, actionable parameter suggestions.
+    \item A multimodal search system combining semantic and kinematic distances, with channel-aware runtime weighting, supporting text-only and text-plus-kinematic query modes in the current backend.
+    \item A benchmarked retrieval workflow and adaptation roadmap that together bridge the gap between initial retrieval and intent-aligned customization.
 \end{enumerate}
 
 %% =======================================================
@@ -141,45 +143,7 @@ Particle systems were defined by Reeves~\cite{reeves1983particles} as a techniqu
 
 \begin{figure*}[!t]
 \centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-    node distance=8mm and 8mm,
-    box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, minimum width=28mm, font=\footnotesize},
-    stage/.style={draw, rounded corners=3pt, inner sep=4pt},
-    arr/.style={->, thick}
-]
-    % Offline stage
-    \node[stage, label={[font=\small\bfseries]above:Stage 1 (Offline Indexing)}] (s1) {
-        \begin{tikzpicture}[node distance=6mm and 6mm]
-            \node[box] (a1) {VFX Prefab\\Input};
-            \node[box, right=of a1] (a2) {Black-Box Runtime\\Sampling (No Parsing)};
-            \node[box, right=of a2] (a3) {Frame Capture\\+ Particle States};
-            \node[box, right=of a3] (a4) {Build S and K\\(Gemma E4B + Kinematics)};
-            \node[box, right=of a4] (a5) {Store\\\texttt{database.json}};
-            \draw[arr] (a1) -- (a2);
-            \draw[arr] (a2) -- (a3);
-            \draw[arr] (a3) -- (a4);
-            \draw[arr] (a4) -- (a5);
-        \end{tikzpicture}
-    };
-
-    % Online stage
-    \node[stage, below=10mm of s1, label={[font=\small\bfseries]above:Stage 2 (Online Retrieval and Adaptation)}] (s2) {
-        \begin{tikzpicture}[node distance=6mm and 6mm]
-            \node[box] (b1) {User Query\\(text / controls)};
-            \node[box, right=of b1] (b2) {Encode Query\\Sq, Kq};
-            \node[box, right=of b2] (b3) {Compute\\dS, dK};
-            \node[box, right=of b3] (b4) {Normalize + Fuse\\final score};
-            \node[box, right=of b4] (b5) {Top-k Results\\+ LLM Edits};
-            \draw[arr] (b1) -- (b2);
-            \draw[arr] (b2) -- (b3);
-            \draw[arr] (b3) -- (b4);
-            \draw[arr] (b4) -- (b5);
-            \draw[arr, dashed, bend left=5] (b5.south) to node[below, font=\scriptsize] {refine} (b1.south);
-        \end{tikzpicture}
-    };
-\end{tikzpicture}
-}
+\includegraphics[width=\textwidth]{figure1.PNG}
 \caption{VFX retrieval and adaptation pipeline.}
 \label{fig:pipeline1}
 \end{figure*}
@@ -227,8 +191,9 @@ S_i = f_{\text{embed}}\!\left(g_{\text{vlm}}\!\left(I_i^{1:m}\right)\right).
 
 At query time, the user prompt may be expanded into paraphrases and style synonyms, which are subsequently embedded into the same space as $S_q$. The semantic distance was quantified using cosine distance:
 \begin{equation}
-d_S(i,q)=1-\cos\!\left(S_i,S_q\right).
+d_S(i,q)=\frac{1}{2}\left(1-\cos\!\left(S_i,S_q\right)\right).
 \end{equation}
+In the current backend path, if an explicit query embedding is unavailable, a deterministic hashed embedding is generated from query text to keep retrieval fully operational.
 
 \subsection{Kinematic Representation $K$}
 
@@ -237,33 +202,143 @@ From the particle trajectories, a compact descriptor was constructed to capture 
 K_i \in \mathbb{R}^{d_K}.
 \end{equation}
 
-For user control, optional kinematic constraints (e.g., \textit{expanding}, \textit{rising}, \textit{spiraling}, and \textit{bursting}) are mapped to a query descriptor $K_q$. The kinematic distance is calculated using dynamic time warping with normalized Euclidean distance~\cite{sakoe1978dtw}:
+For user control, optional kinematic constraints are mapped to a query descriptor $K_q$. In the current backend, kinematic distance is computed using component, duration, and tag terms. For matched components, the component distance is
 \begin{equation}
-d_K(i,q)=\left\|\tilde{K}_i-\tilde{K}_q\right\|_2,
+D_{\mathrm{comp}}=0.5D_{\mathrm{trail}}+0.3D_{\mathrm{color}}+0.2D_{\mathrm{shape}}.
 \end{equation}
-where $\tilde{K}$ denotes feature-wise standardized vectors.
+The aggregate kinematic distance is
+\begin{equation}
+d_K(i,q)=0.20D_{\mathrm{dur}}+0.45D_{\mathrm{compTerm}}+0.35D_{\mathrm{tag}},
+\end{equation}
+where $D_{\mathrm{compTerm}}$ is the weighted component-matching term with unmatched/count penalties and $D_{\mathrm{tag}}$ is a Jaccard-style distance over faceted kinematic tags.
+
+\subsection{Kinematic JSON Serialization}
+
+For reproducibility and backend compatibility, each kinematic descriptor is serialized as a structured JSON object. The core fields are: \texttt{duration}, \texttt{components}, \texttt{origin}, and \texttt{axis}. Each entry in \texttt{components} contains: (i)~a shape label, (ii)~a fixed-length motion trail (8$\times$3), and (iii)~a fixed-length color trail (8 samples in HSVA form). In compact notation,
+\begin{equation}
+\begin{aligned}
+K_i^{\text{json}} = \{&\texttt{duration},\ \texttt{components}[\texttt{shape},\ \texttt{trail},\\
+&\texttt{colorTrail}],\ \texttt{origin},\ \texttt{axis}\}.
+\end{aligned}
+\end{equation}
+This serialization preserves the motion information required for retrieval while remaining robust to heterogeneous Stage 1 inputs.
 
 \subsection{Score Normalization and Fusion}
 
-The raw semantic and kinematic distances are not directly comparable. Therefore, Z-score normalization was applied to the candidate set:
+The final ranking score uses weighted fusion, where lower scores indicate better matches:
 \begin{equation}
-z_S(i)=\frac{d_S(i,q)-\mu_S}{\sigma_S}, \qquad
-z_K(i)=\frac{d_K(i,q)-\mu_K}{\sigma_K}.
+\mathrm{score}(i \mid q)=w_S^{\mathrm{eff}}d_S(i,q)+w_K^{\mathrm{eff}}d_K(i,q).
 \end{equation}
-
-The final ranking score employs a weighted fusion strategy~\cite{cormack2009fusion}, where lower scores indicate better matches:
-\begin{equation}
-\mathrm{score}(i \mid q)=\alpha z_S(i)+(1-\alpha) z_K(i), \qquad \alpha\in[0,1].
-\end{equation}
-A parameter $\alpha$ governs the semantic-kinematic trade-off and can be adjusted per query mode.
+Here, $(w_S^{\mathrm{eff}},w_K^{\mathrm{eff}})$ are runtime-effective weights after channel-availability normalization. Full dataset-level Z-score calibration is part of ongoing development and is not active in the default runtime path.
 
 \subsection{LLM-Based Adaptation}
 
-After retrieval, the top-ranked candidate $v^*$ is refined to better align with user intent, utilizing recent advances in motion-guided generation~\cite{ho2026dancematch, liu2026mobind, chen2026dreamrunner}. A structured prompt is created, incorporating the user query, semantic and kinematic summaries of the leading candidate, and adjustable engine parameters such as emission, lifetime, speed, force, color over time, size over lifetime, and sub-emitter toggles. The LLM generates a list of specific parameter modifications, each accompanied by justifications. Before implementation in the Unity editor, each recommendation is validated against parameter limits and dependency constraints. This adaptation phase transforms retrieval from a simple lookup process into a mechanism for actionable asset customization. 
+An LLM-assisted adaptation module is planned as the next integration stage. The target design is to refine the top-ranked candidate $v^*$ using structured prompts that combine user intent, semantic/kinematic summaries, and editable engine parameters (for example emission, lifetime, speed, force, and color/size curves). In the current backend workflow, retrieval and benchmarking are implemented, while adaptation suggestions are not yet part of the active command path.
 
 \subsection{Complexity and Practical Considerations}
 
 The cost of offline indexing is proportional to the number of assets and sampled frames. Online scoring is $O(Nd)$, where $d$ is the fused descriptor dimensionality, and is efficient for typical asset library sizes used in game production. In practice, preprocessing mainly affects runtime, while query-time interaction remains nearly instantaneous. The black-box design further enhances portability: changing the rendering backend or simulation engine does not alter the retrieval formulation, as long as particle states and frame snapshots remain accessible.
+
+\begin{table*}[!t]
+    \centering
+    \caption{Query10 benchmark summary.}
+    \label{tab:q10_summary}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c c c c c c c}
+        \hline
+        \textbf{Suite} & \textbf{Runs} & \textbf{Duration (s)} & \textbf{Best Avg Score} & \textbf{Best Relaxed@1} & \textbf{Strict@1 at }$w_S{=}1$ & \textbf{Strict MRR@5 at }$w_S{=}1$ \\
+        \hline
+        Baseline-10 & 500 & 431.61 & 0.6791 at (1.0, 0.0) & 1.0000 at (1.0, 0.0) & 0.9000 & 0.9500 \\
+        Extended-10 & 500 & 371.79 & 0.6896 at (1.0, 0.0) & 0.9000 at (1.0, 0.0) & 0.7000 & 0.7700 \\
+        Noisy-10 & 500 & 392.25 & 0.5754 at (1.0, 0.0) & 1.0000 at (0.7, 0.3) & 0.7000 & 0.7833 \\
+        \hline
+    \end{tabular}}
+\end{table*}
+
+\begin{table*}[!t]
+    \centering
+    \caption{Full-22-VFX-by-ID benchmark across all weight settings.}
+    \label{tab:full22_main}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c c c c c c c c c}
+        \hline
+        \textbf{w\_S} & \textbf{w\_K} & \textbf{Avg Score} & \textbf{Avg Dist} & \textbf{Strict@1} & \textbf{Strict@3} & \textbf{Strict MRR@5} & \textbf{Relaxed@1} & \textbf{Relaxed MRR@5} \\
+        \hline
+        1.0 & 0.0 & 0.6026 & 0.3974 & 0.9545 & 0.9545 & 0.9659 & 0.9545 & 0.9659 \\
+        0.7 & 0.3 & 0.5917 & 0.4083 & 0.9091 & 0.9545 & 0.9318 & 0.9091 & 0.9318 \\
+        0.5 & 0.5 & 0.5893 & 0.4107 & 0.5909 & 0.8636 & 0.7455 & 0.5909 & 0.7455 \\
+        0.3 & 0.7 & 0.5938 & 0.4062 & 0.4545 & 0.7727 & 0.6023 & 0.4545 & 0.6023 \\
+        0.0 & 1.0 & 0.6069 & 0.3931 & 0.1818 & 0.5000 & 0.3561 & 0.1818 & 0.3561 \\
+        \hline
+    \end{tabular}}
+\end{table*}
+
+\begin{table}[!t]
+    \centering
+    \caption{Top5 intent-weight timing summary.}
+    \label{tab:top5_timing}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{c c c c c c}
+        \hline
+        \textbf{w\_S} & \textbf{w\_K} & \textbf{Runs} & \textbf{Trans (s)} & \textbf{Search (s)} & \textbf{Total (s)} \\
+        \hline
+        1.0 & 0.0 & 5 & 2.1679 & 0.0091 & 2.1770 \\
+        0.7 & 0.3 & 5 & 2.1679 & 0.0081 & 2.1760 \\
+        0.5 & 0.5 & 5 & 2.1679 & 0.0083 & 2.1762 \\
+        0.3 & 0.7 & 5 & 2.1679 & 0.0086 & 2.1764 \\
+        0.0 & 1.0 & 5 & 2.1679 & 0.0083 & 2.1761 \\
+        \hline
+    \end{tabular}}
+\end{table}
+
+%% =======================================================
+\FloatBarrier
+
+\section{Experiments and Results}
+\label{sec:exp}
+%% =======================================================
+
+\subsection{Evaluation Setup}
+
+This section reports results from the current benchmark workflow. Experiments evaluate weighted fusion settings $(w_S,w_K)\in\{(1.0,0.0),(0.7,0.3),(0.5,0.5),(0.3,0.7),(0.0,1.0)\}$ across three benchmark groups:
+\begin{enumerate}
+    \item Query10 benchmark (Baseline-10, Extended-10, Noisy-10),
+    \item Full22 benchmark (22 ID-based queries),
+    \item Top5 intent-weight comparison (5 intents $\times$ 5 weights).
+\end{enumerate}
+
+All experiments were run with Unity Editor version 2022.3.62f3 and Python 3.13.3 (virtual environment at \texttt{.venv}).
+
+Reported metrics include Hit@1, Hit@3, and MRR@5 under strict and relaxed target sets, as well as average top-1 score and average top-1 distance. This metric family follows common top-$k$ retrieval evaluation practice in vision-language retrieval literature~\cite{tsang2021clip2video, zhang2022clipguide, wang2024unified}. The Query10 suites were repeated 10 times per weight (500 runs per suite), and the Full22 suite was repeated 20 times per weight (2200 runs total).
+
+\subsection{Query10 Benchmark}
+
+Table~\ref{tab:q10_summary} summarizes the three 10-query suites. Across Baseline-10 and Extended-10, semantic-only weighting $(w_S,w_K)=(1.0,0.0)$ achieved the best average score and the best relaxed Hit@1. In Noisy-10, semantic-only still produced the best average score, but the best relaxed Hit@1 shifted to $(0.7,0.3)$, indicating that a moderate kinematic component can improve robustness under noisy phrasing.
+
+\subsection{Full22 Benchmark}
+
+The Full22 benchmark provides the strongest evidence for identity-sensitive retrieval behavior. While the highest average score occurs at kinematic-only weighting (0.6069 at $(0.0,1.0)$), ranking quality degrades substantially as $w_K$ increases. The best strict and relaxed Hit@1 are both obtained at $(1.0,0.0)$ with 0.9545. This pattern is consistent with prior findings that score optimization and rank quality can diverge under different fusion choices~\cite{cormack2009fusion}.
+
+\subsection{Top5 Intent-Weight Study and Runtime}
+
+The Top5 study evaluates five intents (Fire Projectile, Blue Shield Defense, Electric Beam, Earth Eruption, Arcane Portal) across all five weight settings (25 runs total). Qualitatively, semantic-heavy settings better preserve textual intent labels, while kinematic-heavy settings tend to promote motion-similar but semantically shifted candidates for several intents.
+
+Runtime results show that query translation dominates latency. Average translation time is 2.1679~s, average search time is 0.0085~s, and average total time is 2.1763~s.
+
+\subsection{Discussion}
+
+The benchmark outcomes indicate a consistent pattern in the current workflow. Semantic-heavy weighting is strongest for high-precision identity-style ranking (notably Full22 strict and relaxed metrics), while moderate semantic-kinematic blending improves robustness for noisy queries. Kinematic-only weighting can increase average score in some suites but does not preserve top-rank correctness for intent-sensitive retrieval.
+
+These observations support the dual-axis motivation in \prettyref{sec:method} while clarifying practical weight behavior in the present implementation and benchmark setup.
 
 \section*{References}
 \printbibliography[heading=none]

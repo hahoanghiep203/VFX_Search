@@ -1,13 +1,13 @@
 # Fdb version 4
-["biber v001"] 1776430681.20911 "v001.bcf" "v001.bbl" "v001" 1776440131.09807 0
+["biber v001"] 1776616204.66121 "v001.bcf" "v001.bbl" "v001" 1776616212.6154 0
   "refs.bib" 1776427161 9425 d67da06b473f222ffe587fe6e67a9c36 ""
-  "v001.bcf" 1776440130 104050 d4a55c3505c40d8143d05d718fce2675 "pdflatex"
+  "v001.bcf" 1776616212 103986 2c40ae1c8e24a0036f51158412277ea4 "pdflatex"
   (generated)
   "v001.bbl"
   "v001.blg"
   (rewritten before read)
-["pdflatex"] 1776440129.04621 "e:/Docs/Unity/VFX_Search/Papers/LaTex Files/v001/v001.tex" "v001.pdf" "v001" 1776440131.09866 0
-  "C:/Users/nam13/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1776417462 89969 e95579120a3aa0ebc21d2737ca2ba701 ""
+["pdflatex"] 1776616210.63499 "e:/Docs/Unity/VFX_Search/Papers/LaTex Files/v001/v001.tex" "v001.pdf" "v001" 1776616212.61593 0
+  "C:/Users/nam13/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1776570503 89969 e95579120a3aa0ebc21d2737ca2ba701 ""
   "C:/Users/nam13/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs10.tfm" 1776416747 688 37338d6ab346c2f1466b29e195316aa4 ""
   "C:/Users/nam13/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1776417528 13333487 26e2c36e1755807d45d60ba240718753 ""
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -191,6 +191,7 @@
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfkeys.sty" 1756451144 274 5ae372b7df79135d240456a1c6f2cf9a ""
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfrcs.sty" 1756451144 325 f9f16d12354225b7dd52a3321f085955 ""
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/pgfopts/pgfopts.sty" 1404983438 5540 d5c60cf09c59da351aa4023ed084e4eb ""
+  "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/placeins/placeins.sty" 1113865200 4087 636308456f60d2b31cbf97867db5708d ""
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/prettyref/prettyref.sty" 1226047665 1283 616af7f53731043b7fdf82cf56e3d04b ""
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/psnfss/courier.sty" 1585926771 833 1508145d595475dad3d7fb46782a0f94 ""
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/psnfss/helvet.sty" 1585926771 1558 de0ad166b701b820e03588a29bb30798 ""
@@ -218,14 +219,15 @@
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/vntex/t5phv.fd" 1368738347 1301 d28d260f032a7daad48881334e17fac3 ""
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/vntex/t5ptm.fd" 1368738347 1100 803888e7a6edcd8c143317c75deceb08 ""
   "C:/Users/nam13/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "e:/Docs/Unity/VFX_Search/Papers/LaTex Files/v001/v001.tex" 1776440102 22710 d5c8b36965c896bdc44f90415312b5ee ""
+  "e:/Docs/Unity/VFX_Search/Papers/LaTex Files/v001/v001.tex" 1776616191 27572 2500d1f24da3bce87bd6897cc60e9cf6 ""
+  "figure1.PNG" 1776534507 113039 00fb1dca3d54fb1a94343a421585bd99 ""
   "jstarticle.bbx" 1776348832 12587 ee9d937cd07937519ad043b2d62e7cfd ""
   "jstarticle.cls" 1776417219 29221 2e081cab427c91db4aea6eb460af98ac ""
-  "v001.aux" 1776440130 8819 0ca3a08ef20272a5af0a123676934b76 "pdflatex"
-  "v001.bbl" 1776430686 40627 82a7d449e94124bdca25dbcf69f87409 "biber v001"
-  "v001.out" 1776440130 3461 d5575b24e3aaa0d3bf4ff55733a3113b "pdflatex"
-  "v001.run.xml" 1776440130 2275 e7c3b8011780e33e9fb8fae255c83cc6 "pdflatex"
-  "v001.tex" 1776440102 22710 d5c8b36965c896bdc44f90415312b5ee ""
+  "v001.aux" 1776616212 9766 ef4f8c7460fbbad7684dadbcdcecdf6c "pdflatex"
+  "v001.bbl" 1776616206 34620 ee09e3054b5d521559b891b6a281ef29 "biber v001"
+  "v001.out" 1776616212 4616 e0f8c370691254e506c694d0475b3850 "pdflatex"
+  "v001.run.xml" 1776616212 2275 e7c3b8011780e33e9fb8fae255c83cc6 "pdflatex"
+  "v001.tex" 1776616191 27572 2500d1f24da3bce87bd6897cc60e9cf6 ""
   (generated)
   "v001.aux"
   "v001.bcf"

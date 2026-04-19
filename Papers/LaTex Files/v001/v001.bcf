@@ -2220,11 +2220,10 @@
     <bcf:citekey order="16" intorder="1">zhu2023remodiffuse</bcf:citekey>
     <bcf:citekey order="16" intorder="2">jiang2025kinmo</bcf:citekey>
     <bcf:citekey order="16" intorder="3">wang2025wamo</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">sakoe1978dtw</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">tsang2021clip2video</bcf:citekey>
+    <bcf:citekey order="17" intorder="2">zhang2022clipguide</bcf:citekey>
+    <bcf:citekey order="17" intorder="3">wang2024unified</bcf:citekey>
     <bcf:citekey order="18" intorder="1">cormack2009fusion</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">ho2026dancematch</bcf:citekey>
-    <bcf:citekey order="19" intorder="2">liu2026mobind</bcf:citekey>
-    <bcf:citekey order="19" intorder="3">chen2026dreamrunner</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
