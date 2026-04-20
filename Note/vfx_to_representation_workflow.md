@@ -37,33 +37,38 @@ The conversion layer is tolerant to schema variation and malformed records so th
 ## 3. Current Operational Pipeline
 
 ```text
-Stage1 JSON + Captured Frames
-        |
-        v
-Load and sanitize JSON
-  - repair minor malformed tokens
-  - replace non-standard numerics
-  - salvage parseable records when possible
-        |
-        v
-Semantic enrichment from frames
-  - vision model description generation
-  - cleaned plain-text semantic description
-        |
-        v
-Deterministic semantic embedding
-  - fixed 1536-d vector from description text
-        |
-        v
-K normalization and enrichment
-  - normalize components/trails/color to fixed shape
-  - infer and attach faceted K tags
-        |
-        v
-Stage2-ready database output
-  - combined JSON
-  - optional per-effect outputs
-  - optional write-back to Stage1 representation copies
+Unity Project (.prefab assets)
+         │
+         │  [Step 1] Unity Simulation
+         ▼
+Simulation Data Export (JSON files) 
+  - particle positions over time
+  - colors, sizes, lifetimes
+  - metadata (name, description)
+  - rendered frames (PNG sequence)
+VFX simlatation capture frames 
+  - 8-direction Isometric
+  - 512 x 512 pixel
+  - 20 frames in 1 second
+         │
+         │  [Step 2] Python Ingestion
+    ┌────┴──────────────────────────────┐
+    │                                   │
+    ▼                                   ▼
+[Step 3] Kinematic Pipeline          [Step 4] Semantic Pipeline
+  - symmetry axis detection             - text label cleaning
+  - shape classification                - Gemma 4 segmentation and extract
+  - spherical coordinate conv.          details from frame
+  - trail delta calculation             - sentence-transformer embed
+  - duration measurement        
+    │                                   │
+    ▼                                   ▼
+  K = {shape, trail, duration, etc...}  S = [384-dim float vector]
+    │                                   │
+    └───────────┬───────────────────────┘
+                ▼
+          R = (S, K)
+      stored in DB (JSON)
 ```
 
 ---

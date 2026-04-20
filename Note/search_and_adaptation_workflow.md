@@ -35,12 +35,17 @@ This is the active workflow used in daily testing and reporting.
 ## 3. Current Architecture
 
 ```text
-User Query (text and optional K)
+User Input 
+  - Text - query: "blue healing circle"
+  - Weight slider: semantic ↔ kinematic balance
+  - K controls, Prefab, Image (optional): shape, motion, duration dropdowns/slider
         |
         v
-Translator (text -> K JSON)
-        |
-        +--> Query semantic vector (explicit input or deterministic fallback)
+QUERY CONSTRUCTION                  
+  - Text → LLM expand - > S -> embed
+                      ⌊ > Simple K formats   
+  - K controls → BuildKFromControls → K 
+  - (or: click result → refine query)
         |
         v
 Search Engine
