@@ -154,9 +154,9 @@ Particle systems were defined by Reeves~\cite{reeves1983particles} as a techniqu
 %% =======================================================
 
 This section outlines the detailed retrieval and adaptation pipelines. Let ${V}=\{v_i\}_{i=1}^N$ denote a VFX library. For each effect $v_i$, a dual representation $R$ was created:
-\begin{equation}
-R_i=(S_i, K_i),
-\end{equation}
+\begin{flalign}
+&& R_i=(S_i, K_i), &&
+\end{flalign}
 consisting of a semantic embedding $S_i$ derived from the rendered frames and a kinematic descriptor $K_i$ derived from the simulated particle trajectories. When a user query $q$ is received, the system returns a ranked list of candidates and suggests parameter modifications for optimal matching.
 
 \subsection{Pipeline Overview}
@@ -185,50 +185,50 @@ Trajectory-based feature extraction follows established motion capture and kinem
 \subsection{Semantic Representation $S$}
 
 For each effect $v_i$, a sequence of rendered frames $I_i^{1:m}$ is processed by the Gemma E4B vision-language model configuration (Gemma~4 family)~\cite{gemmateam2026} to generate a concise textual description emphasizing visible attributes (material impression, color palette, temporal rhythm, perceived intensity, and high-level intent tags). This frame-to-text embedding approach builds upon recent advances in video-language understanding~\cite{tsang2021clip2video, zhang2022clipguide, wang2024unified}. The generated text is then embedded using a text embedding model to produce a fixed-length semantic vector:
-\begin{equation}
-S_i = f_{\text{embed}}\!\left(g_{\text{vlm}}\!\left(I_i^{1:m}\right)\right).
-\end{equation}
+\begin{flalign}
+&& S_i = f_{\text{embed}}\!\left(g_{\text{vlm}}\!\left(I_i^{1:m}\right)\right). &&
+\end{flalign}
 
 At query time, the user prompt may be expanded into paraphrases and style synonyms, which are subsequently embedded into the same space as $S_q$. The semantic distance was quantified using cosine distance:
-\begin{equation}
-d_S(i,q)=\frac{1}{2}\left(1-\cos\!\left(S_i,S_q\right)\right).
-\end{equation}
+\begin{flalign}
+&& d_S(i,q)=\frac{1}{2}\left(1-\cos\!\left(S_i,S_q\right)\right). &&
+\end{flalign}
 In the current backend path, if an explicit query embedding is unavailable, a deterministic hashed embedding is generated from query text to keep retrieval fully operational.
 
 \subsection{Kinematic Representation $K$}
 
 From the particle trajectories, a compact descriptor was constructed to capture the spatiotemporal motion independent of appearance. Initially, all sampled positions are centered at the effect origin and aligned to a canonical frame via principal-axis estimation~\cite{jolliffe2002pca}. Let $\mathbf{p}_{n,k}$ be the position of particle $n$ at time index $k$ after alignment. The per-time-step statistics were computed over the radial spread, vertical displacement, angular dispersion, velocity magnitude, and acceleration trend. Concatenating and temporally pooling these features yielded a kinematic descriptor following recent motion retrieval methodologies~\cite{zhu2023remodiffuse, jiang2025kinmo, wang2025wamo}:
-\begin{equation}
-K_i \in \mathbb{R}^{d_K}.
-\end{equation}
+\begin{flalign}
+&& K_i \in \mathbb{R}^{d_K}. &&
+\end{flalign}
 
 For user control, optional kinematic constraints are mapped to a query descriptor $K_q$. In the current backend, kinematic distance is computed using component, duration, and tag terms. For matched components, the component distance is
-\begin{equation}
-D_{\mathrm{comp}}=0.5D_{\mathrm{trail}}+0.3D_{\mathrm{color}}+0.2D_{\mathrm{shape}}.
-\end{equation}
+\begin{flalign}
+&& D_{\mathrm{comp}}=0.5D_{\mathrm{trail}}+0.3D_{\mathrm{color}}+0.2D_{\mathrm{shape}}. &&
+\end{flalign}
 The aggregate kinematic distance is
-\begin{equation}
-d_K(i,q)=0.20D_{\mathrm{dur}}+0.45D_{\mathrm{compTerm}}+0.35D_{\mathrm{tag}},
-\end{equation}
+\begin{flalign}
+&& d_K(i,q)=0.20D_{\mathrm{dur}}+0.45D_{\mathrm{compTerm}}+0.35D_{\mathrm{tag}}, &&
+\end{flalign}
 where $D_{\mathrm{compTerm}}$ is the weighted component-matching term with unmatched/count penalties and $D_{\mathrm{tag}}$ is a Jaccard-style distance over faceted kinematic tags.
 
 \subsection{Kinematic JSON Serialization}
 
 For reproducibility and backend compatibility, each kinematic descriptor is serialized as a structured JSON object. The core fields are: \texttt{duration}, \texttt{components}, \texttt{origin}, and \texttt{axis}. Each entry in \texttt{components} contains: (i)~a shape label, (ii)~a fixed-length motion trail (8$\times$3), and (iii)~a fixed-length color trail (8 samples in HSVA form). In compact notation,
-\begin{equation}
-\begin{aligned}
+\begin{flalign}
+&& \begin{aligned}
 K_i^{\text{json}} = \{&\texttt{duration},\ \texttt{components}[\texttt{shape},\ \texttt{trail},\\
 &\texttt{colorTrail}],\ \texttt{origin},\ \texttt{axis}\}.
-\end{aligned}
-\end{equation}
+\end{aligned} &&
+\end{flalign}
 This serialization preserves the motion information required for retrieval while remaining robust to heterogeneous Stage 1 inputs.
 
 \subsection{Score Normalization and Fusion}
 
 The final ranking score uses weighted fusion, where lower scores indicate better matches:
-\begin{equation}
-\mathrm{score}(i \mid q)=w_S^{\mathrm{eff}}d_S(i,q)+w_K^{\mathrm{eff}}d_K(i,q).
-\end{equation}
+\begin{flalign}
+&& \mathrm{score}(i \mid q)=w_S^{\mathrm{eff}}d_S(i,q)+w_K^{\mathrm{eff}}d_K(i,q). &&
+\end{flalign}
 Here, $(w_S^{\mathrm{eff}},w_K^{\mathrm{eff}})$ are runtime-effective weights after channel-availability normalization. Full dataset-level Z-score calibration is part of ongoing development and is not active in the default runtime path.
 
 \subsection{LLM-Based Adaptation}
