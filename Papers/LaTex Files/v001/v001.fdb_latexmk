@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber v001"] 1776689789.74967 "v001.bcf" "v001.bbl" "v001" 1776708600.36198 0
+["biber v001"] 1776689789.74967 "v001.bcf" "v001.bbl" "v001" 1776708915.92357 0
   "refs.bib" 1776589888 9425 d67da06b473f222ffe587fe6e67a9c36 ""
-  "v001.bcf" 1776708599 103986 2c40ae1c8e24a0036f51158412277ea4 "pdflatex"
+  "v001.bcf" 1776708914 103986 2c40ae1c8e24a0036f51158412277ea4 "pdflatex"
   (generated)
   "v001.bbl"
   "v001.blg"
   (rewritten before read)
-["pdflatex"] 1776708597.63826 "d:/F1/VFXsearch/Papers/LaTex Files/v001/v001.tex" "v001.pdf" "v001" 1776708600.36347 0
+["pdflatex"] 1776708912.12447 "d:/F1/VFXsearch/Papers/LaTex Files/v001/v001.tex" "v001.pdf" "v001" 1776708915.92798 0
   "C:/Users/chick/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1776689784 89969 e95579120a3aa0ebc21d2737ca2ba701 ""
   "C:/Users/chick/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs10.tfm" 1776689788 688 37338d6ab346c2f1466b29e195316aa4 ""
   "C:/Users/chick/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1776692147 13337766 1a85186b0fbfe54a2c4bbf1bc5b90754 ""
@@ -219,15 +219,15 @@
   "D:/Programs/MiKTeX/tex/latex/vntex/t5phv.fd" 1368738347 1301 d28d260f032a7daad48881334e17fac3 ""
   "D:/Programs/MiKTeX/tex/latex/vntex/t5ptm.fd" 1368738347 1100 803888e7a6edcd8c143317c75deceb08 ""
   "D:/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "d:/F1/VFXsearch/Papers/LaTex Files/v001/v001.tex" 1776708593 54186 5a25028cfecdd149e7aac5d34f31523c ""
+  "d:/F1/VFXsearch/Papers/LaTex Files/v001/v001.tex" 1776708908 56434 2f6a651fc1a8fc03a9b1b899970658d1 ""
   "figure1.PNG" 1776667394 113039 00fb1dca3d54fb1a94343a421585bd99 ""
   "jstarticle.bbx" 1776365045 12587 ee9d937cd07937519ad043b2d62e7cfd ""
   "jstarticle.cls" 1776365045 29221 2e081cab427c91db4aea6eb460af98ac ""
-  "v001.aux" 1776708599 12575 cf2681e964ba2d67440d733906df5322 "pdflatex"
+  "v001.aux" 1776708914 12870 aa6291355034839da73e801ad27f194d "pdflatex"
   "v001.bbl" 1776689792 34620 ee09e3054b5d521559b891b6a281ef29 "biber v001"
-  "v001.out" 1776708599 8168 225a64abe443911d9808bf66b1838bda "pdflatex"
-  "v001.run.xml" 1776708599 2275 e7c3b8011780e33e9fb8fae255c83cc6 "pdflatex"
-  "v001.tex" 1776708593 54186 5a25028cfecdd149e7aac5d34f31523c ""
+  "v001.out" 1776708914 8534 69f5cfc75dc4362cb01f6b7e90a338ad "pdflatex"
+  "v001.run.xml" 1776708914 2275 e7c3b8011780e33e9fb8fae255c83cc6 "pdflatex"
+  "v001.tex" 1776708908 56434 2f6a651fc1a8fc03a9b1b899970658d1 ""
   (generated)
   "v001.aux"
   "v001.bcf"

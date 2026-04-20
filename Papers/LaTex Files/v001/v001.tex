@@ -437,7 +437,7 @@ Taken together, the current results should be read as evidence of directional vi
 %% -------------------------------------------------------
 \subsection{Future Work}
 
-The gaps identified above point toward five concrete directions for the next iteration, ordered by expected impact on retrieval quality and practical feasibility.
+The gaps identified above point toward six concrete directions for the next iteration, ordered by expected impact on retrieval quality and practical feasibility.
 
 \subsubsection{Replace hashed embeddings with a real semantic embedding model}
 
@@ -448,6 +448,17 @@ The replacement affects two locations: on the database side, the embedding API s
 \subsubsection{Improve kinematic capture}
 
 Three specific improvements are needed. First, the sampler should be extended to capture kinematic data from VFX Graph (\texttt{VisualEffect}) components, not only \texttt{ParticleSystem} components. A minimal implementation could extract per-frame bounding box, dominant color, and lifetime estimate from the VisualEffect API to populate the centerTrail and colorTrail fields. Second, the maximum sampling duration should be made configurable per-effect---many game VFX run for 4--10~seconds, and compressing all trail samples into a 2-second window discards mid- and late-cycle behavior. Third, the color distance computation should incorporate saturation and value in addition to hue, and the shape vocabulary should be extended beyond three classes to include cone, ring, and disc labels, reducing the information loss from coarse classification.
+
+\subsubsection{Calibrate the fusion with Z-score distance normalization}
+\label{subsubsec:znorm}
+
+The current fusion $\mathrm{score}(i\mid q)=w_S\,d_S(i,q)+w_K\,d_K(i,q)$ combines the two channel distances on their raw scales. In the current implementation this is acceptable because $d_S$ is a half-shifted cosine distance in $[0,1]$ and $d_K$ is a weighted average of bounded sub-distances also in $[0,1]$, so both live in roughly the same range. However, once the two upstream changes above are applied---real text embeddings for $d_S$ and richer kinematic capture for $d_K$---the empirical distributions of the two distances will shift independently and are unlikely to remain comparable in scale or spread. A balanced weight such as $(0.5,0.5)$ would then no longer correspond to an equal contribution from each channel.
+
+The planned calibration step is to apply Z-score normalization to the two distances before fusion. Concretely, for each channel a reference mean $\mu$ and standard deviation $\sigma$ are estimated once across the full library (or across a held-out calibration set of queries). At query time, each raw distance is rescaled as $\tilde d = (d-\mu)/\sigma$ before the weighted sum is computed:
+\begin{flalign}
+&& \mathrm{score}(i\mid q)=w_S\,\tilde d_S(i,q)+w_K\,\tilde d_K(i,q). &&
+\end{flalign}
+This makes the effective channel contribution depend only on the user-specified $(w_S,w_K)$, not on the accidental scale of either distance function. It also makes weight-pair sweeps comparable across representation revisions: a $(0.5,0.5)$ result under hashed embeddings and under real embeddings can be read on the same axis rather than having to be re-interpreted each time the upstream model changes. The calibration statistics $(\mu_S,\sigma_S,\mu_K,\sigma_K)$ are stored alongside the library index and refreshed whenever the embedding or kinematic pipeline is rebuilt.
 
 \subsubsection{Build a larger and more diverse dataset}
 
@@ -464,11 +475,11 @@ The current pipeline is built around Unity's ParticleSystem API and editor scrip
 %% -------------------------------------------------------
 \subsection{Forward Direction}
 
-The five future work directions above are sequentially dependent and should not be executed out of order. Replacing hashed embeddings with a real semantic model is the first step, since it changes the meaning of every downstream benchmark result. The current finding that semantic-only weighting is optimal is a consequence of text token overlap; this result needs to be re-established under real embeddings before the kinematic formula can be meaningfully re-tuned.
+The six future work directions above are sequentially dependent and should not be executed out of order. Replacing hashed embeddings with a real semantic model is the first step, since it changes the meaning of every downstream benchmark result. The current finding that semantic-only weighting is optimal is a consequence of text token overlap; this result needs to be re-established under real embeddings before the kinematic formula can be meaningfully re-tuned.
 
-Once real embeddings are in place, the second step is improving kinematic capture---adding VFX Graph sampling, removing the duration cap, and completing the color and shape distance computations. These changes improve the kinematic signal quality, and their effect on retrieval performance can only be interpreted cleanly after the semantic baseline is stable. The third step is expanding the dataset to 100--200~effects. Building a larger database before the representation schema gaps are resolved would require a full reprocessing pass anyway.
+Once real embeddings are in place, the second step is improving kinematic capture---adding VFX Graph sampling, removing the duration cap, and completing the color and shape distance computations. These changes improve the kinematic signal quality, and their effect on retrieval performance can only be interpreted cleanly after the semantic baseline is stable. Immediately after both channels are updated, Z-score distance normalization (\prettyref{subsubsec:znorm}) is applied so that the fusion weights retain a consistent interpretation across representation revisions; this calibration step is cheap but must follow, not precede, the channel changes because it depends on their final distributions. The fourth step is expanding the dataset to 100--200~effects. Building a larger database before the representation schema gaps are resolved would require a full reprocessing pass anyway.
 
-Only after these three foundational steps should the focus shift to the user-facing layer. Building a visual interface and evaluating whether the system saves time and improves outcomes for artists requires a trustworthy retrieval signal first. Scaling to Blender and Unreal Engine can proceed in parallel with dataset expansion once the Stage~2 JSON schema is finalized, since the search engine and embedding pipeline are already tool-agnostic.
+Only after these four foundational steps should the focus shift to the user-facing layer. Building a visual interface and evaluating whether the system saves time and improves outcomes for artists requires a trustworthy retrieval signal first. Scaling to Blender and Unreal Engine can proceed in parallel with dataset expansion once the Stage~2 JSON schema is finalized, since the search engine and embedding pipeline are already tool-agnostic.
 
 This sequencing keeps the project aligned with its core purpose: a retrieval pipeline that genuinely reduces search friction for VFX artists, grounded in representations that accurately capture what effects look like and how they behave.
 

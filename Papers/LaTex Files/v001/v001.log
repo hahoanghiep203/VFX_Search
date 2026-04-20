@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.20)  21 APR 2026 01:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.20)  21 APR 2026 01:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1524,7 +1524,7 @@ Underfull \hbox (badness 6141) in paragraph at lines 142--143
 \T5/ptm/m/n/10 model on rendered frame sequences rather than
  []
 
-<figure1.PNG, id=208, 963.6pt x 542.025pt>
+<figure1.PNG, id=212, 963.6pt x 542.025pt>
 File: figure1.PNG Graphic file (type png)
 <use figure1.PNG>
 Package pdftex.def Info: figure1.PNG  used on input line 146.
@@ -2146,153 +2146,210 @@ Underfull \hbox (badness 1939) in paragraph at lines 450--451
  []
 
 
-Underfull \hbox (badness 3930) in paragraph at lines 454--455
+Underfull \hbox (badness 7944) in paragraph at lines 452--452
+|[]\T5/ptm/m/it/10 Calibrate the fusion with Z-score distance
+ []
+
+
+Underfull \hbox (badness 3701) in paragraph at lines 455--456
+[]\T5/ptm/m/n/10 The current fusion $[]\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 i \OMS/ztmcm/m/n/10 j \OML/ztmcm/m/it/10 q\OT1/ztmcm/m/n/10 ) = \OML/ztmcm/m/it/10 w[] d[]\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 i; q\OT1/ztmcm/m/n/10 ) +
+ []
+
+
+Underfull \hbox (badness 1715) in paragraph at lines 455--456
+\OML/ztmcm/m/it/10 w[] d[]\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 i; q\OT1/ztmcm/m/n/10 )$ \T5/ptm/m/n/10 combines the two channel distances on
+ []
+
+
+Underfull \hbox (badness 3612) in paragraph at lines 455--456
+\T5/ptm/m/n/10 is acceptable because $\OML/ztmcm/m/it/10 d[]$ \T5/ptm/m/n/10 is a half-shifted cosine
+ []
+
+
+Underfull \hbox (badness 4291) in paragraph at lines 455--456
+\T5/ptm/m/n/10 distance in $\OT1/ztmcm/m/n/10 [0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 1]$ \T5/ptm/m/n/10 and $\OML/ztmcm/m/it/10 d[]$ \T5/ptm/m/n/10 is a weighted average
+ []
+
+
+Underfull \hbox (badness 4846) in paragraph at lines 455--456
+\T5/ptm/m/n/10 of bounded sub-distances also in $\OT1/ztmcm/m/n/10 [0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 1]$\T5/ptm/m/n/10 , so both
+ []
+
+
+Underfull \hbox (badness 1527) in paragraph at lines 455--456
+\T5/ptm/m/n/10 two upstream changes above are applied---real text
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 455--456
+\T5/ptm/m/n/10 will shift independently and are unlikely to remain
+ []
+
+
+Underfull \hbox (badness 3769) in paragraph at lines 457--458
+\T5/ptm/m/n/10 normalization to the two distances before fusion.
+ []
+
+
+Underfull \hbox (badness 5175) in paragraph at lines 460--462
+\T5/ptm/m/n/10 only on the user-specified $\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 w[]; w[]\OT1/ztmcm/m/n/10 )$\T5/ptm/m/n/10 , not on the
+ []
+
+
+Underfull \hbox (badness 3930) in paragraph at lines 465--466
 []\T5/ptm/m/n/10 The 22-effect library is too small to support
  []
 
 
-Underfull \hbox (badness 1448) in paragraph at lines 454--455
+Underfull \hbox (badness 1448) in paragraph at lines 465--466
 \T5/ptm/m/n/10 is 100--200 effects with explicit coverage goals: at
  []
 
 
-Underfull \hbox (badness 3199) in paragraph at lines 458--459
+Underfull \hbox (badness 3199) in paragraph at lines 469--470
 []\T5/ptm/m/n/10 The current system has no end-user interface;
  []
 
 
-Underfull \hbox (badness 2005) in paragraph at lines 458--459
+Underfull \hbox (badness 2005) in paragraph at lines 469--470
 \T5/ptm/m/n/10 behavioral filtering. Evaluating whether the system
  []
 
 
-Underfull \hbox (badness 7047) in paragraph at lines 462--463
+Underfull \hbox (badness 7047) in paragraph at lines 473--474
 []\T5/ptm/m/n/10 The current pipeline is built around Unity's
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 462--463
+Underfull \hbox (badness 10000) in paragraph at lines 473--474
 \T5/ptm/m/n/10 Expanding to Blender and Unreal Engine---the
  []
 
 
-Underfull \hbox (badness 2662) in paragraph at lines 462--463
+Underfull \hbox (badness 2662) in paragraph at lines 473--474
 \T5/ptm/m/n/10 two most common tools in game and film VFX
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 462--463
+Underfull \hbox (badness 10000) in paragraph at lines 473--474
 \T5/ptm/m/n/10 production---would require adapting the Stage 1
  []
 
 
-Underfull \hbox (badness 4647) in paragraph at lines 462--463
+Underfull \hbox (badness 4647) in paragraph at lines 473--474
 \T5/ptm/m/n/10 extrac-tion layer for each host envi-ron-ment while
  []
 
 
-Underfull \hbox (badness 3815) in paragraph at lines 462--463
+Underfull \hbox (badness 3815) in paragraph at lines 473--474
 \T5/pcr/m/n/10 bpy.context.scene.frame_set() \T5/ptm/m/n/10 could step
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 467--468
-[]\T5/ptm/m/n/10 The five future work direc-tions above are
+[10]
+Underfull \hbox (badness 1194) in paragraph at lines 478--479
+\T5/ptm/m/n/10 Replacing hashed embeddings with a real semantic
  []
 
 
-Underfull \hbox (badness 1565) in paragraph at lines 467--468
-\T5/ptm/m/n/10 sequen-tially depen-dent and should not be executed
+Underfull \hbox (badness 2662) in paragraph at lines 480--481
+\T5/ptm/m/n/10 the color and shape distance computations. These
  []
 
 
-Underfull \hbox (badness 1033) in paragraph at lines 469--470
+Underfull \hbox (badness 3439) in paragraph at lines 480--481
+\T5/ptm/m/n/10 after both channels are updated, Z-score distance
+ []
+
+
+Underfull \hbox (badness 1033) in paragraph at lines 480--481
 \T5/ptm/m/n/10 are resolved would require a full reprocessing pass
  []
 
 
-Underfull \hbox (badness 1308) in paragraph at lines 471--472
+Underfull \hbox (badness 1308) in paragraph at lines 482--483
 \T5/ptm/m/n/10 once the Stage 2 JSON schema is finalized, since
  []
 
-[10]
-Underfull \hbox (badness 1688) in paragraph at lines 473--474
+
+Underfull \hbox (badness 1688) in paragraph at lines 484--485
 []\T5/ptm/m/n/10 This sequencing keeps the project aligned with
  []
 
 
-Underfull \hbox (badness 6125) in paragraph at lines 476--476
+Underfull \hbox (badness 6125) in paragraph at lines 487--487
 []\T5/ptm/m/n/9 W. T. Reeves, Particle systems---a technique for
  []
 
 
-Underfull \hbox (badness 2351) in paragraph at lines 476--476
+Underfull \hbox (badness 2351) in paragraph at lines 487--487
 []\T5/ptm/m/n/9 E. Shimizu, M. Fisher, S. Paris, J. McCann, and
  []
 
 
-Underfull \hbox (badness 2134) in paragraph at lines 476--476
+Underfull \hbox (badness 2134) in paragraph at lines 487--487
 \T5/ptm/m/n/9 K. Fatahalian, Design adjectives: A framework for
  []
 
 
-Underfull \hbox (badness 6461) in paragraph at lines 476--476
+Underfull \hbox (badness 6461) in paragraph at lines 487--487
 \T5/ptm/m/n/9 DreamFusion: Text-to-3D using 2D Diffusion, in
  []
 
 
-Underfull \hbox (badness 5036) in paragraph at lines 476--476
+Underfull \hbox (badness 5036) in paragraph at lines 487--487
 \T5/ptm/m/n/9 Li, Magic3D: High-Resolution Text-to-3D Content
  []
 
 
-Underfull \hbox (badness 4341) in paragraph at lines 476--476
+Underfull \hbox (badness 4341) in paragraph at lines 487--487
 []\T5/ptm/m/n/9 Gemma Team and Google DeepMind, Gemma 4
  []
 
 
-Underfull \hbox (badness 1019) in paragraph at lines 476--476
+Underfull \hbox (badness 1019) in paragraph at lines 487--487
 []\T5/ptm/m/n/9 A. Tsang \T5/ptm/m/it/9 et al.\T5/ptm/m/n/9 , CLIP2Video: Mastering Video-Text
  []
 
 
-Underfull \hbox (badness 4036) in paragraph at lines 476--476
+Underfull \hbox (badness 4036) in paragraph at lines 487--487
 []\T5/ptm/m/n/9 Y. Zhu \T5/ptm/m/it/9 et al.\T5/ptm/m/n/9 , ReMoDiffuse: Retrieval-Augmented
  []
 
-
-Underfull \hbox (badness 3657) in paragraph at lines 476--476
+[11]
+Underfull \hbox (badness 3657) in paragraph at lines 487--487
 \T5/ptm/m/n/9 Recip-rocal rank fusion outper-forms condorcet and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 476--476
+Underfull \hbox (badness 10000) in paragraph at lines 487--487
 \T5/ptm/m/n/9 indi-vidual rank learning methods, Proc. SIGIR,
  []
 
-[11] (v001.aux)
+[12
+
+] (v001.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `v001.out' has not changed.
-(rerunfilecheck)             Checksum: 225A64ABE443911D9808BF66B1838BDA;8168.
+(rerunfilecheck)             Checksum: 69F5CFC75DC4362CB01F6B7E90A338AD;8534.
 Package logreq Info: Writing requests to 'v001.run.xml'.
 \openout1 = `v001.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35928 strings out of 467691
- 679445 string characters out of 5427493
- 1495587 words of memory out of 5000000
- 64348 multiletter control sequences out of 15000+600000
+ 35933 strings out of 467691
+ 679520 string characters out of 5427493
+ 1495681 words of memory out of 5000000
+ 64350 multiletter control sequences out of 15000+600000
  723913 words of font info for 175 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 80i,17n,94p,1651b,1444s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmb8v.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmbi8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmri8v.pfb>
-Output written on v001.pdf (11 pages, 350268 bytes).
+ 80i,17n,94p,1651b,1506s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmb8v.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmbi8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmri8v.pfb>
+Output written on v001.pdf (12 pages, 360042 bytes).
 PDF statistics:
- 400 PDF objects out of 1000 (max. 8388607)
- 113 named destinations out of 1000 (max. 500000)
- 322 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 416 PDF objects out of 1000 (max. 8388607)
+ 116 named destinations out of 1000 (max. 500000)
+ 330 words of extra memory for PDF output out of 10000 (max. 10000000)
 
