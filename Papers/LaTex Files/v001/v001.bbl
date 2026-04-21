@@ -649,33 +649,6 @@
       \field{title}{Unified Video-Language Pre-training with Contrastive Learning}
       \field{year}{2024}
     \endentry
-    \entry{jolliffe2002pca}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=52e21501d20cb537e349fb16dca2c1f2}{%
-           family={Jolliffe},
-           familyi={J\bibinitperiod},
-           given={I.\bibnamedelimi T.},
-           giveni={I\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {Springer-Verlag}%
-      }
-      \strng{namehash}{52e21501d20cb537e349fb16dca2c1f2}
-      \strng{fullhash}{52e21501d20cb537e349fb16dca2c1f2}
-      \strng{fullhashraw}{52e21501d20cb537e349fb16dca2c1f2}
-      \strng{bibnamehash}{52e21501d20cb537e349fb16dca2c1f2}
-      \strng{authorbibnamehash}{52e21501d20cb537e349fb16dca2c1f2}
-      \strng{authornamehash}{52e21501d20cb537e349fb16dca2c1f2}
-      \strng{authorfullhash}{52e21501d20cb537e349fb16dca2c1f2}
-      \strng{authorfullhashraw}{52e21501d20cb537e349fb16dca2c1f2}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{edition}{2nd}
-      \field{title}{Principal Component Analysis}
-      \field{year}{2002}
-    \endentry
     \entry{zhu2023remodiffuse}{inproceedings}{}{}
       \true{moreauthor}
       \true{morelabelname}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.20)  21 APR 2026 01:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.20)  21 APR 2026 10:35
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -765,26 +765,64 @@ File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
 LaTeX Font Info:    Trying to load font information for T5+cmr on input line 116.
  (D:\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
 File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
-)) (D:\Programs\MiKTeX\tex/latex/listings\listings.sty
-\lst@mode=\count456
-\lst@gtempboxa=\box67
-\lst@token=\toks42
-\lst@length=\count457
-\lst@currlwidth=\dimen194
-\lst@column=\count458
-\lst@pos=\count459
-\lst@lostspace=\dimen195
-\lst@width=\dimen196
-\lst@newlines=\count460
-\lst@lineno=\count461
-\lst@maxwidth=\dimen197
+)) (D:\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen194
+\lightrulewidth=\dimen195
+\cmidrulewidth=\dimen196
+\belowrulesep=\dimen197
+\belowbottomsep=\dimen198
+\aboverulesep=\dimen199
+\abovetopsep=\dimen256
+\cmidrulesep=\dimen257
+\cmidrulekern=\dimen258
+\defaultaddspace=\dimen259
+\@cmidla=\count456
+\@cmidlb=\count457
+\@aboverulesep=\dimen260
+\@belowrulesep=\dimen261
+\@thisruleclass=\count458
+\@lastruleclass=\count459
+\@thisrulewidth=\dimen262
+) (D:\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+ (D:\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen263
+\ar@mcellbox=\box67
+\extrarowheight=\dimen264
+\NC@list=\toks42
+\extratabsurround=\skip96
+\backup@length=\skip97
+\ar@cellbox=\box68
+)
+\TX@col@width=\dimen265
+\TX@old@table=\dimen266
+\TX@old@col=\dimen267
+\TX@target=\dimen268
+\TX@delta=\dimen269
+\TX@cols=\count460
+\TX@ftn=\toks43
+) (D:\Programs\MiKTeX\tex/latex/listings\listings.sty
+\lst@mode=\count461
+\lst@gtempboxa=\box69
+\lst@token=\toks44
+\lst@length=\count462
+\lst@currlwidth=\dimen270
+\lst@column=\count463
+\lst@pos=\count464
+\lst@lostspace=\dimen271
+\lst@width=\dimen272
+\lst@newlines=\count465
+\lst@lineno=\count466
+\lst@maxwidth=\dimen273
  (D:\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
 File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
 ) (D:\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-\c@lstnumber=\count462
-\lst@skipnumbers=\count463
-\lst@framebox=\box68
+\c@lstnumber=\count467
+\lst@skipnumbers=\count468
+\lst@framebox=\box70
 ) (D:\Programs\MiKTeX\tex/latex/listings\listings.cfg
 File: listings.cfg 2025/11/14 1.11b listings configuration
 ))
@@ -796,333 +834,13 @@ Package: listings 2025/11/14 1.11b (Carsten Heinz)
     but found:
         2025/11/14 1.11b (Carsten Heinz)
     so I'm assuming it got fixed.
-(D:\Programs\MiKTeX\tex/latex/tabularray\tabularray.sty
-Package: tabularray 2025-11-27 v2025C Typeset tabulars and arrays with LaTeX3
- (D:\Programs\MiKTeX\tex/latex/ninecolors\ninecolors.sty
-Package: ninecolors 2022-02-13 v2022D Select colors with proper color contrast
-)
-\g__tblr_nohyper_int=\count464
-\l__tblr_a_int=\count465
-\l__tblr_c_int=\count466
-\l__tblr_r_int=\count467
-\l__tblr_d_dim=\dimen198
-\l__tblr_h_dim=\dimen199
-\l__tblr_o_dim=\dimen256
-\l__tblr_p_dim=\dimen257
-\l__tblr_q_dim=\dimen258
-\l__tblr_r_dim=\dimen259
-\l__tblr_s_dim=\dimen260
-\l__tblr_t_dim=\dimen261
-\l__tblr_v_dim=\dimen262
-\l__tblr_w_dim=\dimen263
-\l__tblr_a_box=\box69
-\l__tblr_b_box=\box70
-\l__tblr_c_box=\box71
-\l__tblr_d_box=\box72
-\c@tblrcount=\count468
-\c@rownum=\count469
-\c@colnum=\count470
-\c@rowcount=\count471
-\c@colcount=\count472
-\abovesep=\dimen264
-\belowsep=\dimen265
-\leftsep=\dimen266
-\rightsep=\dimen267
-\gTblrLevelInt=\count473
-\g__tblr_data_row_key_count_int=\count474
-\g__tblr_data_column_key_count_int=\count475
-\g__tblr_data_cell_key_count_int=\count476
-\g__tblr_array_int=\count477
-\l__tblr_key_count_int=\count478
-\l__tblr_key_quotient_int=\count479
-\l__tblr_key_quotient_two_int=\count480
-\l__tblr_key_remainder_int=\count481
-\g__tblr_data_str_value_count_int=\count482
-\lTblrChildTotalInt=\count483
-\lTblrChildHtotalInt=\count484
-\lTblrChildVtotalInt=\count485
-\l__child_diff_h_int=\count486
-\l__child_diff_v_int=\count487
-\l__child_sign_h_int=\count488
-\l__child_sign_v_int=\count489
-\l__child_step_int=\count490
-\lTblrDefaultHruleWidthDim=\dimen268
-\lTblrDefaultVruleWidthDim=\dimen269
-\l__tblr_split_balance_int=\count491
-\l__tblr_strut_dp_dim=\dimen270
-\l__tblr_strut_ht_dim=\dimen271
-\g__tblr_cell_wd_dim=\dimen272
-\g__tblr_cell_ht_dim=\dimen273
-\g__tblr_cell_head_dim=\dimen274
-\g__tblr_cell_foot_dim=\dimen275
-\l__tblr_measured_cell_box=\box73
-\g__tblr_last_box=\box74
-\l__tblr_temp_box=\box75
-\l__tblr_column_target_dim=\dimen276
-\l__tblr_hfuzz_dim=\dimen277
-\l__tblr_caption_box=\box76
-\l__tblr_caption_left_box=\box77
-\lTblrRowHeadInt=\count492
-\lTblrRowFootInt=\count493
-\l__tblr_row_head_box=\box78
-\l__tblr_row_foot_box=\box79
-\l__tblr_row_head_foot_dim=\dimen278
-\lTblrTableWidthDim=\dimen279
-\l__tblr_table_firsthead_box=\box80
-\l__tblr_table_middlehead_box=\box81
-\l__tblr_table_lasthead_box=\box82
-\l__tblr_table_firstfoot_box=\box83
-\l__tblr_table_middlefoot_box=\box84
-\l__tblr_table_lastfoot_box=\box85
-\l__tblr_remain_height_dim=\dimen280
-\l__tblr_next_rows_dim=\dimen281
-\l__tblr_page_overfill_dim=\dimen282
-\l__tblr_long_from_int=\count494
-\l__tblr_long_to_int=\count495
-\l__tblr_curr_i_int=\count496
-\l__tblr_prev_i_int=\count497
-\lTblrTablePageInt=\count498
-\l__tblr_table_head_box=\box86
-\l__tblr_table_foot_box=\box87
-\l__tblr_table_head_foot_dim=\dimen283
-\l__tblr_table_head_body_foot_dim=\dimen284
-\l__tblr_table_box=\box88
-\lTblrRowFirstInt=\count499
-\lTblrRowLastInt=\count500
-\l__tblr_cover_box_a_dim=\dimen285
-\l__tblr_cover_box_b_dim=\dimen286
-\l__tblr_table_hlines_box=\box89
-\l__tblr_hline_box=\box90
-\l__tblr_row_box=\box91
-\l__tblr_col_o_wd_dim=\dimen287
-\l__tblr_col_b_wd_dim=\dimen288
-\l__tblr_hline_leftskip_dim=\dimen289
-\l__tblr_hline_rightskip_dim=\dimen290
-\l__tblr_row_ht_dim=\dimen291
-\l__tblr_row_dp_dim=\dimen292
-\l__tblr_row_abovesep_dim=\dimen293
-\l__tblr_row_belowsep_dim=\dimen294
-\l__tblr_row_vlines_box=\box92
-\l__tblr_vline_box=\box93
-\l__tblr_cell_box=\box94
-\l__tblr_row_upper_dim=\dimen295
-\l__tblr_row_lower_dim=\dimen296
-\l__tblr_row_vpace_dim=\dimen297
-\l__tblr_vline_aboveskip_dim=\dimen298
-\l__tblr_vline_belowskip_dim=\dimen299
-\lTblrCellRowSpanInt=\count501
-\lTblrCellColSpanInt=\count502
-\l__tblr_cell_wd_dim=\dimen300
-\l__tblr_cell_ht_dim=\dimen301
-\lTblrCellAboveBorderWidthDim=\dimen302
-\lTblrCellBelowBorderWidthDim=\dimen303
-\lTblrCellLeftBorderWidthDim=\dimen304
-\lTblrCellRightBorderWidthDim=\dimen305
-\l__tblr_diag_box=\box95
-\l__tblr_cell_inner_wd_dim=\dimen306
-\l__tblr_cell_inner_dp_dim=\dimen307
-\l__tblr_cell_hanchor_dim=\dimen308
-\l__tblr_last_cell_table_ht_dim=\dimen309
-\l__tblr_last_cell_table_dp_dim=\dimen310
-\l__tblr_last_vline_wd_dim=\dimen311
-\l__tblr_tikz_node_box=\box96
-) (D:\Programs\MiKTeX\tex/latex/tools\tabularx.sty
-Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
- (D:\Programs\MiKTeX\tex/latex/tools\array.sty
-Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
-\col@sep=\dimen312
-\ar@mcellbox=\box97
-\extrarowheight=\dimen313
-\NC@list=\toks43
-\extratabsurround=\skip96
-\backup@length=\skip97
-\ar@cellbox=\box98
-)
-\TX@col@width=\dimen314
-\TX@old@table=\dimen315
-\TX@old@col=\dimen316
-\TX@target=\dimen317
-\TX@delta=\dimen318
-\TX@cols=\count503
-\TX@ftn=\toks44
-) (D:\Programs\MiKTeX\tex/latex/prettyref\prettyref.sty
+(D:\Programs\MiKTeX\tex/latex/prettyref\prettyref.sty
 Package: prettyref 1998/07/09 v3.0
 ) (D:\Programs\MiKTeX\tex/latex/placeins\placeins.sty
 Package: placeins 2005/04/18  v 2.2
-) (D:\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (D:\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty (D:\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (D:\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
-\pgfutil@everybye=\toks45
-\pgfutil@tempdima=\dimen319
-\pgfutil@tempdimb=\dimen320
-) (D:\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
-\pgfutil@abb=\box99
-) (D:\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (D:\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
-Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
-))
-Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
- (D:\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty (D:\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty (D:\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
-Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@x=\dimen321
-\pgf@y=\dimen322
-\pgf@xa=\dimen323
-\pgf@ya=\dimen324
-\pgf@xb=\dimen325
-\pgf@yb=\dimen326
-\pgf@xc=\dimen327
-\pgf@yc=\dimen328
-\pgf@xd=\dimen329
-\pgf@yd=\dimen330
-\w@pgf@writea=\write4
-\r@pgf@reada=\read3
-\c@pgf@counta=\count504
-\c@pgf@countb=\count505
-\c@pgf@countc=\count506
-\c@pgf@countd=\count507
-\t@pgf@toka=\toks46
-\t@pgf@tokb=\toks47
-\t@pgf@tokc=\toks48
-\pgf@sys@id@count=\count508
- (D:\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
-File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
-Driver file for pgf: pgfsys-pdftex.def
- (D:\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
-File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
- (D:\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
-File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
-))) (D:\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
-File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfsyssoftpath@smallbuffer@items=\count509
-\pgfsyssoftpath@bigbuffer@items=\count510
-) (D:\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
-File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-)) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
-Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
- (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
-\pgfmath@dimen=\dimen331
-\pgfmath@count=\count511
-\pgfmath@box=\box100
-\pgfmath@toks=\toks49
-\pgfmath@stack@operand=\toks50
-\pgfmath@stack@operation=\toks51
-) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count512
-)) (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
-File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@picminx=\dimen332
-\pgf@picmaxx=\dimen333
-\pgf@picminy=\dimen334
-\pgf@picmaxy=\dimen335
-\pgf@pathminx=\dimen336
-\pgf@pathmaxx=\dimen337
-\pgf@pathminy=\dimen338
-\pgf@pathmaxy=\dimen339
-\pgf@xx=\dimen340
-\pgf@xy=\dimen341
-\pgf@yx=\dimen342
-\pgf@yy=\dimen343
-\pgf@zx=\dimen344
-\pgf@zy=\dimen345
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
-File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@path@lastx=\dimen346
-\pgf@path@lasty=\dimen347
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
-File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@shorten@end@additional=\dimen348
-\pgf@shorten@start@additional=\dimen349
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
-File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfpic=\box101
-\pgf@hbox=\box102
-\pgf@layerbox@main=\box103
-\pgf@picture@serial@count=\count513
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
-File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgflinewidth=\dimen350
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
-File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@pt@x=\dimen351
-\pgf@pt@y=\dimen352
-\pgf@pt@temp=\dimen353
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
-File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
-File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
-File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
-File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfarrowsep=\dimen354
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
-File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@max=\dimen355
-\pgf@sys@shading@range@num=\count514
-\pgf@shadingcount=\count515
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
-File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
-File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfexternal@startupbox=\box104
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
-File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
-File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
-File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
-File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (D:\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
-File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfnodeparttextbox=\box105
-) (D:\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
-File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
-Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@nodesepstart=\dimen356
-\pgf@nodesepend=\dimen357
-) (D:\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
-Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
-)) (D:\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (D:\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty (D:\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)) (D:\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
-Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
-\pgffor@iter=\dimen358
-\pgffor@skip=\dimen359
-\pgffor@stack=\toks52
-\pgffor@toks=\toks53
-)) (D:\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
-Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
- (D:\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
-File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count516
-\pgfplotmarksize=\dimen360
-)
-\tikz@lastx=\dimen361
-\tikz@lasty=\dimen362
-\tikz@lastxsaved=\dimen363
-\tikz@lastysaved=\dimen364
-\tikz@lastmovetox=\dimen365
-\tikz@lastmovetoy=\dimen366
-\tikzleveldistance=\dimen367
-\tikzsiblingdistance=\dimen368
-\tikz@figbox=\box106
-\tikz@figbox@bg=\box107
-\tikz@tempbox=\box108
-\tikz@tempbox@bg=\box109
-\tikztreelevel=\count517
-\tikznumberofchildren=\count518
-\tikznumberofcurrentchild=\count519
-\tikz@fig@count=\count520
- (D:\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
-File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count521
-\pgfmatrixcurrentcolumn=\count522
-\pgf@matrix@numberofcolumns=\count523
-)
-\tikz@expandcount=\count524
- (D:\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
-File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-))) (D:\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
-File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-) (D:\Programs\MiKTeX\tex/latex/psnfss\times.sty
+Package hyperref Info: Option `colorlinks' set `true' on input line 74.
+ (D:\Programs\MiKTeX\tex/latex/psnfss\times.sty
 Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
 ) (D:\Programs\MiKTeX\tex/latex/psnfss\helvet.sty
 Package: helvet 2020/03/25 PSNFSS-v9.3 (WaS) 
@@ -1167,47 +885,47 @@ LaTeX Info: Redefining \hbar on input line 50.
 
 Package biblatex Warning: Load 'inputenc' before biblatex.
 
-\@quotelevel=\count525
-\@quotereset=\count526
-LaTeX Font Info:    Trying to load font information for T5+ptm on input line 78.
+\@quotelevel=\count469
+\@quotereset=\count470
+LaTeX Font Info:    Trying to load font information for T5+ptm on input line 82.
 (D:\Programs\MiKTeX\tex/latex/vntex\t5ptm.fd
 File: t5utm.fd 2005/08/24 Fontinst v1.929 font definitions for T5/ptm.
 ) (v001.aux)
 \openout1 = `v001.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
-LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 78.
-LaTeX Font Info:    ... okay on input line 78.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
  (D:\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count527
-\scratchdimen=\dimen369
-\scratchbox=\box110
-\nofMPsegments=\count528
-\nofMParguments=\count529
-\everyMPshowfont=\toks54
-\MPscratchCnt=\count530
-\MPscratchDim=\dimen370
-\MPnumerator=\count531
-\makeMPintoPDFobject=\count532
-\everyMPtoPDFconversion=\toks55
+\scratchcounter=\count471
+\scratchdimen=\dimen274
+\scratchbox=\box71
+\nofMPsegments=\count472
+\nofMParguments=\count473
+\everyMPshowfont=\toks45
+\MPscratchCnt=\count474
+\MPscratchDim=\dimen275
+\MPnumerator=\count475
+\makeMPintoPDFobject=\count476
+\everyMPtoPDFconversion=\toks46
 ) (D:\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -1261,128 +979,128 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'v001.bbl' found.
  (v001.bbl)
-Package biblatex Info: Reference section=0 on input line 78.
-Package biblatex Info: Reference segment=0 on input line 78.
+Package biblatex Info: Reference section=0 on input line 82.
+Package biblatex Info: Reference segment=0 on input line 82.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring ON on input line 78.
+Package hyperref Info: Link coloring ON on input line 82.
  (v001.out) (v001.out)
-\@outlinefile=\write5
-\openout5 = `v001.out'.
+\@outlinefile=\write4
+\openout4 = `v001.out'.
 
-\c@lstlisting=\count533
-LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line 81.
+\c@lstlisting=\count477
+LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line 85.
  (D:\Programs\MiKTeX\tex/latex/psnfss\ot1ztmcm.fd
 File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line 81.
+LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line 85.
  (D:\Programs\MiKTeX\tex/latex/psnfss\omlztmcm.fd
 File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line 81.
+LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line 85.
  (D:\Programs\MiKTeX\tex/latex/psnfss\omsztmcm.fd
 File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line 81.
+LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line 85.
  (D:\Programs\MiKTeX\tex/latex/psnfss\omxztmcm.fd
 File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 81.
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 85.
  (D:\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
-LaTeX Font Info:    Trying to load font information for T5+phv on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
+LaTeX Font Info:    Trying to load font information for T5+phv on input line 85.
  (D:\Programs\MiKTeX\tex/latex/vntex\t5phv.fd
 File: t5uhv.fd 2005/08/24 Fontinst v1.929 font definitions for T5/phv.
 )
-LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 81.
+LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9.03374> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6.68501> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5.42029> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 81.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 85.
 
-Underfull \hbox (badness 10000) in paragraph at lines 85--86
+Underfull \hbox (badness 10000) in paragraph at lines 92--93
 []\T5/ptm/m/n/10 Visual effects (VFX), encom-passing elements
  []
 
 
-Underfull \hbox (badness 3861) in paragraph at lines 85--86
+Underfull \hbox (badness 3861) in paragraph at lines 92--93
 \T5/ptm/m/n/10 serving as crucial indi-ca-tors of genre, tone, and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 85--86
+Underfull \hbox (badness 10000) in paragraph at lines 92--93
 \T5/ptm/m/n/10 expert profi-ciency. Contem-po-rary real-time VFX
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 85--86
+Underfull \hbox (badness 10000) in paragraph at lines 92--93
 \T5/ptm/m/n/10 effects through exten-sive sets of inter-de-pen-dent
  []
 
 
-Underfull \hbox (badness 2197) in paragraph at lines 85--86
+Underfull \hbox (badness 2197) in paragraph at lines 92--93
 \T5/ptm/m/n/10 numer-ical param-e-ters span-ning multiple compo-nent
  []
 
 
-Underfull \hbox (badness 2582) in paragraph at lines 85--86
+Underfull \hbox (badness 2582) in paragraph at lines 92--93
 \T5/ptm/m/n/10 Trans-lating a natural-language descrip-tion, such as
  []
 
 
-Underfull \hbox (badness 2626) in paragraph at lines 85--86
+Underfull \hbox (badness 2626) in paragraph at lines 92--93
 \T5/ptm/m/it/10 the ground,'' \T5/ptm/m/n/10 into precise param-eter config-u-ra-tions
  []
 
 
-Underfull \hbox (badness 2150) in paragraph at lines 85--86
+Underfull \hbox (badness 2150) in paragraph at lines 92--93
 \T5/ptm/m/n/10 requires domain-specific exper-tise acquired through
  []
 
 
-Underfull \hbox (badness 6063) in paragraph at lines 85--86
+Underfull \hbox (badness 6063) in paragraph at lines 92--93
 \T5/ptm/m/n/10 years of tool-specific prac-tice, a long-recognized
  []
 
 
-Underfull \hbox (badness 3954) in paragraph at lines 87--88
+Underfull \hbox (badness 3954) in paragraph at lines 94--95
 \T5/ptm/m/n/10 that satisfy strict physical boundaries and engine
  []
 
 
-Underfull \hbox (badness 2809) in paragraph at lines 87--88
+Underfull \hbox (badness 2809) in paragraph at lines 94--95
 \T5/ptm/m/n/10 workflow for creators. Asset marketplaces offer a
  []
 
 
-Underfull \hbox (badness 4913) in paragraph at lines 87--88
+Underfull \hbox (badness 4913) in paragraph at lines 94--95
 \T5/ptm/m/n/10 libraries of pre-constructed effects; however, they
  []
 
 
-Underfull \hbox (badness 1668) in paragraph at lines 87--88
+Underfull \hbox (badness 1668) in paragraph at lines 94--95
 \T5/ptm/m/n/10 descriptive names tend to conflate effects that are
  []
 
 
-Underfull \hbox (badness 1270) in paragraph at lines 92--93
+Underfull \hbox (badness 1270) in paragraph at lines 99--100
 []\T5/ptm/m/n/10 Semantic similarity ($\OML/ztmcm/m/it/10 S$\T5/ptm/m/n/10 ) --- the degree to which
  []
 
@@ -1390,966 +1108,779 @@ Underfull \hbox (badness 1270) in paragraph at lines 92--93
 
 
 {D:/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 96--97
+Underfull \hbox (badness 10000) in paragraph at lines 103--104
 \T5/ptm/m/n/10 semantic char-ac-ter-is-tics but differ kine-mat-i-cally.
  []
 
 
-Underfull \hbox (badness 1648) in paragraph at lines 99--101
+Underfull \hbox (badness 1648) in paragraph at lines 106--108
 []\T5/ptm/m/n/10 This paper introduces a versatile VFX retrieval
  []
 
 
-Underfull \hbox (badness 1478) in paragraph at lines 99--101
+Underfull \hbox (badness 1478) in paragraph at lines 106--108
 \T5/ptm/m/n/10 pipeline, implemented as a Unity Editor extension,
  []
 
 
-Underfull \hbox (badness 1460) in paragraph at lines 101--102
+Underfull \hbox (badness 1460) in paragraph at lines 108--109
 []\T5/ptm/m/n/10 Constructs a repre-sen-ta-tion $\OML/ztmcm/m/it/10 R \OT1/ztmcm/m/n/10 = (\OML/ztmcm/m/it/10 S; K\OT1/ztmcm/m/n/10 )$ \T5/ptm/m/n/10 for each
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 101--102
+Underfull \hbox (badness 10000) in paragraph at lines 108--109
 \T5/ptm/m/n/10 library effect through black-box simu-la-tion
  []
 
 
-Underfull \hbox (badness 1590) in paragraph at lines 111--112
-[]\T5/ptm/m/n/10 A black-box kine-matic extrac-tion algo-rithm that
+Underfull \hbox (badness 4168) in paragraph at lines 118--119
+\T5/ptm/m/n/10 color histories, and shape labels across every
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--112
-\T5/ptm/m/n/10 derives a compact, rotation-invariant motion
- []
-
-
-Underfull \hbox (badness 2409) in paragraph at lines 112--113
+Underfull \hbox (badness 2409) in paragraph at lines 119--120
 \T5/ptm/m/n/10 LLM, producing embeddings substantially more
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 113--114
+Underfull \hbox (badness 10000) in paragraph at lines 120--121
 \T5/ptm/m/n/10 and kine-matic distances, with channel-aware
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 113--114
+Underfull \hbox (badness 10000) in paragraph at lines 120--121
 \T5/ptm/m/n/10 runtime weighting, supporting text-only and
  []
 
 
-Underfull \hbox (badness 2903) in paragraph at lines 113--114
+Underfull \hbox (badness 2903) in paragraph at lines 120--121
 \T5/ptm/m/n/10 text-plus-kinematic query modes in the current
  []
 
 
-Underfull \hbox (badness 5260) in paragraph at lines 124--124
+Underfull \hbox (badness 5260) in paragraph at lines 131--131
 |[]\T5/ptm/b/it/10 Design Space Exploration and Intent-Driven
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 126--127
+Underfull \hbox (badness 10000) in paragraph at lines 133--134
 []\T5/ptm/m/n/10 The chal-lenge of navi-gating high-dimensional
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 128--129
+Underfull \hbox (badness 10000) in paragraph at lines 135--136
 []\T5/ptm/m/it/10 Sequential Gallery \T5/ptm/m/n/10 [[][]7[][]] decom-poses design
  []
 
 
-Underfull \hbox (badness 4328) in paragraph at lines 128--129
+Underfull \hbox (badness 4328) in paragraph at lines 135--136
 \T5/ptm/m/n/10 to Gaussian-process models over high-dimensional
  []
 
 
-Underfull \hbox (badness 1939) in paragraph at lines 130--131
+Underfull \hbox (badness 1939) in paragraph at lines 137--138
 \T5/ptm/m/n/10 models to identify relevant design dimensions and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 132--132
+Underfull \hbox (badness 10000) in paragraph at lines 139--139
 |[]\T5/ptm/b/it/10 Multimodal Language Models and
  []
 
 
-Underfull \hbox (badness 4279) in paragraph at lines 134--135
+Underfull \hbox (badness 4279) in paragraph at lines 141--142
 []\T5/ptm/m/n/10 A central contribution of our pipeline is the
  []
 
 
-Underfull \hbox (badness 4144) in paragraph at lines 134--135
+Underfull \hbox (badness 4144) in paragraph at lines 141--142
 \T5/ptm/m/n/10 utilization of a vision-language model (VLM) to
  []
 
 
-Underfull \hbox (badness 4765) in paragraph at lines 136--137
+Underfull \hbox (badness 4765) in paragraph at lines 143--144
 \T5/ptm/m/n/10 and zero-shot classification. Our pipeline extends
  []
 
 
-Underfull \hbox (badness 1348) in paragraph at lines 136--137
+Underfull \hbox (badness 1348) in paragraph at lines 143--144
 \T5/ptm/m/n/10 this direction by combining VLM-generated natural
  []
 
 [2]
-Underfull \hbox (badness 1226) in paragraph at lines 140--141
+Underfull \hbox (badness 1226) in paragraph at lines 147--148
 []\T5/ptm/m/n/10 Particle systems were defined by Reeves [[][]1[][]] as
  []
 
 
-Underfull \hbox (badness 3758) in paragraph at lines 142--143
+Underfull \hbox (badness 3758) in paragraph at lines 149--150
 \T5/ptm/m/n/10 trajectory sketches to drive VFX exploration and
  []
 
 
-Underfull \hbox (badness 1910) in paragraph at lines 142--143
+Underfull \hbox (badness 1910) in paragraph at lines 149--150
 \T5/ptm/m/n/10 of all active elements across every component) at
  []
 
 
-Underfull \hbox (badness 1454) in paragraph at lines 142--143
+Underfull \hbox (badness 1454) in paragraph at lines 149--150
 \T5/ptm/m/n/10 fixed time steps, making the method applicable to
  []
 
 
-Underfull \hbox (badness 1609) in paragraph at lines 142--143
+Underfull \hbox (badness 1609) in paragraph at lines 149--150
 \T5/ptm/m/n/10 component structure; (2) we use a \T5/ptm/m/it/10 vision-language
  []
 
 
-Underfull \hbox (badness 6141) in paragraph at lines 142--143
+Underfull \hbox (badness 6141) in paragraph at lines 149--150
 \T5/ptm/m/n/10 model on rendered frame sequences rather than
  []
 
-<figure1.PNG, id=212, 963.6pt x 542.025pt>
+<figure1.PNG, id=164, 963.6pt x 542.025pt>
 File: figure1.PNG Graphic file (type png)
 <use figure1.PNG>
-Package pdftex.def Info: figure1.PNG  used on input line 146.
+Package pdftex.def Info: figure1.PNG  used on input line 153.
 (pdftex.def)             Requested size: 469.47049pt x 264.07277pt.
 
-Underfull \hbox (badness 2529) in paragraph at lines 156--157
+Underfull \hbox (badness 2529) in paragraph at lines 163--164
 []\T5/ptm/m/n/10 This section outlines the detailed retrieval and
  []
 
 
-Underfull \hbox (badness 1406) in paragraph at lines 159--161
+Underfull \hbox (badness 1406) in paragraph at lines 167--169
 \T5/ptm/m/n/10 the rendered frames and a kinematic descriptor $\OML/ztmcm/m/it/10 K[]$
  []
 
 
-Underfull \hbox (badness 2158) in paragraph at lines 166--167
-\T5/ptm/m/n/10 in Unity, rendered at fixed time intervals, and
+Underfull \hbox (badness 1484) in paragraph at lines 175--176
+\T5/ptm/m/n/10 is encoded, distances are computed across both
  []
 
 
-Underfull \hbox (badness 1325) in paragraph at lines 172--173
+Underfull \hbox (badness 1325) in paragraph at lines 178--179
 \T5/ptm/m/n/10 scoring, enabling practical latency while preserving
  []
 
 
-Underfull \hbox (badness 3646) in paragraph at lines 176--177
+Underfull \hbox (badness 3646) in paragraph at lines 183--184
 \T5/ptm/m/n/10 hierarchies, and engine-specific scripting---none of
  []
 
 
-Underfull \hbox (badness 2486) in paragraph at lines 178--179
+Underfull \hbox (badness 2486) in paragraph at lines 185--186
 []\T5/ptm/m/n/10 Our method sidesteps this problem entirely by
  []
 
 
-Underfull \hbox (badness 5787) in paragraph at lines 183--184
+Underfull \hbox (badness 5787) in paragraph at lines 190--191
 []\T5/ptm/m/n/10 The simu-la-tion is advanced through $\OML/ztmcm/m/it/10 N \OT1/ztmcm/m/n/10 = 20$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
+Underfull \hbox (badness 10000) in paragraph at lines 190--191
 \T5/ptm/m/n/10 uniformly spaced time steps using mid-interval
  []
 
 [3]
-Underfull \hbox (badness 10000) in paragraph at lines 189--190
+Underfull \hbox (badness 10000) in paragraph at lines 197--198
 \T5/ptm/m/n/10 sources, and shader-driven elements---and each
  []
 
 
-Underfull \hbox (badness 1540) in paragraph at lines 189--190
+Underfull \hbox (badness 1540) in paragraph at lines 197--198
 \T5/ptm/m/n/10 per-component iden-tity for the struc-tured kine-matic
  []
 
 
-Underfull \hbox (badness 1527) in paragraph at lines 195--196
+Underfull \hbox (badness 1527) in paragraph at lines 203--204
 []\T5/ptm/m/n/10 rendered frames from the $\OML/ztmcm/m/it/10 V$ \T5/ptm/m/n/10 camera viewpoints
  []
 
 
-Underfull \hbox (badness 2573) in paragraph at lines 199--200
+Underfull \hbox (badness 2573) in paragraph at lines 207--208
 \T5/ptm/m/n/10 sampling interface yields three practical properties
  []
 
 
-Underfull \hbox (badness 1983) in paragraph at lines 199--200
+Underfull \hbox (badness 1983) in paragraph at lines 207--208
 \T5/ptm/m/n/10 a two-node particle burst, a 40-component layered
  []
 
 
-Underfull \hbox (badness 1354) in paragraph at lines 199--200
+Underfull \hbox (badness 1354) in paragraph at lines 207--208
 \T5/ptm/m/n/10 shader-driven geometry, and a GPU-simulated fluid
  []
 
 
-Underfull \hbox (badness 1694) in paragraph at lines 199--200
+Underfull \hbox (badness 1694) in paragraph at lines 207--208
 \T5/ptm/m/n/10 without modification, because no prefab YAML is
  []
 
 
-Underfull \hbox (badness 1205) in paragraph at lines 199--200
+Underfull \hbox (badness 1205) in paragraph at lines 207--208
 \T5/ptm/m/n/10 any rendering environment that exposes per-particle
  []
 
 
-Underfull \hbox (badness 1424) in paragraph at lines 199--200
+Underfull \hbox (badness 1424) in paragraph at lines 207--208
 \T5/ptm/m/n/10 state at a queried time step satisfies the interface.
  []
 
 
-Underfull \hbox (badness 2158) in paragraph at lines 199--200
+Underfull \hbox (badness 2158) in paragraph at lines 207--208
 \T5/ptm/m/n/10 The extraction scripts are the only engine-specific
  []
 
 
-Underfull \hbox (badness 2680) in paragraph at lines 199--200
+Underfull \hbox (badness 2680) in paragraph at lines 207--208
 \T5/ptm/m/n/10 component; the downstream representation schema,
  []
 
 
-Underfull \hbox (badness 2245) in paragraph at lines 199--200
+Underfull \hbox (badness 2245) in paragraph at lines 207--208
 \T5/ptm/m/n/10 embedding pipeline, and retrieval engine are tool-
  []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 201.
+(hyperref)                removing `math shift' on input line 209.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 201.
+(hyperref)                removing `math shift' on input line 209.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 203--204
+Underfull \hbox (badness 10000) in paragraph at lines 212--213
 \T5/ptm/m/n/10 model config-u-ra-tion (Gemma 4 family) [[][]9[][]] to
  []
 
 
-Underfull \hbox (badness 2573) in paragraph at lines 203--204
+Underfull \hbox (badness 2573) in paragraph at lines 212--213
 \T5/ptm/m/n/10 generate a concise textual descrip-tion empha-sizing
  []
 
 
-Underfull \hbox (badness 1057) in paragraph at lines 203--204
+Underfull \hbox (badness 1057) in paragraph at lines 212--213
 \T5/ptm/m/n/10 temporal rhythm, perceived inten-sity, and high-level
  []
 
 
-Underfull \hbox (badness 1043) in paragraph at lines 203--204
+Underfull \hbox (badness 1043) in paragraph at lines 212--213
 \T5/ptm/m/n/10 intent tags). This frame-to-text embed-ding approach
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 203--204
+Underfull \hbox (badness 10000) in paragraph at lines 212--213
 \T5/ptm/m/n/10 builds upon recent advances in video-language
  []
 
 
-Underfull \hbox (badness 2512) in paragraph at lines 203--204
+Underfull \hbox (badness 2512) in paragraph at lines 212--213
 \T5/ptm/m/n/10 under-standing [[][]12[][]^^U[][]14[][]]. The gener-ated text is then
  []
 
 [4 <./figure1.PNG>]
-Underfull \hbox (badness 2460) in paragraph at lines 211--213
+Underfull \hbox (badness 2460) in paragraph at lines 222--224
 \T5/ptm/m/n/10 In the current backend path, if an explicit query
  []
 
 
-Underfull \hbox (badness 5548) in paragraph at lines 211--213
+Underfull \hbox (badness 5548) in paragraph at lines 222--224
 \T5/ptm/m/n/10 embedding is unavailable, a deterministic hashed
  []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 214.
+(hyperref)                removing `math shift' on input line 225.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 214.
+(hyperref)                removing `math shift' on input line 225.
 
 
-Underfull \hbox (badness 4328) in paragraph at lines 217--218
-\T5/ptm/m/n/10 all active components, a compact descriptor was
+Underfull \hbox (badness 10000) in paragraph at lines 228--229
+[]\T5/ptm/m/n/10 From the runtime simu-la-tion obser-va-tions, a
  []
 
 
-Underfull \hbox (badness 2538) in paragraph at lines 217--218
-\T5/ptm/m/n/10 implementation. Initially, all sampled positions are
+Underfull \hbox (badness 2790) in paragraph at lines 228--229
+\T5/ptm/m/n/10 struc-tured descriptor is constructed to capture the
  []
 
 
-Underfull \hbox (badness 3568) in paragraph at lines 217--218
-\T5/ptm/m/n/10 the position of particle $\OML/ztmcm/m/it/10 n$ \T5/ptm/m/n/10 at time index $\OML/ztmcm/m/it/10 k$ \T5/ptm/m/n/10 after
+Underfull \hbox (badness 1418) in paragraph at lines 228--229
+\T5/ptm/m/n/10 spatiotem-poral motion of the effect inde-pen-dent of
  []
 
 
-Underfull \hbox (badness 3919) in paragraph at lines 222--223
+Underfull \hbox (badness 10000) in paragraph at lines 228--229
+\T5/ptm/m/n/10 emit-ters, mesh anima-tors, lights, shader-driven
+ []
+
+
+Underfull \hbox (badness 2600) in paragraph at lines 228--229
+\T5/ptm/m/n/10 geom-etry) whose per-component motion and color
+ []
+
+
+Underfull \hbox (badness 5036) in paragraph at lines 228--229
+\T5/ptm/m/n/10 histo-ries carry distinct infor-ma-tion. The extractor
+ []
+
+
+Underfull \hbox (badness 7722) in paragraph at lines 228--229
+\T5/ptm/m/n/10 there-fore preserves compo-nent iden-tity: for each
+ []
+
+
+Underfull \hbox (badness 1655) in paragraph at lines 228--229
+\T5/ptm/m/n/10 These per-component entries are aggre-gated during
+ []
+
+
+Underfull \hbox (badness 4266) in paragraph at lines 228--229
+\T5/ptm/m/n/10 retrieval through the component-matching distance
+ []
+
+
+Underfull \hbox (badness 2027) in paragraph at lines 228--229
+\T5/ptm/m/n/10 defined below, building on recent motion retrieval
+ []
+
+
+Underfull \hbox (badness 1184) in paragraph at lines 228--229
+\T5/ptm/m/n/10 method-olo-gies [[][]15[][]^^U[][]17[][]]. Let $\OML/ztmcm/m/it/10 K[]$ \T5/ptm/m/n/10 denote the resulting
+ []
+
+LaTeX Font Info:    Trying to load font information for T5+pcr on input line 231.
+(D:\Programs\MiKTeX\tex/latex/vntex\t5pcr.fd
+File: t5ucr.fd 2005/08/24 Fontinst v1.929 font definitions for T5/pcr.
+)
+Underfull \hbox (badness 3919) in paragraph at lines 235--236
 \T5/ptm/m/n/10 kinematic distance is computed using component,
  []
 
 
-Overfull \hbox (13.89514pt too wide) detected at line 229
-[]
- []
-
-
-Underfull \hbox (badness 1248) in paragraph at lines 229--231
+Underfull \hbox (badness 1248) in paragraph at lines 244--246
 \T5/ptm/m/n/10 term with unmatched/count penalties and $\OML/ztmcm/m/it/10 D[]$ \T5/ptm/m/n/10 is a
  []
 
-LaTeX Font Info:    Trying to load font information for T5+pcr on input line 234.
-(D:\Programs\MiKTeX\tex/latex/vntex\t5pcr.fd
-File: t5ucr.fd 2005/08/24 Fontinst v1.929 font definitions for T5/pcr.
-)
-Underfull \hbox (badness 1454) in paragraph at lines 234--235
+
+Underfull \hbox (badness 1454) in paragraph at lines 249--250
 \T5/pcr/m/n/10 origin\T5/ptm/m/n/10 , and \T5/pcr/m/n/10 axis\T5/ptm/m/n/10 . Each entry in \T5/pcr/m/n/10 components
  []
 
 
-Overfull \hbox (43.61478pt too wide) detected at line 240
-[]
- []
-
-
-Underfull \hbox (badness 1953) in paragraph at lines 240--242
+Underfull \hbox (badness 1953) in paragraph at lines 256--258
 \T5/ptm/m/n/10 This serialization preserves the motion information
  []
 
 
-Underfull \hbox (badness 6876) in paragraph at lines 240--242
+Underfull \hbox (badness 6876) in paragraph at lines 256--258
 \T5/ptm/m/n/10 required for retrieval while remaining robust to
  []
 
 
-Underfull \hbox (badness 1371) in paragraph at lines 245--246
+Underfull \hbox (badness 1371) in paragraph at lines 262--263
 []\T5/ptm/m/n/10 The final ranking score combines semantic and
  []
 
 
-Underfull \hbox (badness 4416) in paragraph at lines 248--250
+Underfull \hbox (badness 4416) in paragraph at lines 266--268
 \T5/ptm/m/n/10 channel-availability normalization. If a channel is
  []
 
 
-Underfull \hbox (badness 1874) in paragraph at lines 248--250
+Underfull \hbox (badness 1874) in paragraph at lines 266--268
 \T5/ptm/m/n/10 effective weights redistribute so that $\OML/ztmcm/m/it/10 w[] \OT1/ztmcm/m/n/10 = 1$ \T5/ptm/m/n/10 and
  []
 
 
-Underfull \hbox (badness 1342) in paragraph at lines 251--252
+Underfull \hbox (badness 1342) in paragraph at lines 269--270
 \T5/ptm/m/n/10 black-box representation design. Because $\OML/ztmcm/m/it/10 S[]$ \T5/ptm/m/n/10 and $\OML/ztmcm/m/it/10 K[]$
  []
 
 
-Underfull \hbox (badness 2119) in paragraph at lines 257--258
+Underfull \hbox (badness 2119) in paragraph at lines 276--277
 []\T5/ptm/m/n/10 The black-box representation provides a natural
  []
 
 
-Underfull \hbox (badness 1184) in paragraph at lines 257--258
+Underfull \hbox (badness 1184) in paragraph at lines 276--277
 \T5/ptm/m/n/10 foundation for LLM-assisted adaptation because the
  []
 
-
-Underfull \hbox (badness 3148) in paragraph at lines 261--262
+[5]
+Underfull \hbox (badness 3148) in paragraph at lines 280--281
 \OML/ztmcm/m/it/10 K[] \OMS/ztmcm/m/n/10 ^^@ \OML/ztmcm/m/it/10 K[]$ \T5/ptm/m/n/10 across duration, trail, color, and tag
  []
 
-[5]
-Underfull \hbox (badness 1132) in paragraph at lines 273--274
+
+Underfull \hbox (badness 1132) in paragraph at lines 292--293
 [] []\T5/ptm/b/n/10 Online query cost.[] \T5/ptm/m/n/10 At query time, the bottleneck
  []
 
 
-Underfull \hbox (badness 3724) in paragraph at lines 273--274
-\T5/ptm/m/n/10 at 45.98 s average under the Google AI Studio
+Underfull \hbox (badness 5302) in paragraph at lines 292--293
+\T5/ptm/m/n/10 at 2.17 s average under the Google AI Studio
  []
 
 
-Underfull \hbox (badness 2158) in paragraph at lines 273--274
+Underfull \hbox (badness 2158) in paragraph at lines 292--293
 \T5/pcr/m/n/10 gemma-4-31b-it \T5/ptm/m/n/10 provider; on the local Ollama
  []
 
 
-Underfull \hbox (badness 2564) in paragraph at lines 273--274
+Underfull \hbox (badness 2564) in paragraph at lines 292--293
 \T5/ptm/m/n/10 in $\OML/ztmcm/m/it/10 O\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 N \OMS/ztmcm/m/n/10 ^^A \OML/ztmcm/m/it/10 d\OT1/ztmcm/m/n/10 )$ \T5/ptm/m/n/10 time and completes in under 10 ms
  []
 
 
-Underfull \hbox (badness 2495) in paragraph at lines 273--274
+Underfull \hbox (badness 2495) in paragraph at lines 292--293
 \T5/ptm/m/n/10 at $\OML/ztmcm/m/it/10 N \OT1/ztmcm/m/n/10 = 22$\T5/ptm/m/n/10 . This cost grows linearly with library
  []
 
 
-Underfull \hbox (badness 2042) in paragraph at lines 273--274
+Underfull \hbox (badness 2042) in paragraph at lines 292--293
 \T5/ptm/m/n/10 size but is bounded independently by approximate
  []
 
 
-Underfull \hbox (badness 2486) in paragraph at lines 276--277
+Underfull \hbox (badness 2486) in paragraph at lines 295--296
 \T5/ptm/m/n/10 state through the host engine's runtime API. The
  []
 
 
-Underfull \hbox (badness 4001) in paragraph at lines 276--277
+Underfull \hbox (badness 4001) in paragraph at lines 295--296
 \T5/ptm/m/n/10 distance computation, and ranking engine are all
  []
 
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 294.
-[6]
-Underfull \hbox (badness 10000) in paragraph at lines 348--350
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--307
 []\T5/ptm/m/n/10 This section reports results from the
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 348--350
+Underfull \hbox (badness 10000) in paragraph at lines 305--307
 \T5/ptm/m/n/10 current bench-mark work-flow. Exper-i-ments
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 348--350
+Underfull \hbox (badness 10000) in paragraph at lines 305--307
 \T5/ptm/m/n/10 eval-uate weighted fusion settings $\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 w[]; w[]\OT1/ztmcm/m/n/10 ) \OMS/ztmcm/m/n/10 2
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 348--350
+Underfull \hbox (badness 10000) in paragraph at lines 305--307
 \OMS/ztmcm/m/n/10 f\OT1/ztmcm/m/n/10 (1\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0)\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 (0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 7\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 3)\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 (0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 5\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 5)\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 (0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 3\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 7)\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 (0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 1\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0)\OMS/ztmcm/m/n/10 g$
  []
 
 
-Underfull \hbox (badness 4792) in paragraph at lines 350--351
+Underfull \hbox (badness 4792) in paragraph at lines 307--308
 []\T5/ptm/m/n/10 Query10 benchmark (Baseline-10, Extended-10,
  []
 
 
-Underfull \hbox (badness 2903) in paragraph at lines 352--353
+Underfull \hbox (badness 2903) in paragraph at lines 309--310
 []\T5/ptm/m/n/10 Top5 intent-weight comparison (5 intents $\OMS/ztmcm/m/n/10 ^^B$ \T5/ptm/m/n/10 5
  []
 
 
-Underfull \hbox (badness 5696) in paragraph at lines 357--358
-[]\T5/ptm/m/n/10 Reported metrics include Hit@1, Hit@3, and
+Overfull \hbox (5.55243pt too wide) in alignment at lines 329--329
+[][][][][][][] 
  []
 
 
-Underfull \hbox (badness 6608) in paragraph at lines 365--366
-[]\T5/ptm/m/n/10 The Full22 benchmark provides the strongest
+Overfull \hbox (3.28859pt too wide) in paragraph at lines 349--349
+ []|\T5/ptm/b/n/9 Relaxed@1| 
  []
 
 
-Underfull \hbox (badness 3815) in paragraph at lines 365--366
-\T5/ptm/m/n/10 (0.6818, strict and relaxed) are both obtained at
+Overfull \hbox (0.74516pt too wide) in paragraph at lines 369--369
+ []|\T5/ptm/b/n/9 Search 
  []
 
 
-Underfull \hbox (badness 4205) in paragraph at lines 365--366
-\T5/ptm/m/n/10 semantic-only weighting $\OT1/ztmcm/m/n/10 (1\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0)$\T5/ptm/m/n/10 , while the best
+Underfull \hbox (badness 3792) in paragraph at lines 374--375
+[]\T5/ptm/m/n/10 Table.[][]1[][] summarizes the three 10-query suites.
  []
 
 
-Underfull \hbox (badness 2173) in paragraph at lines 365--366
-\OT1/ztmcm/m/n/10 (0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 5\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 5)$\T5/ptm/m/n/10 , and ranking quality degrades sharply at
+Underfull \hbox (badness 1584) in paragraph at lines 374--375
+\T5/ptm/m/n/10 Across Baseline-10 and Extended-10, semantic-only
  []
 
 
-Underfull \hbox (badness 3460) in paragraph at lines 365--366
-\T5/ptm/m/n/10 kinematic-only weighting (Hit@1 drops to 0.4545
+Underfull \hbox (badness 4686) in paragraph at lines 374--375
+\T5/ptm/m/n/10 weighting $\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 w[]; w[]\OT1/ztmcm/m/n/10 ) = (1\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0)$ \T5/ptm/m/n/10 achieved the best
  []
 
 
-Underfull \hbox (badness 2343) in paragraph at lines 369--370
+Underfull \hbox (badness 1609) in paragraph at lines 374--375
+\T5/ptm/m/n/10 that a moderate kinematic component can improve
+ []
+
+[6]
+Underfull \hbox (badness 6608) in paragraph at lines 378--379
+[]\T5/ptm/m/n/10 The Full22 bench-mark provides the strongest
+ []
+
+
+Underfull \hbox (badness 1874) in paragraph at lines 378--379
+\T5/ptm/m/n/10 the highest average score occurs at kinematic-only
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 378--379
+\T5/ptm/m/n/10 weighting (0.6069 at $\OT1/ztmcm/m/n/10 (0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 1\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0)$\T5/ptm/m/n/10 ), ranking quality
+ []
+
+
+Underfull \hbox (badness 2343) in paragraph at lines 382--383
 \T5/ptm/m/n/10 Arcane Portal) across all five weight settings (25
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 371--372
+Underfull \hbox (badness 10000) in paragraph at lines 384--385
 []\T5/ptm/m/n/10 Runtime results show that query trans-la-tion
  []
 
 
-Underfull \hbox (badness 5954) in paragraph at lines 371--372
+Underfull \hbox (badness 5954) in paragraph at lines 384--385
 \T5/ptm/m/n/10 domi-nates latency. Under the Google AI Studio
  []
 
 
-Underfull \hbox (badness 1783) in paragraph at lines 371--372
+Underfull \hbox (badness 1783) in paragraph at lines 384--385
 \T5/pcr/m/n/10 gemma-4-31b-it \T5/ptm/m/n/10 provider recorded in the Top5
  []
 
 
-Underfull \hbox (badness 1292) in paragraph at lines 371--372
-\T5/ptm/m/n/10 search time is 0.0075 s, and average total time is
+Underfull \hbox (badness 1292) in paragraph at lines 384--385
+\T5/ptm/m/n/10 search time is 0.0085 s, and average total time is
+ []
+
+
+Underfull \hbox (badness 2790) in paragraph at lines 388--389
+\T5/ptm/m/n/10 semantic projection measures surface-token overlap
+ []
+
+
+Underfull \hbox (badness 2111) in paragraph at lines 388--389
+\T5/ptm/m/n/10 vision LLM and the query set rather than robust
+ []
+
+
+Underfull \hbox (badness 1147) in paragraph at lines 388--389
+\T5/ptm/m/n/10 descriptors are empty because the Stage 1 sampler
+ []
+
+
+Underfull \hbox (badness 4303) in paragraph at lines 396--397
+[]\T5/ptm/m/n/10 The current system is a functional prototype.
+ []
+
+
+Underfull \hbox (badness 7963) in paragraph at lines 400--401
+\T5/ptm/m/n/10 operates on \T5/pcr/m/n/10 ParticleSystem \T5/ptm/m/n/10 components and
+ []
+
+
+Underfull \hbox (badness 2547) in paragraph at lines 400--401
+\T5/ptm/m/n/10 with empty or minimal kinematic descriptors---the
+ []
+
+
+Underfull \hbox (badness 2065) in paragraph at lines 400--401
+\T5/ptm/m/n/10 primary cause of the collapse to Strict Hit@1 $\OT1/ztmcm/m/n/10 =
+ []
+
+
+Underfull \hbox (badness 1365) in paragraph at lines 402--403
+[]\T5/ptm/b/n/10 Semantic channel as place-holder, and dataset
+ []
+
+
+Underfull \hbox (badness 2932) in paragraph at lines 402--403
+\T5/ptm/b/n/10 scale. \T5/ptm/m/n/10 The semantic embed-ding is a deter-min-istic
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
+\T5/ptm/m/n/10 perfor-mance of semantic-only weighting reflects
  []
 
 [7]
-Underfull \hbox (badness 10000) in paragraph at lines 384--385
-[]\T5/ptm/m/n/10 The Stage 1 capture pipeline does not
+Underfull \hbox (badness 1038) in paragraph at lines 404--405
+[]\T5/ptm/b/n/10 External LLM dependency and missing artist
  []
 
 
-Underfull \hbox (badness 4819) in paragraph at lines 384--385
-\T5/ptm/m/n/10 record all internal effect infor-ma-tion from every
+Underfull \hbox (badness 1436) in paragraph at lines 404--405
+\T5/ptm/b/n/10 evaluation. \T5/ptm/m/n/10 Both offline description generation and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 384--385
-\T5/ptm/m/n/10 VFX object type in Unity. The sampler calls
+Underfull \hbox (badness 1460) in paragraph at lines 404--405
+\T5/ptm/m/n/10 Evaluation is conducted entirely through automated
  []
 
 
-Overfull \hbox (19.88313pt too wide) in paragraph at lines 384--385
-\T5/pcr/m/n/10 GetCom-po-nentsIn-Chil-dren<ParticleSystem>()
+Underfull \hbox (badness 1314) in paragraph at lines 404--405
+\T5/ptm/m/n/10 retrieval metrics (Hit@$\OML/ztmcm/m/it/10 k$\T5/ptm/m/n/10 , MRR@5). These measure
  []
 
 
-Underfull \hbox (badness 3058) in paragraph at lines 384--385
-\T5/ptm/m/n/10 (VFX Graph) compo-nent is present on the same
+Underfull \hbox (badness 5274) in paragraph at lines 408--409
+\T5/ptm/m/n/10 highest-impact next step is replacing the hashed
  []
 
 
-Underfull \hbox (badness 1845) in paragraph at lines 386--387
-[]\T5/ptm/m/n/10 Beyond VFX Graph, several capture constraints
+Underfull \hbox (badness 1371) in paragraph at lines 408--409
+\T5/ptm/m/n/10 projection with a real text embedding model (e.g.,
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 386--387
-\T5/ptm/m/n/10 three categories---\T5/ptm/m/it/10 circle\T5/ptm/m/n/10 , \T5/ptm/m/it/10 sphere\T5/ptm/m/n/10 , or \T5/ptm/m/it/10 cylinder\T5/ptm/m/n/10 ---based
+Underfull \hbox (badness 3657) in paragraph at lines 412--414
+\T5/ptm/m/n/10 is rebuilt. The current finding that semantic-only
  []
 
 
-Underfull \hbox (badness 2376) in paragraph at lines 390--391
-\T5/ptm/m/n/10 marketplaces have low cross-package compatibility:
+Underfull \hbox (badness 10000) in paragraph at lines 415--416
+[]\T5/ptm/b/n/10 Complete kine-matic capture and dataset
  []
 
 
-Underfull \hbox (badness 2269) in paragraph at lines 392--393
-\T5/ptm/m/n/10 performs best---should be understood as properties
+Underfull \hbox (badness 3525) in paragraph at lines 415--416
+\T5/ptm/m/n/10 These changes can be vali-dated on an expanded
  []
 
 
-Underfull \hbox (badness 4805) in paragraph at lines 392--393
-\T5/ptm/m/n/10 of this specific distribution rather than universal
+Underfull \hbox (badness 3965) in paragraph at lines 415--416
+\T5/ptm/m/n/10 library of 100--200 effects with explicit coverage
  []
 
 
-Underfull \hbox (badness 3088) in paragraph at lines 392--393
-\T5/ptm/m/n/10 pipeline stages: five effects received near-identical
+Underfull \hbox (badness 4366) in paragraph at lines 415--416
+\T5/ptm/m/n/10 across effect cate-gories (hit, explo-sion, projec-tile,
  []
 
 
-Underfull \hbox (badness 2165) in paragraph at lines 396--397
-\T5/ptm/m/n/10 and MRR@5. These metrics measure whether the
+Underfull \hbox (badness 1845) in paragraph at lines 417--418
+\T5/ptm/m/n/10 The current backend has no end-user interface. A
  []
 
 
-Underfull \hbox (badness 1072) in paragraph at lines 398--399
-\T5/ptm/m/n/10 context. Conversely, a benchmark near-miss may in
+Underfull \hbox (badness 1584) in paragraph at lines 417--418
+\T5/ptm/m/n/10 is required before an artist user study can answer
  []
 
 
-Underfull \hbox (badness 5475) in paragraph at lines 398--399
-\T5/ptm/m/n/10 scene. Retrieval accuracy and creative usefulness
+Underfull \hbox (badness 6575) in paragraph at lines 417--418
+\T5/ptm/m/n/10 and Unreal Niagara would demonstrate that the
  []
 
 
-Underfull \hbox (badness 3098) in paragraph at lines 398--399
-\T5/ptm/m/n/10 artist-facing quality measures---edit effort, iteration
+Underfull \hbox (badness 2158) in paragraph at lines 425--426
+\T5/ptm/m/n/10 complex visual effects that treats each asset as a
  []
 
 
-Underfull \hbox (badness 5847) in paragraph at lines 398--399
-\T5/ptm/m/n/10 count, satisfaction, perceived relevance---require a
+Underfull \hbox (badness 5050) in paragraph at lines 425--426
+\T5/ptm/m/n/10 simulatable element in the prefab hierarchy---and
  []
 
 
-Underfull \hbox (badness 1242) in paragraph at lines 398--399
-\T5/ptm/m/n/10 ranking behavior but do not yet establish that this
+Underfull \hbox (badness 10000) in paragraph at lines 431--432
+[]\T5/ptm/m/n/10 The authors grate-fully acknowl-edge Hanoi
  []
 
 
-Underfull \hbox (badness 1502) in paragraph at lines 402--403
-\T5/ptm/m/n/10 At 22 effects this is near-instant---measured search
- []
-
-
-Underfull \hbox (badness 1112) in paragraph at lines 404--405
-\T5/ptm/m/n/10 However, as the library grows and a caching layer
- []
-
-
-Underfull \hbox (badness 3118) in paragraph at lines 404--405
-\T5/ptm/m/n/10 reduces translation overhead, retrieval latency will
- []
-
-
-Underfull \hbox (badness 5970) in paragraph at lines 404--405
-\T5/ptm/m/n/10 become the binding constraint. A practical path
- []
-
-
-Underfull \hbox (badness 3942) in paragraph at lines 404--405
-\T5/ptm/m/n/10 forward is a two-stage pipeline: fast approximate
- []
-
-
-Underfull \hbox (badness 3930) in paragraph at lines 404--405
-\T5/ptm/m/n/10 semantic embedding, followed by exact kinematic
- []
-
-[8]
-Underfull \hbox (badness 4181) in paragraph at lines 410--411
-\T5/ptm/m/n/10 description directly determines what the semantic
- []
-
-
-Underfull \hbox (badness 2452) in paragraph at lines 410--411
-\T5/ptm/m/n/10 embedding encodes. If the vision model produces
- []
-
-
-Underfull \hbox (badness 1845) in paragraph at lines 412--413
-\T5/ptm/m/n/10 natural language query into a structured kinematic
- []
-
-
-Underfull \hbox (badness 1048) in paragraph at lines 412--413
-\T5/ptm/m/n/10 representation containing duration, component trails,
- []
-
-
-Underfull \hbox (badness 2556) in paragraph at lines 412--413
-\T5/ptm/m/n/10 accounts for approximately 99.98% of total query
- []
-
-
-Underfull \hbox (badness 2269) in paragraph at lines 412--413
-\T5/ptm/m/n/10 on timeout or parse failure, but it covers only a
- []
-
-
-Underfull \hbox (badness 7832) in paragraph at lines 421--422
-[]\T5/ptm/b/n/10 The semantic channel measures vocabulary
- []
-
-
-Underfull \hbox (badness 1199) in paragraph at lines 421--422
-\T5/ptm/m/n/10 than a real embedding model. Cosine similarity
- []
-
-
-Underfull \hbox (badness 1460) in paragraph at lines 421--422
-\T5/ptm/m/n/10 shared surface tokens, not conceptual closeness.
- []
-
-
-Underfull \hbox (badness 1048) in paragraph at lines 421--422
-\T5/ptm/m/n/10 The strong performance of $\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 w[]; w[]\OT1/ztmcm/m/n/10 ) = (1\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 0\OML/ztmcm/m/it/10 :\OT1/ztmcm/m/n/10 0)$
- []
-
-
-Underfull \hbox (badness 4556) in paragraph at lines 421--422
-\T5/ptm/m/n/10 reflects that the LLM descriptions happen to
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 423--424
-[]\T5/ptm/b/n/10 Several effects have no usable kine-matic
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 423--424
-\T5/ptm/b/n/10 repre-sen-ta-tion. \T5/ptm/m/n/10 VFX Graph-based effects are
- []
-
-
-Underfull \hbox (badness 1194) in paragraph at lines 423--424
-\T5/ptm/m/n/10 acti-vated but never sampled, so their $\OML/ztmcm/m/it/10 K$ \T5/ptm/m/n/10 vectors
- []
-
-
-Underfull \hbox (badness 2158) in paragraph at lines 427--428
-\T5/ptm/m/n/10 effect to one of three labels. Both reduce the
- []
-
-
-Underfull \hbox (badness 2351) in paragraph at lines 429--430
-[]\T5/ptm/b/n/10 Runtime latency is infrastructure-bound. \T5/ptm/m/n/10 The
- []
-
-
-Underfull \hbox (badness 1701) in paragraph at lines 429--430
-\T5/ptm/m/n/10 from the external LLM call, not retrieval cost.
- []
-
-
-Underfull \hbox (badness 1509) in paragraph at lines 431--432
-\T5/ptm/m/n/10 steps. Reported best configurations are the best
- []
-
-
-Underfull \hbox (badness 3354) in paragraph at lines 446--447
-[]\T5/ptm/m/n/10 The replacement affects two locations: on the
- []
-
-
-Underfull \hbox (badness 2119) in paragraph at lines 446--447
-\T5/ptm/m/n/10 a locally hosted model via Ollama, depending on
- []
-
-
-Underfull \hbox (badness 3417) in paragraph at lines 446--447
-\T5/ptm/m/n/10 of vocabulary overlap, and the weight calibration
- []
-
-[9]
-Underfull \hbox (badness 5607) in paragraph at lines 450--451
-\T5/ptm/m/n/10 only \T5/pcr/m/n/10 Parti-cleSystem \T5/ptm/m/n/10 compo-nents. A minimal
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 450--451
-\T5/ptm/m/n/10 imple-men-ta-tion could extract per-frame bounding
- []
-
-
-Underfull \hbox (badness 4242) in paragraph at lines 450--451
-\T5/ptm/m/n/10 Visual-Ef-fect API to popu-late the center-Trail and
- []
-
-
-Underfull \hbox (badness 4403) in paragraph at lines 450--451
-\T5/ptm/m/n/10 color-Trail fields. Second, the maximum sampling
- []
-
-
-Underfull \hbox (badness 1939) in paragraph at lines 450--451
-\T5/ptm/m/n/10 all trail samples into a 2-second window discards
- []
-
-
-Underfull \hbox (badness 7944) in paragraph at lines 452--452
-|[]\T5/ptm/m/it/10 Calibrate the fusion with Z-score distance
- []
-
-
-Underfull \hbox (badness 3701) in paragraph at lines 455--456
-[]\T5/ptm/m/n/10 The current fusion $[]\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 i \OMS/ztmcm/m/n/10 j \OML/ztmcm/m/it/10 q\OT1/ztmcm/m/n/10 ) = \OML/ztmcm/m/it/10 w[] d[]\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 i; q\OT1/ztmcm/m/n/10 ) +
- []
-
-
-Underfull \hbox (badness 1715) in paragraph at lines 455--456
-\OML/ztmcm/m/it/10 w[] d[]\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 i; q\OT1/ztmcm/m/n/10 )$ \T5/ptm/m/n/10 combines the two channel distances on
- []
-
-
-Underfull \hbox (badness 3612) in paragraph at lines 455--456
-\T5/ptm/m/n/10 is acceptable because $\OML/ztmcm/m/it/10 d[]$ \T5/ptm/m/n/10 is a half-shifted cosine
- []
-
-
-Underfull \hbox (badness 4291) in paragraph at lines 455--456
-\T5/ptm/m/n/10 distance in $\OT1/ztmcm/m/n/10 [0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 1]$ \T5/ptm/m/n/10 and $\OML/ztmcm/m/it/10 d[]$ \T5/ptm/m/n/10 is a weighted average
- []
-
-
-Underfull \hbox (badness 4846) in paragraph at lines 455--456
-\T5/ptm/m/n/10 of bounded sub-distances also in $\OT1/ztmcm/m/n/10 [0\OML/ztmcm/m/it/10 ; \OT1/ztmcm/m/n/10 1]$\T5/ptm/m/n/10 , so both
- []
-
-
-Underfull \hbox (badness 1527) in paragraph at lines 455--456
-\T5/ptm/m/n/10 two upstream changes above are applied---real text
- []
-
-
-Underfull \hbox (badness 1048) in paragraph at lines 455--456
-\T5/ptm/m/n/10 will shift independently and are unlikely to remain
- []
-
-
-Underfull \hbox (badness 3769) in paragraph at lines 457--458
-\T5/ptm/m/n/10 normalization to the two distances before fusion.
- []
-
-
-Underfull \hbox (badness 5175) in paragraph at lines 460--462
-\T5/ptm/m/n/10 only on the user-specified $\OT1/ztmcm/m/n/10 (\OML/ztmcm/m/it/10 w[]; w[]\OT1/ztmcm/m/n/10 )$\T5/ptm/m/n/10 , not on the
- []
-
-
-Underfull \hbox (badness 3930) in paragraph at lines 465--466
-[]\T5/ptm/m/n/10 The 22-effect library is too small to support
- []
-
-
-Underfull \hbox (badness 1448) in paragraph at lines 465--466
-\T5/ptm/m/n/10 is 100--200 effects with explicit coverage goals: at
- []
-
-
-Underfull \hbox (badness 3199) in paragraph at lines 469--470
-[]\T5/ptm/m/n/10 The current system has no end-user interface;
- []
-
-
-Underfull \hbox (badness 2005) in paragraph at lines 469--470
-\T5/ptm/m/n/10 behavioral filtering. Evaluating whether the system
- []
-
-
-Underfull \hbox (badness 7047) in paragraph at lines 473--474
-[]\T5/ptm/m/n/10 The current pipeline is built around Unity's
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 473--474
-\T5/ptm/m/n/10 Expanding to Blender and Unreal Engine---the
- []
-
-
-Underfull \hbox (badness 2662) in paragraph at lines 473--474
-\T5/ptm/m/n/10 two most common tools in game and film VFX
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 473--474
-\T5/ptm/m/n/10 production---would require adapting the Stage 1
- []
-
-
-Underfull \hbox (badness 4647) in paragraph at lines 473--474
-\T5/ptm/m/n/10 extrac-tion layer for each host envi-ron-ment while
- []
-
-
-Underfull \hbox (badness 3815) in paragraph at lines 473--474
-\T5/pcr/m/n/10 bpy.context.scene.frame_set() \T5/ptm/m/n/10 could step
- []
-
-[10]
-Underfull \hbox (badness 1194) in paragraph at lines 478--479
-\T5/ptm/m/n/10 Replacing hashed embeddings with a real semantic
- []
-
-
-Underfull \hbox (badness 2662) in paragraph at lines 480--481
-\T5/ptm/m/n/10 the color and shape distance computations. These
- []
-
-
-Underfull \hbox (badness 3439) in paragraph at lines 480--481
-\T5/ptm/m/n/10 after both channels are updated, Z-score distance
- []
-
-
-Underfull \hbox (badness 1033) in paragraph at lines 480--481
-\T5/ptm/m/n/10 are resolved would require a full reprocessing pass
- []
-
-
-Underfull \hbox (badness 1308) in paragraph at lines 482--483
-\T5/ptm/m/n/10 once the Stage 2 JSON schema is finalized, since
- []
-
-
-Underfull \hbox (badness 1688) in paragraph at lines 484--485
-[]\T5/ptm/m/n/10 This sequencing keeps the project aligned with
- []
-
-
-Underfull \hbox (badness 6125) in paragraph at lines 487--487
+Underfull \hbox (badness 6125) in paragraph at lines 435--435
 []\T5/ptm/m/n/9 W. T. Reeves, Particle systems---a technique for
  []
 
-
-Underfull \hbox (badness 2351) in paragraph at lines 487--487
+[8]
+Underfull \hbox (badness 2351) in paragraph at lines 435--435
 []\T5/ptm/m/n/9 E. Shimizu, M. Fisher, S. Paris, J. McCann, and
  []
 
 
-Underfull \hbox (badness 2134) in paragraph at lines 487--487
+Underfull \hbox (badness 2134) in paragraph at lines 435--435
 \T5/ptm/m/n/9 K. Fatahalian, Design adjectives: A framework for
  []
 
 
-Underfull \hbox (badness 6461) in paragraph at lines 487--487
+Underfull \hbox (badness 6461) in paragraph at lines 435--435
 \T5/ptm/m/n/9 DreamFusion: Text-to-3D using 2D Diffusion, in
  []
 
 
-Underfull \hbox (badness 5036) in paragraph at lines 487--487
+Underfull \hbox (badness 5036) in paragraph at lines 435--435
 \T5/ptm/m/n/9 Li, Magic3D: High-Resolution Text-to-3D Content
  []
 
 
-Underfull \hbox (badness 4341) in paragraph at lines 487--487
+Underfull \hbox (badness 4341) in paragraph at lines 435--435
 []\T5/ptm/m/n/9 Gemma Team and Google DeepMind, Gemma 4
  []
 
 
-Underfull \hbox (badness 1019) in paragraph at lines 487--487
+Underfull \hbox (badness 1019) in paragraph at lines 435--435
 []\T5/ptm/m/n/9 A. Tsang \T5/ptm/m/it/9 et al.\T5/ptm/m/n/9 , CLIP2Video: Mastering Video-Text
  []
 
 
-Underfull \hbox (badness 4036) in paragraph at lines 487--487
+Underfull \hbox (badness 4036) in paragraph at lines 435--435
 []\T5/ptm/m/n/9 Y. Zhu \T5/ptm/m/it/9 et al.\T5/ptm/m/n/9 , ReMoDiffuse: Retrieval-Augmented
  []
 
-[11]
-Underfull \hbox (badness 3657) in paragraph at lines 487--487
+
+Underfull \hbox (badness 3657) in paragraph at lines 435--435
 \T5/ptm/m/n/9 Recip-rocal rank fusion outper-forms condorcet and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 487--487
+Underfull \hbox (badness 10000) in paragraph at lines 435--435
 \T5/ptm/m/n/9 indi-vidual rank learning methods, Proc. SIGIR,
  []
 
-[12
-
-] (v001.aux)
+- LAST -
+Extra skip:38.0pt
+Left:404.0pt/1.9485pt
+Right:367.9485pt/0.0pt
+Split: 389.47424pt
+Output:389.47424pt
+Pageshrink: 3.0pt
+Pagestretch: 3.0pt
+@colht:694.0pt
+FLUSHEND [output]: 389.47424pt
+FLUSHEND [leftcolumn badness]: 33
+FUSHEND [rightcolumn badness]: 107
+[9] (v001.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
  ***********
 Package rerunfilecheck Info: File `v001.out' has not changed.
-(rerunfilecheck)             Checksum: 69F5CFC75DC4362CB01F6B7E90A338AD;8534.
+(rerunfilecheck)             Checksum: 1143B94A5AAEF1CE8ABC1BE8DC771569;5203.
 Package logreq Info: Writing requests to 'v001.run.xml'.
 \openout1 = `v001.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35933 strings out of 467691
- 679520 string characters out of 5427493
- 1495681 words of memory out of 5000000
- 64350 multiletter control sequences out of 15000+600000
- 723913 words of font info for 175 fonts, out of 8000000 for 9000
+ 24082 strings out of 467691
+ 412507 string characters out of 5427493
+ 1258684 words of memory out of 5000000
+ 52719 multiletter control sequences out of 15000+600000
+ 722806 words of font info for 174 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 80i,17n,94p,1651b,1506s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmb8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmb8v.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmbi8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmri8v.pfb>
-Output written on v001.pdf (12 pages, 360042 bytes).
+ 78i,12n,81p,1651b,1498s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmb8v.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmbi8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmri8v.pfb>
+Output written on v001.pdf (9 pages, 324926 bytes).
 PDF statistics:
- 416 PDF objects out of 1000 (max. 8388607)
- 116 named destinations out of 1000 (max. 500000)
- 330 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 332 PDF objects out of 1000 (max. 8388607)
+ 95 named destinations out of 1000 (max. 500000)
+ 230 words of extra memory for PDF output out of 10000 (max. 10000000)
 

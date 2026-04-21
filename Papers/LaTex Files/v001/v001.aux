@@ -17,6 +17,7 @@
 \abx@aux@segm{0}{0}{bartal2022text2live}
 \newlabel{JST::startpage}{{}{1}{}{Doc-Start}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Background and Motivation}{1}{subsection.1.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Representational Dimensions}{1}{subsection.1.2}\protected@file@percent }
 \abx@aux@cite{0}{marks1997design}
@@ -44,9 +45,12 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Visual Effects, Particle Systems, and Procedural Content}{3}{subsection.2.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Methodology}{3}{section.3}\protected@file@percent }
 \newlabel{sec:method}{{3}{3}{Methodology}{section.3}{}}
+\newlabel{eq:dual}{{1}{3}{Methodology}{equation.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Pipeline Overview}{3}{subsection.3.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Black-Box Simulation and Data Acquisition}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{subsec:blackbox}{{3.2}{3}{Black-Box Simulation and Data Acquisition}{subsection.3.2}{}}
 \@writefile{toc}{\contentsline {paragraph}{Sampling procedure.}{3}{paragraph*.1}\protected@file@percent }
+\newlabel{eq:sampling}{{2}{3}{Sampling procedure}{equation.2}{}}
 \abx@aux@cite{0}{gemmateam2026}
 \abx@aux@segm{0}{0}{gemmateam2026}
 \abx@aux@cite{0}{tsang2021clip2video}
@@ -60,29 +64,41 @@
 \newlabel{fig:pipeline1}{{1}{4}{VFX retrieval and adaptation pipeline}{figure.1}{}}
 \@writefile{toc}{\contentsline {paragraph}{What the black-box approach enables.}{4}{paragraph*.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Semantic Representation $S$}{4}{subsection.3.3}\protected@file@percent }
-\abx@aux@cite{0}{jolliffe2002pca}
-\abx@aux@segm{0}{0}{jolliffe2002pca}
+\newlabel{subsec:semantic}{{3.3}{4}{Semantic Representation $S$}{subsection.3.3}{}}
 \abx@aux@cite{0}{zhu2023remodiffuse}
 \abx@aux@segm{0}{0}{zhu2023remodiffuse}
 \abx@aux@cite{0}{jiang2025kinmo}
 \abx@aux@segm{0}{0}{jiang2025kinmo}
 \abx@aux@cite{0}{wang2025wamo}
 \abx@aux@segm{0}{0}{wang2025wamo}
+\newlabel{eq:semantic}{{3}{5}{Semantic Representation $S$}{equation.3}{}}
+\newlabel{eq:dsem}{{4}{5}{Semantic Representation $S$}{equation.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Kinematic Representation $K$}{5}{subsection.3.4}\protected@file@percent }
 \newlabel{subsec:kinematic}{{3.4}{5}{Kinematic Representation $K$}{subsection.3.4}{}}
+\newlabel{eq:kindesc}{{5}{5}{Kinematic Representation $K$}{equation.5}{}}
+\newlabel{eq:dcomp}{{6}{5}{Kinematic Representation $K$}{equation.6}{}}
+\newlabel{eq:dkin}{{7}{5}{Kinematic Representation $K$}{equation.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Kinematic JSON Serialization}{5}{subsection.3.5}\protected@file@percent }
+\newlabel{eq:kjson}{{8}{5}{Kinematic JSON Serialization}{equation.8}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Score Normalization and Fusion}{5}{subsection.3.6}\protected@file@percent }
+\newlabel{subsec:fusion}{{3.6}{5}{Score Normalization and Fusion}{subsection.3.6}{}}
+\newlabel{eq:score}{{9}{5}{Score Normalization and Fusion}{equation.9}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.7}LLM-Based Adaptation}{5}{subsection.3.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Complexity and Practical Considerations}{6}{subsection.3.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Offline indexing cost.}{6}{paragraph*.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Online query cost.}{6}{paragraph*.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Black-box portability.}{6}{paragraph*.5}\protected@file@percent }
+\newlabel{subsec:adaptation}{{3.7}{5}{LLM-Based Adaptation}{subsection.3.7}{}}
 \abx@aux@cite{0}{tsang2021clip2video}
 \abx@aux@segm{0}{0}{tsang2021clip2video}
 \abx@aux@cite{0}{zhang2022clipguide}
 \abx@aux@segm{0}{0}{zhang2022clipguide}
 \abx@aux@cite{0}{wang2024unified}
 \abx@aux@segm{0}{0}{wang2024unified}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.8}Complexity and Practical Considerations}{6}{subsection.3.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Offline indexing cost.}{6}{paragraph*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Online query cost.}{6}{paragraph*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Black-box portability.}{6}{paragraph*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments and Results}{6}{section.4}\protected@file@percent }
+\newlabel{sec:exp}{{4}{6}{Experiments and Results}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Evaluation Setup}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Query10 Benchmark}{6}{subsection.4.2}\protected@file@percent }
 \abx@aux@cite{0}{cormack2009fusion}
 \abx@aux@segm{0}{0}{cormack2009fusion}
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Query10 benchmark summary.}}{7}{table.1}\protected@file@percent }
@@ -91,51 +107,36 @@
 \newlabel{tab:full22_main}{{2}{7}{Full-22-VFX-by-ID benchmark across all weight settings}{table.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Top5 intent-weight timing summary.}}{7}{table.3}\protected@file@percent }
 \newlabel{tab:top5_timing}{{3}{7}{Top5 intent-weight timing summary}{table.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments and Results}{7}{section.4}\protected@file@percent }
-\newlabel{sec:exp}{{4}{7}{Experiments and Results}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Evaluation Setup}{7}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Query10 Benchmark}{7}{subsection.4.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Full22 Benchmark}{7}{subsection.4.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Top5 Intent-Weight Study and Runtime}{7}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Limitations and Future Work}{8}{section.5}\protected@file@percent }
-\newlabel{sec:limitations}{{5}{8}{Limitations and Future Work}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Current Limitations}{8}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.1}Unity VFX complexity and incomplete capture}{8}{subsubsection.5.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}Dataset size and compatibility constraints}{8}{subsubsection.5.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.3}Artist-centered evaluation challenge}{8}{subsubsection.5.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.4}Brute-force retrieval scalability}{8}{subsubsection.5.1.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.5}External LLM dependency in both pipeline stages}{9}{subsubsection.5.1.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Implications for Interpreting Results}{9}{subsection.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Future Work}{9}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.1}Replace hashed embeddings with a real semantic embedding model}{9}{subsubsection.5.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.2}Improve kinematic capture}{10}{subsubsection.5.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.3}Calibrate the fusion with Z-score distance normalization}{10}{subsubsection.5.3.3}\protected@file@percent }
-\newlabel{subsubsec:znorm}{{5.3.3}{10}{Calibrate the fusion with Z-score distance normalization}{subsubsection.5.3.3}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.4}Build a larger and more diverse dataset}{10}{subsubsection.5.3.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.5}Design a user-friendly UI/UX}{10}{subsubsection.5.3.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.6}Scale the pipeline to other 3D environments}{10}{subsubsection.5.3.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Forward Direction}{11}{subsection.5.4}\protected@file@percent }
-\newlabel{JST::endpage}{{5.4}{12}{}{subsection.5.4}{}}
-\abx@aux@number{26}{reeves1983particles}{0}{none/global//global/global/global}{1}
-\abx@aux@number{27}{marks1997design}{0}{none/global//global/global/global}{2}
-\abx@aux@number{28}{shimizu2020adjectives}{0}{none/global//global/global/global}{3}
-\abx@aux@number{29}{poole2022dreamfusion}{0}{none/global//global/global/global}{4}
-\abx@aux@number{30}{lin2022magic3d}{0}{none/global//global/global/global}{5}
-\abx@aux@number{31}{bartal2022text2live}{0}{none/global//global/global/global}{6}
-\abx@aux@number{32}{koyama2020sequential}{0}{none/global//global/global/global}{7}
-\abx@aux@number{33}{suh2024luminate}{0}{none/global//global/global/global}{8}
-\abx@aux@number{34}{gemmateam2026}{0}{none/global//global/global/global}{9}
-\abx@aux@number{35}{radford2021clip}{0}{none/global//global/global/global}{10}
-\abx@aux@number{36}{zhang2025kinemafx}{0}{none/global//global/global/global}{11}
-\abx@aux@number{37}{tsang2021clip2video}{0}{none/global//global/global/global}{12}
-\abx@aux@number{38}{zhang2022clipguide}{0}{none/global//global/global/global}{13}
-\abx@aux@number{39}{wang2024unified}{0}{none/global//global/global/global}{14}
-\abx@aux@number{40}{jolliffe2002pca}{0}{none/global//global/global/global}{15}
-\abx@aux@number{41}{zhu2023remodiffuse}{0}{none/global//global/global/global}{16}
-\abx@aux@number{42}{jiang2025kinmo}{0}{none/global//global/global/global}{17}
-\abx@aux@number{43}{wang2025wamo}{0}{none/global//global/global/global}{18}
-\abx@aux@number{44}{cormack2009fusion}{0}{none/global//global/global/global}{19}
-\abx@aux@read@bbl@mdfivesum{9DC636967A4508A8BC1417D21DCC8AF5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Interpreting the Numbers}{7}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Limitations and Future Work}{7}{section.5}\protected@file@percent }
+\newlabel{sec:limitations}{{5}{7}{Limitations and Future Work}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Limitations}{7}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Future Work}{8}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:zscore}{{10}{8}{Future Work}{equation.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{8}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{8}{Conclusion}{section.6}{}}
+\newlabel{JST::endpage}{{6}{9}{}{section.6}{}}
+\abx@aux@number{25}{reeves1983particles}{0}{none/global//global/global/global}{1}
+\abx@aux@number{26}{marks1997design}{0}{none/global//global/global/global}{2}
+\abx@aux@number{27}{shimizu2020adjectives}{0}{none/global//global/global/global}{3}
+\abx@aux@number{28}{poole2022dreamfusion}{0}{none/global//global/global/global}{4}
+\abx@aux@number{29}{lin2022magic3d}{0}{none/global//global/global/global}{5}
+\abx@aux@number{30}{bartal2022text2live}{0}{none/global//global/global/global}{6}
+\abx@aux@number{31}{koyama2020sequential}{0}{none/global//global/global/global}{7}
+\abx@aux@number{32}{suh2024luminate}{0}{none/global//global/global/global}{8}
+\abx@aux@number{33}{gemmateam2026}{0}{none/global//global/global/global}{9}
+\abx@aux@number{34}{radford2021clip}{0}{none/global//global/global/global}{10}
+\abx@aux@number{35}{zhang2025kinemafx}{0}{none/global//global/global/global}{11}
+\abx@aux@number{36}{tsang2021clip2video}{0}{none/global//global/global/global}{12}
+\abx@aux@number{37}{zhang2022clipguide}{0}{none/global//global/global/global}{13}
+\abx@aux@number{38}{wang2024unified}{0}{none/global//global/global/global}{14}
+\abx@aux@number{39}{zhu2023remodiffuse}{0}{none/global//global/global/global}{15}
+\abx@aux@number{40}{jiang2025kinmo}{0}{none/global//global/global/global}{16}
+\abx@aux@number{41}{wang2025wamo}{0}{none/global//global/global/global}{17}
+\abx@aux@number{42}{cormack2009fusion}{0}{none/global//global/global/global}{18}
+\abx@aux@read@bbl@mdfivesum{59EABBCB9FBD70CEDC6F363C89AE2688}
 \abx@aux@defaultrefcontext{0}{reeves1983particles}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{marks1997design}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{shimizu2020adjectives}{none/global//global/global/global}
@@ -150,9 +151,8 @@
 \abx@aux@defaultrefcontext{0}{tsang2021clip2video}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{zhang2022clipguide}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{wang2024unified}{none/global//global/global/global}
-\abx@aux@defaultrefcontext{0}{jolliffe2002pca}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{zhu2023remodiffuse}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{jiang2025kinmo}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{wang2025wamo}{none/global//global/global/global}
 \abx@aux@defaultrefcontext{0}{cormack2009fusion}{none/global//global/global/global}
-\gdef \@abspage@last{12}
+\gdef \@abspage@last{9}

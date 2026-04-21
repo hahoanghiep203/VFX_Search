@@ -2216,14 +2216,13 @@
     <bcf:citekey order="14" intorder="1">tsang2021clip2video</bcf:citekey>
     <bcf:citekey order="14" intorder="2">zhang2022clipguide</bcf:citekey>
     <bcf:citekey order="14" intorder="3">wang2024unified</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">jolliffe2002pca</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">zhu2023remodiffuse</bcf:citekey>
-    <bcf:citekey order="16" intorder="2">jiang2025kinmo</bcf:citekey>
-    <bcf:citekey order="16" intorder="3">wang2025wamo</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">tsang2021clip2video</bcf:citekey>
-    <bcf:citekey order="17" intorder="2">zhang2022clipguide</bcf:citekey>
-    <bcf:citekey order="17" intorder="3">wang2024unified</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">cormack2009fusion</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">zhu2023remodiffuse</bcf:citekey>
+    <bcf:citekey order="15" intorder="2">jiang2025kinmo</bcf:citekey>
+    <bcf:citekey order="15" intorder="3">wang2025wamo</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">tsang2021clip2video</bcf:citekey>
+    <bcf:citekey order="16" intorder="2">zhang2022clipguide</bcf:citekey>
+    <bcf:citekey order="16" intorder="3">wang2024unified</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">cormack2009fusion</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

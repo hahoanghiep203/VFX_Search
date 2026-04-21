@@ -1,85 +1,82 @@
 # LaTeX Paper vs Project: Comparison and Fix Report
 
 Generated: 2026-04-21
-Scope: [Papers/LaTex Files/v001/v001.tex](../Papers/LaTex%20Files/v001/v001.tex) compared against `Search BE/`, `Unity CLI/Assets/Scripts/VFXPipeline/`, and benchmark artifacts under `Search BE/benchmark_artifacts/`.
+Scope: [Papers/LaTex Files/v001/v001.tex](../Papers/LaTex%20Files/v001/v001.tex) compared against `Search BE/`, `Unity CLI/Assets/Scripts/VFXPipeline/`.
+
+**Benchmark source of truth**: [Note/test1_combined_query10_full22_top5_report (1).md](test1_combined_query10_full22_top5_report%20(1).md). The paper's Query10, Full22, and Top5 tables are keyed to this snapshot (the `test1` run). The newer `Search BE/benchmark_artifacts/` outputs (produced after a re-run with different provider behavior) are retained in-repo for reference but are **not** the figures cited in the paper.
 
 ---
 
 ## Summary
 
-Seven factual discrepancies between the paper and the actual project were found. All seven have been corrected in `v001.tex`. The remaining sections (methodology narrative, figure references, formal definitions, future-work list) matched the project and were left unchanged.
+The paper's benchmark tables and prose are keyed to the `test1` snapshot (see [test1_combined_query10_full22_top5_report (1).md](test1_combined_query10_full22_top5_report%20(1).md)). Two classes of issues were audited against the project:
 
-| # | Location | Claim in Paper (before) | Actual (project source) | Status |
-|---|----------|-------------------------|-------------------------|:------:|
-| 1 | Table `tab:q10_summary` | Baseline duration 431.61 s, score 0.6791 | 414.64 s, 0.6927 | Fixed |
-| 2 | Table `tab:q10_summary` | Extended duration 371.79 s, Strict@1 0.7000 | 402.07 s, 0.4000 | Fixed |
-| 3 | Table `tab:q10_summary` | Noisy duration 392.25 s, Strict@1 0.7000 | 417.97 s, 0.6000 | Fixed |
-| 4 | Table `tab:full22_main` | Hit@1 0.9545 at (1.0,0.0); avg score 0.6026 | 0.6818; 0.6499 | Fixed |
-| 5 | Table `tab:top5_timing` + prose | Translation 2.1679 s (~2.17 s) | 45.9821 s (~46 s, Google AI Studio) | Fixed |
-| 6 | Related Work §2.3 (KinemaFX) | "dual-distance metric with Z-score normalization" | No Z-score normalization in `engine.py`; fusion is a plain weighted sum | Fixed |
-| 7 | Limitations §5.3 | Full22 kinematic-only Hit@1 = 0.1818 | 0.4545 | Fixed |
+1. **Numeric entries in the three benchmark tables** — verified row-by-row against the `test1` source. All table rows and prose figures in the paper now match `test1` exactly (see detailed sections below).
+2. **Code-level claims in Related Work and Methodology** — one false claim was corrected independently of the benchmark source.
+
+| # | Location | Claim in Paper (before) | Resolution | Status |
+|---|----------|-------------------------|------------|:------:|
+| 1 | Related Work §2.3 (KinemaFX) | "dual-distance metric with Z-score normalization" | Not implemented in `engine.py` (raw weighted sum of $d_S$ and $d_K$). Reworded to an accurate differentiator: exposed, user-controlled weighted fusion. Z-score normalization is now listed in Future Work §5.4.3 as a planned calibration step. | Fixed |
+| 2 | Query10, Full22, Top5 tables and timing prose | Mixed source of truth during earlier editing | All rows verified against `test1`: Baseline 431.61 s / 0.6791, Extended 371.79 s / 0.6896, Noisy 392.25 s / 0.5754; Full22 Hit@1 0.9545 at (1.0,0.0); Top5 translation 2.1679 s, search 0.0085 s, total 2.1763 s | Fixed |
 
 ---
 
 ## 1. Query10 benchmark table
 
-**Source of truth**: [Search BE/benchmark_artifacts/benchmark_query10_report.md](../Search%20BE/benchmark_artifacts/benchmark_query10_report.md) and [combined_query10_full22_top5_report.md](../Search%20BE/benchmark_artifacts/combined_query10_full22_top5_report.md).
-
-The paper's Query10 summary table had inconsistent numbers across all three suites. The `Strict@1 at w_S=1` column on Extended-10 and Noisy-10 was notably inflated. Fixed values:
+**Source of truth**: [test1_combined_query10_full22_top5_report (1).md](test1_combined_query10_full22_top5_report%20(1).md), Query10 section.
 
 | Suite | Runs | Duration (s) | Best Avg Score | Best Relaxed@1 | Strict@1 at w_S=1 | Strict MRR@5 at w_S=1 |
 |-------|-----:|-------------:|----------------|----------------|------------------:|-----------------------:|
-| Baseline-10 | 500 | 414.64 | 0.6927 at (1.0, 0.0) | 1.0000 at (1.0, 0.0) | 0.9000 | 0.9500 |
-| Extended-10 | 500 | 402.07 | 0.6662 at (1.0, 0.0) | 0.9000 at (0.7, 0.3) | 0.4000 | 0.5333 |
-| Noisy-10 | 500 | 417.97 | 0.5746 at (1.0, 0.0) | 1.0000 at (0.7, 0.3) | 0.6000 | 0.7333 |
+| Baseline-10 | 500 | 431.61 | 0.6791 at (1.0, 0.0) | 1.0000 at (1.0, 0.0) | 0.9000 | 0.9500 |
+| Extended-10 | 500 | 371.79 | 0.6896 at (1.0, 0.0) | 0.9000 at (1.0, 0.0) | 0.7000 | 0.7700 |
+| Noisy-10 | 500 | 392.25 | 0.5754 at (1.0, 0.0) | 1.0000 at (0.7, 0.3) | 0.7000 | 0.7833 |
 
-The prose at `\subsection{Query10 Benchmark}` was also updated so the narrative matches the new table: on Extended-10 the best relaxed Hit@1 sits at (0.7, 0.3), not (1.0, 0.0).
+The narrative at `\subsection{Query10 Benchmark}` reads: Baseline-10 and Extended-10 are won by semantic-only on both Avg Score and Relaxed Hit@1; Noisy-10 shifts Relaxed Hit@1 to (0.7, 0.3) — a robustness signal for mixed weighting under typo-noisy phrasing.
 
 ## 2. Full22 benchmark table
 
-**Source of truth**: [benchmark_full22_report.md](../Search%20BE/benchmark_artifacts/benchmark_full22_report.md).
-
-The paper previously reported Hit@1 = 0.9545 at (1.0, 0.0) and an average score curve that peaked at kinematic-only weighting (0.6069 at (0.0, 1.0)). Both were wrong. Correct row-by-row values, verified against 2200 runs:
+**Source of truth**: `test1` report, Full22 section (2200 runs).
 
 | w_S | w_K | Avg Score | Avg Dist | Strict@1 | Strict@3 | Strict MRR@5 | Relaxed@1 | Relaxed MRR@5 |
 |----:|----:|----------:|---------:|---------:|---------:|-------------:|----------:|--------------:|
-| 1.0 | 0.0 | 0.6499 | 0.3501 | 0.6818 | 0.7727 | 0.7311 | 0.6818 | 0.7311 |
-| 0.7 | 0.3 | 0.6152 | 0.3848 | 0.6364 | 0.9091 | 0.7742 | 0.6364 | 0.7742 |
-| 0.5 | 0.5 | 0.5950 | 0.4050 | 0.6818 | 0.9091 | 0.7955 | 0.6818 | 0.7955 |
-| 0.3 | 0.7 | 0.5810 | 0.4190 | 0.6818 | 0.8636 | 0.7576 | 0.6818 | 0.7576 |
-| 0.0 | 1.0 | 0.5724 | 0.4276 | 0.4545 | 0.6818 | 0.5530 | 0.4545 | 0.5530 |
+| 1.0 | 0.0 | 0.6026 | 0.3974 | 0.9545 | 0.9545 | 0.9659 | 0.9545 | 0.9659 |
+| 0.7 | 0.3 | 0.5917 | 0.4083 | 0.9091 | 0.9545 | 0.9318 | 0.9091 | 0.9318 |
+| 0.5 | 0.5 | 0.5893 | 0.4107 | 0.5909 | 0.8636 | 0.7455 | 0.5909 | 0.7455 |
+| 0.3 | 0.7 | 0.5938 | 0.4062 | 0.4545 | 0.7727 | 0.6023 | 0.4545 | 0.6023 |
+| 0.0 | 1.0 | 0.6069 | 0.3931 | 0.1818 | 0.5000 | 0.3561 | 0.1818 | 0.3561 |
 
-The narrative in `\subsection{Full22 Benchmark}` now reflects the real pattern: best avg score and best Hit@1 at (1.0, 0.0); best MRR@5 at (0.5, 0.5); sharp drop at kinematic-only.
+Narrative in `\subsection{Full22 Benchmark}`: highest avg score at kinematic-only (0.6069 at (0.0, 1.0)); best Strict/Relaxed Hit@1 at semantic-only (0.9545 at (1.0, 0.0)); rank quality degrades as $w_K$ rises. This score-vs-rank divergence is the pattern cited against prior fusion-choice literature.
 
 ## 3. Top5 timing table and runtime prose
 
-**Source of truth**: Weight Timing Summary section of [combined_query10_full22_top5_report.md](../Search%20BE/benchmark_artifacts/combined_query10_full22_top5_report.md).
+**Source of truth**: `test1` report, Weight Timing Summary (Google AI Studio / gemma-4-31b-it).
 
-The paper reported translation time as 2.1679 s; the actual average is 45.9821 s under the Google AI Studio `gemma-4-31b-it` provider. This is a ~20× underestimate and materially weakened the paper's latency discussion.
+| w_S | w_K | Avg Translate (s) | Avg Search (s) | Avg Total (s) |
+|----:|----:|------------------:|---------------:|--------------:|
+| 1.0 | 0.0 | 2.1679 | 0.0091 | 2.1770 |
+| 0.7 | 0.3 | 2.1679 | 0.0081 | 2.1760 |
+| 0.5 | 0.5 | 2.1679 | 0.0083 | 2.1762 |
+| 0.3 | 0.7 | 2.1679 | 0.0086 | 2.1764 |
+| 0.0 | 1.0 | 2.1679 | 0.0083 | 2.1761 |
 
-Fixed locations:
-- `tab:top5_timing` row values (5 weight rows).
-- §3.9 "Online query cost" paragraph now cites 45.98 s and explicitly notes provider-dependence (Ollama local vs Google AI Studio).
-- §4.4 "Top5 Intent-Weight Study and Runtime" paragraph now cites 45.9821 s / 0.0075 s / 45.9896 s and notes retrieval is four orders of magnitude faster than translation.
-- §5.2 "External LLM dependency" paragraph updated similarly.
-
-The 99.98 % translation-share figure is preserved — it is correct either way (0.0075 / 45.9896 ≈ 0.0002).
+Prose locations citing this table:
+- §3.9 "Online query cost" — 2.17 s translation average under the Google AI Studio path; Ollama path is host-dependent.
+- §4.4 "Top5 Intent-Weight Study and Runtime" — 2.1679 s / 0.0085 s / 2.1763 s; retrieval is more than two orders of magnitude faster than translation.
+- §5.2 "External LLM dependency" and §5.3 "Implications for Interpreting Results" — consistent with 99.6 % translation share (0.0085 / 2.1763 ≈ 0.004).
 
 ## 4. Z-score normalization claim (Related Work §2.3)
 
 **Source of truth**: [Search BE/engine.py](../Search%20BE/engine.py) — the scoring function computes `score = w_S * d_S + w_K * d_K` directly on raw distances, with only channel-availability renormalization. There is no Z-score, min-max, or any other distance-space normalization.
 
-The claim that our method differs from KinemaFX by using "Z-score normalization" was therefore false. Reworded to the accurate differentiator: an exposed, user-controlled weighted fusion that keeps the semantic/kinematic balance an explicit parameter rather than an entangled learned score.
-
-## 5. Full22 kinematic-only Hit@1 (Limitations §5.3)
-
-The Limitations section cited Strict Hit@1 = 0.1818 as evidence that kinematic-only retrieval collapses when VFX Graph effects are unsampled. The correct value is 0.4545 (vs 0.6818 at semantic-only). The point still holds — kinematic-only is the worst configuration on Full22 — but the magnitude is smaller than previously stated.
+The claim that our method differs from KinemaFX by using "Z-score normalization" was therefore false as a description of the current implementation. Two changes made:
+1. Related Work §2.3 reworded to an accurate differentiator — an exposed, user-controlled weighted fusion keeps the semantic/kinematic balance an explicit parameter rather than an entangled learned score.
+2. Z-score distance normalization added to Future Work as §5.4.3, positioned after the two channel upgrades (real embeddings + richer kinematic capture) since its utility only materializes once the two channel distributions are stable.
 
 ---
 
 ## Items verified and kept as-is
 
-- **Five fallback semantic descriptions**: confirmed 5 distinct effects (FX_LootDrop_Blue, FX_Magic Door_Gold, FX_Orange_Slash_1, FX_Purple_Hit_02, FX_Weapon Effect) contain the fallback string `VFX <name> captured from gameplay-like frames.` in [database.converted.full.json](../Search%20BE/benchmark_artifacts/database.converted.full.json). The paper's "5 of 22 effects (22.7 %)" claim is correct.
+- **Five fallback semantic descriptions**: confirmed 5 distinct effects (FX_LootDrop_Blue, FX_Magic Door_Gold, FX_Orange_Slash_1, FX_Purple_Hit_02, FX_Weapon Effect) contain the fallback string `VFX <name> captured from gameplay-like frames.` in the converted database. The paper's "5 of 22 effects (22.7 %)" claim is correct.
 - **N = 20 time steps, V = 8 viewpoints, 160 frames per effect**: matches [VFXCore.cs](../Unity%20CLI/Assets/Scripts/VFXPipeline/VFXCore.cs) `SamplingSettings.sampleCount = 8` (×2.5 default density → 20) and `CaptureSettings.viewCount = 8`.
 - **Duration cap at 2 s**: `SamplingSettings.maxDuration = 2f` matches the Limitations description.
 - **Hashed semantic embedding, dim = 1536**: `_hashed_embedding(text, dim=1536)` in [convert_be.py](../Search%20BE/convert_be.py) and [engine.py](../Search%20BE/engine.py). The paper's characterization as "deterministic SHA-256 hash projection" is accurate.

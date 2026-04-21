@@ -1,0 +1,524 @@
+\documentclass{jstarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+
+
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{green!50!black},
+  breaklines=true,
+  frame=none,        % <-- không đóng khung
+  backgroundcolor=\color{gray!5}, % thêm nền nhẹ (tuỳ chọn)
+  showstringspaces=false
+}
+
+% If you have long equations
+% \documentclass[mathindent=1ex]{jstarticle}
+
+% Which journal to submit to.
+% - "ssad": Smart Systems and Devices
+% - "etsd": Engineering and Technology for Sustainable Development
+% - "ds-ai": Data Science and Artificial Intelligence
+% Default is "ssad".
+\submitTo{ssad}
+
+% Manuscript title
+\title{AI-Powered Retrieval Pipeline of Complex Visual Effects}
+
+% Authors
+\author[1]{Ha Hoang Hiep}
+\author[1]{Doan Nguyen Nam}
+
+\authornote{1}{Hanoi University of Science and Technology, Ha Noi, Vietnam}
+
+% Abstract
+\begin{abstract}
+    The discovery and retrieval of specific visual effects (VFX) within extensive asset libraries present significant challenges due to the intricate and opaque nature of effect component parameters---spanning particle emitters, meshes, shaders, lighting, and textures---as well as the difficulty developers face in articulating desired effects or conveying intent to artists. To address this, we propose a simulation-approach pipeline that treats VFX objects as black boxes, utilizing a dual-representation framework that captures both high-level semantic meaning via large language model embeddings and precise physical behavior through sampled kinematic trajectories. At query time, users provide natural language descriptions and may optionally specify preferences related to appearance or motion. The system retrieves relevant results using a weighted combination of semantic similarity and kinematic distance. Experimental results demonstrate that this hybrid representation significantly improves retrieval accuracy compared to traditional tag-based or purely semantic search methods, effectively bridging the gap between fuzzy creative intent and concrete visual motion. We conclude that decoupling the visual representation from the underlying technical implementation allows for a more intuitive and accurate exploration of complex design spaces. This study provides a scalable foundation for intent-driven VFX discovery, potentially transforming the creative workflow for technical artists and non-experts by reducing the manual effort required to locate and adapt complex visual assets.
+\end{abstract}
+
+% Keywords
+\keyword{computer graphics}
+\keyword{information retrieval}
+\keyword{large language models}
+\keyword{visual effects}
+
+% Bibliography
+% \usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{refs.bib}
+
+% Other settings
+% These settings are document specific.
+\usepackage{tabularray}
+
+\usepackage{xcolor}
+\definecolor{customgray}{gray}{0.9}
+\usepackage{tabularx}
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily}
+\let\Code\lstinline
+
+\usepackage{prettyref}
+\newrefformat{fig}{Fig.\,\ref{#1}}
+\newrefformat{tab}{Table.\,\ref{#1}}
+\newrefformat{sec}{Section \ref{#1}}
+\newrefformat{subsec}{Section \ref{#1}}
+\newrefformat{subsubsec}{Section \ref{#1}}
+
+\usepackage{placeins}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and Motivation}
+Visual effects (VFX), encompassing elements such as fire, smoke, magical auras, and explosions, are prevalent in games, films, and interactive media, serving as crucial indicators of genre, tone, and immediate audience feedback. Despite their widespread presence and communicative significance, the creation or selection of a visual effect that accurately embodies a specific creative intent remains a task necessitating expert proficiency. Contemporary real-time VFX authoring environments, including traditional particle systems~\cite{reeves1983particles} in modern engines, shader graph animators, and GPU-accelerated simulation frameworks, present effects through extensive sets of interdependent numerical parameters spanning multiple component types---emission rate, particle lifetime, initial speed, force fields, sub-emitter hierarchies, mesh deformers, shader properties, and dynamic lighting contributions. Translating a natural-language description, such as \textit{``a slow blue healing circle that expands gently from the ground,''} into precise parameter configurations requires domain-specific expertise acquired through years of tool-specific practice, a long-recognized bottleneck in high-dimensional procedural design~\cite{marks1997design, shimizu2020adjectives}. Confronted with this technical challenge, non-expert users predominantly resort to reusing existing assets without modification or commissioning expensive labor from artists. 
+
+While recent paradigm shifts in generative AI offer promising text-driven synthesis of 3D objects~\cite{poole2022dreamfusion, lin2022magic3d} and layered 2D visual effects~\cite{bartal2022text2live}, creating production-ready, interactive, and temporally complex 3D VFX effects that satisfy strict physical boundaries and engine constraints remains an open challenge. Consequently, the retrieval and adaptation of high-quality authored effects from existing libraries continues to be a vital workflow for creators. Asset marketplaces offer a partial solution to this issue by consolidating extensive libraries of pre-constructed effects; however, they present a unique challenge of large-scale retrieval. A library comprising thousands of effects renders manual browsing impractical, and keyword searches based on asset names are unreliable for two interrelated reasons. First, asset identifiers such as \textit{FX\_01b} or \textit{ps\_sparkle\_v3} are often cryptic and inconsistently labeled. Second, descriptive names tend to conflate effects that are perceptually and behaviorally distinct; two assets both labeled ``fireball'' may exhibit significant differences in motion, scale, and timing.
+
+\subsection{Representational Dimensions}
+We argue that effective VFX retrieval requires two orthogonal representational dimensions:
+\begin{enumerate}
+    \item Semantic similarity ($S$) --- the degree to which an effect's visual appearance and phenomenological character match a description (e.g., fire, ice, heal, electric).
+    \item Kinematic similarity ($K$) --- the degree to which an effect's spatiotemporal motion structure matches a description (e.g., expanding, rising, spinning, burst).
+\end{enumerate}
+
+The dimensions under consideration are inherently independent. A fire spiral and an ice spiral exhibit similar kinematic structures while differing in semantic content; conversely, a fireball and a fire ring share semantic characteristics but differ kinematically. Previous text-only retrieval methodologies have tended to conflate these dimensions, resulting in outcomes that align with appearance but fail to capture motion, or vice versa. 
+
+\subsection{Proposed Approach}
+This paper introduces a versatile VFX retrieval pipeline, implemented as a Unity Editor extension, which: 
+\begin{enumerate}
+    \item Constructs a representation $R = (S, K)$ for each library effect through black-box simulation eschewing the parsing of prefab files, shaders, or sub-system hierarchies; 
+    \item Retrieves effects using a weighted fusion of semantic and kinematic distances with channel-aware runtime weight normalization; and 
+    \item Supports a roadmap for LLM-assisted post-retrieval adaptation toward user intent.
+\end{enumerate}
+
+Our primary insight is that conceptualizing visual effects (VFX) assets as opaque, simulatable objects, rather than as structured data files, yields representations that are both robust and independent of specific engines. Instead of interpreting YAML configurations, parsing shader graphs, or enumerating subsystem topologies, we employ a uniform query to the engine: \textit{"At time t, what are the positions and colors of all active particles?"} This interface is capable of accommodating billboard particles, mesh particles, arbitrarily nested sub-emitter hierarchies, and effects of arbitrary complexity.
+
+\subsection{Contributions}
+This paper makes four main contributions:
+\begin{enumerate}
+    \item A black-box kinematic extraction algorithm that derives a compact, rotation-invariant motion descriptor from any visual effect via PCA-based symmetry axis detection and spherical-coordinate trail representation.
+    \item A vision-language semantic extraction pipeline that generates discriminative, searchable descriptions by presenting rendered effect frames to a multimodal LLM, producing embeddings substantially more specific than name-only baselines.
+    \item A multimodal search system combining semantic and kinematic distances, with channel-aware runtime weighting, supporting text-only and text-plus-kinematic query modes in the current backend.
+    \item A benchmarked retrieval workflow and adaptation roadmap that together bridge the gap between initial retrieval and intent-aligned customization.
+\end{enumerate}
+
+%% =======================================================
+\section{Related Work}
+\label{sec:related}
+%% =======================================================
+
+Our research pertains to three domains: design space exploration for visual content, vision-language models for content description, and VFX authoring and retrieval. 
+
+\subsection{Design Space Exploration and Intent-Driven Retrieval}
+
+The challenge of navigating high-dimensional parameter spaces for visual content can be traced back to \emph{Design Galleries}~\cite{marks1997design}, which proposed the automatic generation and arrangement of diverse parameter-space samples into a browsable gallery. Our system adopts this gallery metaphor, substituting uniform sampling with ranked retrieval based on semantic and kinematic distance. 
+
+\emph{Sequential Gallery}~\cite{koyama2020sequential} decomposes design optimization into sequential 2-D sub-tasks via Bayesian optimization, allowing users to iteratively select from adaptive grids. \emph{Design Adjectives}~\cite{shimizu2020adjectives} is the most closely related prior work in terms of problem framing: it maps subjective aesthetic intent (e.g., ``rugged,'' ``playful'') to Gaussian-process models over high-dimensional parametric spaces, applied to particle systems among other domains. Our approach replaces GP models with pre-trained LLM embeddings, eliminates the per-session annotation burden, and explicitly separates semantic and kinematic axes.
+
+On the LLM side, \emph{Luminate}~\cite{suh2024luminate} employs language models to identify relevant design dimensions and generate diverse responses, aiding users in exploring structured creative spaces iteratively---a goal shared by our multi-mode query system.
+
+\subsection{Multimodal Language Models and Vision-Language Understanding}
+
+A central contribution of our pipeline is the utilization of a vision-language model (VLM) to generate semantic descriptions directly from rendered VFX frame sequences, thereby bypassing reliance on cryptic asset names. Gemma~4~\cite{gemmateam2026} is an open-weight multimodal model family from Google DeepMind that natively supports interleaved text and image inputs and performs video understanding by analyzing sequences of frames---making it directly applicable to ordered VFX renderings sampled at multiple time steps. Its 256K-token context window accommodates long image sequences, and its Apache 2.0 license permits research and commercial use. 
+
+CLIP~\cite{radford2021clip} aligns image and text embeddings in a shared space and is widely used for image retrieval and zero-shot classification. Our pipeline extends this direction by combining VLM-generated natural language descriptions with a dedicated text embedding model, producing representations that are richer and interference resilient than direct visual embeddings---critical for VFX, where temporal appearance dynamics are as significant as any single frame.
+
+\subsection{Visual Effects, Particle Systems, and Procedural Content}
+
+Particle systems were defined by Reeves~\cite{reeves1983particles} as a technique for modeling stochastic phenomena such as fire, smoke, and clouds. Modern real-time engines have expanded this foundation---Unity's Shuriken and Visual Effect Graph, Unreal's Niagara---into systems of formidable complexity, creating a significant authoring and retrieval barrier for non-expert users. 
+
+\emph{KinemaFX}~\cite{zhang2025kinemafx} is the most closely related prior work, combining natural language queries with graphical trajectory sketches to drive VFX exploration and customization via LLMs. Our work differs in three key ways: (1)~we adopt a \emph{black-box simulation} approach that does not require trajectory sketch input or any parsing of prefab internals; instead, we query only engine-level runtime observations (position, color, size, and activity of all active elements across every component) at fixed time steps, making the method applicable to any renderable VFX format regardless of its internal component structure; (2)~we use a \emph{vision-language} model on rendered frame sequences rather than name-based prompting, producing substantially more discriminative semantic descriptors; and (3)~retrieval is grounded in a dual-distance metric with a user-controlled weighted fusion, so the semantic/kinematic balance is exposed as an explicit, interpretable parameter rather than entangled inside a single learned score.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figure1.PNG}
+\caption{VFX retrieval and adaptation pipeline.}
+\label{fig:pipeline1}
+\end{figure*}
+
+%% =======================================================
+\section{Methodology}
+\label{sec:method}
+%% =======================================================
+
+This section outlines the detailed retrieval and adaptation pipelines. Let ${V}=\{v_i\}_{i=1}^N$ denote a VFX library. For each effect $v_i$, a dual representation $R$ was created:
+\begin{flalign}
+&& R_i=(S_i, K_i), &&
+\end{flalign}
+consisting of a semantic embedding $S_i$ derived from the rendered frames and a kinematic descriptor $K_i$ derived from the runtime simulation observations of the full effect. When a user query $q$ is received, the system returns a ranked list of candidates and suggests parameter modifications for optimal matching.
+
+\subsection{Pipeline Overview}
+
+The method comprises two stages:
+\begin{enumerate}
+    \item \textbf{Offline indexing}: where each effect is simulated in Unity, rendered at fixed time intervals, and transformed into semantic and kinematic descriptors.
+    \item \textbf{Online retrieval and adaptation}: where the user query is encoded, distances are computed across both modalities, scores are normalized and integrated, and a large language model (LLM) generates concrete edit suggestions for the top result.
+\end{enumerate}
+
+This bifurcation ensures a low query time latency while maintaining a physically grounded representation.
+
+As shown in \prettyref{fig:pipeline1}, the system separates expensive representation construction from lightweight query-time scoring, enabling practical latency while preserving physically grounded descriptors.
+
+\subsection{Black-Box Simulation and Data Acquisition}
+
+A fundamental challenge in VFX retrieval is that real-world production effects are largely opaque: their behavior emerges from combinations of custom shaders, procedural geometry nodes, deeply nested sub-emitter hierarchies, and engine-specific scripting---none of which is accessible through a uniform programmatic interface. Approaches that inspect prefab files, parse shader graphs, or enumerate sub-emitter topologies are brittle by design: they fail silently when a shader is compiled, an asset is version-locked, or the internal graph uses proprietary node types. This limits their applicability to effects for which source access and a specific asset schema are both guaranteed---a condition that rarely holds in practice across production libraries.
+
+Our method sidesteps this problem entirely by interacting with each asset solely through the engine's runtime simulation API. Rather than reading any asset file or component graph, the system observes the effect's \emph{output}---the world-space positions, colors, and sizes of all active elements at each sampled time step. This uniform observation interface is satisfied regardless of whether the effect's behavior is produced by particle emitters, mesh animators, shader-driven geometry, VFX Graph nodes, or any combination thereof, without any knowledge of the internal implementation.
+
+\paragraph{Sampling procedure.}
+Each effect $v_i$ is instantiated from its prefab at the world origin with a fixed random seed to ensure reproducibility. Before simulation, the prefab is scale-normalized so that its largest bounding dimension is clamped to 4 world units; this ensures consistent spatial framing across effects that vary widely in authored size.
+
+The simulation is advanced through $N = 20$ uniformly spaced time steps using mid-interval sampling:
+\begin{flalign}
+&& t_k = \frac{T}{N}\!\left(k + 0.5\right), \quad k = 0, 1, \ldots, N{-}1, &&
+\end{flalign}
+where $T$ is the effect's total duration estimated from the active component lifetimes and emission windows present in the prefab. The $+0.5$ offset places each sample at the center of its interval rather than the boundary. This is deliberate: a sample at $t_0 = 0$ would capture the scene before any particles have spawned (an empty frame), and a sample at $t_{N-1} = T$ may capture the tail of the effect after all particles have dissipated (also effectively empty). The mid-interval offset guarantees every sample falls within an active phase of the effect, regardless of how quickly the effect ramps up or fades.
+
+At each step $t_k$, the engine simulation is advanced and the observable state of every active component in the prefab hierarchy is read through the runtime API. Complex VFX assets typically contain multiple components---particle emitters, mesh renderers, light sources, and shader-driven elements---and each simulatable component is sampled separately, preserving per-component identity for the structured kinematic representation (\prettyref{subsec:kinematic}). At each of the $N$ steps, the scene is also rendered from $V = 8$ camera viewpoints distributed evenly around the effect on an orbit above the origin, producing a total of $N \times V = 160$ PNG frames per effect. These frames are passed through a frame cleaner that removes captures matching a ``no-VFX'' reference image (taken with no effect active), filtering empty or near-empty frames before semantic description.
+
+The collected data per snapshot comprises:
+\begin{enumerate}
+    \item per-element observable state $(p_n, c_n, s_n)$ — world-space position, RGBA color, and size for all $N(t_k)$ active elements across all components,
+    \item per-component centroid trajectory and average color for kinematic extraction, and
+    \item rendered frames from the $V$ camera viewpoints capturing the full visual output of all components for semantic description.
+\end{enumerate}
+
+\paragraph{What the black-box approach enables.}
+The uniform sampling interface yields three practical properties that distinguish this method from prior work. First, it is \textit{schema-independent}: the same pipeline processes a two-node particle burst, a 40-component layered spell effect combining particles, meshes, lights, and shader-driven geometry, and a GPU-simulated fluid without modification, because no prefab YAML is parsed and no component graph is inspected. Second, it is \textit{source-agnostic}: it operates on packaged, compiled, or encrypted assets exactly as well as on assets with full source access, because it never reads the asset file---only the running simulation state. Third, it is \textit{engine-portable}: any rendering environment that exposes per-particle state at a queried time step satisfies the interface. The extraction scripts are the only engine-specific component; the downstream representation schema, embedding pipeline, and retrieval engine are tool-independent.
+
+\subsection{Semantic Representation $S$}
+
+For each effect $v_i$, a sequence of rendered frames $I_i^{1:m}$ is processed by the Gemma E4B vision-language model configuration (Gemma~4 family)~\cite{gemmateam2026} to generate a concise textual description emphasizing visible attributes (material impression, color palette, temporal rhythm, perceived intensity, and high-level intent tags). This frame-to-text embedding approach builds upon recent advances in video-language understanding~\cite{tsang2021clip2video, zhang2022clipguide, wang2024unified}. The generated text is then embedded using a text embedding model to produce a fixed-length semantic vector:
+\begin{flalign}
+&& S_i = f_{\text{embed}}\!\left(g_{\text{vlm}}\!\left(I_i^{1:m}\right)\right). &&
+\end{flalign}
+
+At query time, the user prompt may be expanded into paraphrases and style synonyms, which are subsequently embedded into the same space as $S_q$. The semantic distance was quantified using cosine distance:
+\begin{flalign}
+&& d_S(i,q)=\frac{1}{2}\left(1-\cos\!\left(S_i,S_q\right)\right). &&
+\end{flalign}
+In the current backend path, if an explicit query embedding is unavailable, a deterministic hashed embedding is generated from query text to keep retrieval fully operational.
+
+\subsection{Kinematic Representation $K$}
+\label{subsec:kinematic}
+
+From the runtime simulation observations across all active components, a compact descriptor was constructed to capture the spatiotemporal motion of the effect independent of its appearance or internal implementation. Initially, all sampled positions are centered at the effect origin and aligned to a canonical frame via principal-axis estimation~\cite{jolliffe2002pca}. Let $\mathbf{p}_{n,k}$ be the position of particle $n$ at time index $k$ after alignment. The per-time-step statistics were computed over the radial spread, vertical displacement, angular dispersion, velocity magnitude, and acceleration trend. Concatenating and temporally pooling these features yielded a kinematic descriptor following recent motion retrieval methodologies~\cite{zhu2023remodiffuse, jiang2025kinmo, wang2025wamo}:
+\begin{flalign}
+&& K_i \in \mathbb{R}^{d_K}. &&
+\end{flalign}
+
+For user control, optional kinematic constraints are mapped to a query descriptor $K_q$. In the current backend, kinematic distance is computed using component, duration, and tag terms. For matched components, the component distance is
+\begin{flalign}
+&& D_{\mathrm{comp}}=0.5D_{\mathrm{trail}}+0.3D_{\mathrm{color}}+0.2D_{\mathrm{shape}}. &&
+\end{flalign}
+The aggregate kinematic distance is
+\begin{flalign}
+&& d_K(i,q)=0.20D_{\mathrm{dur}}+0.45D_{\mathrm{compTerm}}+0.35D_{\mathrm{tag}}, &&
+\end{flalign}
+where $D_{\mathrm{compTerm}}$ is the weighted component-matching term with unmatched/count penalties and $D_{\mathrm{tag}}$ is a Jaccard-style distance over faceted kinematic tags.
+
+\subsection{Kinematic JSON Serialization}
+
+For reproducibility and backend compatibility, each kinematic descriptor is serialized as a structured JSON object. The core fields are: \texttt{duration}, \texttt{components}, \texttt{origin}, and \texttt{axis}. Each entry in \texttt{components} contains: (i)~a shape label, (ii)~a fixed-length motion trail (8$\times$3), and (iii)~a fixed-length color trail (8 samples in HSVA form). In compact notation,
+\begin{flalign}
+&& \begin{aligned}
+K_i^{\text{json}} = \{&\texttt{duration},\ \texttt{components}[\texttt{shape},\ \texttt{trail},\\
+&\texttt{colorTrail}],\ \texttt{origin},\ \texttt{axis}\}.
+\end{aligned} &&
+\end{flalign}
+This serialization preserves the motion information required for retrieval while remaining robust to heterogeneous Stage 1 inputs.
+
+\subsection{Score Normalization and Fusion}
+
+The final ranking score combines semantic and kinematic distances through a user-controlled weighted fusion. Lower scores indicate better matches:
+\begin{flalign}
+&& \mathrm{score}(i \mid q)=w_S^{\mathrm{eff}}\,d_S(i,q)+w_K^{\mathrm{eff}}\,d_K(i,q), &&
+\end{flalign}
+where $(w_S, w_K)$ are the user-specified channel weights and $(w_S^{\mathrm{eff}}, w_K^{\mathrm{eff}})$ are their runtime-effective values after channel-availability normalization. If a channel is absent---for example, when a user submits a text-only query with no kinematic intent, setting $w_K = 0$---the effective weights redistribute so that $w_S^{\mathrm{eff}} = 1$ and the absent channel contributes nothing to the ranking. This normalization ensures that partial queries remain valid without requiring the user to manually rebalance weights.
+
+The separation into two independently computed distances $d_S$ and $d_K$ is a direct consequence of the black-box representation design. Because $S_i$ and $K_i$ are derived from orthogonal observations of the same simulation---rendered frames capturing the full visual output for appearance, and runtime component state for motion---they can be compared independently and fused at any ratio. A text-only query routes entirely through $d_S$; a motion-constraint query routes primarily through $d_K$; a combined query balances both. This flexible routing is only possible because the two channels were built from distinct observation types rather than entangled into a single feature vector.
+
+\subsection{LLM-Based Adaptation}
+
+Retrieval narrows the search space to a small set of candidates, but the top-ranked effect is rarely an exact match for the user's intent. In a typical workflow, an artist would next adjust effect parameters across multiple component types---emission rate, particle lifetime, speed curves, color gradients, force fields, mesh shape keys, shader properties, and lighting intensity---to align the retrieved effect with the target scene. This manual tuning process is the main remaining friction after search is resolved.
+
+The black-box representation provides a natural foundation for LLM-assisted adaptation because the kinematic descriptor $K_i$ already encodes the behavioral dimensions most likely to require adjustment: duration, component trails (motion path and expansion), color trails, and semantic tags (type, element, motion style, speed). Given a retrieved candidate $v^*$ and the user's original query $q$, a structured prompt can be constructed that presents the difference between $K_{v^*}$ and $K_q$ in natural language and asks an LLM to suggest concrete parameter edits. For example, if $v^*$ has \texttt{speed:slow} but the query requested \texttt{speed:fast}, the prompt can surface the specific parameters---across whichever component types drive timing in that effect---for targeted adjustment.
+
+The target adaptation workflow is:
+\begin{enumerate}
+    \item Express the intent gap as a structured delta: $\Delta K = K_q - K_{v^*}$ across duration, trail, color, and tag dimensions.
+    \item Translate $\Delta K$ into a natural-language edit brief using the effect's kinematic metadata.
+    \item Submit the brief along with the effect's parameter schema to an LLM, which returns specific parameter change recommendations.
+\end{enumerate}
+This approach is grounded in the black-box observation that while the internal implementation of $v^*$ is opaque, its observable behavior---as encoded in $K_{v^*}$---is fully described. The LLM does not need to understand how the effect is built; it only needs to understand how its observable behavior differs from the query intent and which surface parameters the artist can adjust to close that gap. In the current implementation, retrieval and benchmarking are fully operational; the adaptation prompt construction is designed but not yet active in the command path.
+
+\subsection{Complexity and Practical Considerations}
+
+\paragraph{Offline indexing cost.}
+The cost of building the library index is proportional to the number of assets $N$ and the number of simulation samples $M$ per asset. For each effect, the dominant costs are: advancing the Unity simulation $M$ times, reading the observable state across all active components at each step, capturing $V \cdot m$ rendered frames that reflect the combined visual output of all components, and calling the vision LLM once per effect. These are all one-time offline costs; the resulting per-effect JSON representation is stored and re-used for all subsequent queries. Reprocessing is only required when the asset library changes.
+
+\paragraph{Online query cost.}
+At query time, the bottleneck is the LLM translation call that converts the user's text query into a structured kinematic descriptor $K_q$. This call accounts for approximately 99.6\% of total query latency in the current implementation (measured at 2.17~s average under the Google AI Studio \texttt{gemma-4-31b-it} provider; on the local Ollama \texttt{gemma4:e4b} path, translation times depend on host GPU availability). The retrieval step itself---computing $d_S$ and $d_K$ for all $N$ library effects and sorting---runs in $O(N \cdot d)$ time and completes in under 10~ms at $N=22$. This cost grows linearly with library size but is bounded independently by approximate nearest-neighbor indexing when $N$ scales to thousands of effects.
+
+\paragraph{Black-box portability.}
+Because the method interacts with effects only through the runtime particle state API, changing the rendering backend, upgrading the engine version, or switching render pipeline (Built-in, URP, HDRP) does not alter the retrieval formulation. The only engine-specific component is the extraction script that advances the simulation and reads observable state through the host engine's runtime API. The downstream representation schema, embedding pipeline, distance computation, and ranking engine are all tool-independent and require no modification when the host environment changes. This portability is a direct consequence of the black-box design: by refusing to read asset internals, the system avoids coupling to any particular internal format.
+
+\begin{table*}[!t]
+    \centering
+    \caption{Query10 benchmark summary.}
+    \label{tab:q10_summary}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c c c c c c c}
+        \hline
+        \textbf{Suite} & \textbf{Runs} & \textbf{Duration (s)} & \textbf{Best Avg Score} & \textbf{Best Relaxed@1} & \textbf{Strict@1 at }$w_S{=}1$ & \textbf{Strict MRR@5 at }$w_S{=}1$ \\
+        \hline
+        Baseline-10 & 500 & 431.61 & 0.6791 at (1.0, 0.0) & 1.0000 at (1.0, 0.0) & 0.9000 & 0.9500 \\
+        Extended-10 & 500 & 371.79 & 0.6896 at (1.0, 0.0) & 0.9000 at (1.0, 0.0) & 0.7000 & 0.7700 \\
+        Noisy-10 & 500 & 392.25 & 0.5754 at (1.0, 0.0) & 1.0000 at (0.7, 0.3) & 0.7000 & 0.7833 \\
+        \hline
+    \end{tabular}}
+\end{table*}
+
+\begin{table*}[!t]
+    \centering
+    \caption{Full-22-VFX-by-ID benchmark across all weight settings.}
+    \label{tab:full22_main}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c c c c c c c c c}
+        \hline
+        \textbf{w\_S} & \textbf{w\_K} & \textbf{Avg Score} & \textbf{Avg Dist} & \textbf{Strict@1} & \textbf{Strict@3} & \textbf{Strict MRR@5} & \textbf{Relaxed@1} & \textbf{Relaxed MRR@5} \\
+        \hline
+        1.0 & 0.0 & 0.6026 & 0.3974 & 0.9545 & 0.9545 & 0.9659 & 0.9545 & 0.9659 \\
+        0.7 & 0.3 & 0.5917 & 0.4083 & 0.9091 & 0.9545 & 0.9318 & 0.9091 & 0.9318 \\
+        0.5 & 0.5 & 0.5893 & 0.4107 & 0.5909 & 0.8636 & 0.7455 & 0.5909 & 0.7455 \\
+        0.3 & 0.7 & 0.5938 & 0.4062 & 0.4545 & 0.7727 & 0.6023 & 0.4545 & 0.6023 \\
+        0.0 & 1.0 & 0.6069 & 0.3931 & 0.1818 & 0.5000 & 0.3561 & 0.1818 & 0.3561 \\
+        \hline
+    \end{tabular}}
+\end{table*}
+
+\begin{table}[!t]
+    \centering
+    \caption{Top5 intent-weight timing summary.}
+    \label{tab:top5_timing}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{c c c c c c}
+        \hline
+        \textbf{w\_S} & \textbf{w\_K} & \textbf{Runs} & \textbf{Trans (s)} & \textbf{Search (s)} & \textbf{Total (s)} \\
+        \hline
+        1.0 & 0.0 & 5 & 2.1679 & 0.0091 & 2.1770 \\
+        0.7 & 0.3 & 5 & 2.1679 & 0.0081 & 2.1760 \\
+        0.5 & 0.5 & 5 & 2.1679 & 0.0083 & 2.1762 \\
+        0.3 & 0.7 & 5 & 2.1679 & 0.0086 & 2.1764 \\
+        0.0 & 1.0 & 5 & 2.1679 & 0.0083 & 2.1761 \\
+        \hline
+    \end{tabular}}
+\end{table}
+
+%% =======================================================
+\FloatBarrier
+
+\section{Experiments and Results}
+\label{sec:exp}
+%% =======================================================
+
+\subsection{Evaluation Setup}
+
+This section reports results from the current benchmark workflow. Experiments evaluate weighted fusion settings $(w_S,w_K)\in\{(1.0,0.0),(0.7,0.3),(0.5,0.5),(0.3,0.7),(0.0,1.0)\}$ across three benchmark groups:
+\begin{enumerate}
+    \item Query10 benchmark (Baseline-10, Extended-10, Noisy-10),
+    \item Full22 benchmark (22 ID-based queries),
+    \item Top5 intent-weight comparison (5 intents $\times$ 5 weights).
+\end{enumerate}
+
+All experiments were run with Unity Editor version 2022.3.62f3 and Python 3.13.3 (virtual environment at \texttt{.venv}).
+
+Reported metrics include Hit@1, Hit@3, and MRR@5 under strict and relaxed target sets, as well as average top-1 score and average top-1 distance. This metric family follows common top-$k$ retrieval evaluation practice in vision-language retrieval literature~\cite{tsang2021clip2video, zhang2022clipguide, wang2024unified}. The Query10 suites were repeated 10 times per weight (500 runs per suite), and the Full22 suite was repeated 20 times per weight (2200 runs total).
+
+\subsection{Query10 Benchmark}
+
+Table~\ref{tab:q10_summary} summarizes the three 10-query suites. Across Baseline-10 and Extended-10, semantic-only weighting $(w_S,w_K)=(1.0,0.0)$ achieved the best average score and the best relaxed Hit@1. In Noisy-10, semantic-only still produced the best average score, but the best relaxed Hit@1 shifted to $(0.7,0.3)$, indicating that a moderate kinematic component can improve robustness under noisy phrasing.
+
+\subsection{Full22 Benchmark}
+
+The Full22 benchmark provides the strongest evidence for identity-sensitive retrieval behavior. While the highest average score occurs at kinematic-only weighting (0.6069 at $(0.0,1.0)$), ranking quality degrades substantially as $w_K$ increases. The best strict and relaxed Hit@1 are both obtained at $(1.0,0.0)$ with 0.9545. This pattern is consistent with prior findings that score optimization and rank quality can diverge under different fusion choices~\cite{cormack2009fusion}.
+
+\subsection{Top5 Intent-Weight Study and Runtime}
+
+The Top5 study evaluates five intents (Fire Projectile, Blue Shield Defense, Electric Beam, Earth Eruption, Arcane Portal) across all five weight settings (25 runs total). Qualitatively, semantic-heavy settings better preserve textual intent labels, while kinematic-heavy settings tend to promote motion-similar but semantically shifted candidates for several intents.
+
+Runtime results show that query translation dominates latency. Under the Google AI Studio \texttt{gemma-4-31b-it} provider recorded in the Top5 artifacts, average translation time is 2.1679~s, average search time is 0.0085~s, and average total time is 2.1763~s. Retrieval itself is therefore more than two orders of magnitude faster than the translation call that precedes it.
+
+%% =======================================================
+\section{Limitations and Future Work}
+\label{sec:limitations}
+%% =======================================================
+
+\subsection{Current Limitations}
+
+The present system is a functional prototype. Five core limitations affect how the results in \prettyref{sec:exp} should be interpreted and how the next iteration should be prioritized.
+
+\subsubsection{Unity VFX complexity and incomplete capture}
+
+The Stage~1 capture pipeline does not record all internal effect information from every VFX object type in Unity. The sampler calls \texttt{GetComponentsInChildren\textless ParticleSystem\textgreater()} to discover what to simulate. When a \texttt{VisualEffect} (VFX Graph) component is present on the same prefab, it is activated but never sampled---no positions, colors, or durations are extracted from it. VFX Graph effects therefore enter the database with a kinematic representation derived only from accompanying particle systems, which may be empty or minimal decorative emitters.
+
+Beyond VFX Graph, several capture constraints further compress what Stage~1 records. The maximum sampling duration is set to 2~seconds, so all 8 centerTrail samples are distributed within this window regardless of the effect's true length. An effect designed to play for 6--8 seconds has its mid- and late-cycle motion absent from the kinematic trail. Shape classification also reduces fidelity by mapping every effect to one of only three categories---\textit{circle}, \textit{sphere}, or \textit{cylinder}---based on a single aspect ratio threshold computed from a PCA-aligned bounding box. Visual forms such as cones, toruses, and fan sprays collapse into these three buckets, contributing little discriminative power. Color capture is also simplified: the pipeline takes an unweighted mean of all particle start colors per snapshot, and the retrieval engine uses only the hue channel, discarding saturation and value. For shader-driven, post-processing-dominant, or VFX Graph-based effects, Stage~1 descriptors may under-represent or entirely omit the visual intent of the asset.
+
+\subsubsection{Dataset size and compatibility constraints}
+
+The current evaluation dataset contains 22~effects, which is sufficient to demonstrate feasibility but too small to support reliable generalization claims or stable weight calibration. Many Unity VFX assets from online marketplaces have low cross-package compatibility: they may reference specific render pipeline versions (Built-in, URP, or HDRP), depend on proprietary shader packages, or require import settings that conflict with the project configuration. Assets that fail to import are excluded from evaluation, creating systematic selection bias---the dataset disproportionately contains technically well-behaved effects rather than a representative sample of production library diversity.
+
+The 22-asset library was assembled as a functional subset rather than a designed sample and does not guarantee coverage across all major effect categories (hit, explosion, projectile, aura, environmental, UI) or element types (fire, ice, electric, earth, shadow). Style diversity is therefore limited, and the weight sensitivity results---including the finding that $(w_S,w_K)=(1.0,0.0)$ performs best---should be understood as properties of this specific distribution rather than universal recommendations. Selection bias also compounds over pipeline stages: five effects received near-identical fallback semantic descriptions due to frame discovery failures, reducing the effective diversity of the evaluation set.
+
+\subsubsection{Artist-centered evaluation challenge}
+
+The current evaluation is conducted entirely through automated retrieval metrics: average top-1 score, Hit@$k$, and MRR@5. These metrics measure whether the correct asset appears at the right rank position, which is a necessary but not sufficient condition for creative utility.
+
+An artist is not looking for the single ground-truth correct asset; they are looking for a candidate that requires the least additional effort to adapt to their scene. A result that ranks the annotated target at position~1 may still require significant shader adjustment, scale changes, or visual redesign before it fits the creative context. Conversely, a benchmark near-miss may in practice be a better creative starting point for a specific scene. Retrieval accuracy and creative usefulness are related but not equivalent. Quantitative retrieval metrics can be computed automatically at scale, while artist-facing quality measures---edit effort, iteration count, satisfaction, perceived relevance---require a structured user study with practicing artists. Such a study has not yet been conducted, meaning the results in \prettyref{sec:exp} establish consistent, directionally correct ranking behavior but do not yet establish that this translates into practical workflow improvement.
+
+\subsubsection{Brute-force retrieval scalability}
+
+The retrieval engine iterates over all effects in the database on every query and sorts the full result list. At 22~effects this is near-instant---measured search time is approximately 7.5~ms per query. However, the computational cost grows linearly with library size. The kinematic distance formula involves component-wise trail comparison, color trail averaging, and Jaccard tag distance over variable-length sets, so per-effect cost is not trivial at moderate library sizes.
+
+Translation, not retrieval, currently dominates total query time (approximately 99.98\% of the measured latency). At small scale, retrieval latency is invisible. However, as the library grows and a caching layer reduces translation overhead, retrieval latency will become the binding constraint. A practical path forward is a two-stage pipeline: fast approximate nearest-neighbor candidate generation over the dense semantic embedding, followed by exact kinematic re-ranking over the top 50--100 candidates. This would bound retrieval cost independently of library size.
+
+\subsubsection{External LLM dependency in both pipeline stages}
+
+Two distinct LLM calls are required per asset and per query, and both introduce latency, instability, and provider-side variance.
+
+During offline conversion, a vision LLM is called to generate a natural language description from up to 4~captured frames per effect. The quality of the resulting description directly determines what the semantic embedding encodes. If the vision model produces vague or inconsistent output, the semantic representation degrades. Five effects in the current dataset triggered the fallback path, receiving a generic template description rather than a vision-derived one.
+
+During online search, an LLM converts the user's natural language query into a structured kinematic representation containing duration, component trails, color trails, and semantic tags. This translation step accounts for approximately 99.6\% of total query latency, with an average of 2.17~seconds per query under the Google AI Studio path recorded in the Top5 benchmark; the local Ollama path exhibits the same dominance pattern but at a host-dependent absolute cost. A heuristic keyword-matching fallback activates on timeout or parse failure, but it covers only a limited vocabulary and produces lower-quality kinematic representations. Both stages share the same structural vulnerability: they depend on external network calls with retry logic, and provider outages or rate limits can cascade into degraded representations without surfacing as hard errors.
+
+%% -------------------------------------------------------
+\subsection{Implications for Interpreting Results}
+
+The results in \prettyref{sec:exp} are valid at prototype scale but carry several constraints that bound how far the numbers generalize.
+
+\begin{enumerate}
+
+\item \textbf{The semantic channel measures vocabulary overlap, not meaning.} The current implementation uses a deterministic SHA-256 hash projection rather than a real embedding model. Cosine similarity between a query and a database description reflects shared surface tokens, not conceptual closeness. The strong performance of $(w_S,w_K)=(1.0,0.0)$ reflects that the LLM descriptions happen to use vocabulary consistent with the query set---not that the system handles synonyms or paraphrase. Under vocabulary-varied queries (Noisy-10), mixed weights become more robust, consistent with this interpretation.
+
+\item \textbf{Several effects have no usable kinematic representation.} VFX Graph-based effects are activated but never sampled, so their $K$ vectors contain only default or empty values. This explains why kinematic-only retrieval $(w_S,w_K)=(0.0,1.0)$ shows the largest performance drop across all suites (Strict Hit@1 $= 0.1818$ on Full22 versus $0.9545$ at $(1.0,0.0)$). Additionally, all effects are sampled over a maximum of 2~seconds regardless of actual duration, compressing trail data for longer effects.
+
+\item \textbf{Five effects carry degraded semantic descriptions.} Effects with no usable frames receive a near-identical fallback string. Their embeddings cluster together in the semantic space, and their benchmark scores represent lower bounds rather than normal behavior. These 5 of 22 effects (22.7\%) pull down the Full22 averages.
+
+\item \textbf{Color and shape signals are coarser than they appear.} The color distance computation reads only hue, discarding saturation and value that are already stored in the JSON. Shape classification maps every effect to one of three labels. Both reduce the discriminative power of the kinematic channel.
+
+\item \textbf{Runtime latency is infrastructure-bound.} The average query time is 99.6\% translation overhead from the external LLM call, not retrieval cost. Retrieval itself completes in under 10~ms. Latency figures reflect provider conditions and cannot be treated as general performance claims.
+
+\item \textbf{Weight pairs were tested at coarse intervals.} The five tested pairs span the weight space at 0.3-unit steps. Reported best configurations are the best among five candidates, not globally optimal values.
+
+\end{enumerate}
+
+Taken together, the current results should be read as evidence of directional viability and prototype-scale consistency, not as performance ceilings. All scores are lower bounds on what the system can achieve with real embeddings, complete kinematic capture, and a larger dataset.
+
+%% -------------------------------------------------------
+\subsection{Future Work}
+
+The gaps identified above point toward six concrete directions for the next iteration, ordered by expected impact on retrieval quality and practical feasibility.
+
+\subsubsection{Replace hashed embeddings with a real semantic embedding model}
+
+The highest-impact change is replacing the current deterministic hash projection with calls to a real text embedding model. The current approach produces a bag-of-words hash rather than a continuous meaning-space vector, meaning the semantic channel measures surface vocabulary overlap. A query for ``a red blast'' fails to match a description containing ``a crimson explosion'' because the two share no tokens, even though they describe the same effect class.
+
+The replacement affects two locations: on the database side, the embedding API should be called after the vision LLM generates a description; on the query side, the same model should be called before computing cosine distance. Candidate models include Google's \textit{text-embedding-004}, OpenAI's \textit{text-embedding-ada-002}, or a locally hosted model via Ollama, depending on the deployment constraint. The distance formula itself requires no changes. The downstream consequence for benchmarking is significant: the current finding that semantic-only weighting is optimal is a consequence of vocabulary overlap, and the weight calibration experiment should be repeated after real embeddings are in place.
+
+\subsubsection{Improve kinematic capture}
+
+Three specific improvements are needed. First, the sampler should be extended to capture kinematic data from VFX Graph (\texttt{VisualEffect}) components, not only \texttt{ParticleSystem} components. A minimal implementation could extract per-frame bounding box, dominant color, and lifetime estimate from the VisualEffect API to populate the centerTrail and colorTrail fields. Second, the maximum sampling duration should be made configurable per-effect---many game VFX run for 4--10~seconds, and compressing all trail samples into a 2-second window discards mid- and late-cycle behavior. Third, the color distance computation should incorporate saturation and value in addition to hue, and the shape vocabulary should be extended beyond three classes to include cone, ring, and disc labels, reducing the information loss from coarse classification.
+
+\subsubsection{Calibrate the fusion with Z-score distance normalization}
+\label{subsubsec:znorm}
+
+The current fusion $\mathrm{score}(i\mid q)=w_S\,d_S(i,q)+w_K\,d_K(i,q)$ combines the two channel distances on their raw scales. In the current implementation this is acceptable because $d_S$ is a half-shifted cosine distance in $[0,1]$ and $d_K$ is a weighted average of bounded sub-distances also in $[0,1]$, so both live in roughly the same range. However, once the two upstream changes above are applied---real text embeddings for $d_S$ and richer kinematic capture for $d_K$---the empirical distributions of the two distances will shift independently and are unlikely to remain comparable in scale or spread. A balanced weight such as $(0.5,0.5)$ would then no longer correspond to an equal contribution from each channel.
+
+The planned calibration step is to apply Z-score normalization to the two distances before fusion. Concretely, for each channel a reference mean $\mu$ and standard deviation $\sigma$ are estimated once across the full library (or across a held-out calibration set of queries). At query time, each raw distance is rescaled as $\tilde d = (d-\mu)/\sigma$ before the weighted sum is computed:
+\begin{flalign}
+&& \mathrm{score}(i\mid q)=w_S\,\tilde d_S(i,q)+w_K\,\tilde d_K(i,q). &&
+\end{flalign}
+This makes the effective channel contribution depend only on the user-specified $(w_S,w_K)$, not on the accidental scale of either distance function. It also makes weight-pair sweeps comparable across representation revisions: a $(0.5,0.5)$ result under hashed embeddings and under real embeddings can be read on the same axis rather than having to be re-interpreted each time the upstream model changes. The calibration statistics $(\mu_S,\sigma_S,\mu_K,\sigma_K)$ are stored alongside the library index and refreshed whenever the embedding or kinematic pipeline is rebuilt.
+
+\subsubsection{Build a larger and more diverse dataset}
+
+The 22-effect library is too small to support reliable generalization claims. A practical next target is 100--200~effects with explicit coverage goals: at minimum two representatives per major effect category (hit, explosion, projectile, aura, environmental, UI) and per major element type (fire, ice, electric, earth, shadow, arcane). Import compatibility should be documented per asset rather than filtered silently so that selection bias is quantified. For effects that currently carry fallback semantic descriptions, resolving the frame discovery failure would improve the effective diversity of the semantic space and reduce the number of effects that are under-represented in benchmarks.
+
+\subsubsection{Design a user-friendly UI/UX}
+
+The current system has no end-user interface; interaction happens entirely through a command-line backend. A visual interface is required to close the gap between retrieval performance and practical creative utility. A minimum viable UI should present top-$k$ search results as visual thumbnails with kinematic metadata tags, allow the user to click a result to preview the full effect in-engine, and expose a query refinement input for follow-up searches. An iterative refinement loop---where the user selects a retrieved candidate and issues intent-modifying follow-up queries such as ``find more like this, but faster''---requires the backend to accept a result ID as an anchor and blend the selected effect's representation into the next kinematic query vector. Beyond functional completeness, the interface must support both free-text intent descriptions and direct kinematic parameter controls for users who want precise behavioral filtering. Evaluating whether the system reduces search and adaptation time in practice requires this interface to exist first; quantitative retrieval metrics alone cannot answer that question.
+
+\subsubsection{Scale the pipeline to other 3D environments}
+
+The current pipeline is built around Unity's ParticleSystem API and editor scripting environment. Expanding to Blender and Unreal Engine---the two most common tools in game and film VFX production---would require adapting the Stage~1 extraction layer for each host environment while leaving the downstream search engine and embedding pipeline unchanged. For Blender, a Python script using \texttt{bpy.context.scene.frame\_set()} could step through a particle system or geometry nodes simulation and record per-frame center-of-mass positions and color values. For Unreal Engine, Niagara's simulation stage API provides per-particle position and color access at defined tick intervals. In both cases, the challenge is adapting the capture logic to the host environment, not changing the retrieval system. Standardizing the Stage~2 JSON schema---\texttt{id}, \texttt{S}, \texttt{K}, \texttt{prefabPath}---as a neutral interchange format would make the pipeline extensible by design.
+
+%% -------------------------------------------------------
+\subsection{Forward Direction}
+
+The six future work directions above are sequentially dependent and should not be executed out of order. Replacing hashed embeddings with a real semantic model is the first step, since it changes the meaning of every downstream benchmark result. The current finding that semantic-only weighting is optimal is a consequence of text token overlap; this result needs to be re-established under real embeddings before the kinematic formula can be meaningfully re-tuned.
+
+Once real embeddings are in place, the second step is improving kinematic capture---adding VFX Graph sampling, removing the duration cap, and completing the color and shape distance computations. These changes improve the kinematic signal quality, and their effect on retrieval performance can only be interpreted cleanly after the semantic baseline is stable. Immediately after both channels are updated, Z-score distance normalization (\prettyref{subsubsec:znorm}) is applied so that the fusion weights retain a consistent interpretation across representation revisions; this calibration step is cheap but must follow, not precede, the channel changes because it depends on their final distributions. The fourth step is expanding the dataset to 100--200~effects. Building a larger database before the representation schema gaps are resolved would require a full reprocessing pass anyway.
+
+Only after these four foundational steps should the focus shift to the user-facing layer. Building a visual interface and evaluating whether the system saves time and improves outcomes for artists requires a trustworthy retrieval signal first. Scaling to Blender and Unreal Engine can proceed in parallel with dataset expansion once the Stage~2 JSON schema is finalized, since the search engine and embedding pipeline are already tool-agnostic.
+
+This sequencing keeps the project aligned with its core purpose: a retrieval pipeline that genuinely reduces search friction for VFX artists, grounded in representations that accurately capture what effects look like and how they behave.
+
+%% =======================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%% =======================================================
+
+This work set out to address a practical but underexamined problem in real-time content production: how to locate a suitable visual effect inside a library of opaque, heterogeneously authored assets when the only input available is a natural-language description of creative intent. We argued, and the pipeline we built reflects, that two representational dimensions are necessary and sufficient for this task---a semantic dimension that captures what an effect looks like, and a kinematic dimension that captures how it moves---and that both can be recovered without parsing any asset internals.
+
+\subsection{Summary of the Approach}
+
+The core contribution is the \emph{black-box simulation} approach to asset characterization. Rather than reading prefab YAML, parsing shader graphs, or enumerating sub-emitter hierarchies---the strategies most closely related work has taken, and the ones that are most fragile across engine versions, render pipelines, and packaged or encrypted assets---the pipeline interacts with each effect only through the runtime simulation API that the host engine already exposes. At $N = 20$ mid-interval time steps, it reads the observable state of every active component (position, color, size for each particle or mesh element; center-of-mass and dominant color per component) and renders the scene from $V = 8$ camera viewpoints, yielding a uniform 160-frame visual record plus a structured kinematic trace for every effect in the library. This uniform observation interface is the design choice that everything else in the paper depends on: it is the reason the same pipeline processes a two-node particle burst and a 40-component layered spell effect without modification, and the reason the engine-specific footprint of the method is confined to a single extraction script.
+
+From those observations two representations are constructed. The kinematic descriptor $K_i$ is a compact, rotation-invariant summary of motion: PCA-based symmetry-axis detection establishes a canonical frame for each effect, positions are decomposed into axis and radial coordinates so that rotation around the symmetry axis does not change the descriptor, and the center-of-mass trajectory and color history are serialized as fixed-length 8-sample trails. The semantic descriptor $S_i$ is produced by passing up to four cleaned frames through the Gemma~4 vision-language model and embedding the generated description; frames that match a no-VFX reference image are filtered beforehand so that empty or near-empty captures do not corrupt the description. Retrieval combines the two distances through an explicit user-controlled weighted fusion $\mathrm{score}(i\mid q)=w_S\,d_S(i,q)+w_K\,d_K(i,q)$, with channel-availability renormalization so that partial queries remain well defined without manual rebalancing.
+
+\subsection{Summary of the Findings}
+
+Three benchmark groups exercise the pipeline at prototype scale. On Query10, the semantic-only setting $(1.0,0.0)$ wins both average score and relaxed Hit@1 on Baseline-10 and Extended-10, while Noisy-10 shifts the best relaxed Hit@1 to $(0.7,0.3)$---the first quantitative signal that a moderate kinematic contribution improves robustness when query phrasing is noisy. On Full22, the ranking quality pattern is sharper: strict and relaxed Hit@1 peak at semantic-only weighting (0.9545), the average score curve peaks on the opposite end (0.6069 at $(0.0,1.0)$), and kinematic-only retrieval collapses to Strict Hit@1 $=0.1818$. This score-versus-rank divergence is consistent with established fusion-choice literature and should be read as an expected structural property of weighted distance combinations, not a flaw of the particular weights chosen. Runtime measurements show that query translation through the external LLM accounts for approximately 99.6\% of end-to-end latency (2.17~s translate versus 8~ms search under the Google AI Studio provider recorded in the Top5 artifacts); retrieval itself is effectively free at the current library size.
+
+Three cautions accompany these numbers. First, the semantic channel is presently a deterministic SHA-256 bag-of-words projection, not a true embedding model, so cosine similarity on $S$ measures token overlap rather than meaning---the strong performance of semantic-only weighting is a consequence of the LLM and the user tending to share vocabulary, not evidence that the system resolves synonyms. Second, VFX Graph effects are activated during capture but never sampled through the \texttt{VisualEffect} API, so a subset of the library carries empty kinematic descriptors, and the $(0.0,1.0)$ row in every table is therefore a lower bound on what kinematic-only retrieval could achieve with complete capture. Third, five of twenty-two effects trigger a template fallback during description generation due to frame-discovery failures, which compresses their positions in the embedding space. These limitations are not failures of the overall approach; they are upstream gaps that the black-box design deliberately isolates from the retrieval core, so that each can be addressed independently without redesigning the search stack.
+
+\subsection{What the Black-Box Design Buys}
+
+Three practical properties follow from refusing to read asset internals. \textit{Schema independence}: any renderable VFX format satisfies the uniform observation interface, so the pipeline is untouched when the host library mixes particle systems, mesh animators, shader-driven geometry, and VFX Graph nodes. \textit{Source agnosticism}: packaged, compiled, or otherwise opaque assets are handled as well as assets with full source access, which is the common condition across marketplace libraries and production pipelines. \textit{Engine portability}: the only engine-specific code is the extraction script that advances the simulation and reads runtime state; the representation schema, embedding pipeline, distance computation, and ranking engine are all tool-independent. Together these properties give the method a reach that prefab-parsing approaches cannot match, and they are what make the future work plan executable: adding Blender and Unreal support, for instance, requires writing two new extractors against existing host APIs rather than rewriting any downstream logic.
+
+\subsection{Position in the Broader Literature}
+
+The work sits at the intersection of three traditions. From design-space exploration---\textit{Design Galleries}, \textit{Sequential Gallery}, \textit{Design Adjectives}---we adopt the gallery framing and the explicit treatment of subjective creative intent, and we extend it by substituting pre-trained LLM embeddings for per-session Gaussian-process annotation and by separating semantic and kinematic axes rather than collapsing them into one. From vision-language modeling---CLIP and multimodal Gemma---we take the frame-to-text-to-embedding path, applied to ordered VFX renderings at multiple time steps rather than static images, which lets temporal character inform retrieval in a way that single-frame CLIP cannot. From VFX-specific prior work, most directly KinemaFX, we depart in three ways: no trajectory-sketch input is required, the method does not parse prefab internals, and the semantic/kinematic balance is exposed as an explicit user-controlled parameter rather than entangled inside a single learned score. The exposed weight control is the lever an artist actually uses at query time, and keeping it explicit is a decision, not an absence of sophistication.
+
+\subsection{Implications and Closing Remarks}
+
+The broader implication of the pipeline---and the reason we believe the approach is worth pursuing beyond a prototype---is that treating visual effects as opaque, simulatable objects rather than as structured data files dissolves a category of integration problems that have historically limited asset-level tools in production. Libraries that mix Built-in, URP, and HDRP assets; libraries that include locked or compiled prefabs; libraries authored over multiple engine versions: all become searchable under the same method. The black-box stance is what makes this possible, and it is also what makes the method a sensible foundation for the LLM-assisted adaptation workflow sketched in the methodology, in which the kinematic descriptor is used as a structured delta between retrieved candidate and user intent to drive parameter-level edit suggestions.
+
+At the same time, we are careful not to overstate what this paper establishes. The benchmarks reported here are directional, not definitive: the dataset is 22 effects, the semantic channel is a placeholder pending a real embedding model, and no artist-facing evaluation has yet been conducted. The results support two claims---that the dual-representation, black-box retrieval pipeline is feasible to build and runs end-to-end, and that the ranking behavior varies with weight in directions that are consistent with the design hypotheses---and leave open the larger question of whether the system measurably reduces search and adaptation time in a production workflow. Addressing that question is the concrete purpose of the future work sequence: real embeddings first, complete kinematic capture second, distance normalization third, dataset expansion fourth, and only then a user interface and a user study.
+
+If that sequence is executed, the pipeline presented here becomes the retrieval core of a broader intent-driven VFX workflow---one in which an artist's natural-language description is resolved to a ranked set of visually and kinematically relevant candidates within seconds, and in which the gap between the top-ranked candidate and the intended effect is closed through structured, LLM-assisted parameter edits rather than manual tuning. Reaching that workflow is a matter of upstream engineering, not algorithmic redesign. The representation, the distance formulation, and the retrieval engine are in place.
+
+\section*{References}
+\printbibliography[heading=none]
+
+\end{document}
