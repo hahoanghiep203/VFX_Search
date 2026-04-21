@@ -445,29 +445,34 @@ The authors gratefully acknowledge Hanoi University of Science and Technology fo
 
 %% =======================================================
 \clearpage
+\onecolumn
 \section*{Appendix: Retrieval Result Figures}
 \label{sec:appendix_retrieval}
 %% =======================================================
 
-\begin{figure*}[!t]
+\captionsetup[figure]{position=bottom}
+
+\noindent This appendix presents representative retrieval results for three example queries---\textit{Fireball}, \textit{Electric Beam}, and \textit{Arcane Portal}---under the semantic-only weighting $(w_S,w_K)=(1.0,0.0)$. Each figure displays the top-4 ranked candidates with their fused score ($s$) and distance ($d$).
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figure2.png}
 \caption{Retrieval result - Fireball.}
 \label{fig:retrieval_fireball}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[!t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figure3.png}
 \caption{Retrieval result - Electric Beam.}
 \label{fig:retrieval_electric_beam}
-\end{figure*}
+\end{figure}
 
-\begin{figure*}[!t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figure4.png}
 \caption{Retrieval result - Portal.}
 \label{fig:retrieval_portal}
-\end{figure*}
+\end{figure}
 
 \end{document}
