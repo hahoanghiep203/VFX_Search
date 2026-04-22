@@ -553,14 +553,8 @@
 	\fancyfoot[lr]{} % No footer on left/right
 	\fancyfoot[c]{\vfill\thepage\vfill} % Page number at the center
 	\fancyhead[c]{%
-		\textbf{\insertshortjournal}\\%
-		\textit{
-			Volume~x,~
-			Issue~x,~
-			Month~Year,~
-			% \ZeroPad{\insertstartpage}--\ZeroPad{\insertendpage}
-                {ppp-ppp}
-		}%
+		\textbf{STUDENT \space SCIENTIFIC \space RESEARCH \space CONFERENCE}\\%
+		\textit{HANOI \space UNIVERSITY \space OF \space SCIENCE \space AND \space TECHNOLOGY}%
 	}
 }
 
@@ -672,11 +666,7 @@
 		\vspace*{-5bp}
 		\rule{0.33\textwidth}{0.5pt}\\
 		\fontsize{9bp}{9bp}\selectfont%
-		p-ISSN\space\insertpissn\\%
-        e-ISSN\space\inserteissn\\%
-		\url{\insertdoi}\\%
-		Received: \insertreceiveddate; Revised: \insertreviseddate;\\
-		Accepted: \insertaccepteddate; Online: \insertonlinedate
+		SVNCKH 2025-2026
 		\endgroup
 	\end{jstfootnote*}
 	\egroup
