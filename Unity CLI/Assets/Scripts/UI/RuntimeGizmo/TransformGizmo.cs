@@ -659,11 +659,26 @@ namespace RuntimeGizmos
 				bool isAdding = Input.GetKey(AddSelection);
 				bool isRemoving = Input.GetKey(RemoveSelection);
 
-				RaycastHit hitInfo; 
-				if(Physics.Raycast(myCamera.ScreenPointToRay(Input.mousePosition), out hitInfo, Mathf.Infinity, selectionMask))
-				{
-					Transform target = hitInfo.transform;
+				// Gather all overlapping targets at the click point, sorted by distance
+				List<Transform> candidates = GetAllTargetsAtPoint();
+				Transform target = null;
 
+				if(candidates.Count > 0)
+				{
+					// If the currently selected object is among the candidates, cycle to the next one
+					if(mainTargetRoot != null && candidates.Contains(mainTargetRoot))
+					{
+						int currentIndex = candidates.IndexOf(mainTargetRoot);
+						target = candidates[(currentIndex + 1) % candidates.Count];
+					}
+					else
+					{
+						target = candidates[0]; // Select the closest
+					}
+				}
+
+				if(target != null)
+				{
 					if(isAdding)
 					{
 						AddTarget(target);
@@ -676,13 +691,91 @@ namespace RuntimeGizmos
 					{
 						ClearAndAddTarget(target);
 					}
-				}else{
+				}
+				else
+				{
 					if(!isAdding && !isRemoving)
 					{
 						ClearTargets();
 					}
 				}
 			}
+		}
+
+		// Gathers all selectable objects at the click point (both collider and renderer bounds),
+		// deduplicates by prefab root, and returns them sorted by distance (closest first).
+		List<Transform> GetAllTargetsAtPoint()
+		{
+			Ray mouseRay = myCamera.ScreenPointToRay(Input.mousePosition);
+			List<Transform> results = new List<Transform>();
+			List<float> distances = new List<float>();
+			HashSet<Transform> seenRoots = new HashSet<Transform>();
+
+			// 1. Physics.RaycastAll for objects with colliders
+			RaycastHit[] rayHits = Physics.RaycastAll(mouseRay, Mathf.Infinity, selectionMask);
+			for(int i = 0; i < rayHits.Length; i++)
+			{
+				Transform root = GetSelectionRoot(rayHits[i].transform);
+				if(seenRoots.Add(root))
+				{
+					results.Add(root);
+					distances.Add(rayHits[i].distance);
+				}
+			}
+
+			// 2. Renderer bounds for objects without colliders (e.g. VFX prefabs)
+			Renderer[] allRenderers = GameObject.FindObjectsOfType<Renderer>();
+			for(int i = 0; i < allRenderers.Length; i++)
+			{
+				Renderer renderer = allRenderers[i];
+
+				// Skip renderers not on the selection mask layer
+				if(((1 << renderer.gameObject.layer) & selectionMask) == 0) continue;
+
+				// Skip renderers with zero-size bounds (invisible/disabled)
+				if(renderer.bounds.size == Vector3.zero) continue;
+
+				float distance;
+				if(renderer.bounds.IntersectRay(mouseRay, out distance))
+				{
+					Transform root = GetSelectionRoot(renderer.transform);
+					if(seenRoots.Add(root)) // Only add if not already found via collider
+					{
+						results.Add(root);
+						distances.Add(distance);
+					}
+				}
+			}
+
+			// Sort by distance (closest first) using a simple insertion sort to keep results and distances in sync
+			for(int i = 1; i < results.Count; i++)
+			{
+				float keyDist = distances[i];
+				Transform keyTarget = results[i];
+				int j = i - 1;
+				while(j >= 0 && distances[j] > keyDist)
+				{
+					distances[j + 1] = distances[j];
+					results[j + 1] = results[j];
+					j--;
+				}
+				distances[j + 1] = keyDist;
+				results[j + 1] = keyTarget;
+			}
+
+			return results;
+		}
+
+		// Walks up the hierarchy to find the scene root object (the prefab instance root).
+		// In Unity, scene root objects have parent == null.
+		Transform GetSelectionRoot(Transform target)
+		{
+			Transform current = target;
+			while(current.parent != null)
+			{
+				current = current.parent;
+			}
+			return current;
 		}
 
 		public void AddTarget(Transform target, bool addCommand = true)
@@ -745,6 +838,9 @@ namespace RuntimeGizmos
 				for(int i = 0; i < renderersBuffer.Count; i++)
 				{
 					Renderer render = renderersBuffer[i];
+
+					// Skip renderers that don't support material assignment (e.g. VFXRenderer)
+					if(render.GetType().Name == "VFXRenderer") continue;
 
 					if(!highlightedRenderers.Contains(render))
 					{

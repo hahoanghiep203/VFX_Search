@@ -1,0 +1,263 @@
+# VFX Search UI — Manual Setup Guide
+
+> [!NOTE]
+> This guide walks you through building the entire UI by hand in the Unity Editor. The scripts only handle **functionality** (button clicks, slider logic, etc.) — all visual elements are created manually.
+
+---
+
+## Step 1: Create the Canvas
+
+1. **Right-click** in Hierarchy → **UI → Canvas**
+2. In the Canvas component:
+   - Render Mode: **Screen Space - Overlay**
+   - Sort Order: `100`
+3. On the **Canvas Scaler** component:
+   - UI Scale Mode: **Scale With Screen Size**
+   - Reference Resolution: `1920 x 1080`
+   - Match Width Or Height: `0.5`
+4. It should already have a **Graphic Raycaster** — leave defaults
+5. Make sure you have an **EventSystem** in the scene (Unity usually creates one automatically with the Canvas)
+
+---
+
+## Step 2: Set Up the Camera Viewport
+
+1. Select your **Main Camera**
+2. Add the **SceneViewport** script
+3. Set the values to match your panel sizes:
+   - Hierarchy Width: `250`
+   - Search Bar Height: `44`
+   - Library Height: `220`
+
+This makes the camera only render in the center area, leaving room for UI panels.
+
+---
+
+## Step 3: Build the Hierarchy Panel (Left)
+
+### 3a. Create the panel frame
+1. Under the Canvas, create: **Right-click → UI → Panel**
+2. Rename it to **`HierarchyPanel`**
+3. **RectTransform** anchoring:
+   - Anchor: **Left-stretch** (left edge, stretch vertically)
+   - Anchor Min: `(0, 0)` | Anchor Max: `(0, 1)`
+   - Left: `0` | Right: `0` | Top: `0` | Bottom: `220` *(leaves room for library)*
+   - Width: `250`
+4. **Image** color: `#2D2D2D` (dark background)
+
+### 3b. Add the title bar
+1. Under `HierarchyPanel`, create: **UI → Panel**
+2. Rename to **`TitleBar`**
+3. Anchor to **top-stretch**:
+   - Anchor Min: `(0, 1)` | Anchor Max: `(1, 1)`
+   - Height: `24` | Left: `0` | Right: `0`
+4. Image color: `#333333`
+5. Add a **TextMeshPro - Text** child:
+   - Text: `Hierarchy`
+   - Font Size: `13` | Bold | Color: `white`
+   - Alignment: Middle Left | Left padding: `10`
+
+### 3c. Add the scroll view
+1. Under `HierarchyPanel`, create: **Right-click → UI → Scroll View**
+2. Rename to **`ScrollView`**
+3. Anchor to fill below title bar:
+   - Anchor Min: `(0, 0)` | Anchor Max: `(1, 1)`
+   - Top: `-24` *(below title bar)* | Left/Right/Bottom: `0`
+4. On the **Scroll Rect**: uncheck **Horizontal**, keep **Vertical**
+5. Set scrollbar visibility to **Auto Hide And Expand Viewport** or delete the horizontal scrollbar
+6. Set the **Content** child's layout:
+   - Add **Vertical Layout Group**: Spacing `0`, Child Control Width ✓, Child Force Expand Width ✓
+   - Add **Content Size Fitter**: Vertical Fit = **Preferred Size**
+7. Rename the Content to **`HierarchyContent`**
+
+> [!TIP]
+> You don't need to manually add hierarchy rows — the script will create them at runtime. Just make sure the Content object exists with the layout components.
+
+### 3d. Add the script
+1. Select the `ScrollView` (or `HierarchyContent`) object
+2. Add the **HierarchyPanel** script
+3. The script needs a reference to the `HierarchyContent` RectTransform — assign it in the Inspector
+
+---
+
+## Step 4: Build the Search Bar (Top Center)
+
+### 4a. Create the bar
+1. Under Canvas, create: **UI → Panel**
+2. Rename to **`SearchBar`**
+3. Anchor to **top-stretch**, right of hierarchy:
+   - Anchor Min: `(0, 1)` | Anchor Max: `(1, 1)`
+   - Left: `250` *(hierarchy width)* | Right: `0`
+   - Height: `44`
+4. Image color: `#2D2D2D`
+5. Add **Horizontal Layout Group**:
+   - Padding: `8, 8, 6, 6`
+   - Spacing: `10`
+   - Child Alignment: Middle Left
+   - Child Control Width: **unchecked** | Child Control Height: **checked**
+
+### 4b. Add the Search Input Field
+1. Under `SearchBar`, create: **Right-click → UI → Input Field - TextMeshPro**
+2. Rename to **`SearchInput`**
+3. Set width: `360` (via Layout Element → Preferred Width)
+4. Image color: `#1E1E1E`
+5. Set placeholder text: `Search VFX effects...`
+6. Set text font size: `13` | Color: `#CCCCCC`
+
+### 4c. Add S/K Balance Slider
+This is a **single slider** where S and K are complementary: `S + K = 1`.
+Moving left = more S weight, moving right = more K weight.
+
+1. Under `SearchBar`, add a container:
+   - Create **UI → Empty** → rename to **`SKWeightContainer`**
+   - Add **Layout Element**: Preferred Width `220`
+   - Add **Horizontal Layout Group**: Spacing `4`, Child Alignment Middle Center
+2. Add a **TextMeshPro** label: Text `S`, Bold, size `12`, width `16`
+3. Create: **UI → Slider** → rename to **`SKWeightSlider`**
+   - Width: `160` (via Layout Element)
+   - Min: `0` | Max: `1` | Value: `0.5`
+   - Style the slider:
+     - Background color: `#282828`
+     - Fill color: `#3B82F6` (blue accent) — represents the S portion
+     - Handle: small white circle
+4. Add a **TextMeshPro** label: Text `K`, Bold, size `12`, width `16`
+5. Add **two** value labels (optional, for readability):
+   - Below or beside the slider: `S: 0.5` and `K: 0.5`
+   - These update dynamically from the script
+
+> [!TIP]
+> Slider at `0.0` = S:1.0 K:0.0 (all Semantic)
+> Slider at `0.5` = S:0.5 K:0.5 (balanced)
+> Slider at `1.0` = S:0.0 K:1.0 (all Kinematic)
+> The script calculates: `sWeight = 1 - slider.value`, `kWeight = slider.value`
+
+### 4d. Add K Mode Dropdown
+1. Under `SearchBar`, create: **UI → Dropdown - TextMeshPro**
+2. Rename to **`KModeDropdown`**
+3. Set width: `120` (via Layout Element)
+4. Image color: `#1E1E1E`
+5. Add options: `All`, `Position`, `Velocity`, `Color`
+6. Text size: `12` | Color: `#CCCCCC`
+
+---
+
+## Step 5: Build the VFX Library Panel (Bottom)
+
+### 5a. Create the panel frame
+1. Under Canvas, create: **UI → Panel**
+2. Rename to **`VFXLibraryPanel`**
+3. Anchor to **bottom-stretch**:
+   - Anchor Min: `(0, 0)` | Anchor Max: `(1, 0)`
+   - Height: `220` | Left/Right/Bottom: `0`
+4. Image color: `#2D2D2D`
+
+### 5b. Add the title bar
+1. Same as Hierarchy title bar (see Step 3b)
+2. Text: `VFX Library`
+
+### 5c. Add the scroll view
+1. Under `VFXLibraryPanel`, create: **UI → Scroll View**
+2. Anchor to fill below title bar (Top: `-24`)
+3. On Scroll Rect: check **Horizontal**, uncheck **Vertical**
+4. Content child setup:
+   - Add **Horizontal Layout Group**: Spacing `8`, Padding `4,4,4,4`
+   - Add **Content Size Fitter**: Horizontal Fit = **Preferred Size**
+5. Rename Content to **`LibraryContent`**
+
+> [!TIP]
+> Cards will be created by the script at runtime. Just ensure the Content object has the layout components.
+
+### 5d. (Optional) Create a card template
+If you want to design the card look manually:
+1. Under `LibraryContent`, create: **UI → Button - TextMeshPro**
+2. Rename to **`CardTemplate`**
+3. Add **Layout Element**: Preferred Width `130`, Preferred Height `130`
+4. Image color: `#2D2D2D`
+5. Add a child **RawImage** named `Thumbnail` (100x100, centered at top)
+6. Add a child **TextMeshPro** named `Name` (anchored at bottom, size `10`)
+7. **Disable** the template (set inactive) — the script will clone it
+
+### 5e. Add the script
+1. Add **VFXLibraryPanel** script to the scroll view or library panel
+2. Assign references: `LibraryContent`, `CardTemplate` (if using template)
+
+---
+
+## Step 6: Naming Convention for Script References
+
+The scripts need to find these UI elements. Use **one of these approaches**:
+
+### Option A: Drag-and-drop references (Recommended)
+Make the script fields `public` or `[SerializeField]` and drag the UI objects into the Inspector:
+
+```csharp
+public class VFXSearchUIController : MonoBehaviour
+{
+    [Header("Search")]
+    [SerializeField] TMP_InputField searchInput;
+    [SerializeField] Slider skWeightSlider; // 0=all S, 1=all K
+    [SerializeField] TMP_Dropdown kModeDropdown;
+
+    // Computed weights
+    public float sWeight => 1f - skWeightSlider.value;
+    public float kWeight => skWeightSlider.value;
+
+    [Header("Panels")]
+    [SerializeField] HierarchyPanel hierarchyPanel;
+    [SerializeField] VFXLibraryPanel libraryPanel;
+}
+```
+
+### Option B: Find by name
+Name objects consistently and use `transform.Find()`:
+```
+Canvas
+├── HierarchyPanel
+├── SearchBar
+│   ├── SearchInput
+│   ├── SKWeightContainer
+│   │   ├── S (label)
+│   │   ├── SKWeightSlider
+│   │   └── K (label)
+│   └── KModeDropdown
+└── VFXLibraryPanel
+```
+
+---
+
+## Step 7: Simplified Scripts (Functionality Only)
+
+Since the UI is built manually, the scripts only need to:
+
+| Script | What it does |
+|--------|-------------|
+| **SceneViewport.cs** | Adjusts camera rect to fit the viewport area *(already done)* |
+| **HierarchyPanel.cs** | Scans scene, creates rows in the Content, handles expand/collapse + selection |
+| **VFXLibraryPanel.cs** | Loads prefabs, renders thumbnails, populates cards in the Content, handles click-to-spawn |
+| **VFXSearchUIController.cs** *(new, simple)* | Wires up slider/input/dropdown events, holds references |
+
+> [!IMPORTANT]
+> The existing `VFXSearchUI.cs` generates UI in code — you'd replace it with a simpler `VFXSearchUIController.cs` that only holds references and handles events. The `HierarchyPanel.cs` and `VFXLibraryPanel.cs` still generate their **content rows/cards** dynamically (since those depend on the scene and prefab folder), but the panel frames/scroll views are built manually by you.
+
+---
+
+## Summary Checklist
+
+```
+[ ] Canvas with CanvasScaler (Scale With Screen Size, 1920x1080)
+[ ] EventSystem in scene
+[ ] SceneViewport on Main Camera
+[ ] HierarchyPanel (left, 250px wide)
+    [ ] Title bar "Hierarchy"
+    [ ] ScrollView with Content (VerticalLayoutGroup + ContentSizeFitter)
+    [ ] HierarchyPanel script attached
+[ ] SearchBar (top, 44px height, starts at 250px from left)
+    [ ] Search InputField (TMP)
+    [ ] S/K Balance Slider (S label | slider | K label)
+    [ ] K Mode Dropdown (TMP)
+[ ] VFXLibraryPanel (bottom, 220px height, full width)
+    [ ] Title bar "VFX Library"
+    [ ] ScrollView with Content (HorizontalLayoutGroup + ContentSizeFitter)
+    [ ] VFXLibraryPanel script attached
+    [ ] (Optional) Card template object
+```
