@@ -4,24 +4,35 @@ using TMPro;
 using System.Collections.Generic;
 
 /// <summary>
-/// Unity Editor-style Hierarchy panel with tree view, expand/collapse, and selection.
-/// Attach to a container RectTransform — it builds the UI inside it.
+/// Hierarchy panel — populates a manually-built ScrollView with scene objects.
+/// 
+/// Setup:
+/// 1. Build the Hierarchy panel UI manually in Unity (Panel + ScrollView + Content)
+/// 2. Attach this script to any object (e.g. the HierarchyPanel itself)
+/// 3. Drag the ScrollView's "Content" RectTransform into the contentRoot field
 /// </summary>
 public class HierarchyPanel : MonoBehaviour
 {
+    [Header("References (drag from scene)")]
+    [Tooltip("The Content object inside your ScrollView (must have VerticalLayoutGroup + ContentSizeFitter)")]
+    [SerializeField] private RectTransform contentRoot;
+
+    [Header("Styling")]
+    [SerializeField] private float rowHeight = 22f;
+    [SerializeField] private float indentSize = 18f;
+    [SerializeField] private float arrowWidth = 18f;
+
+    [Header("Colors")]
+    [SerializeField] private Color selectedColor = new Color32(59, 130, 246, 255);
+    [SerializeField] private Color textColor = new Color32(204, 204, 204, 255);
+    [SerializeField] private Color transparentColor = new Color(0, 0, 0, 0);
+
     // State
     private HashSet<Transform> expandedNodes = new HashSet<Transform>();
     private Transform selectedObject;
-    private ScrollRect scrollRect;
-    private RectTransform contentRoot;
     private RuntimeGizmos.TransformGizmo transformGizmo;
 
-    // Styling
-    const float ROW_HEIGHT = 22f;
-    const float INDENT_SIZE = 18f;
-    const float ARROW_WIDTH = 18f;
-    const float REFRESH_INTERVAL = 0.5f;
-
+    private const float REFRESH_INTERVAL = 0.5f;
     private float refreshTimer;
     private List<GameObject> rowPool = new List<GameObject>();
     private int activeRowCount;
@@ -29,12 +40,20 @@ public class HierarchyPanel : MonoBehaviour
     void Start()
     {
         transformGizmo = FindObjectOfType<RuntimeGizmos.TransformGizmo>();
-        BuildScrollView();
+
+        if (contentRoot == null)
+        {
+            Debug.LogError("[HierarchyPanel] contentRoot is not assigned! Drag your ScrollView's Content object into the Inspector.");
+            return;
+        }
+
         RefreshHierarchy();
     }
 
     void Update()
     {
+        if (contentRoot == null) return;
+
         refreshTimer += Time.unscaledDeltaTime;
         if (refreshTimer >= REFRESH_INTERVAL)
         {
@@ -43,73 +62,24 @@ public class HierarchyPanel : MonoBehaviour
         }
     }
 
-    void BuildScrollView()
-    {
-        // Scroll view container
-        var scrollGO = new GameObject("ScrollView", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
-        scrollGO.transform.SetParent(transform, false);
-        var scrollRT = scrollGO.GetComponent<RectTransform>();
-        scrollRT.anchorMin = Vector2.zero;
-        scrollRT.anchorMax = Vector2.one;
-        scrollRT.offsetMin = Vector2.zero;
-        scrollRT.offsetMax = Vector2.zero;
-
-        scrollGO.GetComponent<Image>().color = VFXSearchUI.TRANSPARENT;
-
-        scrollRect = scrollGO.GetComponent<ScrollRect>();
-        scrollRect.horizontal = false;
-        scrollRect.vertical = true;
-        scrollRect.scrollSensitivity = 20f;
-        scrollRect.movementType = ScrollRect.MovementType.Clamped;
-
-        // Viewport
-        var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(Mask));
-        viewport.transform.SetParent(scrollGO.transform, false);
-        var vpRT = viewport.GetComponent<RectTransform>();
-        vpRT.anchorMin = Vector2.zero;
-        vpRT.anchorMax = Vector2.one;
-        vpRT.offsetMin = Vector2.zero;
-        vpRT.offsetMax = Vector2.zero;
-        viewport.GetComponent<Image>().color = VFXSearchUI.TRANSPARENT;
-        viewport.GetComponent<Mask>().showMaskGraphic = false;
-
-        scrollRect.viewport = vpRT;
-
-        // Content
-        var content = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
-        content.transform.SetParent(viewport.transform, false);
-        contentRoot = content.GetComponent<RectTransform>();
-        contentRoot.anchorMin = new Vector2(0, 1);
-        contentRoot.anchorMax = new Vector2(1, 1);
-        contentRoot.pivot = new Vector2(0, 1);
-        contentRoot.offsetMin = Vector2.zero;
-        contentRoot.offsetMax = Vector2.zero;
-
-        var vlg = content.GetComponent<VerticalLayoutGroup>();
-        vlg.childControlWidth = true;
-        vlg.childControlHeight = false;
-        vlg.childForceExpandWidth = true;
-        vlg.childForceExpandHeight = false;
-        vlg.spacing = 0;
-        vlg.padding = new RectOffset(0, 0, 2, 2);
-
-        var csf = content.GetComponent<ContentSizeFitter>();
-        csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        scrollRect.content = contentRoot;
-    }
-
     public void RefreshHierarchy()
     {
         activeRowCount = 0;
 
-        // Get scene root objects (skip the UI canvas itself)
-        var roots = gameObject.scene.GetRootGameObjects();
+        // Get scene root objects
+        GameObject[] roots;
+        if (gameObject.scene.IsValid())
+            roots = gameObject.scene.GetRootGameObjects();
+        else
+            roots = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
+
         foreach (var root in roots)
         {
             if (root == null) continue;
-            // Skip the Canvas object that contains this UI
-            if (root.GetComponentInChildren<VFXSearchUI>() != null) continue;
+
+            // Skip UI Canvas objects
+            Canvas canvas = root.GetComponent<Canvas>();
+            if (canvas != null && canvas.renderMode == RenderMode.ScreenSpaceOverlay) continue;
 
             AddNodeRecursive(root.transform, 0);
         }
@@ -155,17 +125,16 @@ public class HierarchyPanel : MonoBehaviour
 
         activeRowCount++;
 
-        // Configure the row
-        var rt = row.GetComponent<RectTransform>();
+        // Background color
         var bg = row.GetComponent<Image>();
-        bg.color = isSelected ? VFXSearchUI.BLUE_ACCENT : VFXSearchUI.TRANSPARENT;
+        bg.color = isSelected ? selectedColor : transparentColor;
 
         // Arrow
         var arrowText = row.transform.Find("Arrow").GetComponent<TextMeshProUGUI>();
         if (hasChildren)
         {
             arrowText.text = isExpanded ? "▼" : "▶";
-            arrowText.color = VFXSearchUI.TEXT_PRIMARY;
+            arrowText.color = textColor;
         }
         else
         {
@@ -174,16 +143,16 @@ public class HierarchyPanel : MonoBehaviour
 
         // Set indent via arrow position
         var arrowRT = arrowText.GetComponent<RectTransform>();
-        arrowRT.offsetMin = new Vector2(depth * INDENT_SIZE, 0);
-        arrowRT.offsetMax = new Vector2(depth * INDENT_SIZE + ARROW_WIDTH, 0);
+        arrowRT.offsetMin = new Vector2(depth * indentSize, 0);
+        arrowRT.offsetMax = new Vector2(depth * indentSize + arrowWidth, 0);
 
         // Name
         var nameText = row.transform.Find("Name").GetComponent<TextMeshProUGUI>();
         nameText.text = node.name;
-        nameText.color = isSelected ? Color.white : VFXSearchUI.TEXT_PRIMARY;
+        nameText.color = isSelected ? Color.white : textColor;
 
         var nameRT = nameText.GetComponent<RectTransform>();
-        nameRT.offsetMin = new Vector2(depth * INDENT_SIZE + ARROW_WIDTH + 2, 0);
+        nameRT.offsetMin = new Vector2(depth * indentSize + arrowWidth + 2, 0);
 
         // Button click handler
         var btn = row.GetComponent<Button>();
@@ -200,13 +169,12 @@ public class HierarchyPanel : MonoBehaviour
         row.transform.SetParent(contentRoot, false);
 
         var le = row.GetComponent<LayoutElement>();
-        le.preferredHeight = ROW_HEIGHT;
-        le.minHeight = ROW_HEIGHT;
+        le.preferredHeight = rowHeight;
+        le.minHeight = rowHeight;
 
         var img = row.GetComponent<Image>();
-        img.color = VFXSearchUI.TRANSPARENT;
+        img.color = transparentColor;
 
-        // Make button have no visual transition (we handle highlighting manually)
         var btn = row.GetComponent<Button>();
         btn.transition = Selectable.Transition.None;
 
@@ -218,12 +186,12 @@ public class HierarchyPanel : MonoBehaviour
         arrowRT.anchorMax = new Vector2(0, 1);
         arrowRT.pivot = new Vector2(0, 0.5f);
         arrowRT.offsetMin = new Vector2(0, 0);
-        arrowRT.offsetMax = new Vector2(ARROW_WIDTH, 0);
+        arrowRT.offsetMax = new Vector2(arrowWidth, 0);
 
         var arrowTMP = arrowGO.GetComponent<TextMeshProUGUI>();
         arrowTMP.fontSize = 10;
         arrowTMP.alignment = TextAlignmentOptions.Center;
-        arrowTMP.color = VFXSearchUI.TEXT_PRIMARY;
+        arrowTMP.color = textColor;
 
         // Name text
         var nameGO = new GameObject("Name", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -231,13 +199,13 @@ public class HierarchyPanel : MonoBehaviour
         var nameRT = nameGO.GetComponent<RectTransform>();
         nameRT.anchorMin = new Vector2(0, 0);
         nameRT.anchorMax = new Vector2(1, 1);
-        nameRT.offsetMin = new Vector2(ARROW_WIDTH + 2, 0);
+        nameRT.offsetMin = new Vector2(arrowWidth + 2, 0);
         nameRT.offsetMax = new Vector2(-4, 0);
 
         var nameTMP = nameGO.GetComponent<TextMeshProUGUI>();
         nameTMP.fontSize = 12;
         nameTMP.alignment = TextAlignmentOptions.MidlineLeft;
-        nameTMP.color = VFXSearchUI.TEXT_PRIMARY;
+        nameTMP.color = textColor;
         nameTMP.overflowMode = TextOverflowModes.Ellipsis;
 
         return row;

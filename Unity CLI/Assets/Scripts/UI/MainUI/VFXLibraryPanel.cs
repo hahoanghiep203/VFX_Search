@@ -5,89 +5,48 @@ using System.Collections;
 using System.Collections.Generic;
 
 /// <summary>
-/// VFX Library panel — displays prefab cards with rendered thumbnails in a scrollable grid.
-/// Attach to a container RectTransform — it builds the UI inside it.
+/// VFX Library panel — loads prefabs and populates a manually-built ScrollView with thumbnail cards.
+/// 
+/// Setup:
+/// 1. Build the Library panel UI manually in Unity (Panel + ScrollView + Content)
+/// 2. Attach this script to any object (e.g. the VFXLibraryPanel itself)
+/// 3. Drag the ScrollView's "Content" RectTransform into the contentRoot field
 /// </summary>
 public class VFXLibraryPanel : MonoBehaviour
 {
-    [HideInInspector] public string prefabFolderPath = "Assets/VFX Prefabs";
+    [Header("References (drag from scene)")]
+    [Tooltip("The Content object inside your ScrollView (must have HorizontalLayoutGroup + ContentSizeFitter)")]
+    [SerializeField] private RectTransform contentRoot;
 
-    // Styling
-    const float CARD_SIZE = 130f;
-    const float THUMB_SIZE = 100f;
-    const float CARD_SPACING = 8f;
-    const int THUMBNAIL_RES = 128;
+    [Header("Settings")]
+    [SerializeField] private string prefabFolderPath = "Assets/VFX Prefabs";
 
-    private RectTransform contentRoot;
-    private ScrollRect scrollRect;
+    [Header("Card Styling")]
+    [SerializeField] private float cardSize = 130f;
+    [SerializeField] private float thumbSize = 100f;
+    [SerializeField] private int thumbnailResolution = 128;
+
+    [Header("Colors")]
+    [SerializeField] private Color cardColor = new Color32(45, 45, 45, 255);
+    [SerializeField] private Color cardHoverColor = new Color32(74, 74, 74, 255);
+    [SerializeField] private Color cardPressedColor = new Color32(59, 130, 246, 255);
+    [SerializeField] private Color textColor = new Color32(204, 204, 204, 255);
+
     private List<GameObject> prefabRefs = new List<GameObject>();
 
     void Start()
     {
-        BuildScrollView();
+        if (contentRoot == null)
+        {
+            Debug.LogError("[VFXLibraryPanel] contentRoot is not assigned! Drag your ScrollView's Content object into the Inspector.");
+            return;
+        }
+
         StartCoroutine(LoadPrefabsAndRenderThumbnails());
-    }
-
-    void BuildScrollView()
-    {
-        // Scroll view
-        var scrollGO = new GameObject("ScrollView", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
-        scrollGO.transform.SetParent(transform, false);
-        var scrollRT = scrollGO.GetComponent<RectTransform>();
-        scrollRT.anchorMin = Vector2.zero;
-        scrollRT.anchorMax = Vector2.one;
-        scrollRT.offsetMin = new Vector2(6, 6);
-        scrollRT.offsetMax = new Vector2(-6, -6);
-
-        scrollGO.GetComponent<Image>().color = VFXSearchUI.TRANSPARENT;
-
-        scrollRect = scrollGO.GetComponent<ScrollRect>();
-        scrollRect.horizontal = true;
-        scrollRect.vertical = false;
-        scrollRect.scrollSensitivity = 30f;
-        scrollRect.movementType = ScrollRect.MovementType.Clamped;
-
-        // Viewport
-        var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(Mask));
-        viewport.transform.SetParent(scrollGO.transform, false);
-        var vpRT = viewport.GetComponent<RectTransform>();
-        vpRT.anchorMin = Vector2.zero;
-        vpRT.anchorMax = Vector2.one;
-        vpRT.offsetMin = Vector2.zero;
-        vpRT.offsetMax = Vector2.zero;
-        viewport.GetComponent<Image>().color = VFXSearchUI.TRANSPARENT;
-        viewport.GetComponent<Mask>().showMaskGraphic = false;
-
-        scrollRect.viewport = vpRT;
-
-        // Content with horizontal layout
-        var content = new GameObject("Content", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
-        content.transform.SetParent(viewport.transform, false);
-        contentRoot = content.GetComponent<RectTransform>();
-        contentRoot.anchorMin = new Vector2(0, 0);
-        contentRoot.anchorMax = new Vector2(0, 1);
-        contentRoot.pivot = new Vector2(0, 0.5f);
-        contentRoot.offsetMin = Vector2.zero;
-        contentRoot.offsetMax = Vector2.zero;
-
-        var hlg = content.GetComponent<HorizontalLayoutGroup>();
-        hlg.spacing = CARD_SPACING;
-        hlg.padding = new RectOffset(4, 4, 4, 4);
-        hlg.childAlignment = TextAnchor.MiddleLeft;
-        hlg.childControlWidth = false;
-        hlg.childControlHeight = false;
-        hlg.childForceExpandWidth = false;
-        hlg.childForceExpandHeight = false;
-
-        var csf = content.GetComponent<ContentSizeFitter>();
-        csf.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        scrollRect.content = contentRoot;
     }
 
     IEnumerator LoadPrefabsAndRenderThumbnails()
     {
-        // Load prefabs
         LoadPrefabList();
 
         if (prefabRefs.Count == 0)
@@ -107,10 +66,10 @@ public class VFXLibraryPanel : MonoBehaviour
         cam.nearClipPlane = 0.1f;
         cam.farClipPlane = 100f;
 
-        var rt = new RenderTexture(THUMBNAIL_RES, THUMBNAIL_RES, 24, RenderTextureFormat.ARGB32);
+        var rt = new RenderTexture(thumbnailResolution, thumbnailResolution, 24, RenderTextureFormat.ARGB32);
         cam.targetTexture = rt;
 
-        Vector3 stagingPos = new Vector3(1000, 1000, 1000); // Far away staging area
+        Vector3 stagingPos = new Vector3(1000, 1000, 1000);
 
         foreach (var prefab in prefabRefs)
         {
@@ -123,7 +82,7 @@ public class VFXLibraryPanel : MonoBehaviour
             // Disable gameplay scripts
             VFXPreviewGuard.GuardInstance(instance);
 
-            // Wait a frame for VFX to initialize
+            // Wait for VFX to initialize
             camGO.SetActive(true);
             yield return null;
             yield return null;
@@ -143,8 +102,8 @@ public class VFXLibraryPanel : MonoBehaviour
 
             // Read pixels
             RenderTexture.active = rt;
-            var tex = new Texture2D(THUMBNAIL_RES, THUMBNAIL_RES, TextureFormat.RGBA32, false);
-            tex.ReadPixels(new Rect(0, 0, THUMBNAIL_RES, THUMBNAIL_RES), 0, 0);
+            var tex = new Texture2D(thumbnailResolution, thumbnailResolution, TextureFormat.RGBA32, false);
+            tex.ReadPixels(new Rect(0, 0, thumbnailResolution, thumbnailResolution), 0, 0);
             tex.Apply();
             RenderTexture.active = null;
 
@@ -191,11 +150,11 @@ public class VFXLibraryPanel : MonoBehaviour
         card.transform.SetParent(contentRoot, false);
 
         var le = card.GetComponent<LayoutElement>();
-        le.preferredWidth = CARD_SIZE;
-        le.preferredHeight = CARD_SIZE;
+        le.preferredWidth = cardSize;
+        le.preferredHeight = cardSize;
 
         var cardImg = card.GetComponent<Image>();
-        cardImg.color = VFXSearchUI.BG_DARK;
+        cardImg.color = cardColor;
 
         // Thumbnail image
         var thumbGO = new GameObject("Thumbnail", typeof(RectTransform), typeof(RawImage));
@@ -205,8 +164,8 @@ public class VFXLibraryPanel : MonoBehaviour
         thumbRT.anchorMax = new Vector2(0.5f, 1);
         thumbRT.pivot = new Vector2(0.5f, 1);
         thumbRT.anchoredPosition = new Vector2(0, -6);
-        thumbRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, THUMB_SIZE);
-        thumbRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, THUMB_SIZE);
+        thumbRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, thumbSize);
+        thumbRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, thumbSize);
 
         var rawImg = thumbGO.GetComponent<RawImage>();
         rawImg.texture = thumbnail;
@@ -224,7 +183,7 @@ public class VFXLibraryPanel : MonoBehaviour
         var nameTMP = nameGO.GetComponent<TextMeshProUGUI>();
         nameTMP.text = prefab.name.Replace("vfx_", "").Replace("FX_", "");
         nameTMP.fontSize = 10;
-        nameTMP.color = VFXSearchUI.TEXT_PRIMARY;
+        nameTMP.color = textColor;
         nameTMP.alignment = TextAlignmentOptions.Bottom;
         nameTMP.overflowMode = TextOverflowModes.Ellipsis;
 
@@ -232,9 +191,9 @@ public class VFXLibraryPanel : MonoBehaviour
         var btn = card.GetComponent<Button>();
         btn.transition = Selectable.Transition.ColorTint;
         var colors = btn.colors;
-        colors.normalColor = VFXSearchUI.BG_DARK;
-        colors.highlightedColor = VFXSearchUI.HOVER_COLOR;
-        colors.pressedColor = VFXSearchUI.BLUE_ACCENT;
+        colors.normalColor = cardColor;
+        colors.highlightedColor = cardHoverColor;
+        colors.pressedColor = cardPressedColor;
         btn.colors = colors;
 
         GameObject capturedPrefab = prefab;

@@ -24,12 +24,12 @@
 
 1. Select your **Main Camera**
 2. Add the **SceneViewport** script
-3. Set the values to match your panel sizes:
-   - Hierarchy Width: `250`
-   - Search Bar Height: `44`
-   - Library Height: `220`
+3. **Drag your panel RectTransforms** into the Inspector fields:
+   - Hierarchy Panel: drag the `HierarchyPanel` object
+   - Search Bar: drag the `SearchBar` object
+   - Library Panel: drag the `VFXLibraryPanel` object
 
-This makes the camera only render in the center area, leaving room for UI panels.
+The script automatically reads the actual panel sizes every frame, so it's **fully responsive** — if you resize panels or change the screen resolution, the camera viewport adjusts automatically.
 
 ---
 
@@ -38,19 +38,21 @@ This makes the camera only render in the center area, leaving room for UI panels
 ### 3a. Create the panel frame
 1. Under the Canvas, create: **Right-click → UI → Panel**
 2. Rename it to **`HierarchyPanel`**
-3. **RectTransform** anchoring:
-   - Anchor: **Left-stretch** (left edge, stretch vertically)
-   - Anchor Min: `(0, 0)` | Anchor Max: `(0, 1)`
-   - Left: `0` | Right: `0` | Top: `0` | Bottom: `220` *(leaves room for library)*
-   - Width: `250`
+3. **RectTransform** — click the anchor preset square, hold **Alt**, and pick **left-stretch** (left edge, stretch vertically):
+   - This sets Anchor Min: `(0, 0)` | Anchor Max: `(0, 1)`
+   - Then in the Inspector fields:
+     - **Pos X**: `125` *(half of width, centers it on the left edge)*
+     - **Width**: `250`
+     - **Top**: `0`
+     - **Bottom**: `220` *(leaves room for library)*
 4. **Image** color: `#2D2D2D` (dark background)
 
 ### 3b. Add the title bar
 1. Under `HierarchyPanel`, create: **UI → Panel**
 2. Rename to **`TitleBar`**
-3. Anchor to **top-stretch**:
+3. Anchor preset: **top-stretch** (top edge, stretch horizontally):
    - Anchor Min: `(0, 1)` | Anchor Max: `(1, 1)`
-   - Height: `24` | Left: `0` | Right: `0`
+   - **Left**: `0` | **Right**: `0` | **Height**: `24`
 4. Image color: `#333333`
 5. Add a **TextMeshPro - Text** child:
    - Text: `Hierarchy`
@@ -60,9 +62,9 @@ This makes the camera only render in the center area, leaving room for UI panels
 ### 3c. Add the scroll view
 1. Under `HierarchyPanel`, create: **Right-click → UI → Scroll View**
 2. Rename to **`ScrollView`**
-3. Anchor to fill below title bar:
+3. Anchor preset: **stretch-stretch** (fill parent):
    - Anchor Min: `(0, 0)` | Anchor Max: `(1, 1)`
-   - Top: `-24` *(below title bar)* | Left/Right/Bottom: `0`
+   - **Left**: `0` | **Right**: `0` | **Top**: `24` *(below title bar)* | **Bottom**: `0`
 4. On the **Scroll Rect**: uncheck **Horizontal**, keep **Vertical**
 5. Set scrollbar visibility to **Auto Hide And Expand Viewport** or delete the horizontal scrollbar
 6. Set the **Content** child's layout:
@@ -85,10 +87,9 @@ This makes the camera only render in the center area, leaving room for UI panels
 ### 4a. Create the bar
 1. Under Canvas, create: **UI → Panel**
 2. Rename to **`SearchBar`**
-3. Anchor to **top-stretch**, right of hierarchy:
+3. Anchor preset: **top-stretch** (top edge, stretch horizontally):
    - Anchor Min: `(0, 1)` | Anchor Max: `(1, 1)`
-   - Left: `250` *(hierarchy width)* | Right: `0`
-   - Height: `44`
+   - **Left**: `250` *(hierarchy width)* | **Right**: `0` | **Height**: `44`
 4. Image color: `#2D2D2D`
 5. Add **Horizontal Layout Group**:
    - Padding: `8, 8, 6, 6`
@@ -146,9 +147,9 @@ Moving left = more S weight, moving right = more K weight.
 ### 5a. Create the panel frame
 1. Under Canvas, create: **UI → Panel**
 2. Rename to **`VFXLibraryPanel`**
-3. Anchor to **bottom-stretch**:
+3. Anchor preset: **bottom-stretch** (bottom edge, stretch horizontally):
    - Anchor Min: `(0, 0)` | Anchor Max: `(1, 0)`
-   - Height: `220` | Left/Right/Bottom: `0`
+   - **Left**: `0` | **Right**: `0` | **Height**: `220`
 4. Image color: `#2D2D2D`
 
 ### 5b. Add the title bar
