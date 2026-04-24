@@ -4,23 +4,31 @@ using TMPro;
 using System.Collections.Generic;
 
 /// <summary>
-/// Hierarchy panel — populates a manually-built ScrollView with scene objects.
+/// Hierarchy panel — populates a ScrollView with scene objects using a prefab row template.
 /// 
 /// Setup:
-/// 1. Build the Hierarchy panel UI manually in Unity (Panel + ScrollView + Content)
-/// 2. Attach this script to any object (e.g. the HierarchyPanel itself)
-/// 3. Drag the ScrollView's "Content" RectTransform into the contentRoot field
+/// 1. Build the Hierarchy panel UI in Unity (Panel → ScrollView → Content)
+/// 2. Attach this script to any GameObject (e.g. the HierarchyPanel itself)
+/// 3. Drag the ScrollView's Content RectTransform into contentRoot
+/// 4. Create a Row prefab with a child named Name (TextMeshProUGUI) for the label,
+///    plus any static visuals (arrow image etc.) you want — the script only writes to Name.
 /// </summary>
 public class HierarchyPanel : MonoBehaviour
 {
     [Header("References (drag from scene)")]
     [Tooltip("The Content object inside your ScrollView (must have VerticalLayoutGroup + ContentSizeFitter)")]
     [SerializeField] private RectTransform contentRoot;
+    [Tooltip("Template row to clone for each hierarchy item. Expected child names: Arrow and Name (TextMeshProUGUI).")]
+    [SerializeField] private GameObject rowTemplate;
+
+    [Header("Hierarchy Filter")]
+    [Tooltip("Only objects under a scene root with this name are shown. The root itself is hidden.")]
+    [SerializeField] private string hierarchyRootName = "hierarchy";
+    [Tooltip("Objects whose names match any entry here are hidden from the hierarchy and never reparented into it.")]
+    [SerializeField] private string[] excludedNames = new string[0];
 
     [Header("Styling")]
-    [SerializeField] private float rowHeight = 22f;
     [SerializeField] private float indentSize = 18f;
-    [SerializeField] private float arrowWidth = 18f;
 
     [Header("Colors")]
     [SerializeField] private Color selectedColor = new Color32(59, 130, 246, 255);
@@ -31,11 +39,14 @@ public class HierarchyPanel : MonoBehaviour
     private HashSet<Transform> expandedNodes = new HashSet<Transform>();
     private Transform selectedObject;
     private RuntimeGizmos.TransformGizmo transformGizmo;
+    private Transform hierarchyRoot;
+    private HashSet<Transform> sceneRootsAtStartup = new HashSet<Transform>();
 
     private const float REFRESH_INTERVAL = 0.5f;
     private float refreshTimer;
     private List<GameObject> rowPool = new List<GameObject>();
     private int activeRowCount;
+    private Vector2 nameBaseOffsetMin; // cached from template so indent is additive
 
     void Start()
     {
@@ -47,12 +58,34 @@ public class HierarchyPanel : MonoBehaviour
             return;
         }
 
+        // If the template lives under Content, hide the source so only spawned clones appear.
+        if (rowTemplate != null && rowTemplate.transform.parent == contentRoot)
+        {
+            rowTemplate.SetActive(false);
+        }
+
+        // Cache the Name child's original offsetMin from the template for use as the indent base.
+        if (rowTemplate != null)
+        {
+            var nameTF = rowTemplate.transform.Find("Name");
+            if (nameTF != null)
+                nameBaseOffsetMin = nameTF.GetComponent<RectTransform>().offsetMin;
+        }
+
+        CacheInitialSceneRoots();
         RefreshHierarchy();
     }
 
     void Update()
     {
         if (contentRoot == null) return;
+
+        if (Application.isPlaying)
+        {
+            ReparentNewRuntimeRoots();
+            RefreshHierarchy();
+            return;
+        }
 
         refreshTimer += Time.unscaledDeltaTime;
         if (refreshTimer >= REFRESH_INTERVAL)
@@ -66,22 +99,24 @@ public class HierarchyPanel : MonoBehaviour
     {
         activeRowCount = 0;
 
-        // Get scene root objects
-        GameObject[] roots;
-        if (gameObject.scene.IsValid())
-            roots = gameObject.scene.GetRootGameObjects();
-        else
-            roots = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
+        // Find the dedicated hierarchy root(s) and display only their children.
+        if (!TryGetHierarchyRoot())
+            return;
+
+        GameObject[] roots = gameObject.scene.IsValid()
+            ? gameObject.scene.GetRootGameObjects()
+            : UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
 
         foreach (var root in roots)
         {
             if (root == null) continue;
 
-            // Skip UI Canvas objects
-            Canvas canvas = root.GetComponent<Canvas>();
-            if (canvas != null && canvas.renderMode == RenderMode.ScreenSpaceOverlay) continue;
+            if (!root.name.Equals(hierarchyRootName, System.StringComparison.OrdinalIgnoreCase)) continue;
 
-            AddNodeRecursive(root.transform, 0);
+            for (int i = 0; i < root.transform.childCount; i++)
+            {
+                AddNodeRecursive(root.transform.GetChild(i), 0);
+            }
         }
 
         // Hide unused rows
@@ -91,8 +126,79 @@ public class HierarchyPanel : MonoBehaviour
         }
     }
 
+    void CacheInitialSceneRoots()
+    {
+        sceneRootsAtStartup.Clear();
+
+        GameObject[] roots = gameObject.scene.IsValid()
+            ? gameObject.scene.GetRootGameObjects()
+            : UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
+
+        foreach (var root in roots)
+        {
+            if (root == null) continue;
+            if (root.name.Equals(hierarchyRootName, System.StringComparison.OrdinalIgnoreCase))
+            {
+                hierarchyRoot = root.transform;
+                continue;
+            }
+
+            sceneRootsAtStartup.Add(root.transform);
+        }
+    }
+
+    bool TryGetHierarchyRoot()
+    {
+        if (hierarchyRoot != null) return true;
+
+        GameObject[] roots = gameObject.scene.IsValid()
+            ? gameObject.scene.GetRootGameObjects()
+            : UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
+
+        foreach (var root in roots)
+        {
+            if (root == null) continue;
+            if (!root.name.Equals(hierarchyRootName, System.StringComparison.OrdinalIgnoreCase)) continue;
+
+            hierarchyRoot = root.transform;
+            return true;
+        }
+
+        return false;
+    }
+
+    void ReparentNewRuntimeRoots()
+    {
+        if (!TryGetHierarchyRoot()) return;
+
+        GameObject[] roots = gameObject.scene.IsValid()
+            ? gameObject.scene.GetRootGameObjects()
+            : UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
+
+        foreach (var root in roots)
+        {
+            if (root == null) continue;
+            if (root.transform == hierarchyRoot) continue;
+            if (root.transform.parent != null) continue;
+            if (sceneRootsAtStartup.Contains(root.transform)) continue;
+            if (IsExcluded(root.name)) continue; // skip excluded objects
+
+            root.transform.SetParent(hierarchyRoot, true);
+            sceneRootsAtStartup.Add(root.transform);
+        }
+    }
+
+    bool IsExcluded(string objName)
+    {
+        foreach (var excluded in excludedNames)
+            if (!string.IsNullOrEmpty(excluded) && objName.Equals(excluded, System.StringComparison.OrdinalIgnoreCase))
+                return true;
+        return false;
+    }
+
     void AddNodeRecursive(Transform node, int depth)
     {
+        if (IsExcluded(node.name)) return; // skip excluded objects
         bool hasChildren = node.childCount > 0;
         bool isExpanded = expandedNodes.Contains(node);
         bool isSelected = selectedObject == node;
@@ -127,35 +233,30 @@ public class HierarchyPanel : MonoBehaviour
 
         // Background color
         var bg = row.GetComponent<Image>();
-        bg.color = isSelected ? selectedColor : transparentColor;
+        if (bg != null)
+            bg.color = isSelected ? selectedColor : transparentColor;
 
-        // Arrow
-        var arrowText = row.transform.Find("Arrow").GetComponent<TextMeshProUGUI>();
-        if (hasChildren)
-        {
-            arrowText.text = isExpanded ? "▼" : "▶";
-            arrowText.color = textColor;
-        }
-        else
-        {
-            arrowText.text = "";
-        }
-
-        // Set indent via arrow position
-        var arrowRT = arrowText.GetComponent<RectTransform>();
-        arrowRT.offsetMin = new Vector2(depth * indentSize, 0);
-        arrowRT.offsetMax = new Vector2(depth * indentSize + arrowWidth, 0);
+        // Arrow block removed — arrow visuals are handled by the prefab template.
 
         // Name
-        var nameText = row.transform.Find("Name").GetComponent<TextMeshProUGUI>();
-        nameText.text = node.name;
-        nameText.color = isSelected ? Color.white : textColor;
+        var nameTransform = row.transform.Find("Name");
+        var nameText = nameTransform != null ? nameTransform.GetComponent<TextMeshProUGUI>() : null;
+        if (nameText != null)
+        {
+            nameText.text = node.name;
+            nameText.color = isSelected ? Color.white : textColor;
 
-        var nameRT = nameText.GetComponent<RectTransform>();
-        nameRT.offsetMin = new Vector2(depth * indentSize + arrowWidth + 2, 0);
+            var nameRT = nameText.GetComponent<RectTransform>();
+            // Indent additive on top of the prefab's original X position.
+            nameRT.offsetMin = new Vector2(nameBaseOffsetMin.x + depth * indentSize, nameBaseOffsetMin.y);
+        }
 
         // Button click handler
         var btn = row.GetComponent<Button>();
+        if (btn == null)
+            btn = row.AddComponent<Button>();
+
+        btn.transition = Selectable.Transition.None;
         btn.onClick.RemoveAllListeners();
 
         Transform capturedNode = node;
@@ -165,49 +266,15 @@ public class HierarchyPanel : MonoBehaviour
 
     GameObject BuildRowTemplate()
     {
-        var row = new GameObject("Row", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-        row.transform.SetParent(contentRoot, false);
+        if (rowTemplate == null)
+        {
+            Debug.LogError("[HierarchyPanel] rowTemplate is not assigned! Drag your Row prefab into the Inspector.");
+            return null;
+        }
 
-        var le = row.GetComponent<LayoutElement>();
-        le.preferredHeight = rowHeight;
-        le.minHeight = rowHeight;
-
-        var img = row.GetComponent<Image>();
-        img.color = transparentColor;
-
-        var btn = row.GetComponent<Button>();
-        btn.transition = Selectable.Transition.None;
-
-        // Arrow text
-        var arrowGO = new GameObject("Arrow", typeof(RectTransform), typeof(TextMeshProUGUI));
-        arrowGO.transform.SetParent(row.transform, false);
-        var arrowRT = arrowGO.GetComponent<RectTransform>();
-        arrowRT.anchorMin = new Vector2(0, 0);
-        arrowRT.anchorMax = new Vector2(0, 1);
-        arrowRT.pivot = new Vector2(0, 0.5f);
-        arrowRT.offsetMin = new Vector2(0, 0);
-        arrowRT.offsetMax = new Vector2(arrowWidth, 0);
-
-        var arrowTMP = arrowGO.GetComponent<TextMeshProUGUI>();
-        arrowTMP.fontSize = 10;
-        arrowTMP.alignment = TextAlignmentOptions.Center;
-        arrowTMP.color = textColor;
-
-        // Name text
-        var nameGO = new GameObject("Name", typeof(RectTransform), typeof(TextMeshProUGUI));
-        nameGO.transform.SetParent(row.transform, false);
-        var nameRT = nameGO.GetComponent<RectTransform>();
-        nameRT.anchorMin = new Vector2(0, 0);
-        nameRT.anchorMax = new Vector2(1, 1);
-        nameRT.offsetMin = new Vector2(arrowWidth + 2, 0);
-        nameRT.offsetMax = new Vector2(-4, 0);
-
-        var nameTMP = nameGO.GetComponent<TextMeshProUGUI>();
-        nameTMP.fontSize = 12;
-        nameTMP.alignment = TextAlignmentOptions.MidlineLeft;
-        nameTMP.color = textColor;
-        nameTMP.overflowMode = TextOverflowModes.Ellipsis;
-
+        var row = Instantiate(rowTemplate, contentRoot, false);
+        row.name = "Row";
+        row.SetActive(true);
         return row;
     }
 

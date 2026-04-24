@@ -18,6 +18,11 @@ public class CameraControl : MonoBehaviour
     public float yMinLimit = -20f;
     public float yMaxLimit = 80f;
 
+    [Header("UI Panels (for viewport checking)")]
+    public RectTransform hierarchyPanel;
+    public RectTransform searchBar;
+    public RectTransform libraryPanel;
+
     private float x = 0.0f;
     private float y = 0.0f;
 
@@ -37,6 +42,10 @@ public class CameraControl : MonoBehaviour
 
     void LateUpdate()
     {
+        // Only allow camera controls if mouse is in viewport (not over UI panels)
+        if (!IsMouseInViewport())
+            return;
+
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (scroll != 0)
         {
@@ -70,6 +79,25 @@ public class CameraControl : MonoBehaviour
         Quaternion rotation = Quaternion.Euler(y, x, 0);
         Vector3 negDistance = new Vector3(0.0f, 0.0f, -distance);
         Vector3 position = rotation * negDistance + target.position;
+
+    bool IsMouseInViewport()
+    {
+        Vector2 mousePos = Input.mousePosition;
+
+        // Calculate panel sizes (fallback if not assigned)
+        float hierarchyWidth = hierarchyPanel != null ? hierarchyPanel.rect.width : 350f;
+        float searchBarHeight = searchBar != null ? searchBar.rect.height : 150f;
+        float libraryHeight = libraryPanel != null ? libraryPanel.rect.height : 250f;
+
+        // Valid viewport: right of hierarchy panel, below search bar, above library panel
+        float minX = hierarchyWidth;
+        float maxX = Screen.width;
+        float minY = searchBarHeight;
+        float maxY = Screen.height - libraryHeight;
+
+        return mousePos.x >= minX && mousePos.x <= maxX &&
+               mousePos.y >= minY && mousePos.y <= maxY;
+    }
 
         transform.rotation = rotation;
         transform.position = position;

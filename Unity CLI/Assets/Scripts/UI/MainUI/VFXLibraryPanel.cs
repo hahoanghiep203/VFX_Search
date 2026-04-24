@@ -17,6 +17,9 @@ public class VFXLibraryPanel : MonoBehaviour
     [Header("References (drag from scene)")]
     [Tooltip("The Content object inside your ScrollView (must have HorizontalLayoutGroup + ContentSizeFitter)")]
     [SerializeField] private RectTransform contentRoot;
+    
+    [Tooltip("Optional: Card template to clone. If left empty, cards will be built from code.")]
+    [SerializeField] private GameObject cardTemplate;
 
     [Header("Settings")]
     [SerializeField] private string prefabFolderPath = "Assets/VFX Prefabs";
@@ -145,57 +148,66 @@ public class VFXLibraryPanel : MonoBehaviour
 
     void CreateCard(GameObject prefab, Texture2D thumbnail)
     {
-        // Card container
-        var card = new GameObject($"Card_{prefab.name}", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-        card.transform.SetParent(contentRoot, false);
+        GameObject card;
 
-        var le = card.GetComponent<LayoutElement>();
-        le.preferredWidth = cardSize;
-        le.preferredHeight = cardSize;
+        // If template is assigned, clone it; otherwise build from code
+        if (cardTemplate != null)
+        {
+            card = Instantiate(cardTemplate, contentRoot, false);
+            card.name = $"Card_{prefab.name}";
+            card.SetActive(true);
+        }
+        else
+        {
+            // Fallback: build card from scratch
+            card = new GameObject($"Card_{prefab.name}", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+            card.transform.SetParent(contentRoot, false);
 
-        var cardImg = card.GetComponent<Image>();
-        cardImg.color = cardColor;
+            var le = card.GetComponent<LayoutElement>();
+            le.preferredWidth = cardSize;
+            le.preferredHeight = cardSize;
 
-        // Thumbnail image
-        var thumbGO = new GameObject("Thumbnail", typeof(RectTransform), typeof(RawImage));
-        thumbGO.transform.SetParent(card.transform, false);
-        var thumbRT = thumbGO.GetComponent<RectTransform>();
-        thumbRT.anchorMin = new Vector2(0.5f, 1);
-        thumbRT.anchorMax = new Vector2(0.5f, 1);
-        thumbRT.pivot = new Vector2(0.5f, 1);
-        thumbRT.anchoredPosition = new Vector2(0, -6);
-        thumbRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, thumbSize);
-        thumbRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, thumbSize);
+            var cardImg = card.GetComponent<Image>();
+            cardImg.color = cardColor;
 
-        var rawImg = thumbGO.GetComponent<RawImage>();
-        rawImg.texture = thumbnail;
+            // Thumbnail image
+            var thumbGO = new GameObject("Thumbnail", typeof(RectTransform), typeof(RawImage));
+            thumbGO.transform.SetParent(card.transform, false);
+            var thumbRT = thumbGO.GetComponent<RectTransform>();
+            thumbRT.anchorMin = new Vector2(0.5f, 1);
+            thumbRT.anchorMax = new Vector2(0.5f, 1);
+            thumbRT.pivot = new Vector2(0.5f, 1);
+            thumbRT.anchoredPosition = new Vector2(0, -6);
+            thumbRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, thumbSize);
+            thumbRT.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, thumbSize);
 
-        // Name label
-        var nameGO = new GameObject("Name", typeof(RectTransform), typeof(TextMeshProUGUI));
-        nameGO.transform.SetParent(card.transform, false);
-        var nameRT = nameGO.GetComponent<RectTransform>();
-        nameRT.anchorMin = new Vector2(0, 0);
-        nameRT.anchorMax = new Vector2(1, 0);
-        nameRT.pivot = new Vector2(0.5f, 0);
-        nameRT.offsetMin = new Vector2(2, 2);
-        nameRT.offsetMax = new Vector2(-2, 22);
+            // Name label
+            var nameGO = new GameObject("Name", typeof(RectTransform), typeof(TextMeshProUGUI));
+            nameGO.transform.SetParent(card.transform, false);
+            var nameRT = nameGO.GetComponent<RectTransform>();
+            nameRT.anchorMin = new Vector2(0, 0);
+            nameRT.anchorMax = new Vector2(1, 0);
+            nameRT.pivot = new Vector2(0.5f, 0);
+            nameRT.offsetMin = new Vector2(2, 2);
+            nameRT.offsetMax = new Vector2(-2, 22);
+        }
 
-        var nameTMP = nameGO.GetComponent<TextMeshProUGUI>();
-        nameTMP.text = prefab.name.Replace("vfx_", "").Replace("FX_", "");
-        nameTMP.fontSize = 10;
-        nameTMP.color = textColor;
-        nameTMP.alignment = TextAlignmentOptions.Bottom;
-        nameTMP.overflowMode = TextOverflowModes.Ellipsis;
+        // Update thumbnail (works for both template and built cards)
+        var thumbRawImg = card.transform.Find("Thumbnail").GetComponent<RawImage>();
+        if (thumbRawImg != null)
+        {
+            thumbRawImg.texture = thumbnail;
+        }
 
-        // Click to spawn
+        // Update name label
+        var nameText = card.transform.Find("Name").GetComponent<TextMeshProUGUI>();
+        if (nameText != null)
+        {
+            nameText.text = prefab.name.Replace("vfx_", "").Replace("FX_", "");
+        }
+
+        // Wire up click to spawn
         var btn = card.GetComponent<Button>();
-        btn.transition = Selectable.Transition.ColorTint;
-        var colors = btn.colors;
-        colors.normalColor = cardColor;
-        colors.highlightedColor = cardHoverColor;
-        colors.pressedColor = cardPressedColor;
-        btn.colors = colors;
-
         GameObject capturedPrefab = prefab;
         btn.onClick.AddListener(() => SpawnPrefab(capturedPrefab));
     }

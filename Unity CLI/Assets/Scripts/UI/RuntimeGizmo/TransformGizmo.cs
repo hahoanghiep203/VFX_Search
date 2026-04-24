@@ -766,12 +766,13 @@ namespace RuntimeGizmos
 			return results;
 		}
 
-		// Walks up the hierarchy to find the scene root object (the prefab instance root).
-		// In Unity, scene root objects have parent == null.
+		// Walks up the hierarchy to find the selectable root — the direct child of the
+		// scene root. Objects parented under a container (e.g. "hierarchy") are resolved
+		// to their immediate child of that container, not the container itself.
 		Transform GetSelectionRoot(Transform target)
 		{
 			Transform current = target;
-			while(current.parent != null)
+			while(current.parent != null && current.parent.parent != null)
 			{
 				current = current.parent;
 			}
