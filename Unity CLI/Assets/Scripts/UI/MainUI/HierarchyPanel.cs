@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.VFX;
 using TMPro;
 using System.Collections.Generic;
 
@@ -28,7 +29,6 @@ public class HierarchyPanel : MonoBehaviour
     [SerializeField] private string[] excludedNames = new string[0];
 
     [Header("Styling")]
-    [SerializeField] private float indentSize = 18f;
 
     [Header("Colors")]
     [SerializeField] private Color selectedColor = new Color32(59, 130, 246, 255);
@@ -36,7 +36,6 @@ public class HierarchyPanel : MonoBehaviour
     [SerializeField] private Color transparentColor = new Color(0, 0, 0, 0);
 
     // State
-    private HashSet<Transform> expandedNodes = new HashSet<Transform>();
     private Transform selectedObject;
     private RuntimeGizmos.TransformGizmo transformGizmo;
     private Transform hierarchyRoot;
@@ -72,13 +71,42 @@ public class HierarchyPanel : MonoBehaviour
                 nameBaseOffsetMin = nameTF.GetComponent<RectTransform>().offsetMin;
         }
 
+        // Subscribe to viewport selection so clicking in the scene also restarts effects.
+        if (transformGizmo != null)
+            transformGizmo.onSelectionChanged += OnViewportSelected;
+
         CacheInitialSceneRoots();
+        RefreshHierarchy();
+    }
+
+    void OnDestroy()
+    {
+        if (transformGizmo != null)
+            transformGizmo.onSelectionChanged -= OnViewportSelected;
+    }
+
+    void OnViewportSelected(Transform node)
+    {
+        selectedObject = node;
+        RestartEffects(node);
         RefreshHierarchy();
     }
 
     void Update()
     {
         if (contentRoot == null) return;
+
+        // Delete selected object when Delete key is pressed.
+        if (Input.GetKeyDown(KeyCode.Delete) && selectedObject != null)
+        {
+            if (transformGizmo != null)
+                transformGizmo.ClearTargets(false);
+
+            Destroy(selectedObject.gameObject);
+            selectedObject = null;
+            RefreshHierarchy();
+            return;
+        }
 
         if (Application.isPlaying)
         {
@@ -113,9 +141,12 @@ public class HierarchyPanel : MonoBehaviour
 
             if (!root.name.Equals(hierarchyRootName, System.StringComparison.OrdinalIgnoreCase)) continue;
 
+            // Flat list — only direct children of the hierarchy root are shown.
             for (int i = 0; i < root.transform.childCount; i++)
             {
-                AddNodeRecursive(root.transform.GetChild(i), 0);
+                Transform child = root.transform.GetChild(i);
+                if (!IsExcluded(child.name))
+                    CreateRow(child, child == selectedObject);
             }
         }
 
@@ -196,25 +227,9 @@ public class HierarchyPanel : MonoBehaviour
         return false;
     }
 
-    void AddNodeRecursive(Transform node, int depth)
-    {
-        if (IsExcluded(node.name)) return; // skip excluded objects
-        bool hasChildren = node.childCount > 0;
-        bool isExpanded = expandedNodes.Contains(node);
-        bool isSelected = selectedObject == node;
 
-        CreateRow(node, depth, hasChildren, isExpanded, isSelected);
 
-        if (hasChildren && isExpanded)
-        {
-            for (int i = 0; i < node.childCount; i++)
-            {
-                AddNodeRecursive(node.GetChild(i), depth + 1);
-            }
-        }
-    }
-
-    void CreateRow(Transform node, int depth, bool hasChildren, bool isExpanded, bool isSelected)
+    void CreateRow(Transform node, bool isSelected)
     {
         GameObject row;
 
@@ -236,8 +251,6 @@ public class HierarchyPanel : MonoBehaviour
         if (bg != null)
             bg.color = isSelected ? selectedColor : transparentColor;
 
-        // Arrow block removed — arrow visuals are handled by the prefab template.
-
         // Name
         var nameTransform = row.transform.Find("Name");
         var nameText = nameTransform != null ? nameTransform.GetComponent<TextMeshProUGUI>() : null;
@@ -247,8 +260,7 @@ public class HierarchyPanel : MonoBehaviour
             nameText.color = isSelected ? Color.white : textColor;
 
             var nameRT = nameText.GetComponent<RectTransform>();
-            // Indent additive on top of the prefab's original X position.
-            nameRT.offsetMin = new Vector2(nameBaseOffsetMin.x + depth * indentSize, nameBaseOffsetMin.y);
+            nameRT.offsetMin = nameBaseOffsetMin;
         }
 
         // Button click handler
@@ -260,8 +272,7 @@ public class HierarchyPanel : MonoBehaviour
         btn.onClick.RemoveAllListeners();
 
         Transform capturedNode = node;
-        bool capturedHasChildren = hasChildren;
-        btn.onClick.AddListener(() => OnRowClicked(capturedNode, capturedHasChildren));
+        btn.onClick.AddListener(() => OnRowClicked(capturedNode));
     }
 
     GameObject BuildRowTemplate()
@@ -278,18 +289,8 @@ public class HierarchyPanel : MonoBehaviour
         return row;
     }
 
-    void OnRowClicked(Transform node, bool hasChildren)
+    void OnRowClicked(Transform node)
     {
-        // Toggle expand/collapse
-        if (hasChildren)
-        {
-            if (expandedNodes.Contains(node))
-                expandedNodes.Remove(node);
-            else
-                expandedNodes.Add(node);
-        }
-
-        // Select
         selectedObject = node;
 
         // Integrate with TransformGizmo
@@ -299,7 +300,27 @@ public class HierarchyPanel : MonoBehaviour
             transformGizmo.AddTarget(node, false);
         }
 
+        // Restart any one-shot effects on the selected object.
+        RestartEffects(node);
+
         RefreshHierarchy();
+    }
+
+    void RestartEffects(Transform node)
+    {
+        // Particle Systems
+        foreach (var ps in node.GetComponentsInChildren<ParticleSystem>(true))
+        {
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            ps.Play();
+        }
+
+        // VFX Graph
+        foreach (var vfx in node.GetComponentsInChildren<VisualEffect>(true))
+        {
+            vfx.Stop();
+            vfx.Play();
+        }
     }
 
     /// <summary>Returns the currently selected transform.</summary>

@@ -88,6 +88,8 @@ namespace RuntimeGizmos
 
 		public Action onCheckForSelectedAxis;
 		public Action onDrawCustomGizmo;
+		/// <summary>Fired whenever the primary selected target changes via viewport click.</summary>
+		public Action<Transform> onSelectionChanged;
 
 		public Camera myCamera {get; private set;}
 
@@ -826,6 +828,8 @@ namespace RuntimeGizmos
 
 			ClearTargets(false);
 			AddTarget(target, false);
+
+			if(onSelectionChanged != null) onSelectionChanged(target);
 		}
 
 		void AddTargetHighlightedRenderers(Transform target)

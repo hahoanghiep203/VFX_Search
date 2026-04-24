@@ -26,6 +26,10 @@ public class CameraControl : MonoBehaviour
     private float x = 0.0f;
     private float y = 0.0f;
 
+    // Drag-lock: once a camera action starts inside the viewport, keep it
+    // active until all relevant buttons are released (even if mouse leaves viewport).
+    private bool isDragging = false;
+
     void Start()
     {
         Vector3 angles = transform.eulerAngles;
@@ -42,17 +46,27 @@ public class CameraControl : MonoBehaviour
 
     void LateUpdate()
     {
-        // Only allow camera controls if mouse is in viewport (not over UI panels)
-        if (!IsMouseInViewport())
-            return;
+        bool altHeld = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+        bool anyDragButton = Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2);
 
-        float scroll = Input.GetAxis("Mouse ScrollWheel");
-        if (scroll != 0)
+        // Start a drag-lock when a drag button is first pressed inside the viewport.
+        if (!isDragging && anyDragButton && altHeld && IsMouseInViewport())
+            isDragging = true;
+
+        // Release drag-lock when all buttons are up.
+        if (!anyDragButton)
+            isDragging = false;
+
+        // Allow scroll zoom any time the mouse is in the viewport (no drag needed).
+        if (IsMouseInViewport())
         {
-            distance -= scroll * zoomSpeed;
+            float scroll = Input.GetAxis("Mouse ScrollWheel");
+            if (scroll != 0)
+                distance -= scroll * zoomSpeed;
         }
 
-        if (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt))
+        // Only process drag-based actions while drag-lock is held.
+        if (isDragging && altHeld)
         {
             if (Input.GetMouseButton(0))
             {
@@ -63,8 +77,8 @@ public class CameraControl : MonoBehaviour
 
             if (Input.GetMouseButton(2))
             {
-                Vector3 panDirection = -transform.right * (Input.GetAxis("Mouse X") * panSpeed) + 
-                                       -transform.up * (Input.GetAxis("Mouse Y") * panSpeed);
+                Vector3 panDirection = -transform.right * (Input.GetAxis("Mouse X") * panSpeed) +
+                                       -transform.up   * (Input.GetAxis("Mouse Y") * panSpeed);
                 target.position += panDirection;
             }
 
@@ -80,16 +94,18 @@ public class CameraControl : MonoBehaviour
         Vector3 negDistance = new Vector3(0.0f, 0.0f, -distance);
         Vector3 position = rotation * negDistance + target.position;
 
+        transform.rotation = rotation;
+        transform.position = position;
+    }
+
     bool IsMouseInViewport()
     {
         Vector2 mousePos = Input.mousePosition;
 
-        // Calculate panel sizes (fallback if not assigned)
-        float hierarchyWidth = hierarchyPanel != null ? hierarchyPanel.rect.width : 350f;
-        float searchBarHeight = searchBar != null ? searchBar.rect.height : 150f;
-        float libraryHeight = libraryPanel != null ? libraryPanel.rect.height : 250f;
+        float hierarchyWidth  = hierarchyPanel != null ? hierarchyPanel.rect.width  : 350f;
+        float searchBarHeight = searchBar      != null ? searchBar.rect.height      : 150f;
+        float libraryHeight   = libraryPanel   != null ? libraryPanel.rect.height   : 250f;
 
-        // Valid viewport: right of hierarchy panel, below search bar, above library panel
         float minX = hierarchyWidth;
         float maxX = Screen.width;
         float minY = searchBarHeight;
@@ -99,14 +115,10 @@ public class CameraControl : MonoBehaviour
                mousePos.y >= minY && mousePos.y <= maxY;
     }
 
-        transform.rotation = rotation;
-        transform.position = position;
-    }
-
     public static float ClampAngle(float angle, float min, float max)
     {
         if (angle < -360F) angle += 360F;
-        if (angle > 360F) angle -= 360F;
+        if (angle >  360F) angle -= 360F;
         return Mathf.Clamp(angle, min, max);
     }
 }
