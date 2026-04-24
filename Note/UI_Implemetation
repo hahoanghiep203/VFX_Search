@@ -261,4 +261,135 @@ Since the UI is built manually, the scripts only need to:
     [ ] ScrollView with Content (HorizontalLayoutGroup + ContentSizeFitter)
     [ ] VFXLibraryPanel script attached
     [ ] (Optional) Card template object
+[ ] EffectPlaybackControls (bottom of camera viewport, above library panel)
+    [ ] Panel anchored above VFXLibraryPanel (Left: 250, Height: 52, PosY: 220)
+    [ ] Play | Restart | Stop buttons
+    [ ] Stats strip: Speed | Time | Particles
+    [ ] EffectPlaybackControls script attached
 ```
+
+---
+
+## Step 8: Build the Effect Playback Controls Bar
+
+A compact HUD bar that floats at the bottom of the camera viewport, just above the VFX Library panel.
+It shows transport buttons and live per-frame stats for the currently selected effect.
+
+### 8a. Create the panel
+
+1. Under Canvas, create: **UI → Panel**
+2. Rename to **`EffectPlaybackControls`**
+3. **RectTransform** — anchor to bottom-stretch, sitting above the library panel:
+   - Anchor Min: `(0, 0)` | Anchor Max: `(1, 0)`
+   - **Left**: `250` *(keeps it clear of the hierarchy column)*
+   - **Right**: `0`
+   - **Height**: `52`
+   - **Pos Y**: `220` *(= library panel height — lifts it just above)*
+4. Image color: `#1C1C1C` (alpha `220` for slight transparency)
+5. Add **Horizontal Layout Group**:
+   - Padding: `10, 10, 8, 8` | Spacing: `12`
+   - Child Alignment: **Middle Left**
+   - Child Control Height: ✓ | Child Force Expand Height: ✓
+
+---
+
+### 8b. Transport buttons
+
+Create three buttons inside the panel:
+
+| Name | Label |
+|---|---|
+| `PlayButton` | `▶  Play` |
+| `RestartButton` | `↺  Restart` |
+| `StopButton` | `■  Stop` |
+
+For each:
+1. **UI → Button - TextMeshPro**
+2. **Layout Element**: Preferred Width `72`, Preferred Height `32`
+3. Image: `#333333` | Text: Bold, size `12`, `#CCCCCC`
+
+---
+
+### 8c. Vertical divider (optional)
+
+1. **UI → Image** → rename `Divider`
+2. **Layout Element**: Preferred Width `1`, Preferred Height `30`
+3. Color: `#444444`
+
+---
+
+### 8d. Stats strip
+
+1. **UI → Empty** → rename **`StatsStrip`**
+2. Add **Horizontal Layout Group**: Spacing `20`, Child Alignment Middle Left
+3. Add **Layout Element**: Flexible Width `1`
+
+Inside `StatsStrip`, add three stat groups. Each group is a horizontal container with two TMP texts:
+
+| Group name | Label text | Value object name | Default |
+|---|---|---|---|
+| `SpeedStat` | `Speed` | `Value` | `1.0×` |
+| `TimeStat` | `Time` | `Value` | `0.00 s` |
+| `ParticlesStat` | `Particles` | `Value` | `0` |
+
+For each group:
+1. **UI → Empty** with **Horizontal Layout Group** (spacing `4`, Child Alignment Middle Left)
+2. Label TMP: size `10`, color `#888888`
+3. Value TMP (rename `Value`): size `11`, Bold, color `#DDDDDD`
+
+---
+
+### 8e. Assign the script
+
+1. Add **EffectPlaybackControls** script to the `EffectPlaybackControls` panel
+2. Assign in Inspector:
+
+| Field | Object |
+|---|---|
+| `hierarchyPanel` | `HierarchyPanel` script component |
+| `playButton` | `PlayButton` |
+| `restartButton` | `RestartButton` |
+| `stopButton` | `StopButton` |
+| `speedValueText` | `SpeedStat/Value` |
+| `timeValueText` | `TimeStat/Value` |
+| `particlesValueText` | `ParticlesStat/Value` |
+
+---
+
+### 8f. Script behaviour plan (`EffectPlaybackControls.cs`)
+
+```
+EffectPlaybackControls
+│
+├── References
+│     HierarchyPanel hierarchyPanel   ← polls GetSelected() each frame
+│     Button playButton / restartButton / stopButton
+│     TMP_Text speedValueText / timeValueText / particlesValueText
+│
+├── Update()
+│     • If nothing selected → show "--" for all stats, disable buttons
+│     • Reads ParticleSystem or VisualEffect from selected object
+│     • Time      → ps.time  or vfx.time
+│     • Particles → ps.particleCount
+│     • Speed     → ps.main.simulationSpeed
+│
+├── OnPlayClicked()
+│     ParticleSystem → ps.Play()
+│     VisualEffect   → vfx.Play()
+│
+├── OnRestartClicked()
+│     ParticleSystem → ps.Stop(clear) + ps.Play()
+│     VisualEffect   → vfx.Stop() + vfx.Play()
+│
+└── OnStopClicked()
+      ParticleSystem → ps.Stop(withoutClear)
+      VisualEffect   → vfx.Stop()
+```
+
+> [!NOTE]
+> If the selected object has both a ParticleSystem and VisualEffect, ParticleSystem takes priority for stats display.
+
+> [!TIP]
+> Buttons are interactable only when an object is selected (`GetSelected() != null`).
+> Use `button.interactable = false` to grey them out automatically.
+
