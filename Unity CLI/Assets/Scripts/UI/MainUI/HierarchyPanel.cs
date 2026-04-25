@@ -88,7 +88,6 @@ public class HierarchyPanel : MonoBehaviour
     void OnViewportSelected(Transform node)
     {
         selectedObject = node;
-        RestartEffects(node);
         RefreshHierarchy();
     }
 
@@ -300,28 +299,10 @@ public class HierarchyPanel : MonoBehaviour
             transformGizmo.AddTarget(node, false);
         }
 
-        // Restart any one-shot effects on the selected object.
-        RestartEffects(node);
-
         RefreshHierarchy();
     }
 
-    void RestartEffects(Transform node)
-    {
-        // Particle Systems
-        foreach (var ps in node.GetComponentsInChildren<ParticleSystem>(true))
-        {
-            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            ps.Play();
-        }
 
-        // VFX Graph
-        foreach (var vfx in node.GetComponentsInChildren<VisualEffect>(true))
-        {
-            vfx.Stop();
-            vfx.Play();
-        }
-    }
 
     /// <summary>Returns the currently selected transform.</summary>
     public Transform GetSelected() => selectedObject;
