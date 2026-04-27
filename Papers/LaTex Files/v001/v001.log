@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.4.15)  22 APR 2026 15:36
+=======
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.4.20)  22 APR 2026 15:14
+>>>>>>> Stashed changes
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1874,6 +1878,7 @@ Package logreq Info: Writing requests to 'v001.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
+<<<<<<< Updated upstream
  24083 strings out of 467871
  414008 string characters out of 5428443
  1247674 words of memory out of 5000000
@@ -1883,6 +1888,17 @@ Here is how much of TeX's memory you used:
  78i,12n,81p,1660b,1505s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/vntex/urwvn/ucrr8v.pfb><C:/Users/leoni/AppData/Roaming/MiKTeX/fonts/type1/public/urw-base35/usyr.pfb><C:/Users/leoni/AppData/Roaming/MiKTeX/fonts/type1/public/urw-base35/usyr.pfb><C:/Program Files/MiKTeX/fonts/type1/vntex/urwvn/utmb8v.pfb><C:/Program Files/MiKTeX/fonts/type1/vntex/urwvn/utmbi8v.pfb><C:/Users/leoni/AppData/Roaming/MiKTeX/fonts/type1/public/urw-base35/utmr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><C:/Users/leoni/AppData/Roaming/MiKTeX/fonts/type1/public/urw-base35/utmri8a.pfb><C:/Program Files/MiKTeX/fonts/type1/vntex/urwvn/utmri8v.pfb>
 Output written on v001.pdf (10 pages, 2681082 bytes).
+=======
+ 24110 strings out of 467691
+ 413028 string characters out of 5427493
+ 1250994 words of memory out of 5000000
+ 52743 multiletter control sequences out of 15000+600000
+ 722806 words of font info for 174 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 78i,12n,81p,1651b,1498s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><D:/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmb8v.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmbi8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmr8v.pfb><D:/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb><D:/Programs/MiKTeX/fonts/type1/vntex/urwvn/utmri8v.pfb>
+Output written on v001.pdf (10 pages, 2680839 bytes).
+>>>>>>> Stashed changes
 PDF statistics:
  350 PDF objects out of 1000 (max. 8388607)
  99 named destinations out of 1000 (max. 500000)
