@@ -11,8 +11,8 @@ class LLMTranslator:
     """
     def __init__(
         self,
-        model_name: str = "gemma4:e4b",
-        provider: str = "ollama",
+        model_name: str = "gemma-4-31b-it",
+        provider: str = "google_ai_studio",
         timeout_seconds: int = 120,
         max_retries: int = 2,
         google_api_key: str = "",

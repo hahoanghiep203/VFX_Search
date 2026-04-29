@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import List
@@ -9,6 +10,23 @@ from typing import List
 
 SEARCH_BE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SEARCH_BE_DIR.parent
+
+
+def _load_local_env() -> None:
+    env_path = SEARCH_BE_DIR / ".env"
+    if not env_path.exists():
+        return
+
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
 
 
 def _prepare_import_paths() -> None:
@@ -85,6 +103,16 @@ def _run_combine_benchmarks(forwarded_args: List[str]) -> None:
     print(f"[combine] Combined report: {out}")
 
 
+def _run_serve(forwarded_args: List[str]) -> None:
+    _prepare_import_paths()
+    from search_server import build_parser as build_server_parser
+    from search_server import run_from_namespace
+
+    parser = build_server_parser()
+    args = parser.parse_args(forwarded_args)
+    run_from_namespace(args)
+
+
 def _run_search(args: argparse.Namespace) -> None:
     _prepare_import_paths()
     from engine import VFXSearchEngine
@@ -159,7 +187,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="Combine Search BE query10/full22/top5 benchmark reports into one markdown file.",
     )
 
+    subparsers.add_parser(
+        "serve",
+        help="Run HTTP search backend for Unity UI integration.",
+    )
+
     default_database = str(REPO_ROOT / "Unity CLI" / "VFXData" / "Representations")
+    default_llm_provider = os.getenv("LLM_PROVIDER", "google_ai_studio")
+    default_llm_model = os.getenv("LLM_MODEL", "gemma-4-31b-it")
+    default_google_api_key = os.getenv("GOOGLE_API_KEY", "")
     search_parser = subparsers.add_parser(
         "search",
         help="Run search module with text query and optional K JSON query.",
@@ -170,17 +206,19 @@ def build_parser() -> argparse.ArgumentParser:
     search_parser.add_argument("--w-s", type=float, default=0.3, help="Semantic weight.")
     search_parser.add_argument("--w-k", type=float, default=0.7, help="Kinematic weight.")
     search_parser.add_argument("--top-k", type=int, default=5, help="Number of results to return.")
-    search_parser.add_argument("--llm-provider", default="ollama", choices=["ollama", "google_ai_studio"], help="LLM provider for text->K translation.")
-    search_parser.add_argument("--llm-model", default="gemma4:e4b", help="LLM model name.")
+    search_parser.add_argument("--llm-provider", default=default_llm_provider, choices=["ollama", "google_ai_studio"], help="LLM provider for text->K translation.")
+    search_parser.add_argument("--llm-model", default=default_llm_model, help="LLM model name.")
     search_parser.add_argument("--llm-timeout-seconds", type=int, default=120, help="LLM request timeout in seconds.")
     search_parser.add_argument("--llm-max-retries", type=int, default=2, help="Max retries for text->K translation.")
-    search_parser.add_argument("--google-api-key", default="", help="Google API key (used with google_ai_studio provider).")
+    search_parser.add_argument("--google-api-key", default=default_google_api_key, help="Google API key (used with google_ai_studio provider).")
     search_parser.add_argument("--output-json", default="", help="Optional output path for full JSON search results.")
 
     return parser
 
 
 def main() -> None:
+    _load_local_env()
+
     if len(sys.argv) > 1:
         command = sys.argv[1]
         forwarded_args = sys.argv[2:]
@@ -205,6 +243,10 @@ def main() -> None:
             _run_combine_benchmarks(forwarded_args)
             return
 
+        if command == "serve":
+            _run_serve(forwarded_args)
+            return
+
     parser = build_parser()
     args = parser.parse_args()
 
@@ -226,6 +268,10 @@ def main() -> None:
 
     if args.command == "combine-benchmarks":
         _run_combine_benchmarks([])
+        return
+
+    if args.command == "serve":
+        _run_serve([])
         return
 
     if args.command == "search":

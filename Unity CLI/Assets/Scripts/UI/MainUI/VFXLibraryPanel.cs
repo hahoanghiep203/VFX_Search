@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using System;
 
 /// <summary>
 /// VFX Library panel — loads prefabs and populates a manually-built ScrollView with thumbnail cards.
@@ -36,6 +37,10 @@ public class VFXLibraryPanel : MonoBehaviour
     [SerializeField] private Color textColor = new Color32(204, 204, 204, 255);
 
     private List<GameObject> prefabRefs = new List<GameObject>();
+    private readonly List<GameObject> createdCards = new List<GameObject>();
+    private readonly Dictionary<string, GameObject> cardByPrefabName = new Dictionary<string, GameObject>(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, GameObject> prefabByName = new Dictionary<string, GameObject>(StringComparer.OrdinalIgnoreCase);
+    private Coroutine activeResultRoutine;
 
     void Start()
     {
@@ -45,91 +50,157 @@ public class VFXLibraryPanel : MonoBehaviour
             return;
         }
 
-        StartCoroutine(LoadPrefabsAndRenderThumbnails());
+        LoadPrefabList();
+        ClearVisibleCards();
     }
 
-    IEnumerator LoadPrefabsAndRenderThumbnails()
+    void OnDisable()
     {
-        LoadPrefabList();
-
-        if (prefabRefs.Count == 0)
+        if (activeResultRoutine != null)
         {
-            Debug.LogWarning("[VFXLibrary] No prefabs found.");
+            StopCoroutine(activeResultRoutine);
+            activeResultRoutine = null;
+        }
+        CleanupThumbnailCameraObjects();
+    }
+
+    public void ClearVisibleCards()
+    {
+        for (int i = 0; i < createdCards.Count; i++)
+        {
+            if (createdCards[i] != null)
+                createdCards[i].SetActive(false);
+        }
+    }
+
+    IEnumerator LoadSearchResultsRoutine(IReadOnlyList<string> prefabNames)
+    {
+        var orderedPrefabNames = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < prefabNames.Count; i++)
+        {
+            if (!TryResolvePrefab(prefabNames[i], out var canonicalName, out _))
+                continue;
+            if (seen.Add(canonicalName))
+                orderedPrefabNames.Add(canonicalName);
+        }
+
+        if (orderedPrefabNames.Count == 0)
+        {
+            ClearVisibleCards();
+            activeResultRoutine = null;
             yield break;
         }
 
-        // Setup thumbnail camera
-        var camGO = new GameObject("__ThumbnailCam__");
-        camGO.SetActive(false);
-        var cam = camGO.AddComponent<Camera>();
-        cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = new Color(0.15f, 0.15f, 0.15f, 1f);
-        cam.orthographic = false;
-        cam.fieldOfView = 30f;
-        cam.nearClipPlane = 0.1f;
-        cam.farClipPlane = 100f;
-
-        var rt = new RenderTexture(thumbnailResolution, thumbnailResolution, 24, RenderTextureFormat.ARGB32);
-        cam.targetTexture = rt;
-
-        Vector3 stagingPos = new Vector3(1000, 1000, 1000);
-
-        foreach (var prefab in prefabRefs)
+        GameObject camGO = null;
+        Camera cam = null;
+        RenderTexture rt = null;
+        bool needsThumbnailCamera = false;
+        for (int i = 0; i < orderedPrefabNames.Count; i++)
         {
-            if (prefab == null) continue;
-
-            // Instantiate off-screen
-            var instance = Instantiate(prefab, stagingPos, Quaternion.identity);
-            instance.name = "__thumb_" + prefab.name;
-
-            // Disable gameplay scripts
-            VFXPreviewGuard.GuardInstance(instance);
-
-            // Wait for VFX to initialize
-            camGO.SetActive(true);
-            yield return null;
-            yield return null;
-
-            // Calculate bounds
-            Bounds bounds = GetCombinedBounds(instance);
-            float maxDim = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z, 0.5f);
-
-            // Position camera to frame the object
-            float camDist = maxDim * 2f;
-            Vector3 center = bounds.center;
-            cam.transform.position = center + new Vector3(0.5f, 0.3f, -1f).normalized * camDist;
-            cam.transform.LookAt(center);
-
-            // Render
-            cam.Render();
-
-            // Read pixels
-            RenderTexture.active = rt;
-            var tex = new Texture2D(thumbnailResolution, thumbnailResolution, TextureFormat.RGBA32, false);
-            tex.ReadPixels(new Rect(0, 0, thumbnailResolution, thumbnailResolution), 0, 0);
-            tex.Apply();
-            RenderTexture.active = null;
-
-            // Create card
-            CreateCard(prefab, tex);
-
-            // Cleanup instance
-            DestroyImmediate(instance);
-            camGO.SetActive(false);
-
-            yield return null;
+            if (!cardByPrefabName.ContainsKey(orderedPrefabNames[i]))
+            {
+                needsThumbnailCamera = true;
+                break;
+            }
         }
 
-        // Cleanup camera
-        DestroyImmediate(rt);
-        DestroyImmediate(camGO);
+        if (needsThumbnailCamera)
+        {
+            camGO = new GameObject("__ThumbnailCam__");
+            camGO.SetActive(false);
+            cam = camGO.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.15f, 0.15f, 0.15f, 1f);
+            cam.orthographic = false;
+            cam.fieldOfView = 30f;
+            cam.nearClipPlane = 0.1f;
+            cam.farClipPlane = 100f;
 
-        Debug.Log($"[VFXLibrary] Created {prefabRefs.Count} prefab cards.");
+            rt = new RenderTexture(thumbnailResolution, thumbnailResolution, 24, RenderTextureFormat.ARGB32);
+            cam.targetTexture = rt;
+
+            for (int i = 0; i < orderedPrefabNames.Count; i++)
+            {
+                string prefabName = orderedPrefabNames[i];
+                if (cardByPrefabName.ContainsKey(prefabName))
+                    continue;
+                if (!prefabByName.TryGetValue(prefabName, out var prefab) || prefab == null)
+                    continue;
+
+                Texture2D thumbnail = null;
+                yield return RenderThumbnailForPrefab(prefab, camGO, cam, rt, tex => thumbnail = tex);
+                if (thumbnail != null)
+                    CreateCard(prefab, thumbnail);
+            }
+        }
+
+        if (cam != null)
+            cam.targetTexture = null;
+        RenderTexture.active = null;
+        if (rt != null)
+        {
+            rt.Release();
+            DestroyImmediate(rt);
+        }
+        if (camGO != null)
+            DestroyImmediate(camGO);
+
+        ClearVisibleCards();
+
+        int visibleIndex = 0;
+        for (int i = 0; i < orderedPrefabNames.Count; i++)
+        {
+            if (!cardByPrefabName.TryGetValue(orderedPrefabNames[i], out var card) || card == null)
+                continue;
+            card.SetActive(true);
+            card.transform.SetSiblingIndex(visibleIndex++);
+        }
+
+        activeResultRoutine = null;
+        Debug.Log($"[VFXLibrary] Showing {visibleIndex} search result cards.");
+    }
+
+    IEnumerator RenderThumbnailForPrefab(
+        GameObject prefab,
+        GameObject camGO,
+        Camera cam,
+        RenderTexture rt,
+        Action<Texture2D> onReady
+    )
+    {
+        var instance = Instantiate(prefab, new Vector3(1000, 1000, 1000), Quaternion.identity);
+        instance.name = "__thumb_" + prefab.name;
+        VFXPreviewGuard.GuardInstance(instance);
+
+        camGO.SetActive(true);
+        yield return null;
+        yield return null;
+
+        Bounds bounds = GetCombinedBounds(instance);
+        float maxDim = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z, 0.5f);
+        float camDist = maxDim * 2f;
+        Vector3 center = bounds.center;
+        cam.transform.position = center + new Vector3(0.5f, 0.3f, -1f).normalized * camDist;
+        cam.transform.LookAt(center);
+        cam.Render();
+
+        RenderTexture.active = rt;
+        var tex = new Texture2D(thumbnailResolution, thumbnailResolution, TextureFormat.RGBA32, false);
+        tex.ReadPixels(new Rect(0, 0, thumbnailResolution, thumbnailResolution), 0, 0);
+        tex.Apply();
+        RenderTexture.active = null;
+
+        DestroyImmediate(instance);
+        camGO.SetActive(false);
+
+        onReady?.Invoke(tex);
     }
 
     void LoadPrefabList()
     {
         prefabRefs.Clear();
+        prefabByName.Clear();
 
         #if UNITY_EDITOR
         string[] guids = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { prefabFolderPath });
@@ -138,7 +209,10 @@ public class VFXLibraryPanel : MonoBehaviour
             string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
             var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (prefab != null)
+            {
                 prefabRefs.Add(prefab);
+                prefabByName[prefab.name] = prefab;
+            }
         }
         Debug.Log($"[VFXLibrary] Found {prefabRefs.Count} prefabs in {prefabFolderPath}");
         #else
@@ -210,6 +284,83 @@ public class VFXLibraryPanel : MonoBehaviour
         var btn = card.GetComponent<Button>();
         GameObject capturedPrefab = prefab;
         btn.onClick.AddListener(() => SpawnPrefab(capturedPrefab));
+
+        createdCards.Add(card);
+        cardByPrefabName[prefab.name] = card;
+    }
+
+    public void ShowAllCards()
+    {
+        for (int i = 0; i < createdCards.Count; i++)
+        {
+            if (createdCards[i] != null)
+                createdCards[i].SetActive(true);
+        }
+    }
+
+    public void ShowOnlyPrefabs(IReadOnlyList<string> prefabNames)
+    {
+        if (activeResultRoutine != null)
+        {
+            StopCoroutine(activeResultRoutine);
+            activeResultRoutine = null;
+            CleanupThumbnailCameraObjects();
+        }
+
+        if (prefabNames == null || prefabNames.Count == 0)
+        {
+            ClearVisibleCards();
+            return;
+        }
+
+        activeResultRoutine = StartCoroutine(LoadSearchResultsRoutine(prefabNames));
+    }
+
+    private void CleanupThumbnailCameraObjects()
+    {
+        var camGO = GameObject.Find("__ThumbnailCam__");
+        if (camGO == null)
+            return;
+
+        var cam = camGO.GetComponent<Camera>();
+        if (cam != null && cam.targetTexture != null)
+        {
+            var rt = cam.targetTexture;
+            cam.targetTexture = null;
+            if (RenderTexture.active == rt)
+                RenderTexture.active = null;
+            rt.Release();
+            DestroyImmediate(rt);
+        }
+
+        DestroyImmediate(camGO);
+    }
+
+    private bool TryResolvePrefab(string rawResultId, out string prefabName, out GameObject prefab)
+    {
+        prefabName = null;
+        prefab = null;
+        if (string.IsNullOrWhiteSpace(rawResultId))
+            return false;
+
+        var cleaned = rawResultId.Trim();
+        if (prefabByName.TryGetValue(cleaned, out prefab) && prefab != null)
+        {
+            prefabName = prefab.name;
+            return true;
+        }
+
+        if (cleaned.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
+        {
+            cleaned = cleaned.Substring(0, cleaned.Length - ".prefab".Length);
+            if (prefabByName.TryGetValue(cleaned, out prefab) && prefab != null)
+            {
+                prefabName = prefab.name;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     void SpawnPrefab(GameObject prefab)
