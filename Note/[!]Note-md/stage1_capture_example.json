@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.0-multicomponent",
+  "prefabName": "FX_Fireball",
+  "prefabPath": "Assets/VFX Prefabs/FX_Fireball.prefab",
+  "prefabFingerprint": "9c4e2a1b",
+  "simulationDuration": 2.0,
+  "captureFrameCount": 8,
+  "captureFrameRate": 4.0,
+  "timestamp": "2026-04-15T10:23:11Z",
+  "renderedFrameDir": "Renders/FX_Fireball",
+
+  "components": [
+
+    {
+      "id": "PS_CoreFlame",
+      "type": "particleSystem",
+      "role": "core",
+      "frameSchema": ["t", "pos", "scale", "aabb", "emissive", "alpha", "count"],
+      "static": {
+        "emissionShape": "sphere",
+        "simulationSpace": "world",
+        "gravityScale": -0.1,
+        "startLifetime": 1.2,
+        "startSize": 0.5,
+        "startColor": { "r": 1.00, "g": 0.60, "b": 0.10, "a": 1.0 },
+        "maxParticles": 256,
+        "rendererMode": "billboard",
+        "modules": {
+          "noise": true,
+          "trails": false,
+          "collision": false,
+          "subEmitters": true,
+          "colorOverLifetime": true,
+          "sizeOverLifetime": true,
+          "velocityOverLifetime": true,
+          "forceOverLifetime": false,
+          "rotationOverLifetime": true,
+          "inheritVelocity": false,
+          "externalForces": false,
+          "limitVelocityOverLifetime": true
+        },
+        "materialFlags": {
+          "hasEmissive": true,
+          "hasDissolve": false,
+          "hasDistortion": false,
+          "hasNoise": true,
+          "transparencyMode": "additive",
+          "shaderGUID": "c8a1b2d3e4f5061728394a5b6c7d8e9f"
+        }
+      },
+      "frames": [
+        { "t": 0.00, "pos": [ 0.00,  0.05,  0.00], "scale": [0.50, 0.50, 0.50], "aabb": null, "emissive": {"r": 1.00, "g": 0.60, "b": 0.10}, "alpha": 0.00, "count":  0 },
+        { "t": 0.25, "pos": [ 0.02,  0.04,  0.30], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.60, -0.60,  0.00], "max": [ 0.60,  0.60,  0.60]}, "emissive": {"r": 1.00, "g": 0.55, "b": 0.05}, "alpha": 0.90, "count": 24 },
+        { "t": 0.50, "pos": [ 0.01,  0.03,  0.65], "scale": [1.20, 1.20, 1.20], "aabb": {"min": [-0.70, -0.70,  0.30], "max": [ 0.70,  0.70,  0.95]}, "emissive": {"r": 1.00, "g": 0.50, "b": 0.03}, "alpha": 1.00, "count": 45 },
+        { "t": 0.75, "pos": [ 0.01,  0.02,  1.00], "scale": [1.30, 1.30, 1.30], "aabb": {"min": [-0.80, -0.80,  0.60], "max": [ 0.80,  0.80,  1.40]}, "emissive": {"r": 0.95, "g": 0.45, "b": 0.02}, "alpha": 1.00, "count": 52 },
+        { "t": 1.00, "pos": [ 0.00,  0.01,  1.35], "scale": [1.10, 1.10, 1.10], "aabb": {"min": [-0.70, -0.70,  0.90], "max": [ 0.70,  0.70,  1.80]}, "emissive": {"r": 0.85, "g": 0.35, "b": 0.01}, "alpha": 0.90, "count": 38 },
+        { "t": 1.25, "pos": [ 0.00,  0.01,  1.65], "scale": [0.90, 0.90, 0.90], "aabb": {"min": [-0.60, -0.60,  1.20], "max": [ 0.60,  0.60,  2.10]}, "emissive": {"r": 0.70, "g": 0.25, "b": 0.01}, "alpha": 0.70, "count": 22 },
+        { "t": 1.50, "pos": [ 0.00,  0.00,  1.90], "scale": [0.70, 0.70, 0.70], "aabb": {"min": [-0.40, -0.40,  1.50], "max": [ 0.40,  0.40,  2.30]}, "emissive": {"r": 0.50, "g": 0.15, "b": 0.00}, "alpha": 0.40, "count": 11 },
+        { "t": 1.75, "pos": [ 0.00,  0.00,  2.05], "scale": [0.30, 0.30, 0.30], "aabb": {"min": [-0.20, -0.20,  1.90], "max": [ 0.20,  0.20,  2.20]}, "emissive": {"r": 0.20, "g": 0.05, "b": 0.00}, "alpha": 0.10, "count":  3 }
+      ]
+    },
+
+    {
+      "id": "PS_EmberSparks",
+      "type": "particleSystem",
+      "role": "debris",
+      "frameSchema": ["t", "pos", "scale", "aabb", "emissive", "alpha", "count"],
+      "static": {
+        "emissionShape": "cone",
+        "simulationSpace ": "world",
+        "gravityScale": 0.3,
+        "startLifetime": 0.8,
+        "startSize": 0.05,
+        "startColor": { "r": 1.00, "g": 0.70, "b": 0.10, "a": 1.0 },
+        "maxParticles": 128,
+        "rendererMode": "stretchedBillboard",
+        "modules": {
+          "noise": false,
+          "trails": true,
+          "collision": false,
+          "subEmitters": false,
+          "colorOverLifetime": true,
+          "sizeOverLifetime": true,
+          "velocityOverLifetime": false,
+          "forceOverLifetime": true,
+          "rotationOverLifetime": false,
+          "inheritVelocity": true,
+          "externalForces": false,
+          "limitVelocityOverLifetime": false
+        },
+        "materialFlags": {
+          "hasEmissive": true,
+          "hasDissolve": false,
+          "hasDistortion": false,
+          "hasNoise": false,
+          "transparencyMode": "additive",
+          "shaderGUID": "c8a1b2d3e4f5061728394a5b6c7d8e9f"
+        }
+      },
+      "frames": [
+        { "t": 0.00, "pos": [ 0.00,  0.05,  0.00], "scale": [1.00, 1.00, 1.00], "aabb": null, "emissive": {"r": 1.00, "g": 0.70, "b": 0.10}, "alpha": 0.00, "count":  0 },
+        { "t": 0.25, "pos": [ 0.02,  0.04,  0.30], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.20, -0.10,  0.10], "max": [ 0.20,  0.30,  0.50]}, "emissive": {"r": 1.00, "g": 0.65, "b": 0.05}, "alpha": 0.80, "count":  8 },
+        { "t": 0.50, "pos": [ 0.01,  0.03,  0.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.40, -0.20,  0.20], "max": [ 0.40,  0.50,  0.90]}, "emissive": {"r": 1.00, "g": 0.60, "b": 0.05}, "alpha": 1.00, "count": 18 },
+        { "t": 0.75, "pos": [ 0.01,  0.02,  1.00], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.60, -0.30,  0.50], "max": [ 0.60,  0.70,  1.30]}, "emissive": {"r": 0.90, "g": 0.45, "b": 0.02}, "alpha": 1.00, "count": 25 },
+        { "t": 1.00, "pos": [ 0.00,  0.01,  1.35], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.70, -0.40,  0.80], "max": [ 0.70,  0.80,  1.70]}, "emissive": {"r": 0.75, "g": 0.30, "b": 0.01}, "alpha": 0.90, "count": 20 },
+        { "t": 1.25, "pos": [ 0.00,  0.01,  1.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.60, -0.40,  1.10], "max": [ 0.60,  0.80,  2.00]}, "emissive": {"r": 0.55, "g": 0.20, "b": 0.01}, "alpha": 0.60, "count": 12 },
+        { "t": 1.50, "pos": [ 0.00,  0.00,  1.90], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.40, -0.30,  1.50], "max": [ 0.40,  0.60,  2.20]}, "emissive": {"r": 0.30, "g": 0.10, "b": 0.00}, "alpha": 0.30, "count":  5 },
+        { "t": 1.75, "pos": [ 0.00,  0.00,  2.05], "scale": [1.00, 1.00, 1.00], "aabb": null, "emissive": {"r": 0.00, "g": 0.00, "b": 0.00}, "alpha": 0.00, "count":  0 }
+      ]
+    },
+
+    {
+      "id": "VFX_HeatDistortion",
+      "type": "vfxGraph",
+      "role": "aura",
+      "frameSchema": ["t", "pos", "scale", "aabb", "emissive", "alpha", "count"],
+      "static": {
+        "assetGUID": "a3f2c1d8e9b047c6a1f5d3e2b4c8a9f1",
+        "assetName": "VFX_HeatHaze",
+        "outputType": "quad",
+        "systemNames": ["HeatHaze"],
+        "dataTier": 1,
+        "hasGraphicsBufferOutput": false,
+        "exposedParamsHash": "7e3f",
+        "exposedParams": {
+          "SpawnRate": 30.0,
+          "Scale": 1.2,
+          "Lifetime": 0.6,
+          "Color": { "r": 0.20, "g": 0.15, "b": 0.10, "a": 1.0 }
+        },
+        "exposedParamTypes": {
+          "SpawnRate": "float",
+          "Scale": "float",
+          "Lifetime": "float",
+          "Color": "color"
+        },
+        "materialFlags": {
+          "hasEmissive": false,
+          "hasDissolve": false,
+          "hasDistortion": true,
+          "hasNoise": true,
+          "transparencyMode": "transparent",
+          "shaderGUID": "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9"
+        }
+      },
+      "frames": [
+        { "t": 0.00, "pos": [ 0.00,  0.05,  0.00], "scale": [1.00, 1.00, 1.00], "aabb": null, "emissive": {"r": 0.00, "g": 0.00, "b": 0.00}, "alpha": 0.00, "count":  0 },
+        { "t": 0.25, "pos": [ 0.02,  0.04,  0.30], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.50, -0.50,  0.00], "max": [ 0.50,  0.50,  0.60]}, "emissive": {"r": 0.10, "g": 0.08, "b": 0.05}, "alpha": 0.50, "count": 14 },
+        { "t": 0.50, "pos": [ 0.01,  0.03,  0.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.70, -0.70,  0.30], "max": [ 0.70,  0.70,  1.00]}, "emissive": {"r": 0.15, "g": 0.10, "b": 0.06}, "alpha": 0.70, "count": 22 },
+        { "t": 0.75, "pos": [ 0.01,  0.02,  1.00], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.80, -0.80,  0.70], "max": [ 0.80,  0.80,  1.40]}, "emissive": {"r": 0.12, "g": 0.08, "b": 0.05}, "alpha": 0.80, "count": 28 },
+        { "t": 1.00, "pos": [ 0.00,  0.01,  1.35], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.70, -0.70,  1.00], "max": [ 0.70,  0.70,  1.80]}, "emissive": {"r": 0.08, "g": 0.05, "b": 0.03}, "alpha": 0.60, "count": 24 },
+        { "t": 1.25, "pos": [ 0.00,  0.01,  1.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.50, -0.50,  1.30], "max": [ 0.50,  0.50,  2.00]}, "emissive": {"r": 0.05, "g": 0.03, "b": 0.02}, "alpha": 0.40, "count": 16 },
+        { "t": 1.50, "pos": [ 0.00,  0.00,  1.90], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.30, -0.30,  1.70], "max": [ 0.30,  0.30,  2.10]}, "emissive": {"r": 0.02, "g": 0.01, "b": 0.01}, "alpha": 0.20, "count":  7 },
+        { "t": 1.75, "pos": [ 0.00,  0.00,  2.05], "scale": [1.00, 1.00, 1.00], "aabb": null, "emissive": {"r": 0.00, "g": 0.00, "b": 0.00}, "alpha": 0.00, "count":  0 }
+      ]
+    },
+
+    {
+      "id": "Mesh_FireballShell",
+      "type": "mesh",
+      "role": "core",
+      "frameSchema": ["t", "pos", "scale", "aabb", "emissive", "alpha"],
+      "static": {
+        "assetGUID": "b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2",
+        "assetName": "SM_FireShell_LP",
+        "contentHash": "3a7c9f1e",
+        "vertexCount": 384,
+        "triCount": 512,
+        "triCountBucket": "small",
+        "topology": "triangles",
+        "subMeshCount": 1,
+        "blendShapeCount": 0,
+        "skinned": false,
+        "animated": true,
+        "animatorClipHash": "bc4f",
+        "localBounds": { "min": [-0.50, -0.50, -0.50], "max": [ 0.50,  0.50,  0.50] },
+        "aspectRatios": [1.00, 1.00, 1.00],
+        "pcaEigenratios": [1.00, 0.99, 0.98],
+        "materialFlags": {
+          "hasEmissive": true,
+          "hasDissolve": true,
+          "hasDistortion": false,
+          "hasNoise": true,
+          "transparencyMode": "fade",
+          "shaderGUID": "f1b2c3d4e5a6b7c8d9e0f1a2b3c4d5e6"
+        }
+      },
+      "frames": [
+        { "t": 0.00, "pos": [ 0.00,  0.05,  0.00], "scale": [0.10, 0.10, 0.10], "aabb": {"min": [-0.05, -0.05, -0.05], "max": [ 0.05,  0.05,  0.05]}, "emissive": {"r": 1.00, "g": 0.60, "b": 0.10}, "alpha": 0.00 },
+        { "t": 0.25, "pos": [ 0.02,  0.04,  0.30], "scale": [0.80, 0.80, 0.80], "aabb": {"min": [-0.40, -0.40, -0.10], "max": [ 0.40,  0.40,  0.50]}, "emissive": {"r": 1.00, "g": 0.58, "b": 0.08}, "alpha": 0.90 },
+        { "t": 0.50, "pos": [ 0.01,  0.03,  0.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.50, -0.50,  0.15], "max": [ 0.50,  0.50,  1.15]}, "emissive": {"r": 1.00, "g": 0.52, "b": 0.05}, "alpha": 1.00 },
+        { "t": 0.75, "pos": [ 0.01,  0.02,  1.00], "scale": [1.10, 1.10, 1.10], "aabb": {"min": [-0.55, -0.55,  0.45], "max": [ 0.55,  0.55,  1.55]}, "emissive": {"r": 0.95, "g": 0.45, "b": 0.03}, "alpha": 1.00 },
+        { "t": 1.00, "pos": [ 0.00,  0.01,  1.35], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.50, -0.50,  0.85], "max": [ 0.50,  0.50,  1.85]}, "emissive": {"r": 0.80, "g": 0.35, "b": 0.02}, "alpha": 0.85 },
+        { "t": 1.25, "pos": [ 0.00,  0.01,  1.65], "scale": [0.90, 0.90, 0.90], "aabb": {"min": [-0.45, -0.45,  1.20], "max": [ 0.45,  0.45,  2.10]}, "emissive": {"r": 0.55, "g": 0.22, "b": 0.01}, "alpha": 0.60 },
+        { "t": 1.50, "pos": [ 0.00,  0.00,  1.90], "scale": [0.70, 0.70, 0.70], "aabb": {"min": [-0.35, -0.35,  1.55], "max": [ 0.35,  0.35,  2.25]}, "emissive": {"r": 0.30, "g": 0.12, "b": 0.00}, "alpha": 0.30 },
+        { "t": 1.75, "pos": [ 0.00,  0.00,  2.05], "scale": [0.30, 0.30, 0.30], "aabb": {"min": [-0.15, -0.15,  1.90], "max": [ 0.15,  0.15,  2.20]}, "emissive": {"r": 0.05, "g": 0.02, "b": 0.00}, "alpha": 0.05 }
+      ]
+    },
+
+    {
+      "id": "Light_FireGlow",
+      "type": "light",
+      "role": "flash",
+      "frameSchema": ["t", "pos", "scale", "aabb", "emissive", "alpha", "intensity"],
+      "static": {
+        "lightType": "point",
+        "range": 5.0,
+        "coneAngle": null,
+        "innerSpotAngle": null,
+        "castShadows": false,
+        "mode": "realtime",
+        "temperature": 2400.0
+      },
+      "frames": [
+        { "t": 0.00, "pos": [ 0.00,  0.05,  0.00], "scale": [1.00, 1.00, 1.00], "aabb": null, "emissive": {"r": 1.00, "g": 0.50, "b": 0.10}, "alpha": 0.00, "intensity": 0.0 },
+        { "t": 0.25, "pos": [ 0.02,  0.04,  0.30], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-4.98, -4.96, -4.70], "max": [5.02, 5.04, 5.30]}, "emissive": {"r": 1.00, "g": 0.52, "b": 0.08}, "alpha": 1.00, "intensity": 2.5 },
+        { "t": 0.50, "pos": [ 0.01,  0.03,  0.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-4.99, -4.97, -4.35], "max": [5.01, 5.03, 5.65]}, "emissive": {"r": 1.00, "g": 0.50, "b": 0.06}, "alpha": 1.00, "intensity": 4.2 },
+        { "t": 0.75, "pos": [ 0.01,  0.02,  1.00], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-4.99, -4.98, -4.00], "max": [5.01, 5.02, 6.00]}, "emissive": {"r": 0.95, "g": 0.45, "b": 0.04}, "alpha": 1.00, "intensity": 5.0 },
+        { "t": 1.00, "pos": [ 0.00,  0.01,  1.35], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-5.00, -4.99, -3.65], "max": [5.00, 5.01, 6.35]}, "emissive": {"r": 0.85, "g": 0.38, "b": 0.03}, "alpha": 1.00, "intensity": 3.8 },
+        { "t": 1.25, "pos": [ 0.00,  0.01,  1.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-5.00, -4.99, -3.35], "max": [5.00, 5.01, 6.65]}, "emissive": {"r": 0.65, "g": 0.28, "b": 0.02}, "alpha": 0.85, "intensity": 2.2 },
+        { "t": 1.50, "pos": [ 0.00,  0.00,  1.90], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-5.00, -5.00, -3.10], "max": [5.00, 5.00, 6.90]}, "emissive": {"r": 0.40, "g": 0.18, "b": 0.01}, "alpha": 0.50, "intensity": 1.0 },
+        { "t": 1.75, "pos": [ 0.00,  0.00,  2.05], "scale": [1.00, 1.00, 1.00], "aabb": null, "emissive": {"r": 0.10, "g": 0.05, "b": 0.00}, "alpha": 0.10, "intensity": 0.2 }
+      ]
+    },
+
+    {
+      "id": "Trail_FireWake",
+      "type": "trail",
+      "role": "trail",
+      "frameSchema": ["t", "pos", "scale", "aabb", "emissive", "alpha"],
+      "static": {
+        "time": 0.6,
+        "minVertexDistance": 0.05,
+        "autodestruct": false,
+        "widthCurve": { "start": 0.30, "mid": 0.20, "end": 0.00, "peak": 0.30 },
+        "colorGradient": {
+          "startColor": { "r": 1.00, "g": 0.55, "b": 0.05, "a": 1.00 },
+          "midColor":   { "r": 0.80, "g": 0.30, "b": 0.02, "a": 0.60 },
+          "endColor":   { "r": 0.10, "g": 0.02, "b": 0.00, "a": 0.00 }
+        },
+        "materialFlags": {
+          "hasEmissive": true,
+          "hasDissolve": false,
+          "hasDistortion": false,
+          "hasNoise": false,
+          "transparencyMode": "additive",
+          "shaderGUID": "e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7"
+        }
+      },
+      "frames": [
+        { "t": 0.00, "pos": [ 0.00,  0.05,  0.00], "scale": [1.00, 1.00, 1.00], "aabb": null, "emissive": {"r": 1.00, "g": 0.55, "b": 0.05}, "alpha": 0.00 },
+        { "t": 0.25, "pos": [ 0.02,  0.04,  0.30], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.15, -0.10,  0.00], "max": [ 0.15,  0.10,  0.30]}, "emissive": {"r": 1.00, "g": 0.52, "b": 0.04}, "alpha": 0.80 },
+        { "t": 0.50, "pos": [ 0.01,  0.03,  0.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.15, -0.10,  0.05], "max": [ 0.15,  0.10,  0.65]}, "emissive": {"r": 0.95, "g": 0.45, "b": 0.03}, "alpha": 0.95 },
+        { "t": 0.75, "pos": [ 0.01,  0.02,  1.00], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.15, -0.10,  0.40], "max": [ 0.15,  0.10,  1.00]}, "emissive": {"r": 0.85, "g": 0.38, "b": 0.02}, "alpha": 1.00 },
+        { "t": 1.00, "pos": [ 0.00,  0.01,  1.35], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.12, -0.08,  0.75], "max": [ 0.12,  0.08,  1.35]}, "emissive": {"r": 0.70, "g": 0.30, "b": 0.01}, "alpha": 0.90 },
+        { "t": 1.25, "pos": [ 0.00,  0.01,  1.65], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.10, -0.06,  1.05], "max": [ 0.10,  0.06,  1.65]}, "emissive": {"r": 0.50, "g": 0.20, "b": 0.01}, "alpha": 0.65 },
+        { "t": 1.50, "pos": [ 0.00,  0.00,  1.90], "scale": [1.00, 1.00, 1.00], "aabb": {"min": [-0.07, -0.04,  1.30], "max": [ 0.07,  0.04,  1.90]}, "emissive": {"r": 0.25, "g": 0.10, "b": 0.00}, "alpha": 0.30 },
+        { "t": 1.75, "pos": [ 0.00,  0.00,  2.05], "scale": [1.00, 1.00, 1.00], "aabb": null, "emissive": {"r": 0.00, "g": 0.00, "b": 0.00}, "alpha": 0.00 }
+      ]
+    },
+
+    {
+      "id": "Shader_HeatHazeQuad",
+      "type": "shaderOnly",
+      "role": "aura",
+      "frameSchema": ["t", "pos", "scale", "aabb", "emissive", "alpha"],
+      "static": {
+        "shaderGUID": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d",
+        "shaderName": "Custom/HeatDistortion",
+        "attachedMeshGUID": "0011223344556677889900aabbccddee",
+        "materialFlags": {
+          "hasEmissive": false,
+          "hasDissolve": false,
+          "hasDistortion": true,
+          "hasNoise": true,
+          "hasFresnel": true,
+          "transparencyMode": "transparent",
+          "renderQueue": 3000
+        },
+        "keyProperties": {
+          "_DistortionStrength": { "type": "float", "peak": 0.35 },
+          "_NoiseScale":         { "type": "float", "peak": 1.20 },
+          "_FresnelPower":       { "type": "float", "peak": 2.50 },
+          "_TintColor":          { "type": "color", "peak": { "r": 0.20, "g": 0.10, "b": 0.05, "a": 1.0 } }
+        }
+      },
+      "frames": [
+        { "t": 0.00, "pos": [ 0.00,  0.05,  0.00], "scale": [0.50, 0.50, 0.50], "aabb": null, "emissive": {"r": 0.00, "g": 0.00, "b": 0.00}, "alpha": 0.00 },
+        { "t": 0.25, "pos": [ 0.02,  0.04,  0.30], "scale": [0.90, 0.90, 0.90], "aabb": {"min": [-0.45, -0.45,  0.10], "max": [ 0.45,  0.45,  0.55]}, "emissive": {"r": 0.05, "g": 0.03, "b": 0.02}, "alpha": 0.40 },
+        { "t": 0.50, "pos": [ 0.01,  0.03,  0.65], "scale": [1.10, 1.10, 1.10], "aabb": {"min": [-0.55, -0.55,  0.40], "max": [ 0.55,  0.55,  0.95]}, "emissive": {"r": 0.08, "g": 0.04, "b": 0.02}, "alpha": 0.65 },
+        { "t": 0.75, "pos": [ 0.01,  0.02,  1.00], "scale": [1.20, 1.20, 1.20], "aabb": {"min": [-0.60, -0.60,  0.70], "max": [ 0.60,  0.60,  1.30]}, "emissive": {"r": 0.10, "g": 0.05, "b": 0.02}, "alpha": 0.75 },
+        { "t": 1.00, "pos": [ 0.00,  0.01,  1.35], "scale": [1.10, 1.10, 1.10], "aabb": {"min": [-0.55, -0.55,  1.05], "max": [ 0.55,  0.55,  1.65]}, "emissive": {"r": 0.07, "g": 0.04, "b": 0.02}, "alpha": 0.55 },
+        { "t": 1.25, "pos": [ 0.00,  0.01,  1.65], "scale": [0.90, 0.90, 0.90], "aabb": {"min": [-0.45, -0.45,  1.40], "max": [ 0.45,  0.45,  1.90]}, "emissive": {"r": 0.04, "g": 0.02, "b": 0.01}, "alpha": 0.30 },
+        { "t": 1.50, "pos": [ 0.00,  0.00,  1.90], "scale": [0.60, 0.60, 0.60], "aabb": {"min": [-0.30, -0.30,  1.70], "max": [ 0.30,  0.30,  2.10]}, "emissive": {"r": 0.02, "g": 0.01, "b": 0.00}, "alpha": 0.15 },
+        { "t": 1.75, "pos": [ 0.00,  0.00,  2.05], "scale": [0.30, 0.30, 0.30], "aabb": null, "emissive": {"r": 0.00, "g": 0.00, "b": 0.00}, "alpha": 0.00 }
+      ]
+    }
+
+  ]
+}   

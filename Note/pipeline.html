@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline — VFX Search</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="theme.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="breadcrumb"><a href="index.html">Notes</a><span>/</span><a href="pipeline.html">Pipeline</a></nav>
+    <article>
+<h1>VFX Search Pipeline — Current Workflow &amp; Schema</h1>
+<p>Source of truth for the operational Stage 1 → Stage 2 bridge as of April 2026. Distinguishes implemented behavior from planned upgrades.</p>
+<hr>
+<h2>1. Architecture</h2>
+<pre><code class="language-text">Unity Project (.prefab)
+    │  Step 1 — Unity simulation
+    ▼
+Stage 1 export per effect
+  - particle positions / colors / sizes / lifetimes over time
+  - rendered frames: 8-dir isometric, 512×512, 20 frames/s
+    │  Step 2 — Python ingestion (Search BE)
+    ├────────────────────────┬
+    ▼                        ▼
+Kinematic pipeline         Semantic pipeline
+  PCA symmetry axis          frame selection
+  shape classification       vision-LLM description
+  spherical coords           hashed 1536-d embedding
+  trail deltas
+  duration
+    ▼                        ▼
+K = {shape, trail, dur…}   S = {description, embedding, rawText}
+    └──────────┬─────────────┘
+               ▼
+         R = (S, K) stored as JSON
+               │
+               ▼
+       Stage 2: query → rank → top-K</code></pre>
+<ul>
+<li>Unity layer (upstream) is black-box; Search BE consumes its outputs.</li>
+<li>Conversion layer sanitizes malformed JSON, normalizes K, generates S from frames, infers faceted tags.</li>
+</ul>
+<figure>
+  <img src="figures/figure1.png" alt="Pipeline diagram — Stage 1 Indexing and Stage 2 Search">
+  <figcaption>Fig. 1 — Two-stage pipeline. Stage 1 (offline): VFX prefab → simulation → dual representation R = (S, K). Stage 2 (online): query → weighted fusion → ranked results.</figcaption>
+</figure>
+<hr>
+<h2>2. Backend entry points (CLI)</h2>
+<ul>
+<li><code>convert</code> — build Stage 2 search database from Stage 1 outputs</li>
+<li><code>clean-frames</code> — remove no-VFX frames against reference image</li>
+<li><code>search</code> — retrieve from text and/or K input</li>
+<li><code>benchmark-plus</code> — query suites (baseline, extended, noisy, full22)</li>
+<li><code>benchmark-top5</code> — 5-intent × 5-weight timing and top-5 comparison</li>
+<li><code>combine-benchmarks</code> — merge reports into one markdown artifact</li>
+</ul>
+<hr>
+<h2>3. JSON schemas</h2>
+<h3>Stage 1 input (Unity representation)</h3>
+<p>Fields: <code>prefabName</code>, <code>prefabPath</code>, <code>S.description</code>, <code>S.embedding</code> (not reused), <code>K.shape.type</code>, <code>K.centerTrail</code>, <code>K.colorTrail</code>, <code>K.duration</code>, <code>K.origin</code>, <code>K.symmetryAxis</code>, <code>timestamp</code>. Converter sanitizes <code>0.0,e</code> tokens, NaN/Infinity, trailing commas; strips embedding as last resort.</p>
+<h3>Stage 2 per-effect output</h3>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;FX_Fireball&quot;,
+  &quot;prefabPath&quot;: &quot;Assets/VFX Prefabs/FX_Fireball.prefab&quot;,
+  &quot;artworkName&quot;: &quot;&quot;,
+  &quot;S&quot;: {
+    &quot;description&quot;: &quot;A dark, magma-veined sphere propels forward, leaving a wake of orange flames.&quot;,
+    &quot;embedding&quot;: [0.0, 0.03, -0.03],
+    &quot;rawText&quot;: &quot;FX_Fireball. From prefab: Assets/VFX Prefabs/FX_Fireball.prefab&quot;
+  },
+  &quot;K&quot;: {
+    &quot;duration&quot;: 2.0,
+    &quot;components&quot;: [{
+      &quot;id&quot;: &quot;Main&quot;,
+      &quot;shape&quot;: &quot;cylinder&quot;,
+      &quot;trail&quot;: [[0,0,0],[0.02,-0.03,0.26], ... 8 entries],
+      &quot;colorTrail&quot;: [{&quot;h&quot;:0.07,&quot;s&quot;:0.61,&quot;v&quot;:0.99,&quot;a&quot;:0.82}, ... 8 entries]
+    }],
+    &quot;origin&quot;: [-0.03, 0.02, -0.63],
+    &quot;axis&quot;:   [ 0.05, 0.04, -1.00]
+  },
+  &quot;source&quot;: { &quot;stage1Timestamp&quot;: &quot;...&quot;, &quot;semanticFromFrames&quot;: true }
+}</code></pre>
+<h3>Combined database</h3>
+<pre><code class="language-json">{ &quot;version&quot;: &quot;2.0-converted-from-stage1&quot;, &quot;effectCount&quot;: N, &quot;effects&quot;: [ ... ] }</code></pre>
+<p><code>engine.py</code> accepts folder of per-effect files, combined object, or plain list.</p>
+<h3>Converter derivations</h3>
+<ul>
+<li><strong>S.description</strong>: Google AI Studio (gemma-4-31b-it) or Ollama (gemma4:e4b) on 4 frames.</li>
+<li><strong>S.embedding</strong>: 1536-d deterministic hashed vector from description text (no cloud dependency).</li>
+<li><strong>trail</strong>: 8-step delta XYZ from <code>K.centerTrail</code>; first step <code>[0,0,0]</code>, padded/repeated.</li>
+<li><strong>colorTrail</strong>: RGB → HSV; stores h,s,v,a; padded/repeated to 8.</li>
+</ul>
+<hr>
+<h2>4. Distance scoring</h2>
+<pre><code class="language-text">D_total = w_S · D_semantic + w_K · D_kinematic      (lower = better)
+D_semantic = 0.5 · (1 − cos(S_q, S_db))             ∈ [0, 1]</code></pre>
+<h3>Kinematic</h3>
+<pre><code class="language-text">D_K       = 0.20 · durDist + 0.45 · compTerm + 0.35 · tagDist
+durDist   = 1 − exp(−0.5 · |Δdur| / (dur_q + ε))
+compTerm  = 0.85 · avgCompDist + 0.15 · countPenalty   (greedy 1-to-1 matching)
+compDist  = 0.50 · trailDist + 0.30 · colorDist + 0.20 · shapeDist
+shapeDist = 0 if same shape else 0.5
+tagDist   = 1 − |T_q ∩ T_e| / |T_q ∪ T_e|              (flat set of faceted tags)</code></pre>
+<p>Unmatched query components → penalty 1.0. Channel-availability fallback renormalizes weights if one channel is missing.</p>
+<h3>Defaults</h3>
+<ul>
+<li><code>w_S = 0.3</code>, <code>w_K = 0.7</code>, <code>top-K = 5</code></li>
+<li>Brute-force O(n) sort over all effects</li>
+</ul>
+<hr>
+<h2>5. Implementation matrix</h2>
+<p><strong>Implemented</strong> — resilient Stage 1 intake + sanitation, frame-based semantic description, deterministic 1536-d hashed embedding, Stage 2 schema generation, component-aware K conversion, inferred faceted tags, weighted semantic + kinematic ranking with channel-availability renorm, brute-force top-K, full benchmark pipeline (query-suite + intent-weight + combined reporting).</p>
+<p><strong>Partial</strong> — semantic realism depends on deterministic fallback unless external embeddings supplied; normalization design exists but no runtime Z-score path.</p>
+<p><strong>Planned</strong> — refine mode (more-like-this stateful loop), adaptation suggestion module, image-query mode, production semantic embedding path, richer visual-component coverage for shader-only effects.</p>
+    </article>
+  </main>
+</body>
+</html>

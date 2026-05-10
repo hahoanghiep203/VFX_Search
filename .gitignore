@@ -67,6 +67,8 @@ $RECYCLE.BIN/
 .DS_Store
 .AppleDouble
 .LSOverride
+.claude/
+.mcp.json
 
 research writing/
 

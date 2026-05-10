@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis — VFX Pipeline</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="theme.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="breadcrumb"><a href="index.html">Notes</a><span>/</span><a href="analysis.html">Analysis</a></nav>
+    <article>
+<h1>Code Analysis, Paper Audit &amp; Related Work</h1>
+<p>Derived from reading full source of <code>Search BE/</code> and <code>Unity CLI/Assets/Scripts/VFXPipeline/</code> and auditing against <code>Papers/LaTex Files/v001/v001.tex</code> (April 2026).</p>
+<hr>
+<h2>1. Technical limitations</h2>
+<h3>Unity CLI — Stage 1 capture</h3>
+<table>
+<thead><tr>
+<th>#</th>
+<th>Limitation</th>
+<th>Impact</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><code>VFXCore.SampleInstance()</code> only samples <code>ParticleSystem</code>; <code>VisualEffect</code> (VFX Graph) components are played but never sampled</td>
+<td>VFX Graph effects land in the DB with empty K</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><code>SamplingSettings.maxDuration = 2f</code> truncates all captures to ≤2 s</td>
+<td>Long (5–10 s) loops lose late-cycle behavior</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><code>ClassifyShape()</code> supports only <code>circle</code>/<code>sphere</code>/<code>cylinder</code> via h/r threshold (&lt;0.3, &gt;1.5)</td>
+<td>Cones, toruses, meshes collapse into 3 buckets; engine shape dist is binary 0/0.5</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td><code>ComputePCA()</code> uses 10-step power iteration init&#x27;d to <code>Vector3.up</code></td>
+<td>Wrong axis for non-Y symmetry; weak cone/sphere separation</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td><code>ComputeAverageColor()</code> unweighted mean; HSV stored in colorTrail but only <code>h</code> read by engine</td>
+<td>Saturation and value discarded; dim-large = bright-small</td>
+</tr>
+<tr>
+<td>1.6</td>
+<td><code>CaptureSingleFrame()</code> fixes 8 angles; only 4 frames forwarded to vision LLM (<code>--max-frames 4</code>)</td>
+<td>No semantic frame selection</td>
+</tr>
+</tbody></table>
+<h3>Search BE — conversion (<code>convert_be.py</code>)</h3>
+<ul>
+<li><strong>2.1</strong> <code>_hashed_embedding(text, dim=1536)</code>: SHA-256 per token, ±1 scatter, L2-normalize. Deterministic bag-of-words, not semantics. <code>&quot;crimson explosion&quot;</code> vs <code>&quot;red blast&quot;</code> → cos ≈ 0.</li>
+<li><strong>2.2</strong> 5 of 22 effects (FX_LootDrop_Blue, FX_Magic Door_Gold, FX_Orange_Slash_1, FX_Purple_Hit_02, FX_Weapon Effect) use fallback <code>&quot;VFX &lt;name&gt; captured from gameplay-like frames.&quot;</code> → near-identical embeddings.</li>
+<li><strong>2.3</strong> JSON sanitizer is partially lossy: last-resort strips <code>&quot;embedding&quot;: []</code> silently; effect still proceeds with hashed fallback.</li>
+<li><strong>2.4</strong> Component weight = <code>averageParticleCount</code>; dense bursts dominate K even if visually small.</li>
+</ul>
+<h3>Search BE — retrieval (<code>engine.py</code>)</h3>
+<ul>
+<li><strong>3.1</strong> Both query and DB side use the same <code>_hashed_embedding</code> → semantic similarity ≈ token co-occurrence. Explains why w_S = 1.0 performs best: LLM descriptions use canonical vocabulary overlapping with queries.</li>
+<li><strong>3.2</strong> Kinematic sub-weights (0.20 / 0.45 / 0.35; comp split 0.5 / 0.3 / 0.2) are hand-tuned, not learned. Trail effective weight = 0.225 but averages 8 delta steps → directional variety lost.</li>
+<li><strong>3.3</strong> Color distance = <code>mean(min(|h1−h2|, 1−|h1−h2|))</code> hue only. Glowing white explosion (h≈0, v≈1) == deep dark red ember (h≈0, v≈0.1).</li>
+<li><strong>3.4</strong> Tag distance = Jaccard over flat set mixing bare labels (<code>&quot;fire&quot;</code>) and pairs (<code>&quot;element:fire&quot;</code>) → category double-counted. Missing tags default to <code>[&quot;generic&quot;]</code>+<code>[&quot;medium&quot;]</code> → under-tagged effects cluster.</li>
+<li><strong>3.5</strong> <code>results.sort(key=lambda x: x[&#x27;distance&#x27;])</code> — fine at 22 effects, problematic at 50 k.</li>
+<li><strong>3.6</strong> LLM translate = 45.98 s vs search = 0.0075 s → 99.98 % of latency. No cache; two providers (Ollama local, Google AI Studio).</li>
+</ul>
+<h3>Benchmark design</h3>
+<ul>
+<li><strong>4.1</strong> Single-target ground truth per query — no near-miss credit.</li>
+<li><strong>4.2</strong> Repeats (10/20) may run identical LLM output if deterministic.</li>
+<li><strong>4.3</strong> Weight sweep tests only 5 pairs: (1.0,0), (0.7,0.3), (0.5,0.5), (0.3,0.7), (0,1.0).</li>
+</ul>
+<h3>Priority gap table</h3>
+<table>
+<thead><tr>
+<th>Gap</th>
+<th style="text-align:center">Severity</th>
+<th style="text-align:center">Effort</th>
+</tr></thead>
+<tbody>
+<tr><td>Hashed embedding → no real semantic similarity</td><td style="text-align:center">High</td><td style="text-align:center">High (needs embedding API or local model)</td></tr>
+<tr><td>VFX Graph not sampled</td><td style="text-align:center">High</td><td style="text-align:center">Medium</td></tr>
+<tr><td>Duration cap 2 s</td><td style="text-align:center">Medium</td><td style="text-align:center">Low</td></tr>
+<tr><td>Color = hue only</td><td style="text-align:center">Medium</td><td style="text-align:center">Low (use stored s, v)</td></tr>
+<tr><td>Shape = 3 classes</td><td style="text-align:center">Medium</td><td style="text-align:center">Medium</td></tr>
+<tr><td>5 fallback descriptions</td><td style="text-align:center">Medium</td><td style="text-align:center">Medium (frame coverage)</td></tr>
+<tr><td>No query caching</td><td style="text-align:center">Medium</td><td style="text-align:center">Low (LRU on query text)</td></tr>
+<tr><td>Tag sub-weight 35 % but heuristic</td><td style="text-align:center">Medium</td><td style="text-align:center">Medium</td></tr>
+<tr><td>Brute-force search</td><td style="text-align:center">Low</td><td style="text-align:center">Medium (FAISS/ANN)</td></tr>
+<tr><td>No artist-facing evaluation</td><td style="text-align:center">High</td><td style="text-align:center">High (user study)</td></tr>
+</tbody></table>
+<hr>
+<h2>2. Paper ↔ project audit (2026-04-21)</h2>
+<p><strong>Benchmark source of truth</strong>: <code>test1/output/test1_combined_query10_full22_top5_report.md</code>. The paper&#x27;s Query10, Full22, Top5 tables are keyed to this snapshot. Newer <code>Search BE/benchmark_artifacts/</code> outputs are retained but not cited.</p>
+<h3>Fixes applied</h3>
+<table>
+<thead><tr>
+<th>#</th>
+<th>Location</th>
+<th>Before</th>
+<th>Resolution</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Related Work §2.3 (KinemaFX)</td>
+<td>&quot;dual-distance metric with Z-score normalization&quot;</td>
+<td>Not implemented in <code>engine.py</code>; reworded to &quot;exposed, user-controlled weighted fusion&quot;. Z-score moved to Future Work §5.4.3.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Query10 / Full22 / Top5 tables + timing prose</td>
+<td>Mixed source during edits</td>
+<td>All rows verified: Baseline 431.61 s / 0.6791, Extended 371.79 s / 0.6896, Noisy 392.25 s / 0.5754; Full22 Hit@1 0.9545 at (1.0, 0.0); Top5 translation 2.1679 s, search 0.0085 s, total 2.1763 s</td>
+</tr>
+</tbody></table>
+<h3>Query10 (500 runs each)</h3>
+<table>
+<thead><tr>
+<th>Suite</th>
+<th style="text-align:right">Duration (s)</th>
+<th>Best Avg Score</th>
+<th>Best Relaxed@1</th>
+<th style="text-align:right">Strict@1 @ w_S=1</th>
+<th style="text-align:right">MRR@5 @ w_S=1</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Baseline-10</td>
+<td>431.61</td>
+<td>0.6791 @ (1.0, 0.0)</td>
+<td>1.0000 @ (1.0, 0.0)</td>
+<td>0.9000</td>
+<td>0.9500</td>
+</tr>
+<tr>
+<td>Extended-10</td>
+<td>371.79</td>
+<td>0.6896 @ (1.0, 0.0)</td>
+<td>0.9000 @ (1.0, 0.0)</td>
+<td>0.7000</td>
+<td>0.7700</td>
+</tr>
+<tr>
+<td>Noisy-10</td>
+<td>392.25</td>
+<td>0.5754 @ (1.0, 0.0)</td>
+<td>1.0000 @ (0.7, 0.3)</td>
+<td>0.7000</td>
+<td>0.7833</td>
+</tr>
+</tbody></table>
+<p>Pattern — Baseline and Extended won by semantic-only; Noisy shifts Relaxed@1 to (0.7, 0.3), a robustness signal for mixed weighting under typo noise.</p>
+<h3>Full22 (2200 runs)</h3>
+<table>
+<thead><tr>
+<th style="text-align:right">w_S</th>
+<th style="text-align:right">w_K</th>
+<th style="text-align:right">Avg Score</th>
+<th style="text-align:right">Strict@1</th>
+<th style="text-align:right">Strict@3</th>
+<th style="text-align:right">MRR@5</th>
+<th style="text-align:right">Relaxed@1</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.6026</td>
+<td>0.9545</td>
+<td>0.9545</td>
+<td>0.9659</td>
+<td>0.9545</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>0.3</td>
+<td>0.5917</td>
+<td>0.9091</td>
+<td>0.9545</td>
+<td>0.9318</td>
+<td>0.9091</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.5</td>
+<td>0.5893</td>
+<td>0.5909</td>
+<td>0.8636</td>
+<td>0.7455</td>
+<td>0.5909</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>0.7</td>
+<td>0.5938</td>
+<td>0.4545</td>
+<td>0.7727</td>
+<td>0.6023</td>
+<td>0.4545</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>1.0</td>
+<td>0.6069</td>
+<td>0.1818</td>
+<td>0.5000</td>
+<td>0.3561</td>
+<td>0.1818</td>
+</tr>
+</tbody></table>
+<p>Score-vs-rank divergence: highest avg score at kinematic-only, best Hit@1 at semantic-only. This is the pattern cited against prior fusion-choice literature.</p>
+<h3>Retrieval examples at semantic-only (1.0, 0.0)</h3>
+<figure>
+  <img src="figures/figure2.png" alt="Top-4 retrieval — Fireball">
+  <figcaption>Fig. 2 — Fireball query. Top results: FX_Fireball (s = 0.754), FireAttack, Orange_Slash, FireTornado.</figcaption>
+</figure>
+<figure>
+  <img src="figures/figure3.png" alt="Top-4 retrieval — Electric Beam">
+  <figcaption>Fig. 3 — Electric Beam query. Top results: StylizedBeam (s = 0.686), LootDrop_Blue, ElectricityDirectional, Purple_Hit.</figcaption>
+</figure>
+<figure>
+  <img src="figures/figure4.png" alt="Top-4 retrieval — Portal">
+  <figcaption>Fig. 4 — Portal query. Top results: ArcanePortal_Yellow (s = 0.701), GroundSlash_green, Magic_Door_Gold, LightPillar.</figcaption>
+</figure>
+<h3>Top5 timing (Google AI Studio / gemma-4-31b-it)</h3>
+<p>Translate avg = 2.1679 s, search avg = 0.0085 s, total ≈ 2.1763 s across all 5 weight pairs. Retrieval is &gt;2 orders of magnitude faster than translation (99.6 % translation share).</p>
+<h3>Verified as-is</h3>
+<p>5 fallback descriptions (22.7 %); N=20 steps × V=8 views = 160 frames per effect; 2-s cap; 1536-d hashed embedding; kinematic sub-weights 0.20/0.45/0.35 and 0.5/0.3/0.2; shape vocab {circle, sphere, cylinder}; hue-only color; VFX Graph activated but not sampled; mid-interval sampling t_k = T/N·(k+0.5); frame cleaner against NO_FX reference; two LLM providers (default Ollama; Top5 ran on Google AI Studio).</p>
+<h3>Remaining alignment risk</h3>
+<ul>
+<li>Abstract claim &quot;significantly improves retrieval accuracy compared to traditional tag-based or purely semantic search methods&quot; is not directly supported by current benchmarks (semantic-only wins top-1). Framing claim, left for author judgment.</li>
+<li>Future Work §5.4.2 &quot;minimal implementation could extract per-frame bbox, dominant color, lifetime from VisualEffect API&quot; describes intended work, not current code.</li>
+<li>§3.7 adaptation prompt construction &quot;designed but not yet active in command path&quot; — matches repo (scaffolding only).</li>
+</ul>
+<h2>2b. Interpreting the Numbers</h2>
+<p>The results reported above are valid at prototype scale but carry several constraints that bound how far the numbers generalize.</p>
+<ol>
+<li><strong>Semantic channel measures vocabulary overlap, not meaning</strong> — The current implementation uses a deterministic SHA-256 hash projection rather than a real embedding model. Cosine similarity between a query and a database description reflects shared surface tokens, not conceptual closeness. The strong performance of (1.0, 0.0) reflects that the LLM descriptions happen to use vocabulary consistent with the query set, not that the system handles synonyms or paraphrase. Under vocabulary-varied queries (Noisy-10), mixed weights become more robust, consistent with this interpretation.</li>
+<li><strong>Several effects have no usable kinematic representation</strong> — VFX Graph-based effects are activated but never sampled, so their K vectors contain only default or empty values. This explains why kinematic-only retrieval (0.0, 1.0) shows the largest performance drop across all suites (Strict Hit@1 = 0.1818 on Full22 versus 0.9545 at (1.0, 0.0)). Additionally, all effects are sampled over a maximum of 2 seconds regardless of actual duration, compressing trail data for longer effects.</li>
+<li><strong>Five effects carry degraded semantic descriptions</strong> — Effects with no usable frames receive a near-identical fallback string. Their embeddings cluster together in the semantic space, and their benchmark scores represent lower bounds rather than normal behavior. These 5 of 22 effects (22.7%) pull down the Full22 averages.</li>
+<li><strong>Color and shape signals are coarser than they appear</strong> — The color distance computation reads only hue, discarding saturation and value that are already stored in the JSON. Shape classification maps every effect to one of three labels. Both reduce the discriminative power of the kinematic channel.</li>
+<li><strong>Runtime latency is infrastructure-bound</strong> — The average query time is 99.6% translation overhead from the external LLM call, not retrieval cost. Retrieval itself completes in under 10 ms. Latency figures reflect provider conditions and cannot be treated as general performance claims.</li>
+<li><strong>Weight pairs were tested at coarse intervals</strong> — The five tested pairs span the weight space at 0.3-unit steps. Reported best configurations are the best among five candidates, not globally optimal values.</li>
+</ol>
+<p>Taken together, the current results should be read as evidence of directional viability and prototype-scale consistency, not as performance ceilings.</p>
+<hr>
+<h2>3. Related work (positioning)</h2>
+<h3>Anchor papers</h3>
+<ul>
+<li><strong>KinemaFX</strong> (UIST &#x27;25) — Zhang, Yuan, Zhao, Feng, Chen. DOI <a href="https://doi.org/10.1145/3746059.3747734">10.1145/3746059.3747734</a>. Non-experts create/explore/customize particle effects; LLM translates intent; kinematic-driven retrieval with semantic + kinematic distance; implicit preference-guided iteration; text + sketch input.</li>
+<li><strong>Design Adjectives</strong> (UIST &#x27;20) — Shimizu, Fisher, Paris, McCann, Fatahalian. GP model of subjective intent over parametric design spaces (materials, fonts, particle systems); learned from small annotated examples.</li>
+</ul>
+<h3>Cross-reference</h3>
+<table>
+<thead><tr>
+<th>Paper</th>
+<th style="text-align:center">Particle/VFX</th>
+<th style="text-align:center">Param-space exploration</th>
+<th style="text-align:center">LLM/AI</th>
+<th style="text-align:center">Sketch/Motion</th>
+<th style="text-align:center">Preference learning</th>
+<th style="text-align:center">Non-expert</th>
+</tr></thead>
+<tbody>
+<tr><td>KinemaFX ('25)</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>Design Adjectives ('20)</td><td style="text-align:center">✓¹</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>Design Galleries ('97)</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓</td></tr>
+<tr><td>Sequential Gallery ('20)</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>BO as Assistant ('22)</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓ (implicit)</td><td style="text-align:center">—</td></tr>
+<tr><td>Crowd-Powered ('14)</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td></tr>
+<tr><td>Luminate ('24)</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓</td></tr>
+<tr><td>Inkspire ('25)</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">✓</td></tr>
+<tr><td>Sketch2Anim ('25)</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">✓</td></tr>
+<tr><td>SketchiMo</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
+<tr><td>Reeves ('83)</td><td style="text-align:center">✓</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
+</tbody></table>
+<p>¹ one of several domains.</p>
+<h3>Themes</h3>
+<ul>
+<li><strong>A — Accessible authoring for procedural systems</strong>: Design Galleries, Sequential Gallery, KinemaFX consistently show structured sample-based browsing beats manual parameter tweaking.</li>
+<li><strong>B — Intent-to-parameter bridging</strong>: GP models (Design Adjectives, Sequential Gallery), LLMs (KinemaFX, Luminate), sketch (KinemaFX, Sketch2Anim, Inkspire). Trend is multi-modal intent.</li>
+<li><strong>C — Interactive iteration</strong>: human-in-the-loop refinement (KinemaFX, Design Adjectives, Sequential Gallery, Luminate) over one-shot generation.</li>
+<li><strong>D — Kinematics as first-class</strong>: KinemaFX uniquely foregrounds motion as a primary search axis; parallels Sketch2Anim / SketchiMo / MotionDoodles for character animation.</li>
+</ul>
+<h3>Key references by theme</h3>
+<ul>
+<li><strong>Design-space exploration</strong> — Design Galleries (SIGGRAPH &#x27;97); Sequential Gallery (Koyama et al., TOG 39(4), <a href="https://doi.org/10.1145/3386569.3392444">10.1145/3386569.3392444</a>); Crowd-Powered Parameter Analysis (Koyama, Sakamoto, Igarashi, UIST &#x27;14); BO as Assistant (Koyama, UIST &#x27;22); Photographer-in-the-Loop BO (Yamamoto et al., UIST &#x27;22).</li>
+<li><strong>LLM-assisted creative tools</strong> — Luminate (Suh et al., CHI &#x27;24, <a href="https://doi.org/10.1145/3613904.3642400">10.1145/3613904.3642400</a>); Inkspire (CHI &#x27;25); Pail (CHI &#x27;25, UC Berkeley).</li>
+<li><strong>Sketch/motion interaction</strong> — Sketch2Anim (SIGGRAPH &#x27;25); SketchiMo; MotionDoodles.</li>
+<li><strong>Latent-space exploration</strong> — GET3D-based latent browsers; Interactive Generative AI survey (arxiv &#x27;23–&#x27;25).</li>
+<li><strong>Particle systems</strong> — Reeves 1983 (ToG 2(2), foundational); Unity Shuriken / Unreal Niagara — the &quot;technical barrier&quot; KinemaFX addresses.</li>
+<li><strong>HITL &amp; mixed-initiative</strong> — &quot;Positive/Negative Qualities of HITL Optimization&quot; (arxiv ~&#x27;22, designer-agency tension); HITL-BO tutorial (GI Digital Library &#x27;25).</li>
+</ul>
+<h3>Search pointers for follow-up</h3>
+<table>
+<thead><tr>
+<th>Topic</th>
+<th>Where</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>HITL Bayesian optimization</td>
+<td>ACM DL UIST/CHI — &quot;human-in-the-loop optimization&quot;</td>
+</tr>
+<tr>
+<td>Particle-system authoring</td>
+<td>ACM DL SIGGRAPH/UIST — &quot;particle effect authoring&quot;</td>
+</tr>
+<tr>
+<td>LLM for design tools</td>
+<td>ACM DL CHI 2023–2025 — &quot;LLM creativity support&quot;</td>
+</tr>
+<tr>
+<td>Latent-space exploration</td>
+<td>arxiv cs.GR + cs.HC — &quot;latent space design exploration&quot;</td>
+</tr>
+<tr>
+<td>Sketch-based animation</td>
+<td>ACM DL SIGGRAPH — &quot;sketch-based motion control&quot;</td>
+</tr>
+</tbody></table>
+    </article>
+  </main>
+</body>
+</html>

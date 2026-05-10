@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>§4 Experiments — VFX Pipeline</title>
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../theme.js"></script>
+  <script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}}</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Notes</a><span>/</span><a href="00_overview.html">Paper</a><span>/</span><a href="04_experiments.html">Experiments</a></nav>
+    <article>
+<h1>§4 Experiments and Results</h1>
+<h2>4.1 Evaluation setup</h2>
+<p>Weight pairs tested: $(w_S, w_K) \in \{(1.0, 0.0), (0.7, 0.3), (0.5, 0.5), (0.3, 0.7), (0.0, 1.0)\}$</p>
+<p>Three benchmark groups:</p>
+<ol>
+<li><strong>Query10</strong> — Baseline-10, Extended-10, Noisy-10</li>
+<li><strong>Full22</strong> — 22 ID-based queries</li>
+<li><strong>Top5 intent-weight</strong> — 5 intents × 5 weights</li>
+</ol>
+<p><strong>Environment</strong>: Unity Editor 2022.3.62f3, Python 3.13.3 (virtualenv at <code>.venv</code>).</p>
+<table>
+<thead><tr>
+<th>Suite</th>
+<th style="text-align:center">Queries</th>
+<th style="text-align:center">Repeats</th>
+<th style="text-align:center">Total Runs</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr><td>Query10 (Baseline / Extended / Noisy)</td><td style="text-align:center">10 each</td><td style="text-align:center">10</td><td style="text-align:center">500 each</td><td>Robustness and phrasing sensitivity</td></tr>
+<tr><td>Full22 (ID-based)</td><td style="text-align:center">22</td><td style="text-align:center">20</td><td style="text-align:center">2,200</td><td>Identity retrieval precision</td></tr>
+<tr><td>Top5 (Intent-weight)</td><td style="text-align:center">5 × 5</td><td style="text-align:center">1</td><td style="text-align:center">25</td><td>Qualitative weight behavior + timing</td></tr>
+</tbody></table>
+<p><strong>Metrics</strong>: Hit@1, Hit@3, MRR@5 under strict + relaxed target sets; avg top-1 score; avg top-1 distance.</p>
+<hr>
+<h2>4.2 Query10 benchmark</h2>
+<table>
+<thead><tr>
+<th>Suite</th>
+<th style="text-align:right">Runs</th>
+<th style="text-align:right">Duration (s)</th>
+<th>Best Avg Score</th>
+<th>Best Relaxed@1</th>
+<th style="text-align:right">Strict@1 at w_S=1</th>
+<th style="text-align:right">Strict MRR@5 at w_S=1</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Baseline-10</td>
+<td>500</td>
+<td>431.61</td>
+<td>0.6791 @ (1.0, 0.0)</td>
+<td>1.0000 @ (1.0, 0.0)</td>
+<td>0.9000</td>
+<td>0.9500</td>
+</tr>
+<tr>
+<td>Extended-10</td>
+<td>500</td>
+<td>371.79</td>
+<td>0.6896 @ (1.0, 0.0)</td>
+<td>0.9000 @ (1.0, 0.0)</td>
+<td>0.7000</td>
+<td>0.7700</td>
+</tr>
+<tr>
+<td>Noisy-10</td>
+<td>500</td>
+<td>392.25</td>
+<td>0.5754 @ (1.0, 0.0)</td>
+<td>1.0000 @ (0.7, 0.3)</td>
+<td>0.7000</td>
+<td>0.7833</td>
+</tr>
+</tbody></table>
+<p><strong>Findings</strong></p>
+<ul>
+<li>Baseline and Extended: <strong>semantic-only wins</strong> on both avg score and relaxed Hit@1.</li>
+<li>Noisy: semantic-only still best on avg score, but best Relaxed@1 <strong>shifts to (0.7, 0.3)</strong> — a robustness signal that a moderate kinematic component helps under noisy phrasing.</li>
+</ul>
+<hr>
+<h2>4.3 Full22 benchmark</h2>
+<table>
+<thead><tr>
+<th style="text-align:right">w_S</th>
+<th style="text-align:right">w_K</th>
+<th style="text-align:right">Avg Score</th>
+<th style="text-align:right">Avg Dist</th>
+<th style="text-align:right">Strict@1</th>
+<th style="text-align:right">Strict@3</th>
+<th style="text-align:right">Strict MRR@5</th>
+<th style="text-align:right">Relaxed@1</th>
+<th style="text-align:right">Relaxed MRR@5</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>0.0</td>
+<td>0.6026</td>
+<td>0.3974</td>
+<td><strong>0.9545</strong></td>
+<td><strong>0.9545</strong></td>
+<td><strong>0.9659</strong></td>
+<td><strong>0.9545</strong></td>
+<td><strong>0.9659</strong></td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>0.3</td>
+<td>0.5917</td>
+<td>0.4083</td>
+<td>0.9091</td>
+<td><strong>0.9545</strong></td>
+<td>0.9318</td>
+<td>0.9091</td>
+<td>0.9318</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.5</td>
+<td>0.5893</td>
+<td><strong>0.4107</strong></td>
+<td>0.5909</td>
+<td>0.8636</td>
+<td>0.7455</td>
+<td>0.5909</td>
+<td>0.7455</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>0.7</td>
+<td>0.5938</td>
+<td>0.4062</td>
+<td>0.4545</td>
+<td>0.7727</td>
+<td>0.6023</td>
+<td>0.4545</td>
+<td>0.6023</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>1.0</td>
+<td><strong>0.6069</strong></td>
+<td>0.3931</td>
+<td>0.1818</td>
+<td>0.5000</td>
+<td>0.3561</td>
+<td>0.1818</td>
+<td>0.3561</td>
+</tr>
+</tbody></table>
+<p><strong>Key pattern — score-vs-rank divergence</strong>:</p>
+<ul>
+<li>Highest avg score: kinematic-only (0.6069 at (0.0, 1.0))</li>
+<li>Best Strict + Relaxed Hit@1: semantic-only (<strong>0.9545 at (1.0, 0.0)</strong>)</li>
+<li>Rank quality degrades substantially as $w_K$ increases.</li>
+</ul>
+<p>Consistent with prior findings that score optimization and rank quality can diverge under different fusion choices (Cormack &#x27;09).</p>
+<hr>
+<h2>4.4 Top5 intent-weight study and runtime</h2>
+<p>Five intents: <strong>Fire Projectile, Blue Shield Defense, Electric Beam, Earth Eruption, Arcane Portal</strong> — across all five weight settings (25 runs total).</p>
+<h3>Qualitative</h3>
+<ul>
+<li>Semantic-heavy settings better preserve textual intent labels.</li>
+<li>Kinematic-heavy settings promote motion-similar but semantically shifted candidates for several intents.</li>
+</ul>
+<h3>Timing (Google AI Studio / <code>gemma-4-31b-it</code>)</h3>
+<table>
+<thead><tr>
+<th style="text-align:right">w_S</th>
+<th style="text-align:right">w_K</th>
+<th style="text-align:right">Runs</th>
+<th style="text-align:right">Trans (s)</th>
+<th style="text-align:right">Search (s)</th>
+<th style="text-align:right">Total (s)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>0.0</td>
+<td>5</td>
+<td>2.1679</td>
+<td>0.0091</td>
+<td>2.1770</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>0.3</td>
+<td>5</td>
+<td>2.1679</td>
+<td><strong>0.0081</strong></td>
+<td><strong>2.1760</strong></td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>0.5</td>
+<td>5</td>
+<td>2.1679</td>
+<td>0.0083</td>
+<td>2.1762</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>0.7</td>
+<td>5</td>
+<td>2.1679</td>
+<td>0.0086</td>
+<td>2.1764</td>
+</tr>
+<tr>
+<td>0.0</td>
+<td>1.0</td>
+<td>5</td>
+<td>2.1679</td>
+<td>0.0083</td>
+<td>2.1761</td>
+</tr>
+</tbody></table>
+<p><strong>Takeaway</strong>: translate dominates (2.1679 s avg), search averages 0.0085 s, total ≈ 2.1763 s. Retrieval is <strong>&gt; 2 orders of magnitude faster</strong> than the translation call that precedes it.</p>
+<h3>Retrieval examples</h3>
+<figure>
+  <img src="../figures/figure2.png" alt="Top-4 retrieval results for Fireball query">
+  <figcaption>Fig. 2 — Fireball query at (1.0, 0.0). Top-4: FX_Fireball (s = 0.754), FireAttack (s = 0.737), Orange_Slash (s = 0.692), FireTornado (s = 0.687).</figcaption>
+</figure>
+<figure>
+  <img src="../figures/figure3.png" alt="Top-4 retrieval results for Electric Beam query">
+  <figcaption>Fig. 3 — Electric Beam query at (1.0, 0.0). Top-4: StylizedBeam (s = 0.686), LootDrop_Blue (s = 0.655), ElectricityDirectional (s = 0.655), Purple_Hit (s = 0.632).</figcaption>
+</figure>
+<figure>
+  <img src="../figures/figure4.png" alt="Top-4 retrieval results for Portal query">
+  <figcaption>Fig. 4 — Portal query at (1.0, 0.0). Top-4: ArcanePortal_Yellow (s = 0.701), GroundSlash_green (s = 0.677), Magic_Door_Gold (s = 0.672), LightPillar (s = 0.668).</figcaption>
+</figure>
+<hr>
+<h2>4.5 Interpreting the numbers</h2>
+<p>Results should be read as <strong>lower bounds, not performance ceilings</strong>:</p>
+<ul>
+<li>Hashed SHA-256 semantic projection measures <strong>surface-token overlap, not meaning</strong> → dominance of (1.0, 0.0) reflects <em>vocabulary consistency between vision-LLM output and query set</em>, not robust synonym handling.</li>
+<li>Collapse at (0.0, 1.0) is driven largely by <strong>VFX Graph effects whose kinematic descriptors are empty</strong> — Stage 1 sampler activates VFX Graph components but does not read from them.</li>
+<li>See <a href="05_limitations_and_future_work.html">§5 Limitations &amp; Future Work</a> for per-channel causes and the plan to re-interpret these numbers cleanly.</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>§3 Methodology — VFX Pipeline</title>
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../theme.js"></script>
+  <script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}}</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <nav class="breadcrumb"><a href="../index.html">Notes</a><span>/</span><a href="00_overview.html">Paper</a><span>/</span><a href="03_methodology.html">Methodology</a></nav>
+    <article>
+<h1>§3 Methodology</h1>
+<p>Library $V = \{v_i\}_{i=1}^N$. For each effect, build dual representation:</p>
+<p>$$R_i = (S_i, K_i)$$</p>
+<p>$S_i$ = semantic embedding from rendered frames; $K_i$ = kinematic descriptor from runtime simulation observations. User query $q$ → ranked list → adaptation suggestions for top result.</p>
+<hr>
+<h2>3.1 Pipeline overview</h2>
+<p>Two stages:</p>
+<ol>
+<li><strong>Offline indexing</strong> — each effect simulated in Unity, rendered at fixed intervals, transformed into semantic + kinematic descriptors.</li>
+<li><strong>Online retrieval + adaptation</strong> — query encoded, distances computed per modality, scores normalized/fused, LLM generates edit suggestions for top result.</li>
+</ol>
+<p>This bifurcation keeps query latency low while keeping representations physically grounded (see Fig. 1).</p>
+<figure>
+  <img src="../figures/figure1.png" alt="Pipeline diagram — Stage 1 Indexing and Stage 2 Search">
+  <figcaption>Fig. 1 — Two-stage pipeline. Stage 1 (offline): VFX prefab → simulation → dual representation R = (S, K). Stage 2 (online): query → weighted fusion → ranked results.</figcaption>
+</figure>
+<hr>
+<h2>3.2 Black-box simulation and data acquisition</h2>
+<h3>The core problem it solves</h3>
+<p>Real VFX are opaque: custom shaders, procedural geometry nodes, deeply nested sub-emitter hierarchies, engine-specific scripts — none with a uniform programmatic interface. Parsing prefabs / shader graphs / sub-emitter topologies is <strong>brittle</strong> (breaks on compiled shaders, version-locked assets, proprietary node types). Only works with guaranteed source access and known asset schema — rarely holds in production.</p>
+<h3>The approach</h3>
+<p>Interact with each asset <strong>only through the engine&#x27;s runtime simulation API</strong>. Never read asset files or component graphs. Observe the <em>output</em>: world-space positions, colors, sizes of all active elements at each sampled time step. Uniform interface across particle emitters, mesh animators, shader-driven geometry, VFX Graph nodes, or any combination.</p>
+<h3>Sampling procedure</h3>
+<ul>
+<li>Instantiate prefab at world origin with fixed random seed (reproducibility).</li>
+<li><strong>Scale-normalize</strong>: largest bounding dimension clamped to 4 world units → consistent spatial framing.</li>
+<li>Advance simulation through <strong>N = 20</strong> uniformly spaced time steps with mid-interval sampling:</li>
+</ul>
+<p>$$t_k = \frac{T}{N}(k + 0.5), \quad k = 0, 1, \ldots, N-1$$</p>
+<p>where $T$ = effect duration estimated from active component lifetimes/emission windows. The $+0.5$ offset avoids $t_0 = 0$ (empty frame before spawn) and $t_{N-1} = T$ (after dissipation).</p>
+<ul>
+<li>At each step: read observable state of every active component through the runtime API. Complex VFX have multiple components (particles, mesh, lights, shader elements); <strong>each is sampled separately, preserving per-component identity</strong>.</li>
+<li>At each of N steps, render from <strong>V = 8 viewpoints</strong> on an orbit above the origin → <strong>N × V = 160 PNG frames per effect</strong>.</li>
+<li>Pass frames through a <strong>frame cleaner</strong> that removes captures matching a &quot;no-VFX&quot; reference image → filters empty / near-empty frames before semantic description.</li>
+</ul>
+<h3>Per-snapshot data collected</h3>
+<ol>
+<li>Per-element observable state $(p_n, c_n, s_n)$ — world-space position, RGBA color, size for all $N(t_k)$ active elements across components.</li>
+<li>Per-component centroid trajectory and average color → kinematic extraction.</li>
+<li>Rendered frames from the V viewpoints → semantic description.</li>
+</ol>
+<h3>Three practical properties</h3>
+<ul>
+<li><strong>Schema-independent</strong> — 2-node particle burst, 40-component layered spell, GPU-simulated fluid → same pipeline, no YAML parsed.</li>
+<li><strong>Source-agnostic</strong> — packaged/compiled/encrypted assets work the same as open source, because we never read the asset file.</li>
+<li><strong>Engine-portable</strong> — any rendering environment exposing per-particle state at a queried time step satisfies the interface. Only the extraction script is engine-specific; downstream representation/embedding/retrieval are tool-independent.</li>
+</ul>
+<hr>
+<h2>3.3 Semantic representation S</h2>
+<ul>
+<li>Rendered frame sequence $I_i^{1:m}$ → Gemma E4B VLM (Gemma 4 family) → concise textual description emphasizing: material impression, color palette, temporal rhythm, perceived intensity, high-level intent tags.</li>
+<li>Text → fixed-length embedding:</li>
+</ul>
+<p>$$S_i = f_{\text{embed}}\big(g_{\text{vlm}}(I_i^{1:m})\big)$$</p>
+<ul>
+<li>At query time, user prompt may be expanded into paraphrases / style synonyms, then embedded into same space as $S_q$.</li>
+<li><strong>Semantic distance</strong> — cosine distance:</li>
+</ul>
+<p>$$d_S(i, q) = \tfrac{1}{2}\big(1 - \cos(S_i, S_q)\big)$$</p>
+<ul>
+<li>In current backend path: if explicit query embedding is unavailable, a <strong>deterministic hashed embedding</strong> is generated from query text to keep retrieval operational.</li>
+</ul>
+<hr>
+<h2>3.4 Kinematic representation K</h2>
+<p>Unlike prior approaches that pool all sampled particles into one global representation (fine for single particle system), production VFX have <strong>heterogeneous simulatable components</strong> whose per-component motion and color histories carry distinct information.</p>
+<h3>Per-component preservation</h3>
+<p>For each simulatable component in the prefab hierarchy, record:</p>
+<ul>
+<li>fixed-length center-of-mass trajectory</li>
+<li>HSVA color history</li>
+<li>shape label derived from spatial extent</li>
+</ul>
+<p>Structured descriptor:</p>
+<p>$$K_i = \{\text{duration},\ \{c_j\}_{j=1}^{M_i}\}$$</p>
+<p>where $M_i$ = number of simulatable components in effect $v_i$ and each $c_j$ carries per-component trail, color trail, shape label.</p>
+<h3>Query-side kinematic descriptor</h3>
+<p>Optional kinematic constraints mapped to $K_q$ (shape, motion, duration dropdowns etc.).</p>
+<h3>Component distance (for matched components)</h3>
+<p>$$D_{\text{comp}} = 0.5\,D_{\text{trail}} + 0.3\,D_{\text{color}} + 0.2\,D_{\text{shape}}$$</p>
+<h3>Aggregate kinematic distance</h3>
+<p>$$d_K(i, q) = 0.20\,D_{\text{dur}} + 0.45\,D_{\text{compTerm}} + 0.35\,D_{\text{tag}}$$</p>
+<ul>
+<li>$D_{\text{compTerm}}$ = weighted component-matching term with unmatched/count penalties</li>
+<li>$D_{\text{tag}}$ = Jaccard-style distance over faceted kinematic tags</li>
+</ul>
+<hr>
+<h2>3.5 Kinematic JSON serialization</h2>
+<p>Each K serialized as structured JSON for reproducibility / backend compatibility. Core fields: <code>duration</code>, <code>components</code>, <code>origin</code>, <code>axis</code>.</p>
+<p>Each entry in <code>components</code>:</p>
+<ol>
+<li>shape label</li>
+<li>fixed-length motion trail (8 × 3)</li>
+<li>fixed-length color trail (8 HSVA samples)</li>
+</ol>
+<p>$$K_i^{\text{json}} = \{\text{duration},\ \text{components}[\text{shape}, \text{trail}, \text{colorTrail}],\ \text{origin},\ \text{axis}\}$$</p>
+<p>Robust to heterogeneous Stage 1 inputs.</p>
+<hr>
+<h2>3.6 Score normalization and fusion</h2>
+<p>Final ranking — lower is better:</p>
+<p>$$\text{score}(i \mid q) = w_S^{\text{eff}}\,d_S(i, q) + w_K^{\text{eff}}\,d_K(i, q)$$</p>
+<ul>
+<li>$(w_S, w_K)$ user-specified channel weights.</li>
+<li>$(w_S^{\text{eff}}, w_K^{\text{eff}})$ after channel-availability normalization — if a channel is absent (e.g. text-only query with $w_K = 0$), effective weights redistribute so the present channel carries 1.0.</li>
+</ul>
+<h3>Why independent distances are possible</h3>
+<p>$S_i$ and $K_i$ come from <strong>orthogonal observations of the same simulation</strong> — rendered frames for appearance, runtime component state for motion. So they can be compared independently and fused at any ratio:</p>
+<ul>
+<li>text-only query → entirely $d_S$</li>
+<li>motion-constraint query → primarily $d_K$</li>
+<li>combined → balanced</li>
+</ul>
+<p>Only possible because the two channels were <strong>built from distinct observation types</strong> rather than entangled into one feature vector.</p>
+<hr>
+<h2>3.7 LLM-based adaptation</h2>
+<p>Retrieval narrows candidates; top-ranked is rarely an exact match. Normal artist flow: adjust emission rate, lifetime, speed curves, colors, force fields, mesh shape keys, shader properties, lighting. This manual tuning is the main remaining friction after search.</p>
+<h3>Why K is the right substrate for LLM adaptation</h3>
+<p>$K_i$ already encodes the dimensions most likely to need adjustment: duration, component trails (motion, expansion), color trails, semantic tags (type, element, motion style, speed).</p>
+<h3>Target adaptation workflow</h3>
+<ol>
+<li>Express intent gap as structured delta: $\Delta K = K_q - K_{v^*}$ across duration, trail, color, tag.</li>
+<li>Translate $\Delta K$ into natural-language edit brief using the effect&#x27;s kinematic metadata.</li>
+<li>Submit brief + effect&#x27;s parameter schema to an LLM → specific parameter-change recommendations.</li>
+</ol>
+<h3>Current status</h3>
+<p>Retrieval + benchmarking fully operational. <strong>Adaptation prompt construction is designed but not yet active in the command path.</strong></p>
+<p>Grounding insight: even though $v^<em>$&#x27;s internals are opaque, its <strong>observable behavior</strong> is fully described by $K_{v^</em>}$. The LLM doesn&#x27;t need to know how the effect is built — only how its observable behavior differs from the query intent and which surface parameters the artist can adjust.</p>
+<hr>
+<h2>3.8 Complexity and practical considerations</h2>
+<h3>Offline indexing cost</h3>
+<p>Proportional to $N$ assets × $M$ samples per asset. Dominant costs per effect:</p>
+<ul>
+<li>Advancing Unity simulation M times</li>
+<li>Reading observable state across active components</li>
+<li>Capturing $V \cdot m$ rendered frames</li>
+<li>One vision-LLM call per effect</li>
+</ul>
+<p>All <strong>one-time offline</strong> — JSON re-used for every subsequent query. Reprocessing only on library change.</p>
+<h3>Online query cost</h3>
+<p>Bottleneck: <strong>LLM translation</strong> of user text into structured $K_q$. <strong>~99.6% of query latency</strong> (measured 2.17 s avg under Google AI Studio <code>gemma-4-31b-it</code>; Ollama <code>gemma4:e4b</code> is host-GPU-dependent).</p>
+<p>Retrieval itself — compute $d_S$ and $d_K$ for all N effects and sort — runs in $O(N \cdot d)$ and takes <strong>&lt; 10 ms at N = 22</strong>. Grows linearly but bounded by ANN indexing when N scales to thousands.</p>
+<h3>Black-box portability</h3>
+<p>Changing rendering backend, upgrading engine, switching pipeline (Built-in / URP / HDRP) does <strong>not</strong> alter the retrieval formulation. Only the extraction script is engine-specific. Downstream schema, embedding, distances, ranking are tool-independent. Direct consequence of refusing to read asset internals.</p>
+    </article>
+  </main>
+</body>
+</html>
