@@ -1,0 +1,2924 @@
+{
+  "schemaVersion": "1.0-multicomponent",
+  "prefabName": "vfx_StylizedOrb_v2_OrangeDarkBlue",
+  "prefabPath": "Assets/VFX Prefabs/vfx_StylizedOrb_v2_OrangeDarkBlue.prefab",
+  "prefabFingerprint": "71dbda4b",
+  "simulationDuration": 5.0,
+  "captureFrameCount": 40,
+  "captureFrameRate": 8.0,
+  "timestamp": "2026-05-12T08:26:58.9656446Z",
+  "renderedFrameDir": "Frames\\VFX_Instance_vfx_StylizedOrb_v2_OrangeDarkBlue",
+  "components": [
+    {
+      "id": "VFX_Instance_vfx_StylizedOrb_v2_OrangeDarkBlue",
+      "type": "vfxGraph",
+      "role": "core",
+      "frameSchema": [
+        "t",
+        "pos",
+        "scale",
+        "aabb",
+        "emissive",
+        "alpha",
+        "count"
+      ],
+      "static": {
+        "assetGUID": "f0dea2f509f275145adc8302d63dfa2e",
+        "assetName": "vfxgraph_StylizedOrb_v2",
+        "outputType": "unknown",
+        "systemNames": [],
+        "dataTier": 1,
+        "hasGraphicsBufferOutput": false,
+        "exposedParamsHash": "0c8a",
+        "exposedParams": {
+          "Duration": 30.0,
+          "FlareBrightLifetime": 0.75,
+          "FlareBrightSize": 2.0,
+          "FlareDarkRate": 2.0,
+          "FlareDarkSize": 4.0,
+          "FlaresRate": 2.0,
+          "ParticlesFloatingColor": {
+            "r": 23.969,
+            "g": 1.155,
+            "b": 0.0,
+            "a": 1.0
+          },
+          "ParticlesFloatingLifetime": 1.2,
+          "ParticlesFloatingRate": 16.0,
+          "RaysSize": 2.5,
+          "SphereBackColor": {
+            "r": 0.033,
+            "g": 0.063,
+            "b": 0.093,
+            "a": 1.0
+          },
+          "SphereFrontColor": {
+            "r": 0.002,
+            "g": 0.014,
+            "b": 0.032,
+            "a": 1.0
+          },
+          "SphereRate": 1.0,
+          "SphereTexturePower": 0.7,
+          "SphereTextureSinePower": 0.0,
+          "SphereTextureSpeed": [
+            0.5,
+            -0.6
+          ],
+          "SphereTextureTiling": [
+            1.0,
+            2.0
+          ],
+          "SphereTexturingClip": 1.0,
+          "WavesRate": 0.0
+        },
+        "exposedParamTypes": {
+          "Duration": "Single",
+          "FlareBrightGradient": "Gradient",
+          "FlareBrightLifetime": "Single",
+          "FlareBrightSize": "Single",
+          "FlareBrightTexture": "Texture",
+          "FlareDarkGradient": "Gradient",
+          "FlareDarkRate": "Single",
+          "FlareDarkSize": "Single",
+          "FlareDarkTexture": "Texture",
+          "FlaresRate": "Single",
+          "ParticlesFloatingColor": "Vector4",
+          "ParticlesFloatingLifetime": "Single",
+          "ParticlesFloatingRate": "Single",
+          "ParticlesFloatingTexture": "Texture",
+          "RaysGradient": "Gradient",
+          "RaysSize": "Single",
+          "RaysTexture": "Texture",
+          "SphereBackColor": "Vector4",
+          "SphereFrontColor": "Vector4",
+          "SphereRate": "Single",
+          "SphereTexture": "Texture",
+          "SphereTexturePower": "Single",
+          "SphereTextureSinePower": "Single",
+          "SphereTextureSpeed": "Vector2",
+          "SphereTextureTiling": "Vector2",
+          "SphereTexturingClip": "Single",
+          "WavesBrightGradient": "Gradient",
+          "WavesBrightGradient2": "Gradient",
+          "WavesBrightTexture": "Texture",
+          "WavesBrightTexture2": "Texture",
+          "WavesRate": "Single"
+        },
+        "materialFlags": {
+          "hasEmissive": false,
+          "hasDissolve": false,
+          "hasDistortion": false,
+          "hasNoise": false,
+          "transparencyMode": "transparent",
+          "shaderGUID": "f0dea2f509f275145adc8302d63dfa2e"
+        }
+      },
+      "frames": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": -5
+        },
+        {
+          "t": 0.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 1
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 0.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 0.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 0.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 0.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 1.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 1.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 1.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 1.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 1.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 1.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 2.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 2.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 2.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 2.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 2.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 2.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 2.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 2.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 3.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 3.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 3.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 3.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 3.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 3.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 3.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 4.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 4.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 4.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 4.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 4.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 4.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        },
+        {
+          "t": 4.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -2.011,
+              -1.079,
+              -2.049
+            ],
+            "max": [
+              1.994,
+              3.881,
+              2.012
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "Light",
+      "type": "particleSystem",
+      "role": "core",
+      "frameSchema": [
+        "t",
+        "pos",
+        "scale",
+        "aabb",
+        "emissive",
+        "alpha",
+        "count",
+        "velocity"
+      ],
+      "static": {
+        "emissionShape": "none",
+        "simulationSpace": "Local",
+        "gravityScale": 0.0,
+        "startLifetime": 5.0,
+        "startSize": 1.0,
+        "startColor": {
+          "r": 1.0,
+          "g": 0.286,
+          "b": 0.0,
+          "a": 1.0
+        },
+        "maxParticles": 1000,
+        "rendererMode": "None",
+        "modules": {
+          "noise": false,
+          "trails": false,
+          "collision": false,
+          "subEmitters": false,
+          "colorOverLifetime": true,
+          "sizeOverLifetime": false,
+          "velocityOverLifetime": false,
+          "forceOverLifetime": false,
+          "rotationOverLifetime": false,
+          "inheritVelocity": false,
+          "externalForces": false,
+          "limitVelocityOverLifetime": false
+        },
+        "materialFlags": {
+          "hasEmissive": true,
+          "hasDissolve": false,
+          "hasDistortion": true,
+          "hasNoise": false,
+          "transparencyMode": "transparent",
+          "shaderGUID": "0406db5a14f94604a8c57ccfbc9f3b46"
+        }
+      },
+      "frames": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.043,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.047,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.161,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.282,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.392,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.506,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.616,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 0.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.733,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.847,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.953,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.953,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.875,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.8,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.8,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.725,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 1.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.725,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 2.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.561,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 2.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.561,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 2.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.416,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 2.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.416,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 2.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.545,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 2.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.545,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 2.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.671,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 2.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.671,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.671,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.8,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.8,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.949,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.949,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.949,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.859,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 3.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.859,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.859,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.627,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.627,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.4,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.4,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.4,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.169,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "t": 4.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.71,
+              -0.71,
+              -0.71
+            ],
+            "max": [
+              0.71,
+              0.71,
+              0.71
+            ]
+          },
+          "emissive": {
+            "r": 1.0,
+            "g": 0.286,
+            "b": 0.0
+          },
+          "alpha": 0.169,
+          "count": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
 using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using UnityEngine.VFX;
 using UnityEngine.Rendering.Universal;
@@ -8,25 +8,46 @@ using VFXPipeline;
 
 public class VFXSceneManager : MonoBehaviour
 {
-    [Header("Target Settings")]
+    [Header("Target")]
     public GameObject currentPrefab;
-    public Transform spawnPoint = null;
-    
-    [Header("Pipeline Settings")]
+    public Transform groundReference;
+
+    [Header("Pipeline")]
     public string outputRoot = "VFXData";
     public string prefabFolderPath = "Assets/VFX Prefabs";
-    public float simulationSpeed = 1f;
-    public SamplingSettings samplingSettings = new SamplingSettings();
+    public float captureDuration = 5f;
+    public int captureFrameRate = 8;
     public CaptureSettings captureSettings = new CaptureSettings();
+    public MultiCaptureSettings multiCaptureSettings = new MultiCaptureSettings();
+
+    [Header("UI Buttons")]
+    public Button btnLoadPrefab;
+    public Button btnRecordMultiK;
+    public Button btnCaptureImages;
+    public Button btnToggleVFX;
+    public Button btnProcessFolder;
 
     private GameObject activeInstance;
 
-    // --- BUTTON ACTIONS ---
+    void Start()
+    {
+        if (btnLoadPrefab != null)    btnLoadPrefab.onClick.AddListener(LoadPrefab);
+        if (btnRecordMultiK != null)  btnRecordMultiK.onClick.AddListener(RecordMultiComponentK);
+        if (btnCaptureImages != null) btnCaptureImages.onClick.AddListener(CaptureImages);
+        if (btnToggleVFX != null)     btnToggleVFX.onClick.AddListener(ToggleVFX);
+        if (btnProcessFolder != null) btnProcessFolder.onClick.AddListener(ProcessFolder);
+    }
 
-    /// <summary>
-    /// Loads the current prefab into the scene.
-    /// </summary>
+    // ───────────────────── Prefab loading ─────────────────────
+
+    private Vector3 SpawnPosition => groundReference != null ? groundReference.position : Vector3.zero;
+
     public void LoadPrefab()
+    {
+        LoadPrefab(verbose: true);
+    }
+
+    private void LoadPrefab(bool verbose)
     {
         if (currentPrefab == null)
         {
@@ -34,89 +55,104 @@ public class VFXSceneManager : MonoBehaviour
             return;
         }
 
-        // Cleanup previous
         if (activeInstance != null) Destroy(activeInstance);
 
-        Vector3 pos = Vector3.zero;
-        Quaternion rot = Quaternion.identity;
-
-        activeInstance = Instantiate(currentPrefab, pos, rot);
+        activeInstance = Instantiate(currentPrefab, SpawnPosition, Quaternion.identity);
         activeInstance.name = $"VFX_Instance_{currentPrefab.name}";
+        StripMissingScripts(activeInstance);
 
-        // Scale down the instance so that its max dimension is 4
-        float maxDim = 0f;
-        var samplingResult = VFXCore.SampleInstance(activeInstance, samplingSettings);
-        
-        if (samplingResult != null && samplingResult.snapshots.Count > 0)
-        {
-            foreach (var snapshot in samplingResult.snapshots)
-            {
-                foreach (var p in snapshot.positions)
-                {
-                    Vector3 v = p.ToVector3();
-                    maxDim = Mathf.Max(maxDim, Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z));
-                }
-            }
-        }
-        else
-        {
-            // Fallback for VFX Graph: Use Renderer bounds
-            var renderer = activeInstance.GetComponentInChildren<Renderer>();
-            if (renderer != null)
-            {
-                Vector3 size = renderer.bounds.size;
-                maxDim = Mathf.Max(size.x, size.y, size.z);
-            }
-        }
-
-        if (maxDim > 4f)
-        {
-            float scaleFactor = 4f / maxDim;
-            activeInstance.transform.localScale = Vector3.one * scaleFactor;
-            Debug.Log($"[VFXManager] Scaled {currentPrefab.name} by {scaleFactor:F2} to fit max dimension of 4 (MaxDim: {maxDim:F2}).");
-        }
-        
-        Debug.Log($"[VFXManager] Loaded {currentPrefab.name} into scene at (0,0,0).");
+        if (verbose)
+            Debug.Log($"[VFXManager] Loaded {currentPrefab.name} at {SpawnPosition}.");
     }
 
-    public void RecordKinematic()
+    private static void StripMissingScripts(GameObject root)
     {
-        if (activeInstance == null) { Debug.LogError("Load prefab first!"); return; }
-        
-        var result = VFXCore.SampleInstance(activeInstance, samplingSettings);
-        if (result != null)
+#if UNITY_EDITOR
+        foreach (var t in root.GetComponentsInChildren<Transform>(true))
         {
-            var kRep = VFXCore.ProcessKinematic(result);
-            SaveKRepresentation(kRep);
+            if (t == null) continue;
+            UnityEditor.GameObjectUtility.RemoveMonoBehavioursWithMissingScript(t.gameObject);
         }
+#endif
     }
+
+    // ───────────────────── MultiK recording ─────────────────────
+
+    public void RecordMultiComponentK()
+    {
+        if (activeInstance == null) { Debug.LogError("[VFXManager] Load prefab first!"); return; }
+        StartCoroutine(RecordMultiComponentKStandalone());
+    }
+
+    private IEnumerator RecordMultiComponentKStandalone()
+    {
+        yield return RecordMultiComponentKRoutine(activeInstance, currentPrefab);
+        string prefabName = currentPrefab != null ? currentPrefab.name : activeInstance.name;
+        Debug.Log($"[VFXManager] Multi-component K recorded for {prefabName}.");
+    }
+
+    private IEnumerator RecordMultiComponentKRoutine(GameObject instance, GameObject sourcePrefab)
+    {
+        ResetAllVfx(instance);
+        yield return null;
+
+        var components = VFXMultiCapture.Discover(instance);
+        if (components.Count == 0)
+        {
+            Debug.LogWarning($"[VFXManager] No capturable components found on {instance.name}");
+            yield break;
+        }
+
+        PlayAllVfx(instance);
+        for (int w = 0; w < 5; w++) yield return null;
+
+        float duration = captureDuration;
+        int fc = Mathf.Max(1, Mathf.RoundToInt(captureDuration * captureFrameRate));
+        float startTime = Time.time;
+
+        for (int i = 0; i < fc; i++)
+        {
+            float targetT = duration * i / fc;
+            while (Time.time - startTime < targetT)
+            {
+                if (instance == null) yield break;
+                yield return null;
+            }
+
+            foreach (var c in components)
+            {
+                if (c.sourceTransform == null) continue;
+                c.frames.Add(VFXMultiCapture.SampleFrame(c, targetT));
+            }
+        }
+
+        string absoluteOutputPath = Path.Combine(Application.dataPath, "..", outputRoot);
+        string prefabName = sourcePrefab != null ? sourcePrefab.name : instance.name.Replace("VFX_Instance_", "");
+        string prefabPath = "SceneInstance";
+#if UNITY_EDITOR
+        if (sourcePrefab != null)
+        {
+            string p = UnityEditor.AssetDatabase.GetAssetPath(sourcePrefab);
+            if (!string.IsNullOrEmpty(p)) prefabPath = p;
+        }
+#endif
+
+        multiCaptureSettings.duration = captureDuration;
+        multiCaptureSettings.frameCount = Mathf.RoundToInt(captureDuration * captureFrameRate);
+
+        string outputPath = Path.Combine(absoluteOutputPath, "MultiK", $"{prefabName}.json");
+        string renderedDir = Path.Combine("Frames", instance.name);
+
+        VFXMultiCapture.WriteCapture(instance, components, multiCaptureSettings,
+            prefabName, prefabPath, outputPath, renderedDir);
+    }
+
+    // ───────────────────── Image capture ─────────────────────
 
     public void CaptureImages()
     {
-        if (activeInstance == null) { Debug.LogError("Load prefab first!"); return; }
+        if (activeInstance == null) { Debug.LogError("[VFXManager] Load prefab first!"); return; }
         StartCoroutine(CaptureFramesRoutine());
-    }
-
-    private (Camera cam, RenderTexture rt) SetupCaptureCamera()
-    {
-        var camGO = new GameObject("__VFXCam__");
-        var cam = camGO.AddComponent<Camera>();
-        
-        // URP Specific Setup
-        var urpData = cam.GetUniversalAdditionalCameraData();
-        if (urpData != null)
-        {
-            urpData.renderPostProcessing = true; // Enable for better skybox blending
-        }
-        
-        cam.clearFlags = CameraClearFlags.Skybox;
-        cam.farClipPlane = 1000f; 
-        
-        // Use HDR format to better capture skybox colors
-        var rt = new RenderTexture(captureSettings.resolution, captureSettings.resolution, 24, RenderTextureFormat.DefaultHDR);
-        cam.targetTexture = rt;
-        
-        return (cam, rt);
     }
 
     private IEnumerator CaptureFramesRoutine()
@@ -124,69 +160,52 @@ public class VFXSceneManager : MonoBehaviour
         string absolutePath = Path.Combine(Application.dataPath, "..", outputRoot);
         string folder = Path.Combine(absolutePath, "Frames", activeInstance.name);
         Directory.CreateDirectory(folder);
-
         var (cam, rt) = SetupCaptureCamera();
 
-        // Start VFX
-        var allVFX = activeInstance.GetComponentsInChildren<Component>(true);
-        foreach (var comp in allVFX)
+        PlayAllVfx(activeInstance);
+        for (int w = 0; w < 5; w++) yield return null;
+
+        float duration = captureDuration;
+        int fc = Mathf.Max(1, Mathf.RoundToInt(captureDuration * captureFrameRate));
+        int vc = Mathf.Max(1, captureSettings.viewCount);
+        float simStart = Time.time;
+
+        for (int i = 0; i < fc; i++)
         {
-            if (comp is ParticleSystem ps) ps.Play();
-            else if (comp is VisualEffect vfx) vfx.Play();
-        }
+            float targetTime = duration * i / fc;
+            while (Time.time - simStart < targetTime) yield return null;
 
-        List<string> allPaths = new List<string>();
-        float timeStep = samplingSettings.maxDuration / samplingSettings.sampleCount;
-
-        for (int i = 0; i < samplingSettings.sampleCount; i++)
-        {
-            float targetTime = timeStep * (i + 0.5f);
-            
-            // Wait until the VFX has reached the target time
-            float startTime = Time.time;
-            while (Time.time - startTime < targetTime)
-            {
-                yield return null; 
-            }
-
-            for (int v = 0; v < captureSettings.viewCount; v++)
+            for (int v = 0; v < vc; v++)
             {
                 string path = Path.Combine(folder, $"{activeInstance.name}_{i}_{v}.png");
-                string capturedPath = VFXCore.CaptureSingleFrame(activeInstance, cam, rt, path, v, captureSettings.viewCount, captureSettings);
-                allPaths.Add(capturedPath);
+                VFXCore.CaptureView(cam, rt, path, v, vc);
             }
         }
 
-        UnityEngine.Object.DestroyImmediate(cam.gameObject);
-        UnityEngine.Object.DestroyImmediate(rt);
+        Object.DestroyImmediate(cam.gameObject);
+        Object.DestroyImmediate(rt);
         Debug.Log($"[VFXManager] Images captured to {folder}");
     }
+
+    // ───────────────────── VFX playback ─────────────────────
 
     public void ToggleVFX()
     {
         if (activeInstance == null) return;
-        
-        Vfxgraphcontroller controller = activeInstance.GetComponent<Vfxgraphcontroller>();
-        if (controller == null) controller = activeInstance.GetComponentInChildren<Vfxgraphcontroller>();
-
-        if (controller != null)
-        {
-            // Simple toggle logic: if it's playing, stop it; otherwise play.
-            // Since we don't have a 'isPlaying' state, we'll just call Play for this demo
-            // or you can implement a boolean in Vfxgraphcontroller.
-            controller.PlayAllVFX(); 
-            Debug.Log("[VFXManager] Triggered PlayAllVFX");
-        }
+        var controller = activeInstance.GetComponentInChildren<Vfxgraphcontroller>();
+        if (controller != null) controller.PlayAllVFX();
     }
 
     public void StopVFX()
     {
         if (activeInstance == null) return;
-        Vfxgraphcontroller controller = activeInstance.GetComponent<Vfxgraphcontroller>();
-        if (controller == null) controller = activeInstance.GetComponentInChildren<Vfxgraphcontroller>();
+        var controller = activeInstance.GetComponentInChildren<Vfxgraphcontroller>();
         if (controller != null) controller.StopAllVFX();
     }
 
+    // ───────────────────── Batch processing ─────────────────────
+
+    [ContextMenu("Process Folder")]
     public void ProcessFolder()
     {
         if (string.IsNullOrEmpty(prefabFolderPath))
@@ -194,148 +213,160 @@ public class VFXSceneManager : MonoBehaviour
             Debug.LogError("[VFXManager] Prefab folder path is empty!");
             return;
         }
-
         StartCoroutine(ProcessFolderRoutine());
     }
 
     private IEnumerator ProcessFolderRoutine()
     {
-        #if UNITY_EDITOR
-        float originalTimeScale = Time.timeScale;
-        Time.timeScale = simulationSpeed; // Use custom speed variable
-
+#if UNITY_EDITOR
         string[] guids = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new[] { prefabFolderPath });
         if (guids.Length == 0)
         {
             Debug.LogWarning($"[VFXManager] No prefabs found in {prefabFolderPath}");
-            Time.timeScale = originalTimeScale;
             yield break;
         }
 
-        Debug.Log($"[VFXManager] Starting batch process for {guids.Length} prefabs (TimeScale: {simulationSpeed}x)...");
+        Debug.Log($"[VFXManager] Batch processing {guids.Length} prefabs...");
+        int processed = 0;
+        string absoluteOutputPath = Path.Combine(Application.dataPath, "..", outputRoot);
 
         foreach (var guid in guids)
         {
+            yield return new WaitForSeconds(0.2f);
+
+            var prevFilter = Debug.unityLogger.filterLogType;
+            Debug.unityLogger.filterLogType = LogType.Error;
+
             string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
             GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (prefab == null) continue;
-
-            // 1. Load into scene (Visual feedback and ensures initialization)
+            if (prefab == null) { Debug.unityLogger.filterLogType = prevFilter; continue; }
             currentPrefab = prefab;
-            LoadPrefab();
-            
-            // Wait a frame to ensure Unity has fully initialized the instance and VFX Graph
-            yield return null;
 
-            string absoluteOutputPath = Path.Combine(Application.dataPath, "..", outputRoot);
-            
-            // 2. Sample Kinematics from the active instance
-            var samplingResult = VFXCore.SampleInstance(activeInstance, samplingSettings);
-            if (samplingResult == null)
+            LoadPrefab(verbose: false);
+            Debug.unityLogger.filterLogType = prevFilter;
+
+            if (activeInstance == null)
             {
-                Debug.LogWarning($"[VFXManager] Skipping {prefab.name}: Sampling failed.");
+                Debug.LogWarning($"[VFXManager] Skipping {prefab.name}: instantiation failed.");
                 continue;
             }
 
-            // 3. Capture Frames from the active instance
+            // Discover MultiK components
+            ResetAllVfx(activeInstance);
+            yield return null;
+            var mkComponents = VFXMultiCapture.Discover(activeInstance);
+
+            // Setup capture camera + output folder
             string frameFolder = Path.Combine(absoluteOutputPath, "Frames", prefab.name);
             Directory.CreateDirectory(frameFolder);
-            
             var (cam, rt) = SetupCaptureCamera();
 
-            // Start VFX
-            float currentBatchScale = Time.timeScale;
-            Time.timeScale = 1.0f; // Force 1x speed during capture to prevent "skipping" short effects
+            // Play and capture
+            PlayAllVfx(activeInstance);
+            for (int w = 0; w < 5; w++) yield return null;
 
-            var allVFX = activeInstance.GetComponentsInChildren<Component>(true);
-            foreach (var comp in allVFX)
+            float duration = captureDuration;
+            int fc = Mathf.Max(1, Mathf.RoundToInt(captureDuration * captureFrameRate));
+            int vc = Mathf.Max(1, captureSettings.viewCount);
+            float simStart = Time.time;
+
+            for (int i = 0; i < fc; i++)
             {
-                if (comp is ParticleSystem ps) 
-                {
-                    ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-                    ps.Play();
-                }
-                else if (comp is VisualEffect vfx) 
-                {
-                    vfx.Stop();
-                    vfx.Play();
-                }
-            }
-
-            // IMPORTANT: Wait a few frames for the VFX to actually start emitting
-            // This prevents the "first frame is empty" issue
-            for(int w = 0; w < 5; w++) yield return null;
-
-            List<string> framePathsList = new List<string>();
-            float timeStep = samplingSettings.maxDuration / samplingSettings.sampleCount;
-
-            for (int i = 0; i < samplingSettings.sampleCount; i++)
-            {
-                float targetTime = timeStep * (i + 0.5f);
-                float startTime = Time.time;
-                while (Time.time - startTime < targetTime)
+                float targetT = duration * i / fc;
+                while (Time.time - simStart < targetT)
                 {
                     if (activeInstance == null) break;
-                    yield return null; 
+                    yield return null;
                 }
-
                 if (activeInstance == null) break;
 
-                for (int v = 0; v < captureSettings.viewCount; v++)
+                for (int v = 0; v < vc; v++)
                 {
                     string framePath = Path.Combine(frameFolder, $"{prefab.name}_{i}_{v}.png");
-                    string capturedPath = VFXCore.CaptureSingleFrame(activeInstance, cam, rt, framePath, v, captureSettings.viewCount, captureSettings);
-                    framePathsList.Add(capturedPath);
+                    VFXCore.CaptureView(cam, rt, framePath, v, vc);
+                }
+
+                foreach (var c in mkComponents)
+                {
+                    if (c.sourceTransform == null) continue;
+                    c.frames.Add(VFXMultiCapture.SampleFrame(c, targetT));
                 }
             }
-            
-            Time.timeScale = currentBatchScale; // Restore batch speed
-            string[] framePaths = framePathsList.ToArray();
-            UnityEngine.Object.DestroyImmediate(cam.gameObject);
-            UnityEngine.Object.DestroyImmediate(rt);
 
-            // 4. Process K and S
-            var kRep = VFXCore.ProcessKinematic(samplingResult);
-            var sRep = VFXCore.ProcessSemantic(prefab.name, framePaths);
+            Object.DestroyImmediate(cam.gameObject);
+            Object.DestroyImmediate(rt);
 
-            // 5. Assemble and Save
-            var finalRep = new VFXRepresentation
-            {
-                prefabName = prefab.name,
-                prefabPath = path,
-                S = sRep,
-                K = kRep,
-                timestamp = System.DateTime.UtcNow.ToString("o")
-            };
+            // Write MultiK JSON
+            multiCaptureSettings.duration = captureDuration;
+            multiCaptureSettings.frameCount = Mathf.RoundToInt(captureDuration * captureFrameRate);
 
-            string json = JsonUtility.ToJson(finalRep, true);
-            string filePath = Path.Combine(absoluteOutputPath, "Representations", $"{prefab.name}.json");
-            Directory.CreateDirectory(Path.GetDirectoryName(filePath));
-            File.WriteAllText(filePath, json);
+            string prefabName = prefab.name;
+            string prefabPath = UnityEditor.AssetDatabase.GetAssetPath(prefab);
+            string mkPath = Path.Combine(absoluteOutputPath, "MultiK", $"{prefabName}.json");
+            string renderedDir = Path.Combine("Frames", activeInstance.name);
 
-            Debug.Log($"[VFXManager] Processed: {prefab.name}");
+            VFXMultiCapture.WriteCapture(activeInstance, mkComponents, multiCaptureSettings,
+                prefabName, prefabPath, mkPath, renderedDir);
 
-            // Cleanup instance before next prefab
+            processed++;
+            Debug.Log($"[VFXManager] [{processed}/{guids.Length}] {prefab.name} — {mkComponents.Count} components, {fc} frames.");
+
             if (activeInstance != null) Destroy(activeInstance);
-            
-            // Small delay to prevent Unity from freezing during large batches
-            yield return new WaitForSeconds(0.1f);
         }
-        
-        Time.timeScale = originalTimeScale; // Restore original speed
-        Debug.Log($"[VFXManager] Batch processing complete for folder: {prefabFolderPath}");
-        #else
+
+        Debug.Log($"[VFXManager] Batch complete: {processed}/{guids.Length} prefabs processed.");
+#else
         Debug.LogError("[VFXManager] ProcessFolder can only be run in the Unity Editor.");
-        #endif
+        yield break;
+#endif
     }
 
-    private void SaveKRepresentation(KinematicRepresentation k)
+    // ───────────────────── Helpers ─────────────────────
+
+    private static void PlayAllVfx(GameObject instance)
     {
-        string absolutePath = Path.Combine(Application.dataPath, "..", outputRoot);
-        string filePath = Path.Combine(absolutePath, "Representations", $"{activeInstance.name}_K.json");
-        
-        Directory.CreateDirectory(Path.GetDirectoryName(filePath));
-        File.WriteAllText(filePath, JsonUtility.ToJson(k, true));
-        Debug.Log($"[VFXManager] Kinematic data saved to {filePath}");
+        foreach (var comp in instance.GetComponentsInChildren<Component>(true))
+        {
+            if (comp == null) continue;
+            if (comp is ParticleSystem ps)
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                ps.Clear(true);
+                ps.Play();
+            }
+            else if (comp is VisualEffect vfx) { vfx.Stop(); vfx.Play(); }
+            else if (comp is TrailRenderer tr) { tr.Clear(); tr.emitting = true; }
+        }
+    }
+
+    private static void ResetAllVfx(GameObject instance)
+    {
+        foreach (var comp in instance.GetComponentsInChildren<Component>(true))
+        {
+            if (comp == null) continue;
+            if (comp is ParticleSystem ps)
+            {
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                ps.Clear(true);
+            }
+            else if (comp is VisualEffect vfx) { vfx.Stop(); }
+            else if (comp is TrailRenderer tr) { tr.Clear(); tr.emitting = false; }
+        }
+    }
+
+    private (Camera cam, RenderTexture rt) SetupCaptureCamera()
+    {
+        var camGO = new GameObject("__VFXCam__");
+        var cam = camGO.AddComponent<Camera>();
+
+        var urpData = cam.GetUniversalAdditionalCameraData();
+        if (urpData != null) urpData.renderPostProcessing = true;
+
+        cam.clearFlags = CameraClearFlags.Skybox;
+        cam.farClipPlane = 1000f;
+
+        var rt = new RenderTexture(captureSettings.resolution, captureSettings.resolution, 24, RenderTextureFormat.DefaultHDR);
+        cam.targetTexture = rt;
+        return (cam, rt);
     }
 }

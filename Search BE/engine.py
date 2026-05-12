@@ -64,17 +64,24 @@ class VFXSearchEngine:
             return [float(value[0]), float(value[1]), float(value[2])]
         return [0.0, 0.0, 0.0]
 
-    def _normalize_embedding(self, embedding: Any, dim: int = 1536) -> List[float]:
-        if not isinstance(embedding, list):
-            return [0.0] * dim
+    def _embed_query(self, text: str) -> List[float]:
+        try:
+            from embedder import is_available, embed_query, get_dim
+            if is_available():
+                return embed_query(text)
+        except Exception:
+            pass
+        return self._hashed_embedding(text)
+
+    def _normalize_embedding(self, embedding: Any) -> List[float]:
+        if not isinstance(embedding, list) or not embedding:
+            return []
         out: List[float] = []
-        for value in embedding[:dim]:
+        for value in embedding:
             try:
                 out.append(float(value))
             except (TypeError, ValueError):
                 out.append(0.0)
-        while len(out) < dim:
-            out.append(0.0)
         return out
 
     def _has_nonzero_embedding(self, embedding: Any, eps: float = 1e-12) -> bool:
@@ -88,7 +95,7 @@ class VFXSearchEngine:
                 continue
         return False
 
-    def _hashed_embedding(self, text: str, dim: int = 1536) -> List[float]:
+    def _hashed_embedding(self, text: str, dim: int = 2048) -> List[float]:
         tokens = re.findall(r"[a-z0-9_]+", (text or "").lower())
         vec = [0.0] * dim
         if not tokens:
@@ -176,6 +183,39 @@ class VFXSearchEngine:
             out.append({"h": self._hue_from_color(color_value)})
         while len(out) < 8:
             out.append(out[-1] if out else {"h": 0.0})
+        return out
+
+    def _normalize_color_trail_full(self, color_trail: Any) -> List[Dict[str, float]]:
+        if not isinstance(color_trail, list):
+            return [{"h": 0.0, "s": 0.0, "v": 0.0} for _ in range(8)]
+        out: List[Dict[str, float]] = []
+        for c in color_trail[:8]:
+            if isinstance(c, dict):
+                if "s" in c and "v" in c:
+                    out.append({"h": float(c.get("h", 0)), "s": float(c.get("s", 0)), "v": float(c.get("v", 0))})
+                elif "h" in c:
+                    out.append({"h": float(c.get("h", 0)), "s": 1.0, "v": 1.0})
+                else:
+                    r = min(max(float(c.get("r", 0)), 0), 1)
+                    g = min(max(float(c.get("g", 0)), 0), 1)
+                    b = min(max(float(c.get("b", 0)), 0), 1)
+                    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+                    out.append({"h": h, "s": s, "v": v})
+            else:
+                out.append({"h": 0.0, "s": 0.0, "v": 0.0})
+        while len(out) < 8:
+            out.append(out[-1] if out else {"h": 0.0, "s": 0.0, "v": 0.0})
+        return out
+
+    def _normalize_count_curve(self, curve: Any) -> List[float]:
+        if not isinstance(curve, list) or not curve:
+            return [0.0] * 8
+        out = [max(0.0, float(v)) for v in curve[:8]]
+        while len(out) < 8:
+            out.append(out[-1] if out else 0.0)
+        mx = max(out) if out else 1.0
+        if mx > 0:
+            out = [v / mx for v in out]
         return out
 
     def _default_k_tags(self) -> Dict[str, List[str]]:
@@ -478,10 +518,12 @@ class VFXSearchEngine:
             components_out.append(
                 {
                     "id": component.get("id", "Main"),
+                    "role": component.get("role", "core"),
                     "shape": self._normalize_shape_name(component.get("shape", "sphere")),
                     "trail": self._normalize_trail(component.get("trail", [])),
-                    "colorTrail": self._normalize_color_trail(component.get("colorTrail", [])),
+                    "colorTrail": self._normalize_color_trail_full(component.get("colorTrail", [])),
                     "weight": self._to_component_weight(component),
+                    "countCurve": self._normalize_count_curve(component.get("countCurve", [])),
                 }
             )
 
@@ -489,10 +531,12 @@ class VFXSearchEngine:
             components_out = [
                 {
                     "id": "Main",
+                    "role": "core",
                     "shape": "sphere",
                     "trail": [[0.0, 0.0, 0.0] for _ in range(8)],
-                    "colorTrail": [{"h": 0.0} for _ in range(8)],
+                    "colorTrail": [{"h": 0.0, "s": 0.0, "v": 0.0} for _ in range(8)],
                     "weight": 1.0,
+                    "countCurve": [0.0] * 8,
                 }
             ]
 
@@ -590,9 +634,63 @@ class VFXSearchEngine:
             },
         }
 
+    def _is_multik_effect(self, effect: Dict[str, Any]) -> bool:
+        return isinstance(effect.get("schemaVersion"), str) and "multicomponent" in effect["schemaVersion"]
+
+    def _convert_multik_effect(self, effect: Dict[str, Any]) -> Dict[str, Any]:
+        from convert_be import _convert_multik_component
+        components_out = []
+        for comp in effect.get("components", []):
+            if not isinstance(comp, dict):
+                continue
+            c = _convert_multik_component(comp, target_steps=8)
+            components_out.append({
+                "id": c["id"],
+                "role": c.get("role", "core"),
+                "shape": self._normalize_shape_name(c.get("shape", "sphere")),
+                "trail": self._normalize_trail(c.get("trail", [])),
+                "colorTrail": self._normalize_color_trail_full(c.get("colorTrail", [])),
+                "weight": max(0.1, float(c.get("weight", 1.0))),
+                "countCurve": self._normalize_count_curve(c.get("countCurve", [])),
+            })
+
+        if not components_out:
+            components_out = [{"id": "Main", "shape": "sphere", "trail": [[0]*3]*8, "colorTrail": [{"h": 0}]*8, "weight": 1.0}]
+
+        effect_id = effect.get("prefabName", "unknown")
+        duration = float(effect.get("simulationDuration", 1.0) or 1.0)
+        tags = self._infer_k_tags(
+            name_hint=f"{effect_id} {effect.get('prefabPath', '')}",
+            description="",
+            duration=duration,
+            components=components_out,
+            existing_tags={},
+        )
+
+        return {
+            "id": effect_id,
+            "prefabPath": effect.get("prefabPath", ""),
+            "artworkName": "",
+            "S": {
+                "description": f"VFX {effect_id}",
+                "embedding": self._hashed_embedding(f"VFX {effect_id}"),
+                "rawText": f"VFX {effect_id}",
+            },
+            "K": {
+                "duration": duration,
+                "components": components_out,
+                "origin": [0.0, 0.0, 0.0],
+                "axis": [0.0, 1.0, 0.0],
+                "tags": tags,
+            },
+        }
+
     def _normalize_effect(self, effect: Dict[str, Any]) -> Dict[str, Any] | None:
         if not isinstance(effect, dict):
             return None
+
+        if self._is_multik_effect(effect):
+            return self._convert_multik_effect(effect)
 
         if self._is_stage2_effect(effect):
             return self._normalize_stage2_effect(effect)
@@ -604,23 +702,74 @@ class VFXSearchEngine:
         return None
 
     def cosine_similarity(self, v1: List[float], v2: List[float]) -> float:
-        a = np.array(v1)
-        b = np.array(v2)
-        if np.linalg.norm(a) == 0 or np.linalg.norm(b) == 0:
+        if not v1 or not v2:
             return 0.0
-        return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+        min_len = min(len(v1), len(v2))
+        a = np.array(v1[:min_len])
+        b = np.array(v2[:min_len])
+        na, nb = np.linalg.norm(a), np.linalg.norm(b)
+        if na == 0 or nb == 0:
+            return 0.0
+        return float(np.dot(a, b) / (na * nb))
+
+    def _component_distance(self, c1: Dict, c2: Dict) -> float:
+        # #1 Role matching
+        role_dist = 0.0 if c1.get("role", "core") == c2.get("role", "core") else 1.0
+
+        # #2 Velocity: split into speed + direction
+        t1 = np.array(c1.get("trail", [[0]*3]*8), dtype=float)
+        t2 = np.array(c2.get("trail", [[0]*3]*8), dtype=float)
+        speed1 = np.linalg.norm(t1, axis=1)
+        speed2 = np.linalg.norm(t2, axis=1)
+        avg_speed = np.mean(speed1) + np.mean(speed2)
+        speed_dist = np.mean(np.abs(speed1 - speed2)) / (avg_speed + 1e-6) if avg_speed > 1e-6 else 0.0
+
+        dir_dists = []
+        for i in range(len(t1)):
+            m1, m2 = float(np.linalg.norm(t1[i])), float(np.linalg.norm(t2[i]))
+            if m1 > 1e-6 and m2 > 1e-6:
+                cos = float(np.dot(t1[i], t2[i])) / (m1 * m2)
+                dir_dists.append(0.5 * (1.0 - max(-1.0, min(1.0, cos))))
+        dir_dist = float(np.mean(dir_dists)) if dir_dists else 0.0
+        trail_dist = 0.6 * speed_dist + 0.4 * dir_dist
+
+        # #3 Full color: hue + saturation + value
+        ct1 = c1.get("colorTrail", [{"h": 0, "s": 0, "v": 0}] * 8)
+        ct2 = c2.get("colorTrail", [{"h": 0, "s": 0, "v": 0}] * 8)
+        h1 = np.array([v.get("h", 0) for v in ct1], dtype=float)
+        h2 = np.array([v.get("h", 0) for v in ct2], dtype=float)
+        s1 = np.array([v.get("s", 1) for v in ct1], dtype=float)
+        s2 = np.array([v.get("s", 1) for v in ct2], dtype=float)
+        v1a = np.array([v.get("v", 1) for v in ct1], dtype=float)
+        v2a = np.array([v.get("v", 1) for v in ct2], dtype=float)
+        hue_dist = float(np.mean(np.minimum(np.abs(h1 - h2), 1.0 - np.abs(h1 - h2))))
+        sat_dist = float(np.mean(np.abs(s1 - s2)))
+        val_dist = float(np.mean(np.abs(v1a - v2a)))
+        color_dist = 0.50 * hue_dist + 0.25 * sat_dist + 0.25 * val_dist
+
+        # #4 Temporal count curve
+        cnt1 = np.array(c1.get("countCurve", [0.0]*8), dtype=float)
+        cnt2 = np.array(c2.get("countCurve", [0.0]*8), dtype=float)
+        temporal_dist = float(np.mean(np.abs(cnt1 - cnt2)))
+
+        # Shape
+        shape_dist = 0.0 if c1.get("shape") == c2.get("shape") else 0.5
+
+        return (0.25 * trail_dist +
+                0.25 * color_dist +
+                0.15 * temporal_dist +
+                0.15 * role_dist +
+                0.10 * shape_dist +
+                0.10 * 0.0)  # reserved
 
     def calculate_kinematic_distance(self, k1: Dict, k2: Dict) -> float:
-        # Implementation of Component-Based Distance
-        # k1 and k2 are expected to be: { "duration": float, "components": [ { "trail": [], "colorTrail": [], "shape": "" }, ... ] }
-        
-        dur1 = k1.get('duration', 1.0)
-        dur2 = k2.get('duration', 1.0)
+        dur1 = k1.get("duration", 1.0)
+        dur2 = k2.get("duration", 1.0)
         dur_dist = 1.0 - np.exp(-0.5 * abs(dur1 - dur2) / (dur1 + 1e-6))
         tag_dist = self._calculate_tag_distance(k1, k2)
 
-        comps1 = k1.get('components', [])
-        comps2 = k2.get('components', [])
+        comps1 = k1.get("components", [])
+        comps2 = k2.get("components", [])
 
         query_has_tags = self._has_any_tags(self._normalize_k_tags(k1.get("tags", {})))
         target_has_tags = self._has_any_tags(self._normalize_k_tags(k2.get("tags", {})))
@@ -628,50 +777,37 @@ class VFXSearchEngine:
         if not comps1 or not comps2:
             if query_has_tags or target_has_tags:
                 return 0.35 * dur_dist + 0.65 * tag_dist
-            return 1.0 # Max distance if components are missing
+            return 1.0
 
-        # Greedy Component Matching
+        # Role-aware greedy matching: prefer same-role pairs
         total_comp_dist = 0.0
         total_comp_weight = 0.0
-        matched_indices = set()
-        
-        for c1 in comps1:
-            best_dist = float('inf')
-            best_idx = -1
-            
-            for idx, c2 in enumerate(comps2):
-                if idx in matched_indices: continue
-                
-                # Calculate distance between two components
-                # 1. Trail distance
-                t1 = np.array(c1.get('trail', [[0]*3]*8))
-                t2 = np.array(c2.get('trail', [[0]*3]*8))
-                t_dist = np.mean(np.linalg.norm(t1 - t2, axis=1))
-                
-                # 2. Color distance (Hue)
-                h1 = np.array([v['h'] for v in c1.get('colorTrail', [{'h':0}]*8)])
-                h2 = np.array([v['h'] for v in c2.get('colorTrail', [{'h':0}]*8)])
-                c_dist = np.mean(np.minimum(np.abs(h1 - h2), 1.0 - np.abs(h1 - h2)))
-                
-                # 3. Shape distance
-                s_dist = 0.0 if c1.get('shape') == c2.get('shape') else 0.5
-                
-                comp_dist = 0.5 * t_dist + 0.3 * c_dist + 0.2 * s_dist
-                if comp_dist < best_dist:
-                    best_dist = comp_dist
-                    best_idx = idx
-            
-            if best_idx != -1:
-                w = self._to_component_weight(c1)
-                total_comp_dist += best_dist * w
-                total_comp_weight += w
-                matched_indices.add(best_idx)
-            else:
-                w = self._to_component_weight(c1)
-                total_comp_dist += 1.0 * w # Penalty for unmatched component
-                total_comp_weight += w
-        avg_comp_dist = total_comp_dist / max(total_comp_weight, 1e-6)
+        matched = set()
 
+        for c1 in comps1:
+            best_dist = float("inf")
+            best_idx = -1
+            c1_role = c1.get("role", "core")
+
+            for idx, c2 in enumerate(comps2):
+                if idx in matched:
+                    continue
+                d = self._component_distance(c1, c2)
+                if c1_role != c2.get("role", "core"):
+                    d += 0.1
+                if d < best_dist:
+                    best_dist = d
+                    best_idx = idx
+
+            w = self._to_component_weight(c1)
+            if best_idx != -1:
+                total_comp_dist += best_dist * w
+                matched.add(best_idx)
+            else:
+                total_comp_dist += 1.0 * w
+            total_comp_weight += w
+
+        avg_comp_dist = total_comp_dist / max(total_comp_weight, 1e-6)
         count_penalty = abs(len(comps1) - len(comps2)) / max(len(comps1), len(comps2), 1)
         comp_term = 0.85 * avg_comp_dist + 0.15 * count_penalty
         return 0.20 * dur_dist + 0.45 * comp_term + 0.35 * tag_dist
@@ -708,9 +844,8 @@ class VFXSearchEngine:
                 google_api_key=google_api_key,
             )
             query_k = translator.translate_text_to_k(query_text)
-            # Build deterministic query embedding from text so semantic channel remains usable.
             if query_s is None:
-                query_s = self._hashed_embedding(query_text, dim=1536)
+                query_s = self._embed_query(query_text)
 
         query_s_vec: List[float] | None = None
         if query_s is not None:
@@ -749,10 +884,12 @@ class VFXSearchEngine:
                 components_out.append(
                     {
                         "id": component.get("id", f"Q_{idx + 1}"),
+                        "role": component.get("role", "core"),
                         "shape": self._normalize_shape_name(component.get("shape", "sphere")),
                         "trail": self._normalize_trail(component.get("trail", [])),
-                        "colorTrail": self._normalize_color_trail(component.get("colorTrail", [])),
+                        "colorTrail": self._normalize_color_trail_full(component.get("colorTrail", [])),
                         "weight": self._to_component_weight(component),
+                        "countCurve": self._normalize_count_curve(component.get("countCurve", [])),
                     }
                 )
 
@@ -760,10 +897,12 @@ class VFXSearchEngine:
                 components_out = [
                     {
                         "id": "Main",
+                        "role": "core",
                         "shape": "sphere",
                         "trail": [[0.0, 0.0, 0.0] for _ in range(8)],
-                        "colorTrail": [{"h": 0.0} for _ in range(8)],
+                        "colorTrail": [{"h": 0.0, "s": 0.0, "v": 0.0} for _ in range(8)],
                         "weight": 1.0,
+                        "countCurve": [0.0] * 8,
                     }
                 ]
 
@@ -789,10 +928,12 @@ class VFXSearchEngine:
                 "components": [
                     {
                         "id": "Main",
+                        "role": "core",
                         "shape": "sphere",
                         "trail": [[0.0, 0.0, 0.0] for _ in range(8)],
-                        "colorTrail": [{"h": 0.0} for _ in range(8)],
+                        "colorTrail": [{"h": 0.0, "s": 0.0, "v": 0.0} for _ in range(8)],
                         "weight": 1.0,
+                        "countCurve": [0.0] * 8,
                     }
                 ],
                 "tags": query_text_tags,

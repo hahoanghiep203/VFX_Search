@@ -35,26 +35,6 @@ class QueryCase:
     relaxed_targets: List[str]
 
 
-def _hashed_embedding(text: str, dim: int = 1536) -> List[float]:
-    import hashlib
-
-    tokens = re.findall(r"[a-z0-9_]+", (text or "").lower())
-    vec = [0.0] * dim
-    if not tokens:
-        return vec
-
-    for token in tokens:
-        digest = hashlib.sha256(token.encode("utf-8")).digest()
-        idx = int.from_bytes(digest[:4], "big") % dim
-        sign = 1.0 if digest[4] % 2 == 0 else -1.0
-        vec[idx] += sign
-
-    norm = math.sqrt(sum(v * v for v in vec))
-    if norm > 1e-9:
-        vec = [v / norm for v in vec]
-    return vec
-
-
 def _score_from_distance(distance: float) -> float:
     return max(0.0, min(1.0, 1.0 - float(distance)))
 
@@ -72,125 +52,84 @@ def _mrr_at_k(ids: Sequence[str], targets: Sequence[str], k: int) -> float:
     return 0.0
 
 
+# ───────────────────── Query Sets (44 MultiK effects) ─────────────────────
+
 def _baseline_queries() -> List[QueryCase]:
     return [
-        QueryCase("simple", "fireball", ["FX_Fireball"], ["FX_Fireball", "vfx_FireAttack_lite_v1_orange", "vfx_FireTornadoTest_v1"]),
-        QueryCase("simple", "blue shield", ["Shield01_Blue"], ["Shield01_Blue"]),
-        QueryCase("simple", "ice burst", ["vfx_IceAttack01_v1"], ["vfx_IceAttack01_v1"]),
-        QueryCase("simple", "green hit", ["FX_Green_Hit"], ["FX_Green_Hit", "vfx_Hit_v2", "FX_Purple_Hit_02"]),
-        QueryCase("simple", "light pillar", ["FX_LightPillar"], ["FX_LightPillar", "FX_LootDrop_Blue"]),
-        QueryCase(
-            "detailed",
-            "A fast expanding red fire projectile with sparks that explodes on impact.",
-            ["FX_Fireball"],
-            ["FX_Fireball", "vfx_FireAttack_lite_v1_orange", "vfx_FireTornadoTest_v1"],
-        ),
-        QueryCase(
-            "detailed",
-            "A defensive blue hexagonal energy dome that expands quickly around the player and then stabilizes.",
-            ["Shield01_Blue"],
-            ["Shield01_Blue"],
-        ),
-        QueryCase(
-            "detailed",
-            "A magical yellow portal with a rotating ground ring and vertical arcane energy column.",
-            ["vfx_ArcanePortal_v11_Yellow"],
-            ["vfx_ArcanePortal_v11_Yellow", "FX_Magic Door_Gold"],
-        ),
-        QueryCase(
-            "detailed",
-            "An earth attack where a brown rock pillar erupts from the ground with dust and debris.",
-            ["vfxgraph_Earthbender_v1"],
-            ["vfxgraph_Earthbender_v1", "FX_Weapon Effect"],
-        ),
-        QueryCase(
-            "detailed",
-            "A pink orb with a swirling aura and dark fragments used as a dark magic projectile.",
-            ["vfx_StylizedOrb_v2_Pink"],
-            ["vfx_StylizedOrb_v2_Pink", "FX_PinkCross_Up", "FX_Purple_Hit_02"],
-        ),
+        QueryCase("simple", "fireball",
+                  ["FX_Fireball"], ["FX_Fireball", "vfx_Fire02_v2", "vfx_OrbExplosion_v1_orange"]),
+        QueryCase("simple", "orange shield",
+                  ["Shield01_Orange"], ["Shield01_Orange", "vfx_SciFi_Barrier_Dots_v2"]),
+        QueryCase("simple", "lightning strike",
+                  ["vfxgraph_LightningStrike07_blue"], ["vfxgraph_LightningStrike07_blue", "vfx_Electricity_Burst_v2", "vfx_ElectricArc_v1"]),
+        QueryCase("simple", "green hit",
+                  ["FX_Green_Hit"], ["FX_Green_Hit", "vfx_Hit_v14", "FX_Purple_Hit_02"]),
+        QueryCase("simple", "light pillar",
+                  ["FX_LightPillar"], ["FX_LightPillar", "FX_LootDrop_Blue", "vfx_LootDrop01_lvl1"]),
+        QueryCase("detailed", "A fast expanding red fire projectile with sparks that explodes on impact.",
+                  ["FX_Fireball"], ["FX_Fireball", "vfx_OrbExplosion_v1_orange", "vfx_Fire02_v2"]),
+        QueryCase("detailed", "A purple arcane portal with swirling energy and magical runes.",
+                  ["vfx_ArcanePortal_v1_purple"], ["vfx_ArcanePortal_v1_purple", "vfx_Portal_v6", "FX_Magic Door_Gold"]),
+        QueryCase("detailed", "An earth attack where rocks erupt from the ground with dust and debris.",
+                  ["vfxgraph_Earthbender_v7"], ["vfxgraph_Earthbender_v7"]),
+        QueryCase("detailed", "A blue level up effect with rising particles and a bright glow.",
+                  ["vfx_LevelUp_v2_blue"], ["vfx_LevelUp_v2_blue", "FX_LootDrop_Blue"]),
+        QueryCase("detailed", "A dark oil burst with shadowy splatter expanding outward.",
+                  ["vfx_DarkOil_Burst_v1"], ["vfx_DarkOil_Burst_v1"]),
     ]
 
 
 def _extended_queries() -> List[QueryCase]:
     return [
-        QueryCase("simple", "pink orb", ["vfx_StylizedOrb_v2_Pink"], ["vfx_StylizedOrb_v2_Pink", "FX_PinkCross_Up"]),
-        QueryCase("simple", "earth pillar", ["vfxgraph_Earthbender_v1"], ["vfxgraph_Earthbender_v1", "FX_Weapon Effect"]),
-        QueryCase("simple", "water burst", ["vfx_Water_Burst_v1"], ["vfx_Water_Burst_v1"]),
-        QueryCase("simple", "electric beam", ["vfx_ElectricityDirectional_v2_01"], ["vfx_ElectricityDirectional_v2_01", "vfx_StylizedBeam_v2"]),
-        QueryCase("simple", "gold portal", ["vfx_ArcanePortal_v11_Yellow"], ["vfx_ArcanePortal_v11_Yellow", "FX_Magic Door_Gold"]),
-        QueryCase(
-            "detailed",
-            "A rapid blue electric directional strike converging into a bright impact point.",
-            ["vfx_ElectricityDirectional_v2_01"],
-            ["vfx_ElectricityDirectional_v2_01", "vfx_StylizedBeam_v2"],
-        ),
-        QueryCase(
-            "detailed",
-            "A vertical blue loot beacon from the ground with small shimmering particles.",
-            ["FX_LootDrop_Blue"],
-            ["FX_LootDrop_Blue", "FX_LightPillar"],
-        ),
-        QueryCase(
-            "detailed",
-            "A shrinking green light orb collapsing into a small flash.",
-            ["FX_Greenlight_shrink"],
-            ["FX_Greenlight_shrink", "FX_Green_Hit"],
-        ),
-        QueryCase(
-            "detailed",
-            "A stylized orange fire tornado spinning upward for area damage.",
-            ["vfx_FireTornadoTest_v1"],
-            ["vfx_FireTornadoTest_v1", "vfx_FireAttack_lite_v1_orange"],
-        ),
-        QueryCase(
-            "detailed",
-            "A purple hit burst with sharp spikes and quick fade after impact.",
-            ["FX_Purple_Hit_02"],
-            ["FX_Purple_Hit_02", "vfx_Hit_v2"],
-        ),
+        QueryCase("simple", "meteor rain",
+                  ["vfx_MeteorRain_v4"], ["vfx_MeteorRain_v4"]),
+        QueryCase("simple", "sword slash",
+                  ["vfx_SwordVFX_v4"], ["vfx_SwordVFX_v4", "vfx_Slash_v2_03", "vfx_KassSlash_v0_lite", "FX_Orange_Slash_1"]),
+        QueryCase("simple", "muzzle flash",
+                  ["vfx_MuzzleFlash_v1"], ["vfx_MuzzleFlash_v1"]),
+        QueryCase("simple", "purple trail",
+                  ["vfx_SC_Trail_Purple_v1"], ["vfx_SC_Trail_Purple_v1"]),
+        QueryCase("simple", "arcane tornado",
+                  ["vfx_ArcaneTornado_v1"], ["vfx_ArcaneTornado_v1"]),
+        QueryCase("detailed", "A blue tsunami wave crashing forward with water particles.",
+                  ["vfx_TsunamiWave_v2_blue"], ["vfx_TsunamiWave_v2_blue"]),
+        QueryCase("detailed", "A simple stylized beam of energy shooting forward.",
+                  ["vfx_StylizedBeam_simple"], ["vfx_StylizedBeam_simple"]),
+        QueryCase("detailed", "A shrinking green light orb collapsing into a small flash.",
+                  ["FX_Greenlight_shrink"], ["FX_Greenlight_shrink", "FX_Green_Hit"]),
+        QueryCase("detailed", "Orange ice attack with freezing shards and cold mist.",
+                  ["vfx_IceAttack03_v2_orange"], ["vfx_IceAttack03_v2_orange"]),
+        QueryCase("detailed", "A purple hit burst with sharp spikes and quick fade after impact.",
+                  ["FX_Purple_Hit_02"], ["FX_Purple_Hit_02", "vfx_Hit_v14"]),
     ]
 
 
 def _noisy_queries() -> List[QueryCase]:
     return [
-        QueryCase("noisy", "firbal explod", ["FX_Fireball"], ["FX_Fireball", "vfx_FireAttack_lite_v1_orange", "vfx_FireTornadoTest_v1"]),
-        QueryCase("noisy", "blu sheild bubble", ["Shield01_Blue"], ["Shield01_Blue"]),
-        QueryCase("noisy", "yelow portl rune ring", ["vfx_ArcanePortal_v11_Yellow"], ["vfx_ArcanePortal_v11_Yellow", "FX_Magic Door_Gold"]),
-        QueryCase("noisy", "eletric lazer", ["vfx_ElectricityDirectional_v2_01"], ["vfx_ElectricityDirectional_v2_01", "vfx_StylizedBeam_v2"]),
-        QueryCase("noisy", "grn hit splat", ["FX_Green_Hit"], ["FX_Green_Hit", "vfx_Hit_v2", "FX_Purple_Hit_02"]),
-        QueryCase(
-            "noisy",
-            "need orange firenado spinning up big aoe dmg",
-            ["vfx_FireTornadoTest_v1"],
-            ["vfx_FireTornadoTest_v1", "vfx_FireAttack_lite_v1_orange"],
-        ),
-        QueryCase(
-            "noisy",
-            "loot drop beam blue from floor for item",
-            ["FX_LootDrop_Blue"],
-            ["FX_LootDrop_Blue", "FX_LightPillar"],
-        ),
-        QueryCase(
-            "noisy",
-            "pink orb curse shot with dark bits",
-            ["vfx_StylizedOrb_v2_Pink"],
-            ["vfx_StylizedOrb_v2_Pink", "FX_PinkCross_Up", "FX_Purple_Hit_02"],
-        ),
-        QueryCase(
-            "noisy",
-            "earth spike pop from ground dust rock",
-            ["vfxgraph_Earthbender_v1"],
-            ["vfxgraph_Earthbender_v1", "FX_Weapon Effect"],
-        ),
-        QueryCase(
-            "noisy",
-            "water burst splash ring blue",
-            ["vfx_Water_Burst_v1"],
-            ["vfx_Water_Burst_v1"],
-        ),
+        QueryCase("noisy", "firbal explod",
+                  ["FX_Fireball"], ["FX_Fireball", "vfx_OrbExplosion_v1_orange", "vfx_Fire02_v2"]),
+        QueryCase("noisy", "oragne sheild",
+                  ["Shield01_Orange"], ["Shield01_Orange", "vfx_SciFi_Barrier_Dots_v2"]),
+        QueryCase("noisy", "purpl portl magic",
+                  ["vfx_ArcanePortal_v1_purple"], ["vfx_ArcanePortal_v1_purple", "vfx_Portal_v6", "FX_Magic Door_Gold"]),
+        QueryCase("noisy", "eletric lazer zap",
+                  ["vfx_ElectricArc_v1"], ["vfx_ElectricArc_v1", "vfx_Electricity_Burst_v2", "vfxgraph_LightningStrike07_blue"]),
+        QueryCase("noisy", "grn hit splat",
+                  ["FX_Green_Hit"], ["FX_Green_Hit", "vfx_Hit_v14", "FX_Purple_Hit_02"]),
+        QueryCase("noisy", "need sword atk slash fx",
+                  ["vfx_SwordVFX_v4"], ["vfx_SwordVFX_v4", "vfx_Slash_v2_03", "FX_Orange_Slash_1"]),
+        QueryCase("noisy", "loot drop beam from floor for item",
+                  ["FX_LootDrop_Blue"], ["FX_LootDrop_Blue", "vfx_LootDrop01_lvl1", "FX_LightPillar"]),
+        QueryCase("noisy", "dark oily burst shadow",
+                  ["vfx_DarkOil_Burst_v1"], ["vfx_DarkOil_Burst_v1"]),
+        QueryCase("noisy", "earth spike pop from ground dust rock",
+                  ["vfxgraph_Earthbender_v7"], ["vfxgraph_Earthbender_v7"]),
+        QueryCase("noisy", "blue lvl up shine particles",
+                  ["vfx_LevelUp_v2_blue"], ["vfx_LevelUp_v2_blue", "FX_LootDrop_Blue"]),
     ]
 
+
+# ───────────────────── Full-N suite from database ─────────────────────
 
 def _id_to_query_text(effect_id: str) -> str:
     text = str(effect_id).replace("_", " ")
@@ -199,26 +138,17 @@ def _id_to_query_text(effect_id: str) -> str:
     return text or str(effect_id)
 
 
-def _full_queries_from_database(database_path: Path, expected_effects: int = 22) -> List[QueryCase]:
-    payload = json.loads(database_path.read_text(encoding="utf-8"))
-    effects = payload.get("effects", [])
-    if not isinstance(effects, list):
-        raise ValueError(f"Invalid effects list in database: {database_path}")
-
+def _full_queries_from_database(engine) -> List[QueryCase]:
     query_cases: List[QueryCase] = []
-    for fx in effects:
+    for fx in engine.database:
         fx_id = str(fx.get("id", "")).strip()
         if not fx_id:
             continue
         query_cases.append(QueryCase("full-id", _id_to_query_text(fx_id), [fx_id], [fx_id]))
-
-    if expected_effects > 0 and len(query_cases) != expected_effects:
-        raise ValueError(
-            f"Expected {expected_effects} effects for full suite, found {len(query_cases)} in {database_path}"
-        )
-
     return query_cases
 
+
+# ───────────────────── Suite runner ─────────────────────
 
 def _run_suite(
     *,
@@ -230,12 +160,10 @@ def _run_suite(
     timeout_seconds: int,
     max_retries: int,
     google_api_key: str,
-    database_path: Path,
+    engine,
 ) -> Dict[str, Any]:
-    from engine import VFXSearchEngine
     from translator import LLMTranslator
 
-    engine = VFXSearchEngine(str(database_path))
     translator = LLMTranslator(
         model_name=model,
         provider=provider,
@@ -251,7 +179,8 @@ def _run_suite(
         with contextlib.redirect_stdout(io.StringIO()):
             query_k = translator.translate_text_to_k(case.text)
 
-        query_s = _hashed_embedding(case.text)
+        query_s = engine._embed_query(case.text)
+
         for repeat in range(1, repeats + 1):
             for w_s, w_k in WEIGHT_PAIRS:
                 results = engine.search(
@@ -316,8 +245,8 @@ def _run_suite(
             }
         )
 
-    best_by_score = max(weight_summary, key=lambda x: float(x["avg_top1_score"]))
-    best_by_relaxed_hit1 = max(weight_summary, key=lambda x: float(x["relaxed_hit@1"]))
+    best_by_score = max(weight_summary, key=lambda x: float(x["avg_top1_score"])) if weight_summary else {}
+    best_by_relaxed_hit1 = max(weight_summary, key=lambda x: float(x["relaxed_hit@1"])) if weight_summary else {}
 
     return {
         "suite": suite_name,
@@ -341,6 +270,8 @@ def _run_suite(
     }
 
 
+# ───────────────────── Report ─────────────────────
+
 def _weight_table(weight_summary: List[Dict[str, Any]]) -> str:
     lines = [
         "| wS | wK | Runs | Avg Score | Avg Dist | Strict@1 | Strict@3 | Strict MRR@5 | Relaxed@1 | Relaxed@3 | Relaxed MRR@5 |",
@@ -356,8 +287,8 @@ def _weight_table(weight_summary: List[Dict[str, Any]]) -> str:
 
 
 def _suite_section(suite: Dict[str, Any]) -> str:
-    best_score = suite["best_by_score"]
-    best_hit = suite["best_by_relaxed_hit1"]
+    best_score = suite.get("best_by_score", {})
+    best_hit = suite.get("best_by_relaxed_hit1", {})
 
     lines: List[str] = []
     lines.append(f"## {suite['suite']} Suite")
@@ -365,12 +296,14 @@ def _suite_section(suite: Dict[str, Any]) -> str:
     lines.append(f"- Repeats: {suite['repeats']}")
     lines.append(f"- Total runs: {suite['total_runs']}")
     lines.append(f"- Duration: {suite['duration_seconds']:.2f}s")
-    lines.append(
-        f"- Best by Avg Score: wS={best_score['w_s']:.1f}, wK={best_score['w_k']:.1f}, score={best_score['avg_top1_score']:.4f}"
-    )
-    lines.append(
-        f"- Best by Relaxed Hit@1: wS={best_hit['w_s']:.1f}, wK={best_hit['w_k']:.1f}, hit@1={best_hit['relaxed_hit@1']:.4f}"
-    )
+    if best_score:
+        lines.append(
+            f"- Best by Avg Score: wS={best_score['w_s']:.1f}, wK={best_score['w_k']:.1f}, score={best_score['avg_top1_score']:.4f}"
+        )
+    if best_hit:
+        lines.append(
+            f"- Best by Relaxed Hit@1: wS={best_hit['w_s']:.1f}, wK={best_hit['w_k']:.1f}, hit@1={best_hit['relaxed_hit@1']:.4f}"
+        )
     lines.append("")
     lines.append(_weight_table(suite["weight_summary"]))
     lines.append("")
@@ -379,14 +312,12 @@ def _suite_section(suite: Dict[str, Any]) -> str:
 
 def write_report(report_path: Path, suites: List[Dict[str, Any]]) -> None:
     lines: List[str] = []
-    lines.append("# Search BE Benchmark Plus")
+    lines.append("# Search BE Benchmark — MultiK")
     lines.append("")
-    lines.append("## Recommended Benchmark")
+    lines.append("## Metrics")
     lines.append("- Ranking quality: Hit@1, Hit@3, MRR@5 (strict and relaxed target sets)")
     lines.append("- Retrieval score: average top1 score and distance")
-    lines.append("- Stability: repeat with fixed config and inspect std")
-    lines.append("- Robustness: add typo/noisy query suite to test resilience")
-    lines.append("- Cost/runtime: total run time and translation call count")
+    lines.append("- Weight sweep: (wS, wK) from (1,0) to (0,1)")
     lines.append("")
 
     for suite in suites:
@@ -396,41 +327,35 @@ def write_report(report_path: Path, suites: List[Dict[str, Any]]) -> None:
     report_path.write_text("\n".join(lines), encoding="utf-8")
 
 
+# ───────────────────── CLI ─────────────────────
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Run additional benchmark suites for Search BE")
-    parser.add_argument("--config", default="", help="Optional path to config JSON (supports test1 config format)")
+    parser = argparse.ArgumentParser(description="Run benchmark suites for Search BE")
+    parser.add_argument("--config", default="", help="Optional config JSON")
     parser.add_argument(
         "--database-path",
-        default="",
-        help="Optional override for Stage2 database path",
+        default=str(Path("Unity CLI", "VFXData", "MultiK")),
+        help="Path to MultiK folder or Stage2 database JSON (relative to repo root)",
     )
-    parser.add_argument("--provider", default="", help="Optional LLM provider override")
-    parser.add_argument("--model", default="", help="Optional LLM model override")
-    parser.add_argument("--timeout-seconds", type=int, default=-1, help="Optional timeout override")
-    parser.add_argument("--max-retries", type=int, default=-1, help="Optional max retries override")
-    parser.add_argument("--google-api-key", default="", help="Optional explicit Google API key")
-    parser.add_argument("--repeats", type=int, default=10, help="Repeats per query-weight pair")
+    parser.add_argument("--provider", default="", help="LLM provider")
+    parser.add_argument("--model", default="", help="LLM model")
+    parser.add_argument("--timeout-seconds", type=int, default=-1)
+    parser.add_argument("--max-retries", type=int, default=-1)
+    parser.add_argument("--google-api-key", default="")
+    parser.add_argument("--repeats", type=int, default=1, help="Repeats per query-weight pair")
     parser.add_argument(
         "--suite-mode",
-        choices=["all", "full22"],
+        choices=["all", "full"],
         default="all",
-        help="Benchmark suite selection: all (baseline+extended+noisy) or full22 (full 22 VFX coverage by ID)",
-    )
-    parser.add_argument(
-        "--expected-effects",
-        type=int,
-        default=22,
-        help="Expected number of effects for full22 mode (set 0 to disable strict count check)",
+        help="all (baseline+extended+noisy) or full (one query per effect by ID)",
     )
     parser.add_argument(
         "--output-report",
-        default="Search BE/benchmark_artifacts/benchmark_plus_report.md",
-        help="Output markdown report path",
+        default="Search BE/benchmark_artifacts/benchmark_multik_report.md",
     )
     parser.add_argument(
         "--output-raw",
-        default="Search BE/benchmark_artifacts/benchmark_plus_raw.json",
-        help="Output raw JSON path",
+        default="Search BE/benchmark_artifacts/benchmark_multik_raw.json",
     )
     return parser
 
@@ -444,9 +369,8 @@ def run_from_namespace(args: argparse.Namespace) -> None:
         paths_cfg = cfg.get("paths", {})
         search_cfg = cfg.get("search", {})
 
-    default_database = "Search BE/benchmark_artifacts/database.converted.full.json"
     database_path = resolve_repo_path(
-        args.database_path.strip() or paths_cfg.get("database_output", default_database)
+        args.database_path.strip() or paths_cfg.get("database_output", str(Path("Unity CLI", "VFXData", "MultiK")))
     )
 
     provider = (args.provider.strip() or str(search_cfg.get("provider", "google_ai_studio")).strip()).lower()
@@ -458,68 +382,30 @@ def run_from_namespace(args: argparse.Namespace) -> None:
     google_api_key = args.google_api_key.strip() or str(search_cfg.get("google_api_key", "")).strip() or load_google_api_key()
 
     if provider == "google_ai_studio" and not google_api_key:
-        raise ValueError("Google provider selected but GOOGLE_API_KEY not found in environment or Search BE/.env")
+        raise ValueError("Google provider selected but GOOGLE_API_KEY not found")
+
+    from engine import VFXSearchEngine
+    engine = VFXSearchEngine(str(database_path))
+    print(f"[benchmark] Loaded {len(engine.database)} effects from {database_path}")
+
+    suite_kwargs = dict(
+        repeats=int(args.repeats),
+        provider=provider,
+        model=model,
+        timeout_seconds=timeout_seconds,
+        max_retries=max_retries,
+        google_api_key=google_api_key,
+        engine=engine,
+    )
 
     suites: List[Dict[str, Any]] = []
-    if args.suite_mode == "full22":
-        full_cases = _full_queries_from_database(database_path, expected_effects=int(args.expected_effects))
-        full_suite = _run_suite(
-            suite_name=f"Full-{len(full_cases)}-VFX-By-ID",
-            query_cases=full_cases,
-            repeats=int(args.repeats),
-            provider=provider,
-            model=model,
-            timeout_seconds=timeout_seconds,
-            max_retries=max_retries,
-            google_api_key=google_api_key,
-            database_path=database_path,
-        )
-        expected_runs = len(full_cases) * len(WEIGHT_PAIRS) * int(args.repeats)
-        if int(full_suite["total_runs"]) != expected_runs:
-            raise ValueError(
-                f"Unexpected run count for full22 mode: expected {expected_runs}, got {full_suite['total_runs']}"
-            )
-        suites.append(full_suite)
+    if args.suite_mode == "full":
+        full_cases = _full_queries_from_database(engine)
+        suites.append(_run_suite(suite_name=f"Full-{len(full_cases)}-By-ID", query_cases=full_cases, **suite_kwargs))
     else:
-        suites.append(
-            _run_suite(
-                suite_name="Baseline-10-Queries",
-                query_cases=_baseline_queries(),
-                repeats=int(args.repeats),
-                provider=provider,
-                model=model,
-                timeout_seconds=timeout_seconds,
-                max_retries=max_retries,
-                google_api_key=google_api_key,
-                database_path=database_path,
-            )
-        )
-        suites.append(
-            _run_suite(
-                suite_name="Extended-10-Queries",
-                query_cases=_extended_queries(),
-                repeats=int(args.repeats),
-                provider=provider,
-                model=model,
-                timeout_seconds=timeout_seconds,
-                max_retries=max_retries,
-                google_api_key=google_api_key,
-                database_path=database_path,
-            )
-        )
-        suites.append(
-            _run_suite(
-                suite_name="Noisy-10-Queries",
-                query_cases=_noisy_queries(),
-                repeats=int(args.repeats),
-                provider=provider,
-                model=model,
-                timeout_seconds=timeout_seconds,
-                max_retries=max_retries,
-                google_api_key=google_api_key,
-                database_path=database_path,
-            )
-        )
+        suites.append(_run_suite(suite_name="Baseline-10", query_cases=_baseline_queries(), **suite_kwargs))
+        suites.append(_run_suite(suite_name="Extended-10", query_cases=_extended_queries(), **suite_kwargs))
+        suites.append(_run_suite(suite_name="Noisy-10", query_cases=_noisy_queries(), **suite_kwargs))
 
     report_path = resolve_repo_path(args.output_report)
     raw_path = resolve_repo_path(args.output_raw)
@@ -528,14 +414,16 @@ def run_from_namespace(args: argparse.Namespace) -> None:
     ensure_parent(raw_path)
     raw_path.write_text(json.dumps({"suites": suites}, ensure_ascii=True, indent=2), encoding="utf-8")
 
-    print(f"[benchmark-plus] Report: {report_path}")
-    print(f"[benchmark-plus] Raw: {raw_path}")
+    print(f"\n[benchmark] Report: {report_path}")
+    print(f"[benchmark] Raw: {raw_path}")
     for suite in suites:
-        b = suite["best_by_score"]
-        print(
-            f"[benchmark-plus] {suite['suite']} best by score => "
-            f"wS={b['w_s']:.1f}, wK={b['w_k']:.1f}, score={b['avg_top1_score']:.4f}"
-        )
+        b = suite.get("best_by_score", {})
+        if b:
+            print(
+                f"[benchmark] {suite['suite']} best => "
+                f"wS={b['w_s']:.1f}, wK={b['w_k']:.1f}, score={b['avg_top1_score']:.4f}, "
+                f"strict@1={b['strict_hit@1']:.2f}, relaxed@1={b['relaxed_hit@1']:.2f}"
+            )
 
 
 def main() -> None:

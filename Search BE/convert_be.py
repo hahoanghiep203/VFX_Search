@@ -77,7 +77,17 @@ def _normalize_color_trail(color_trail: Any, target_steps: int = 8) -> List[Dict
     return out
 
 
-def _hashed_embedding(text: str, dim: int = 1536) -> List[float]:
+def _embed(text: str, frame_path: str = None, dim: int = 2048) -> List[float]:
+    try:
+        from embedder import is_available, embed_effect, get_dim
+        if is_available():
+            return embed_effect(text, frame_path)
+    except Exception:
+        pass
+    return _hashed_embedding(text, dim=dim)
+
+
+def _hashed_embedding(text: str, dim: int = 2048) -> List[float]:
     tokens = re.findall(r"[a-z0-9_]+", (text or "").lower())
     vec = [0.0] * dim
     if not tokens:
@@ -115,6 +125,151 @@ def _build_semantic_text(effect_name: str, description: str) -> str:
     if desc.lower().startswith(name.lower()):
         return desc
     return f"{name}. {desc}"
+
+
+def _is_multik(data: Dict[str, Any]) -> bool:
+    return isinstance(data.get("schemaVersion"), str) and "multicomponent" in data["schemaVersion"]
+
+
+def _resample(values: List[Any], target: int) -> List[Any]:
+    if not values:
+        return [None] * target
+    if len(values) <= target:
+        out = list(values)
+        while len(out) < target:
+            out.append(out[-1])
+        return out
+    step = (len(values) - 1) / (target - 1)
+    return [values[round(i * step)] for i in range(target)]
+
+
+def _convert_multik_component(comp: Dict[str, Any], target_steps: int = 8) -> Dict[str, Any]:
+    frames = comp.get("frames", [])
+    if not frames:
+        return {
+            "id": comp.get("id", "Main"),
+            "shape": "sphere",
+            "trail": [[0.0, 0.0, 0.0]] * target_steps,
+            "colorTrail": [{"h": 0.0}] * target_steps,
+            "weight": 0.1,
+        }
+
+    # Trail from velocity (particleSystem) or pos deltas (other types)
+    velocities: List[List[float]] = []
+    for i, f in enumerate(frames):
+        v = f.get("velocity")
+        if v and isinstance(v, (list, tuple)):
+            velocities.append([float(v[0]), float(v[1]), float(v[2])])
+        elif i > 0:
+            prev_pos = _to_vec3(frames[i - 1].get("pos", [0, 0, 0]))
+            cur_pos = _to_vec3(f.get("pos", [0, 0, 0]))
+            prev_t = float(frames[i - 1].get("t", 0))
+            cur_t = float(f.get("t", 0))
+            dt = cur_t - prev_t if cur_t > prev_t else 1.0
+            velocities.append([(cur_pos[j] - prev_pos[j]) / dt for j in range(3)])
+        else:
+            velocities.append([0.0, 0.0, 0.0])
+
+    trail = _resample(velocities, target_steps)
+
+    # Color from emissive RGB → HSV hue
+    colors: List[Dict[str, float]] = []
+    for f in frames:
+        e = f.get("emissive", {})
+        r = min(max(float(e.get("r", 0)), 0), 1)
+        g = min(max(float(e.get("g", 0)), 0), 1)
+        b = min(max(float(e.get("b", 0)), 0), 1)
+        h, s, v = colorsys.rgb_to_hsv(r, g, b)
+        colors.append({"h": h, "s": s, "v": v, "a": float(f.get("alpha", 1.0))})
+    color_trail = _resample(colors, target_steps)
+
+    # Shape from AABB aspect ratios
+    heights, radii = [], []
+    for f in frames:
+        aabb = f.get("aabb")
+        if not isinstance(aabb, dict):
+            continue
+        mn = _to_vec3(aabb.get("min", [0, 0, 0]))
+        mx = _to_vec3(aabb.get("max", [0, 0, 0]))
+        h_ext = mx[1] - mn[1]
+        r_ext = max(mx[0] - mn[0], mx[2] - mn[2])
+        heights.append(h_ext)
+        radii.append(r_ext)
+
+    if heights and radii:
+        avg_h = sum(heights) / len(heights)
+        avg_r = max(sum(radii) / len(radii), 0.001)
+        ratio = avg_h / avg_r
+        shape = "circle" if ratio < 0.3 else ("cylinder" if ratio > 1.5 else "sphere")
+    else:
+        shape = "sphere"
+
+    # Weight from average particle count
+    counts = [float(f.get("count", 0)) for f in frames]
+    weight = max(sum(counts) / max(len(counts), 1), 0.1)
+
+    # Count curve (resampled to target_steps) for temporal matching
+    count_curve = _resample(counts, target_steps)
+
+    return {
+        "id": comp.get("id", "Main"),
+        "role": comp.get("role", "core"),
+        "shape": shape,
+        "trail": trail,
+        "colorTrail": color_trail,
+        "weight": weight,
+        "countCurve": count_curve,
+    }
+
+
+def _convert_multik_to_stage2(
+    multik: Dict[str, Any],
+    semantic_description: str,
+    effect_name: str,
+    frame_path: str = None,
+) -> Dict[str, Any]:
+    components = [
+        _convert_multik_component(c)
+        for c in multik.get("components", [])
+        if isinstance(c, dict)
+    ]
+    if not components:
+        components = [{"id": "Main", "shape": "sphere", "trail": [[0]*3]*8, "colorTrail": [{"h": 0}]*8, "weight": 0.1}]
+
+    duration = float(multik.get("simulationDuration", 1.0) or 1.0)
+    description = _build_semantic_text(effect_name, semantic_description)
+    raw_text = f"{description} From prefab: {multik.get('prefabPath', '')}".strip()
+
+    tags = _infer_k_tags_from_components(
+        effect_name=effect_name,
+        description=description,
+        duration=duration,
+        components=components,
+        existing_tags={},
+    )
+
+    return {
+        "id": effect_name,
+        "prefabPath": multik.get("prefabPath", ""),
+        "artworkName": "",
+        "S": {
+            "description": description,
+            "embedding": _embed(description, frame_path),
+            "rawText": raw_text,
+        },
+        "K": {
+            "duration": duration,
+            "components": components,
+            "origin": [0.0, 0.0, 0.0],
+            "axis": [0.0, 1.0, 0.0],
+            "tags": tags,
+        },
+        "source": {
+            "stage1Timestamp": multik.get("timestamp", ""),
+            "schemaVersion": multik.get("schemaVersion", ""),
+            "semanticFromFrames": True,
+        },
+    }
 
 
 def _extract_stage1_k(stage1: Dict[str, Any]) -> Dict[str, Any]:
@@ -663,7 +818,7 @@ def _convert_stage1_to_stage2(
         "artworkName": stage1.get("artworkName", ""),
         "S": {
             "description": description,
-            "embedding": _hashed_embedding(description, dim=1536),
+            "embedding": _embed(description),
             "rawText": raw_text,
         },
         "K": {
@@ -706,12 +861,12 @@ def _resolve_provider(requested_provider: str, google_api_key: str) -> str:
 
 
 def run_conversion(args: argparse.Namespace) -> None:
-    rep_root = Path(args.representations_dir).resolve()
+    multik_root = Path(args.multik_dir).resolve()
     frames_root = Path(args.frames_dir).resolve()
     output_path = Path(args.output).resolve()
 
-    if not rep_root.exists():
-        raise FileNotFoundError(f"Representations folder not found: {rep_root}")
+    if not multik_root.exists():
+        raise FileNotFoundError(f"MultiK folder not found: {multik_root}")
     if not frames_root.exists():
         raise FileNotFoundError(f"Frames folder not found: {frames_root}")
 
@@ -735,44 +890,40 @@ def run_conversion(args: argparse.Namespace) -> None:
         google_api_key=google_api_key,
     )
 
-    stage1_files = sorted(rep_root.glob("*.json"))
+    source_files = sorted(multik_root.glob("*.json"))
     if args.max_effects > 0:
-        stage1_files = stage1_files[: args.max_effects]
+        source_files = source_files[: args.max_effects]
 
     converted_effects: List[Dict[str, Any]] = []
-    write_stage1_semantics = args.write_back_representations or bool(args.write_back_representations_dir)
-    write_back_dir = Path(args.write_back_representations_dir).resolve() if args.write_back_representations_dir else None
-    if write_back_dir:
-        write_back_dir.mkdir(parents=True, exist_ok=True)
 
     output_per_effect_dir_arg = args.output_per_effect_dir or args.database_folder
     output_per_effect_dir = Path(output_per_effect_dir_arg).resolve() if output_per_effect_dir_arg else None
     if output_per_effect_dir:
         output_per_effect_dir.mkdir(parents=True, exist_ok=True)
 
-    for idx, file_path in enumerate(stage1_files, start=1):
-        stage1 = _load_stage1_json(file_path)
-        if not stage1:
+    for idx, file_path in enumerate(source_files, start=1):
+        raw = _load_stage1_json(file_path)
+        if not raw:
             continue
 
-        effect_name = stage1.get("prefabName") or file_path.stem
+        effect_name = raw.get("prefabName") or file_path.stem
         frame_paths = _find_frames_for_effect(frames_root, effect_name)
         selected_frames = _select_even_frames(frame_paths, args.max_frames)
 
         print(
-            f"[{idx}/{len(stage1_files)}] {effect_name}: "
+            f"[{idx}/{len(source_files)}] {effect_name}: "
             f"found {len(frame_paths)} frames, using {len(selected_frames)}"
         )
 
         semantic_description = client.describe_effect(effect_name, selected_frames)
-        converted = _convert_stage1_to_stage2(stage1, semantic_description, effect_name)
-        converted_effects.append(converted)
 
-        if write_stage1_semantics:
-            updated_stage1 = _update_stage1_semantic(stage1, effect_name, semantic_description)
-            write_target = (write_back_dir / file_path.name) if write_back_dir else file_path
-            with write_target.open("w", encoding="utf-8") as f:
-                json.dump(updated_stage1, f, ensure_ascii=True, indent=4)
+        best_frame = selected_frames[0] if selected_frames else None
+        if _is_multik(raw):
+            converted = _convert_multik_to_stage2(raw, semantic_description, effect_name, frame_path=best_frame)
+        else:
+            converted = _convert_stage1_to_stage2(raw, semantic_description, effect_name)
+
+        converted_effects.append(converted)
 
         if output_per_effect_dir:
             per_file = output_per_effect_dir / f"{effect_name}.json"
@@ -780,7 +931,7 @@ def run_conversion(args: argparse.Namespace) -> None:
                 json.dump(converted, f, ensure_ascii=True, indent=2)
 
     db = {
-        "version": "2.0-converted-from-stage1",
+        "version": "2.0-multik",
         "effectCount": len(converted_effects),
         "effects": converted_effects,
     }
@@ -793,11 +944,6 @@ def run_conversion(args: argparse.Namespace) -> None:
     print(f"Output database: {output_path}")
     if output_per_effect_dir:
         print(f"Per-effect outputs: {output_per_effect_dir}")
-    if write_stage1_semantics:
-        if write_back_dir:
-            print(f"Updated Stage1 copies: {write_back_dir}")
-        else:
-            print(f"Updated Stage1 representations in place: {rep_root}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -805,9 +951,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="Convert Stage 1 Unity outputs into Stage 2 search JSON, using Gemma vision on captured frames."
     )
     parser.add_argument(
-        "--representations-dir",
-        default=os.path.join("..", "Unity CLI", "VFXData", "Representations"),
-        help="Path to Stage 1 representation JSON files.",
+        "--multik-dir",
+        default=os.path.join("..", "Unity CLI", "VFXData", "MultiK"),
+        help="Path to MultiK JSON files (schema 1.0-multicomponent).",
     )
     parser.add_argument(
         "--frames-dir",
@@ -828,16 +974,6 @@ def build_parser() -> argparse.ArgumentParser:
         "--database-folder",
         default=os.path.join("..", "Unity CLI", "VFXData", "Database"),
         help="Folder for per-effect converted JSON database files (used when --output-per-effect-dir is empty).",
-    )
-    parser.add_argument(
-        "--write-back-representations",
-        action="store_true",
-        help="Write enriched S (description + embedding) back into JSON files in representations-dir.",
-    )
-    parser.add_argument(
-        "--write-back-representations-dir",
-        default="",
-        help="Optional output folder for updated Stage1 copies. When set, source representations are not overwritten.",
     )
     parser.add_argument(
         "--provider",

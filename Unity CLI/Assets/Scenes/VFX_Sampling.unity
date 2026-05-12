@@ -743,69 +743,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 379155809}
   m_CullTransparentMesh: 1
---- !u!1 &619273726
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 619273728}
-  - component: {fileID: 619273727}
-  m_Layer: 0
-  m_Name: GameObject (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &619273727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 619273726}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be716fe9e89b0654c81f6929cbcee2d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  btnLoadPrefab: {fileID: 273207384}
-  btnRecordKinematic: {fileID: 182056637}
-  btnCaptureImages: {fileID: 1047267617}
-  btnToggleVFX: {fileID: 1387753631}
-  btnProcessFolder: {fileID: 1263477521}
-  prefabToLoad: {fileID: 4058001950661704484, guid: 0524b0f2cfda8c94991287eeec308e60,
-    type: 3}
-  spawnPoint: {fileID: 0}
-  outputRoot: VFXData
-  samplingSettings:
-    sampleCount: 20
-    maxDuration: 1
-    randomSeed: 42
-  captureSettings:
-    resolution: 512
-    viewCount: 8
-    cameraDistance: 5
-    cameraHeight: 2
-    backgroundColor: {r: 0, g: 0, b: 0, a: 1}
---- !u!4 &619273728
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 619273726}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.6078148, y: 2.5667517, z: -1.8545827}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &830859636
 GameObject:
   m_ObjectHideFlags: 0
@@ -1472,13 +1409,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1330165668}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.17364816, y: 0, z: 0, w: 0.9848078}
-  m_LocalPosition: {x: 0, y: 3, z: -4}
+  m_LocalRotation: {x: 0.19996412, y: 0.3736123, z: -0.08282785, w: 0.90198}
+  m_LocalPosition: {x: -3.54, y: 4, z: -3.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 20, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 25, y: 45, z: 0}
 --- !u!114 &1330165672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1835,7 +1772,7 @@ GameObject:
   - component: {fileID: 1554520696}
   - component: {fileID: 1554520695}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Scene Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1853,22 +1790,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0da605dbb6349ed44a78c501bf696b93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentPrefab: {fileID: 6361997728236094490, guid: 23121d7d56c28c043af1dc034973b243,
-    type: 3}
-  spawnPoint: {fileID: 0}
+  currentPrefab: {fileID: 0}
+  groundReference: {fileID: 1330877344}
   outputRoot: VFXData
   prefabFolderPath: Assets/VFX Prefabs
-  simulationSpeed: 1
-  samplingSettings:
-    sampleCount: 20
-    maxDuration: 1
-    randomSeed: 42
+  captureDuration: 5
+  captureFrameRate: 8
   captureSettings:
     resolution: 512
     viewCount: 8
-    cameraDistance: 5
-    cameraHeight: 2
-    backgroundColor: {r: 0, g: 0, b: 0, a: 1}
+  multiCaptureSettings:
+    frameCount: 8
+    duration: 5
+    schemaVersion: 1.0-multicomponent
+  btnLoadPrefab: {fileID: 273207384}
+  btnRecordMultiK: {fileID: 182056637}
+  btnCaptureImages: {fileID: 1047267617}
+  btnToggleVFX: {fileID: 1387753631}
+  btnProcessFolder: {fileID: 1263477521}
 --- !u!4 &1554520696
 Transform:
   m_ObjectHideFlags: 0
@@ -2286,6 +2225,5 @@ SceneRoots:
   - {fileID: 1526138309}
   - {fileID: 1330877344}
   - {fileID: 1554520696}
-  - {fileID: 619273728}
   - {fileID: 181903201}
   - {fileID: 830859639}

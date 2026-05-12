@@ -1,0 +1,2850 @@
+{
+  "schemaVersion": "1.0-multicomponent",
+  "prefabName": "vfx_LootDrop03_lvl3",
+  "prefabPath": "Assets/VFX Prefabs/vfx_LootDrop03_lvl3.prefab",
+  "prefabFingerprint": "e25bda4b",
+  "simulationDuration": 5.0,
+  "captureFrameCount": 40,
+  "captureFrameRate": 8.0,
+  "timestamp": "2026-05-12T08:25:39.4306323Z",
+  "renderedFrameDir": "Frames\\VFX_Instance_vfx_LootDrop03_lvl3",
+  "components": [
+    {
+      "id": "vfxgraph_LootDrop01",
+      "type": "vfxGraph",
+      "role": "core",
+      "frameSchema": [
+        "t",
+        "pos",
+        "scale",
+        "aabb",
+        "emissive",
+        "alpha",
+        "count"
+      ],
+      "static": {
+        "assetGUID": "f72b49844b3860c49a84722f2a664a39",
+        "assetName": "vfxgraph_LootDrop01",
+        "outputType": "unknown",
+        "systemNames": [],
+        "dataTier": 1,
+        "hasGraphicsBufferOutput": false,
+        "exposedParamsHash": "1643",
+        "exposedParams": {
+          "BaseGlowLifetime": 2.0,
+          "BaseGlowRate": 1.0,
+          "BaseGlowSize": 6.0,
+          "BaseMeshColor": {
+            "r": 0.118,
+            "g": 0.249,
+            "b": 0.749,
+            "a": 1.0
+          },
+          "BaseMeshLifetime": 2.0,
+          "BaseMeshLifetime_": 2.0,
+          "BaseMeshRate": 1.0,
+          "BaseMeshRate_": 1.0,
+          "BaseMeshRotationSpeed": 0.2,
+          "BaseMeshScale": [
+            1.0,
+            1.0,
+            0.2
+          ],
+          "BaseMeshSize": 1.1,
+          "BesMeshScale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Delay": 0.5,
+          "FlareColor": {
+            "r": 0.118,
+            "g": 0.249,
+            "b": 0.749,
+            "a": 1.0
+          },
+          "FlareLifetime": 1.5,
+          "FlareRate": 1.0,
+          "FlareScale": [
+            1.3,
+            0.3,
+            1.0
+          ],
+          "FlareSize": 4.0,
+          "FlareVerticalPos": 2.0,
+          "FlareVerticalRate": 0.0,
+          "FlareVerticalScale": [
+            0.23,
+            4.0,
+            1.0
+          ],
+          "FlashColor": {
+            "r": 0.118,
+            "g": 0.249,
+            "b": 0.749,
+            "a": 1.0
+          },
+          "FlashGlowSize": 10.0,
+          "FlashLifetime": 0.2,
+          "FlashRate": 1.0,
+          "FlashSize": 10.0,
+          "GlowColor": {
+            "r": 0.118,
+            "g": 0.249,
+            "b": 0.749,
+            "a": 1.0
+          },
+          "GlowLifetime": 2.0,
+          "GlowRate": 1.0,
+          "GlowSize": 6.0,
+          "GroundMarkColor": {
+            "r": 0.118,
+            "g": 0.249,
+            "b": 0.749,
+            "a": 1.0
+          },
+          "GroundMarkLifetime": 0.5,
+          "GroundMarkRate": 1.0,
+          "GroundMarkSize": 8.0,
+          "Height": 1.0,
+          "ParticlesColor": {
+            "r": 0.344,
+            "g": 0.863,
+            "b": 2.119,
+            "a": 1.0
+          },
+          "ParticlesFloatingColor": {
+            "r": 0.344,
+            "g": 0.863,
+            "b": 2.119,
+            "a": 1.0
+          },
+          "ParticlesFloatingLifetime": 1.2,
+          "ParticlesFloatingRate": 30.0,
+          "ParticlesFloatingSize": 0.4,
+          "ParticlesFloatingUpVelocity": 0.1,
+          "ParticlesLifetime": 1.6,
+          "ParticlesRate": 50.0,
+          "ParticlesSize": 0.6,
+          "SphereLifetime": 1.75,
+          "SphereMeshColor": {
+            "r": 0.749,
+            "g": 0.275,
+            "b": 0.118,
+            "a": 1.0
+          },
+          "SphereRate": 0.0,
+          "SphereRotationSpeed": 1.0,
+          "SphereSize": 1.75,
+          "VerticalMeshColor": {
+            "r": 0.118,
+            "g": 0.249,
+            "b": 0.749,
+            "a": 1.0
+          },
+          "VerticalMeshColor02": {
+            "r": 0.7,
+            "g": 0.15,
+            "b": 0.05,
+            "a": 1.0
+          },
+          "VerticalMeshLifetime": 1.3,
+          "VerticalMeshLifetime02": 2.0,
+          "VerticalMeshPos": [
+            0.0,
+            1.05,
+            0.0
+          ],
+          "VerticalMeshPos02": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "VerticalMeshRate": 2.5,
+          "VerticalMeshRate02": 0.0,
+          "VerticalMeshRotationSpeed": 1.0,
+          "VerticalMeshRotationSpeed02": 0.2,
+          "VerticalMeshScale": [
+            1.1,
+            1.1,
+            1.0
+          ],
+          "VerticalMeshScale02": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "VerticalMeshSize": 1.2,
+          "VerticalMeshSize02": 1.2
+        },
+        "exposedParamTypes": {
+          "BaseGlowLifetime": "Single",
+          "BaseGlowRate": "Single",
+          "BaseGlowSize": "Single",
+          "BaseMeshColor": "Vector4",
+          "BaseMeshLifetime": "Single",
+          "BaseMeshLifetime_": "Single",
+          "BaseMeshRate": "Single",
+          "BaseMeshRate_": "Single",
+          "BaseMeshRotationSpeed": "Single",
+          "BaseMeshScale": "Vector3",
+          "BaseMeshSize": "Single",
+          "BaseMeshTexture": "Texture",
+          "BesMeshScale": "Vector3",
+          "Delay": "Single",
+          "FlareColor": "Vector4",
+          "FlareLifetime": "Single",
+          "FlareRate": "Single",
+          "FlareScale": "Vector3",
+          "FlareSize": "Single",
+          "FlareTexture": "Texture",
+          "FlareVerticalPos": "Single",
+          "FlareVerticalRate": "Single",
+          "FlareVerticalScale": "Vector3",
+          "FlashColor": "Vector4",
+          "FlashGlowSize": "Single",
+          "FlashGlowTexture": "Texture",
+          "FlashLifetime": "Single",
+          "FlashRate": "Single",
+          "FlashSize": "Single",
+          "FlashTexture": "Texture",
+          "GlowColor": "Vector4",
+          "GlowLifetime": "Single",
+          "GlowRate": "Single",
+          "GlowSize": "Single",
+          "GlowTexture": "Texture",
+          "GroundMarkColor": "Vector4",
+          "GroundMarkLifetime": "Single",
+          "GroundMarkRate": "Single",
+          "GroundMarkSize": "Single",
+          "GroundMarkTexture": "Texture",
+          "Height": "Single",
+          "ParticlesColor": "Vector4",
+          "ParticlesFloatingColor": "Vector4",
+          "ParticlesFloatingLifetime": "Single",
+          "ParticlesFloatingRate": "Single",
+          "ParticlesFloatingSize": "Single",
+          "ParticlesFloatingTexture": "Texture",
+          "ParticlesFloatingUpVelocity": "Single",
+          "ParticlesLifetime": "Single",
+          "ParticlesRate": "Single",
+          "ParticlesSize": "Single",
+          "ParticlesTexture": "Texture",
+          "SphereLifetime": "Single",
+          "SphereMeshColor": "Vector4",
+          "SphereMeshTexture": "Texture",
+          "SphereRate": "Single",
+          "SphereRotationSpeed": "Single",
+          "SphereSize": "Single",
+          "VerticalMesh": "Mesh",
+          "VerticalMesh02": "Mesh",
+          "VerticalMeshColor": "Vector4",
+          "VerticalMeshColor02": "Vector4",
+          "VerticalMeshLifetime": "Single",
+          "VerticalMeshLifetime02": "Single",
+          "VerticalMeshPos": "Vector3",
+          "VerticalMeshPos02": "Vector3",
+          "VerticalMeshRate": "Single",
+          "VerticalMeshRate02": "Single",
+          "VerticalMeshRotationSpeed": "Single",
+          "VerticalMeshRotationSpeed02": "Single",
+          "VerticalMeshScale": "Vector3",
+          "VerticalMeshScale02": "Vector3",
+          "VerticalMeshSize": "Single",
+          "VerticalMeshSize02": "Single",
+          "VerticalMeshTexture": "Texture",
+          "VerticalMeshTexture02": "Texture"
+        },
+        "materialFlags": {
+          "hasEmissive": false,
+          "hasDissolve": false,
+          "hasDistortion": false,
+          "hasNoise": false,
+          "transparencyMode": "transparent",
+          "shaderGUID": "f72b49844b3860c49a84722f2a664a39"
+        }
+      },
+      "frames": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 0.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 0.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 0.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 0.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 0.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 1.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 1.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 1.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 1.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 26
+        },
+        {
+          "t": 1.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 1.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 2.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 2.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 2.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 2.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 2.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 2.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 2.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 2.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 3.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 3.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 3.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 3.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 3.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 3.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 3.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 4.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 4.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 4.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 4.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 4.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 4.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        },
+        {
+          "t": 4.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.9,
+            0.9,
+            0.9
+          ],
+          "aabb": {
+            "min": [
+              -0.9,
+              -0.45,
+              -0.9
+            ],
+            "max": [
+              0.9,
+              2.25,
+              0.9
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0,
+          "count": 36
+        }
+      ]
+    },
+    {
+      "id": "LootObject",
+      "type": "mesh",
+      "role": "core",
+      "frameSchema": [
+        "t",
+        "pos",
+        "scale",
+        "aabb",
+        "emissive",
+        "alpha"
+      ],
+      "static": {
+        "assetGUID": "0000000000000000e000000000000000",
+        "assetName": "Sphere",
+        "contentHash": "93158ead",
+        "vertexCount": 515,
+        "triCount": 768,
+        "triCountBucket": "small",
+        "topology": "Triangles",
+        "subMeshCount": 1,
+        "blendShapeCount": 0,
+        "skinned": false,
+        "animated": false,
+        "animatorClipHash": "",
+        "localBounds": {
+          "min": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "max": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "aspectRatios": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pcaEigenratios": [
+          1.0,
+          0.941,
+          0.893
+        ],
+        "materialFlags": {
+          "hasEmissive": false,
+          "hasDissolve": false,
+          "hasDistortion": false,
+          "hasNoise": false,
+          "transparencyMode": "opaque",
+          "shaderGUID": "8312796ca6fb3f8429ef79dfd6c6217c"
+        }
+      },
+      "frames": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 0.125,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 0.375,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 0.625,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 0.75,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 0.875,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 1.125,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 1.25,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 1.375,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 1.625,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 1.75,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 1.875,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 2.0,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 2.125,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 2.25,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 2.375,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 2.5,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 2.625,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 2.75,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 2.875,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 3.125,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 3.25,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 3.375,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 3.5,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 3.625,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 3.75,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 3.875,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 4.0,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 4.125,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 4.25,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 4.375,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 4.625,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 4.75,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        },
+        {
+          "t": 4.875,
+          "pos": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": {
+            "min": [
+              -0.5,
+              0.5,
+              -0.5
+            ],
+            "max": [
+              0.5,
+              1.5,
+              0.5
+            ]
+          },
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 1.0
+        }
+      ]
+    }
+  ]
+}

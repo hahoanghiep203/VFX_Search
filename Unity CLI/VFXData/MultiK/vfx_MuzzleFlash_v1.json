@@ -1,0 +1,966 @@
+{
+  "schemaVersion": "1.0-multicomponent",
+  "prefabName": "vfx_MuzzleFlash_v1",
+  "prefabPath": "Assets/VFX Prefabs/vfx_MuzzleFlash_v1.prefab",
+  "prefabFingerprint": "554b356a",
+  "simulationDuration": 5.0,
+  "captureFrameCount": 40,
+  "captureFrameRate": 8.0,
+  "timestamp": "2026-05-12T08:26:10.4555529Z",
+  "renderedFrameDir": "Frames\\VFX_Instance_vfx_MuzzleFlash_v1",
+  "components": [
+    {
+      "id": "vfxgraph_MuzzleFlash01",
+      "type": "vfxGraph",
+      "role": "flash",
+      "frameSchema": [
+        "t",
+        "pos",
+        "scale",
+        "aabb",
+        "emissive",
+        "alpha",
+        "count"
+      ],
+      "static": {
+        "assetGUID": "06b6277868df34246ba3c475773ae459",
+        "assetName": "vfxgraph_MuzzleFlash01",
+        "outputType": "unknown",
+        "systemNames": [],
+        "dataTier": 1,
+        "hasGraphicsBufferOutput": false,
+        "exposedParamsHash": "2c32",
+        "exposedParams": {
+          "FlashColor": {
+            "r": 5.47,
+            "g": 2.47,
+            "b": 0.54,
+            "a": 1.0
+          },
+          "FlashLifetime": 0.15,
+          "FlashRate": 1.0,
+          "FlashSize": 4.0,
+          "MuzzleColor": {
+            "r": 77.874,
+            "g": 32.21,
+            "b": 13.455,
+            "a": 1.0
+          },
+          "MuzzleConeColor": {
+            "r": 77.9,
+            "g": 32.2,
+            "b": 13.4,
+            "a": 1.0
+          },
+          "MuzzleConeLifetime": 0.15,
+          "MuzzleConeRate": 3.0,
+          "MuzzleConeScale": [
+            1.2,
+            1.2,
+            1.2
+          ],
+          "MuzzleConeSize": 2.0,
+          "MuzzleLifetime": 0.1,
+          "MuzzleRate": 1.0,
+          "MuzzleScale": [
+            1.0,
+            2.5,
+            1.0
+          ],
+          "MuzzleSize": -1.0,
+          "ParticlesColor": {
+            "r": 39.0,
+            "g": 16.1,
+            "b": 6.72,
+            "a": 1.0
+          },
+          "ParticlesLifetime": 0.3,
+          "ParticlesRate": 3.0,
+          "ParticlesSize": 0.8,
+          "ParticlesVelocity": [
+            2.0,
+            2.0,
+            30.0
+          ]
+        },
+        "exposedParamTypes": {
+          "FlashColor": "Vector4",
+          "FlashLifetime": "Single",
+          "FlashRate": "Single",
+          "FlashSize": "Single",
+          "FlashTexture": "Texture",
+          "MuzzleColor": "Vector4",
+          "MuzzleConeColor": "Vector4",
+          "MuzzleConeLifetime": "Single",
+          "MuzzleConeMesh": "Mesh",
+          "MuzzleConeRate": "Single",
+          "MuzzleConeScale": "Vector3",
+          "MuzzleConeSize": "Single",
+          "MuzzleConeTexture": "Texture",
+          "MuzzleLifetime": "Single",
+          "MuzzleMesh": "Mesh",
+          "MuzzleRate": "Single",
+          "MuzzleScale": "Vector3",
+          "MuzzleSize": "Single",
+          "MuzzleTexture": "Texture",
+          "ParticlesColor": "Vector4",
+          "ParticlesLifetime": "Single",
+          "ParticlesRate": "Single",
+          "ParticlesSize": "Single",
+          "ParticlesTexture": "Texture",
+          "ParticlesVelocity": "Vector3"
+        },
+        "materialFlags": {
+          "hasEmissive": false,
+          "hasDissolve": false,
+          "hasDistortion": false,
+          "hasNoise": false,
+          "transparencyMode": "transparent",
+          "shaderGUID": "06b6277868df34246ba3c475773ae459"
+        }
+      },
+      "frames": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 0.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 0.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 0.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 0.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 0.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 0.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 0.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 1.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 1.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 1.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 1.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 1.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 1.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 1.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 1.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 2.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 2.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 2.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 2.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 2.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 2.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 2.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 2.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 3.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 3.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 3.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 3.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 3.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 3.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 3.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 4.0,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 4.125,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 4.25,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": 0
+        },
+        {
+          "t": 4.375,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": -2
+        },
+        {
+          "t": 4.5,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": -2
+        },
+        {
+          "t": 4.625,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": -2
+        },
+        {
+          "t": 4.75,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": -2
+        },
+        {
+          "t": 4.875,
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "aabb": null,
+          "emissive": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0
+          },
+          "alpha": 0.0,
+          "count": -2
+        }
+      ]
+    }
+  ]
+}
