@@ -30,14 +30,6 @@ Unity CLI/*.booproj
 Unity CLI/crashlytics-build.properties
 
 # ═══════════════════════════════════════════════
-# Generated Output Data (rebuild via pipeline)
-# ═══════════════════════════════════════════════
-
-Unity CLI/VFXData/Snapshots/
-Unity CLI/VFXData/Frames/
-Unity CLI/VFXData/Representations/
-
-# ═══════════════════════════════════════════════
 # Python
 # ═══════════════════════════════════════════════
 

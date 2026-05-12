@@ -192,7 +192,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run HTTP search backend for Unity UI integration.",
     )
 
-    default_database = str(REPO_ROOT / "Unity CLI" / "VFXData" / "Representations")
+    default_database = str(REPO_ROOT / "Unity CLI" / "VFXData" / "MultiK")
     default_llm_provider = os.getenv("LLM_PROVIDER", "google_ai_studio")
     default_llm_model = os.getenv("LLM_MODEL", "gemma-4-31b-it")
     default_google_api_key = os.getenv("GOOGLE_API_KEY", "")

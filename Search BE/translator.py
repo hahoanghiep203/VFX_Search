@@ -141,6 +141,8 @@ class LLMTranslator:
             tags["type"].append("projectile")
         if has_any(["heal", "aura", "buff", "support"]):
             tags["type"].append("aura")
+        if has_any(["shield", "barrier", "force field"]):
+            tags["type"].append("shield")
         if not tags["type"]:
             tags["type"].append("generic")
 
@@ -189,6 +191,16 @@ class LLMTranslator:
             tags["speed"].append("medium")
             duration = 3.0
 
+        role = "core"
+        if has_any(["spark", "ember", "debris", "shard", "chunk"]):
+            role = "debris"
+        elif has_any(["smoke", "haze", "aura", "glow"]):
+            role = "aura"
+        elif has_any(["flash", "impact", "hit"]):
+            role = "flash"
+        elif has_any(["trail", "streak", "tail", "slash"]):
+            role = "trail"
+
         # Shape from keywords
         if has_any(["ring", "circle", "halo"]):
             shape = "circle"
@@ -227,15 +239,29 @@ class LLMTranslator:
         if "swirl" in tags["motion"]:
             delta_phi = 0.30
 
+        count_curve = [0.0, 0.25, 0.65, 1.0, 0.85, 0.55, 0.25, 0.0]
+        if has_any(["beam", "shield", "barrier", "portal", "aura"]):
+            count_curve = [0.15, 0.45, 0.75, 1.0, 1.0, 0.9, 0.75, 0.55]
+        elif has_any(["instant", "flash", "hit", "impact"]):
+            count_curve = [1.0, 0.55, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+        saturation = 1.0 if tags["color"] else 0.2
+        value = 1.0 if tags["color"] else 0.65
+
         component = {
             "id": "Main",
+            "role": role,
             "shape": shape,
             "trail": [[delta_r, 0.0, delta_phi] for _ in range(8)],
-            "colorTrail": [{"h": hue} for _ in range(8)],
+            "colorTrail": [{"h": hue, "s": saturation, "v": value, "a": 1.0} for _ in range(8)],
+            "countCurve": count_curve,
+            "weight": 1.0,
         }
         return {
             "duration": float(duration),
             "components": [component],
+            "origin": [0.0, 0.0, 0.0],
+            "axis": [0.0, 1.0, 0.0],
             "tags": tags,
         }
 
@@ -288,20 +314,50 @@ class LLMTranslator:
                 for v in color_trail[:8]:
                     if isinstance(v, dict):
                         try:
-                            color_norm.append({"h": float(v.get("h", 0.0)) % 1.0})
+                            color_norm.append(
+                                {
+                                    "h": float(v.get("h", 0.0)) % 1.0,
+                                    "s": float(v.get("s", 1.0)),
+                                    "v": float(v.get("v", 1.0)),
+                                    "a": float(v.get("a", 1.0)),
+                                }
+                            )
                         except (TypeError, ValueError):
-                            color_norm.append({"h": 0.0})
+                            color_norm.append({"h": 0.0, "s": 0.0, "v": 0.0, "a": 1.0})
                     else:
-                        color_norm.append({"h": 0.0})
+                        color_norm.append({"h": 0.0, "s": 0.0, "v": 0.0, "a": 1.0})
                 while len(color_norm) < 8:
-                    color_norm.append(color_norm[-1] if color_norm else {"h": 0.0})
+                    color_norm.append(color_norm[-1] if color_norm else {"h": 0.0, "s": 0.0, "v": 0.0, "a": 1.0})
+
+                count_curve = c.get("countCurve")
+                if not isinstance(count_curve, list) or not count_curve:
+                    count_curve = [0.0] * 8
+                count_norm = []
+                for value in count_curve[:8]:
+                    try:
+                        count_norm.append(max(0.0, float(value)))
+                    except (TypeError, ValueError):
+                        count_norm.append(0.0)
+                while len(count_norm) < 8:
+                    count_norm.append(count_norm[-1] if count_norm else 0.0)
+                mx = max(count_norm) if count_norm else 0.0
+                if mx > 0:
+                    count_norm = [v / mx for v in count_norm]
+
+                try:
+                    weight = max(0.1, float(c.get("weight", 1.0)))
+                except (TypeError, ValueError):
+                    weight = 1.0
 
                 comp_out.append(
                     {
                         "id": str(c.get("id", f"Component_{idx + 1}")),
+                        "role": str(c.get("role", "core") or "core").lower(),
                         "shape": shape,
                         "trail": trail_norm,
                         "colorTrail": color_norm,
+                        "countCurve": count_norm,
+                        "weight": weight,
                     }
                 )
 
@@ -329,11 +385,16 @@ class LLMTranslator:
             "components": [
                 {{
                     "id": "component_name",
+                    "role": "core" | "trail" | "flash" | "aura" | "debris",
                     "shape": "circle" | "sphere" | "cylinder",
                     "trail": [[delta_r, delta_theta, delta_phi]] * 8,
-                    "colorTrail": [{{ "h": hue_0_to_1 }}] * 8
+                    "colorTrail": [{{ "h": hue_0_to_1, "s": saturation_0_to_1, "v": value_0_to_1, "a": alpha_0_to_1 }}] * 8,
+                    "countCurve": [normalized_active_amount_0_to_1] * 8,
+                    "weight": float
                 }}
             ],
+            "origin": [0.0, 0.0, 0.0],
+            "axis": [0.0, 1.0, 0.0],
             "tags": {{
                 "type": ["explosion" | "beam" | "projectile" | "aura" | "shield" | "impact"],
                 "element": ["fire" | "ice" | "electric" | "poison" | "water" | "wind" | "earth" | "holy" | "shadow" | "arcane"],
@@ -350,6 +411,8 @@ class LLMTranslator:
         - "Fast" -> higher delta_r, lower duration
         - "Slow" -> lower delta_r, higher duration
         - "Blue" -> h approx 0.6, "Red" -> h approx 0.0, "Green" -> h approx 0.3
+        - Put persistent beams/shields/portals in role "core"; streaks in "trail"; instant impacts in "flash"; smoke/glow in "aura"; sparks/rocks/shards in "debris".
+        - countCurve should describe temporal visibility: impact flashes peak early and decay, beams/shields stay high, trails ramp then fade.
         
         Return ONLY the JSON.
         """

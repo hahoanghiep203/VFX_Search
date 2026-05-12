@@ -581,9 +581,11 @@ def _infer_k_tags_from_components(
 
 
 def _select_even_frames(frame_paths: List[str], max_frames: int) -> List[str]:
+    if max_frames <= 0:
+        return frame_paths
     if len(frame_paths) <= max_frames:
         return frame_paths
-    if max_frames <= 1:
+    if max_frames == 1:
         return [frame_paths[0]]
 
     selected: List[str] = []
@@ -592,6 +594,87 @@ def _select_even_frames(frame_paths: List[str], max_frames: int) -> List[str]:
         idx = round(i * step)
         selected.append(frame_paths[idx])
     return selected
+
+
+def _frame_sort_key(path: str) -> tuple[int, int, str]:
+    name = Path(path).stem
+    match = re.search(r"_(\d+)_(\d+)$", name)
+    if match:
+        return (int(match.group(1)), int(match.group(2)), name)
+    return (10**9, 10**9, name)
+
+
+def _build_contact_sheets(
+    frame_paths: List[str],
+    output_root: Path,
+    effect_name: str,
+    thumb_size: int,
+    rows_per_sheet: int,
+    view_count: int,
+    layout: str,
+) -> List[str]:
+    from PIL import Image, ImageOps
+
+    ordered = sorted(frame_paths, key=_frame_sort_key)
+    if not ordered:
+        return []
+
+    columns = max(1, int(view_count))
+    rows = max(1, int(rows_per_sheet))
+    thumb = max(32, int(thumb_size))
+    safe_effect = re.sub(r"[^A-Za-z0-9_.-]+", "_", effect_name).strip("_") or "effect"
+    output_dir = output_root / safe_effect
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    if layout == "view-timelines":
+        by_view: Dict[int, List[str]] = {view_idx: [] for view_idx in range(columns)}
+        fallback_view = 0
+        for frame_path in ordered:
+            _, view_idx, _ = _frame_sort_key(frame_path)
+            if view_idx >= columns:
+                view_idx = fallback_view % columns
+                fallback_view += 1
+            by_view[view_idx].append(frame_path)
+
+        out_paths: List[str] = []
+        for view_idx in range(columns):
+            view_frames = by_view.get(view_idx, [])
+            if not view_frames:
+                continue
+            sheet_cols = max(1, math.ceil(len(view_frames) / rows))
+            canvas = Image.new("RGB", (sheet_cols * thumb, rows * thumb), color=(8, 8, 8))
+
+            for idx, image_path in enumerate(view_frames):
+                with Image.open(image_path) as image:
+                    tile = ImageOps.fit(image.convert("RGB"), (thumb, thumb), method=Image.Resampling.LANCZOS)
+                x = (idx % sheet_cols) * thumb
+                y = (idx // sheet_cols) * thumb
+                canvas.paste(tile, (x, y))
+
+            out_path = output_dir / f"{safe_effect}_view_{view_idx:02d}_timeline.png"
+            canvas.save(out_path)
+            out_paths.append(str(out_path))
+        return out_paths
+
+    frames_per_sheet = columns * rows
+    out_paths: List[str] = []
+    for sheet_idx, start in enumerate(range(0, len(ordered), frames_per_sheet), start=1):
+        chunk = ordered[start : start + frames_per_sheet]
+        sheet_rows = max(1, math.ceil(len(chunk) / columns))
+        canvas = Image.new("RGB", (columns * thumb, sheet_rows * thumb), color=(8, 8, 8))
+
+        for idx, image_path in enumerate(chunk):
+            with Image.open(image_path) as image:
+                tile = ImageOps.fit(image.convert("RGB"), (thumb, thumb), method=Image.Resampling.LANCZOS)
+            x = (idx % columns) * thumb
+            y = (idx // columns) * thumb
+            canvas.paste(tile, (x, y))
+
+        out_path = output_dir / f"{safe_effect}_contact_sheet_{sheet_idx:02d}.png"
+        canvas.save(out_path)
+        out_paths.append(str(out_path))
+
+    return out_paths
 
 
 def _image_to_base64(path: str) -> str:
@@ -617,6 +700,7 @@ class SemanticVisionClient:
         max_retries: int,
         google_api_key: str,
         ollama_url: str = "http://localhost:11434/api/generate",
+        ollama_num_ctx: int = 8192,
     ):
         self.provider = provider.lower()
         self.model_name = model_name
@@ -624,6 +708,7 @@ class SemanticVisionClient:
         self.max_retries = max_retries
         self.google_api_key = google_api_key
         self.ollama_url = ollama_url
+        self.ollama_num_ctx = int(ollama_num_ctx)
         self.google_base_url = "https://generativelanguage.googleapis.com/v1beta/models"
 
     def _generate_with_ollama(self, prompt: str, image_paths: List[str]) -> str:
@@ -633,6 +718,7 @@ class SemanticVisionClient:
             "prompt": prompt,
             "images": images_b64,
             "stream": False,
+            "options": {"num_ctx": self.ollama_num_ctx} if self.ollama_num_ctx > 0 else {},
         }
         response = requests.post(self.ollama_url, json=payload, timeout=self.timeout_seconds)
         response.raise_for_status()
@@ -674,13 +760,15 @@ class SemanticVisionClient:
             raise ValueError(f"Google API returned empty text: {data}")
         return raw_text
 
-    def describe_effect(self, effect_name: str, image_paths: List[str]) -> str:
+    def describe_effect(self, effect_name: str, image_paths: List[str], layout_note: str = "") -> str:
         prompt = (
             "You are analyzing captured Unity VFX frames. "
             "Write exactly 1-2 concise sentences describing appearance, motion, and likely game usage. "
             "Avoid markdown and bullet points. "
             f"Effect name hint: {effect_name}."
         )
+        if layout_note.strip():
+            prompt = f"{prompt} {layout_note.strip()}"
 
         if not image_paths:
             return f"VFX {effect_name} with unknown visuals (no frame files found)."
@@ -705,6 +793,10 @@ class SemanticVisionClient:
                 return cleaned if cleaned else f"VFX {effect_name} visual effect."
             except requests.exceptions.Timeout:
                 print(f"{effect_name}: attempt {attempt + 1} timed out, retrying...")
+                if attempt == self.max_retries - 1:
+                    print(f"{effect_name}: max retries reached.")
+            except requests.exceptions.RequestException as ex:
+                print(f"{effect_name}: attempt {attempt + 1} request failed: {ex}")
                 if attempt == self.max_retries - 1:
                     print(f"{effect_name}: max retries reached.")
             except Exception as ex:
@@ -888,6 +980,7 @@ def run_conversion(args: argparse.Namespace) -> None:
         timeout_seconds=args.timeout_seconds,
         max_retries=args.max_retries,
         google_api_key=google_api_key,
+        ollama_num_ctx=args.ollama_num_ctx,
     )
 
     source_files = sorted(multik_root.glob("*.json"))
@@ -909,13 +1002,38 @@ def run_conversion(args: argparse.Namespace) -> None:
         effect_name = raw.get("prefabName") or file_path.stem
         frame_paths = _find_frames_for_effect(frames_root, effect_name)
         selected_frames = _select_even_frames(frame_paths, args.max_frames)
+        semantic_inputs = selected_frames
+        layout_note = ""
+        if args.frame_input_mode == "contact-sheet":
+            semantic_inputs = _build_contact_sheets(
+                selected_frames,
+                Path(args.contact_sheet_dir).resolve(),
+                effect_name,
+                thumb_size=args.contact_sheet_thumb_size,
+                rows_per_sheet=args.contact_sheet_rows,
+                view_count=args.contact_sheet_view_count,
+                layout=args.contact_sheet_layout,
+            )
+            if args.contact_sheet_layout == "view-timelines":
+                layout_note = (
+                    "The images are contact sheets covering the full capture sequence. "
+                    "Each image is one fixed camera view across time; read each sheet left-to-right, top-to-bottom as the timeline. "
+                    f"There are up to {args.contact_sheet_view_count} viewpoint sheets. Infer appearance and temporal motion from all views."
+                )
+            else:
+                layout_note = (
+                    "The images are contact sheets covering the full capture sequence. "
+                    f"Each row is a later time step, each row contains {args.contact_sheet_view_count} camera views, "
+                    "and consecutive sheets continue the timeline. Infer appearance and temporal motion from the full sequence."
+                )
 
         print(
             f"[{idx}/{len(source_files)}] {effect_name}: "
-            f"found {len(frame_paths)} frames, using {len(selected_frames)}"
+            f"found {len(frame_paths)} frames, selected {len(selected_frames)}, "
+            f"vision inputs {len(semantic_inputs)}"
         )
 
-        semantic_description = client.describe_effect(effect_name, selected_frames)
+        semantic_description = client.describe_effect(effect_name, semantic_inputs, layout_note=layout_note)
 
         best_frame = selected_frames[0] if selected_frames else None
         if _is_multik(raw):
@@ -991,10 +1109,41 @@ def build_parser() -> argparse.ArgumentParser:
         default=os.getenv("GOOGLE_API_KEY", ""),
         help="Google API key (optional if GOOGLE_API_KEY env is set).",
     )
-    parser.add_argument("--max-frames", type=int, default=4, help="Max frames per effect sent to vision model.")
+    parser.add_argument(
+        "--max-frames",
+        type=int,
+        default=4,
+        help="Max raw frames considered per effect before semantic packaging. Use 0 for the full folder.",
+    )
+    parser.add_argument(
+        "--frame-input-mode",
+        choices=["selected", "contact-sheet"],
+        default="selected",
+        help="selected sends raw selected frames; contact-sheet compresses selected frames into timeline sheets.",
+    )
+    parser.add_argument(
+        "--contact-sheet-dir",
+        default=os.path.join("benchmark_artifacts", "contact_sheets"),
+        help="Output directory for generated contact sheets when --frame-input-mode contact-sheet is used.",
+    )
+    parser.add_argument("--contact-sheet-thumb-size", type=int, default=128, help="Tile size for contact sheets.")
+    parser.add_argument("--contact-sheet-rows", type=int, default=8, help="Timeline rows per contact sheet.")
+    parser.add_argument("--contact-sheet-view-count", type=int, default=8, help="Camera views per captured timestep.")
+    parser.add_argument(
+        "--contact-sheet-layout",
+        choices=["view-timelines", "time-rows"],
+        default="view-timelines",
+        help="view-timelines keeps each camera view temporally coherent; time-rows packs all 8 views per row.",
+    )
     parser.add_argument("--max-effects", type=int, default=0, help="Limit number of effects to convert (0 = all).")
     parser.add_argument("--timeout-seconds", type=int, default=180, help="HTTP timeout in seconds.")
     parser.add_argument("--max-retries", type=int, default=2, help="Retries for model requests.")
+    parser.add_argument(
+        "--ollama-num-ctx",
+        type=int,
+        default=8192,
+        help="Ollama context window for local vision requests.",
+    )
     return parser
 
 
