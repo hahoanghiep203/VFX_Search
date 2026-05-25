@@ -72,5 +72,13 @@ Servey WS/data/
 *.sqlite3-shm
 *.sqlite3-wal
 
+# Generated benchmark outputs
+Search BE/benchmark_artifacts/
+
+# Generated note HTML exports
+Note/*.html
+Note/**/*.html
+!Note/index.html
+
 # Local deploy keys
 .deploy_ssh/
