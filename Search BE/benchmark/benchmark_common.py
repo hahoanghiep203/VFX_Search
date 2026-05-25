@@ -41,6 +41,21 @@ def load_google_api_key() -> str:
     return ""
 
 
+def load_search_be_env() -> Dict[str, str]:
+    dotenv_path = SEARCH_BE_DIR / ".env"
+    if not dotenv_path.exists():
+        return {}
+
+    values: Dict[str, str] = {}
+    for raw_line in dotenv_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip().strip('"').strip("'")
+    return values
+
+
 def load_config(config_path: str) -> Dict[str, Any]:
     cfg_path = resolve_repo_path(config_path)
     if not cfg_path.exists():

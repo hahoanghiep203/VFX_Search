@@ -4,6 +4,10 @@ import re
 import requests
 from typing import Dict, Any
 
+
+def _redact_api_keys(message: str) -> str:
+    return re.sub(r"key=[^&\s)]+", "key=<redacted>", str(message))
+
 class LLMTranslator:
     """
     Translates natural language queries into synthetic Kinematic (K) parameters
@@ -24,6 +28,7 @@ class LLMTranslator:
         self.api_url = "http://localhost:11434/api/generate"
         self.google_api_key = google_api_key or os.getenv("GOOGLE_API_KEY", "")
         self.google_base_url = "https://generativelanguage.googleapis.com/v1beta/models"
+        self.last_used_fallback = False
 
     def _generate_with_ollama(self, prompt: str) -> str:
         payload = {
@@ -49,7 +54,9 @@ class LLMTranslator:
                 }
             ],
             "generationConfig": {
-                "temperature": 0.2
+                "temperature": 0.1,
+                "maxOutputTokens": 2048,
+                "responseMimeType": "application/json",
             }
         }
 
@@ -62,7 +69,11 @@ class LLMTranslator:
             raise ValueError(f"No candidates returned from Google AI Studio: {data}")
 
         parts = candidates[0].get("content", {}).get("parts", [])
-        text_chunks = [p.get("text", "") for p in parts if isinstance(p, dict)]
+        text_chunks = [
+            p.get("text", "")
+            for p in parts
+            if isinstance(p, dict) and not p.get("thought")
+        ]
         raw_text = "\n".join([c for c in text_chunks if c]).strip()
         if not raw_text:
             raise ValueError(f"Google AI Studio returned empty text: {data}")
@@ -373,6 +384,7 @@ class LLMTranslator:
         return out
 
     def translate_text_to_k(self, text: str) -> Dict[str, Any]:
+        self.last_used_fallback = False
         prompt = f"""
         You are a VFX Kinematic Expert. Translate the following user request into a JSON kinematic representation.
         The output is used like a search-engine faceted query, so include useful K tags.
@@ -426,24 +438,29 @@ class LLMTranslator:
                 else:
                     raise ValueError(f"Unsupported provider '{self.provider}'. Use 'ollama' or 'google_ai_studio'.")
 
-                print(
-                    f"\n--- RAW {self.provider.upper()} OUTPUT (Attempt {attempt + 1}) ---\n"
-                    f"{raw_output}\n"
-                    "---------------------------\n"
-                )
+                if os.getenv("VFX_DEBUG_LLM", "").strip().lower() in {"1", "true", "yes"}:
+                    print(
+                        f"\n--- RAW {self.provider.upper()} OUTPUT (Attempt {attempt + 1}) ---\n"
+                        f"{raw_output}\n"
+                        "---------------------------\n"
+                    )
 
                 output = self._clean_llm_output(raw_output)
                 parsed = json.loads(output)
+                self.last_used_fallback = False
                 return self._normalize_k_schema(parsed, text)
             except requests.exceptions.Timeout:
                 print(f"Attempt {attempt+1}: LLM request timed out. Retrying...")
                 if attempt == self.max_retries - 1:
                     print("Max retries reached. Using fallback.")
             except Exception as e:
-                print(f"LLM Translation Error: {e}")
-                break
+                print(f"LLM Translation Error: {_redact_api_keys(str(e))}")
+                if attempt == self.max_retries - 1:
+                    break
+                print(f"Attempt {attempt+1}: Retrying after LLM translation error...")
         
         # Fallback to heuristic K generated from user description.
+        self.last_used_fallback = True
         return self._heuristic_k_from_text(text)
 
 if __name__ == "__main__":

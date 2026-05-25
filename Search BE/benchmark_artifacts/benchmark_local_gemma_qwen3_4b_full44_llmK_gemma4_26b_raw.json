@@ -1,0 +1,5830 @@
+{
+  "embedding_mode": "ollama-qwen3-4b",
+  "database_path": "D:\\F1\\VFXsearch\\Search BE\\benchmark_artifacts\\database.local_gemma_qwen3_embedding_4b.generated.json",
+  "suites": [
+    {
+      "suite": "Full-44-By-ID",
+      "query_count": 44,
+      "repeats": 1,
+      "duration_seconds": 398.54914689064026,
+      "total_runs": 220,
+      "weight_summary": [
+        {
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "runs": 44,
+          "avg_top1_score": 0.8799196366154051,
+          "avg_top1_distance": 0.1200803633845949,
+          "strict_hit@1": 0.9545454545454546,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.9772727272727273,
+          "relaxed_hit@1": 0.9545454545454546,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.9772727272727273
+        },
+        {
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "runs": 44,
+          "avg_top1_score": 0.7994777606509273,
+          "avg_top1_distance": 0.20052223934907265,
+          "strict_hit@1": 0.8636363636363636,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.928030303030303,
+          "relaxed_hit@1": 0.8636363636363636,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.928030303030303
+        },
+        {
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "runs": 44,
+          "avg_top1_score": 0.7512114213278452,
+          "avg_top1_distance": 0.2487885786721548,
+          "strict_hit@1": 0.6818181818181818,
+          "strict_hit@3": 0.8409090909090909,
+          "strict_mrr@5": 0.7825757575757576,
+          "relaxed_hit@1": 0.6818181818181818,
+          "relaxed_hit@3": 0.8409090909090909,
+          "relaxed_mrr@5": 0.7825757575757576
+        },
+        {
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "runs": 44,
+          "avg_top1_score": 0.7110637659854414,
+          "avg_top1_distance": 0.28893623401455865,
+          "strict_hit@1": 0.4090909090909091,
+          "strict_hit@3": 0.7045454545454546,
+          "strict_mrr@5": 0.5587121212121212,
+          "relaxed_hit@1": 0.4090909090909091,
+          "relaxed_hit@3": 0.7045454545454546,
+          "relaxed_mrr@5": 0.5587121212121212
+        },
+        {
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "runs": 44,
+          "avg_top1_score": 0.667019128896772,
+          "avg_top1_distance": 0.332980871103228,
+          "strict_hit@1": 0.18181818181818182,
+          "strict_hit@3": 0.38636363636363635,
+          "strict_mrr@5": 0.2791666666666667,
+          "relaxed_hit@1": 0.18181818181818182,
+          "relaxed_hit@3": 0.38636363636363635,
+          "relaxed_mrr@5": 0.2791666666666667
+        }
+      ],
+      "best_by_score": {
+        "w_s": 1.0,
+        "w_k": 0.0,
+        "runs": 44,
+        "avg_top1_score": 0.8799196366154051,
+        "avg_top1_distance": 0.1200803633845949,
+        "strict_hit@1": 0.9545454545454546,
+        "strict_hit@3": 1.0,
+        "strict_mrr@5": 0.9772727272727273,
+        "relaxed_hit@1": 0.9545454545454546,
+        "relaxed_hit@3": 1.0,
+        "relaxed_mrr@5": 0.9772727272727273
+      },
+      "best_by_relaxed_hit1": {
+        "w_s": 1.0,
+        "w_k": 0.0,
+        "runs": 44,
+        "avg_top1_score": 0.8799196366154051,
+        "avg_top1_distance": 0.1200803633845949,
+        "strict_hit@1": 0.9545454545454546,
+        "strict_hit@3": 1.0,
+        "strict_mrr@5": 0.9772727272727273,
+        "relaxed_hit@1": 0.9545454545454546,
+        "relaxed_hit@3": 1.0,
+        "relaxed_mrr@5": 0.9772727272727273
+      },
+      "rows": [
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx fireball",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_Fireball",
+          "top5_ids": [
+            "FX_Fireball",
+            "vfx_Fire02_v2",
+            "vfx_FireAttack_v3_green",
+            "vfx_IceAttack03_v2_orange",
+            "FX_Weapon Effect"
+          ],
+          "top1_distance": 0.14257324851972342,
+          "top1_score": 0.8574267514802766,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx fireball",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "FX_Fireball",
+            "vfx_Fire02_v2",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.19299199453832686,
+          "top1_score": 0.8070080054616732,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx fireball",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "FX_Fireball",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_Fire02_v2",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.2018831313941744,
+          "top1_score": 0.7981168686058255,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx fireball",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_IceAttack03_v2_orange",
+            "FX_Fireball",
+            "vfx_LevelUp_v2_blue",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.21077426825002193,
+          "top1_score": 0.789225731749978,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx fireball",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_Slash_v2_03",
+            "vfx_MeteorRain_v4",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.22411097353379328,
+          "top1_score": 0.7758890264662067,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx green hit",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_Green_Hit",
+          "top5_ids": [
+            "FX_Green_Hit",
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_Hit_v14",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.16047493239606697,
+          "top1_score": 0.839525067603933,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx green hit",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_Green_Hit",
+          "top5_ids": [
+            "FX_Green_Hit",
+            "vfx_Hit_v14",
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.24681405026983858,
+          "top1_score": 0.7531859497301614,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx green hit",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "FX_Green_Hit",
+          "top5_ids": [
+            "FX_Green_Hit",
+            "vfx_Hit_v14",
+            "vfx_MeteorRain_v4",
+            "vfx_Fire02_v2",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.30437346218568634,
+          "top1_score": 0.6956265378143136,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx green hit",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_Hit_v14",
+          "top5_ids": [
+            "vfx_Hit_v14",
+            "FX_Green_Hit",
+            "vfx_MeteorRain_v4",
+            "vfx_Fire02_v2",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.3600723375281365,
+          "top1_score": 0.6399276624718635,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx green hit",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_Hit_v14",
+          "top5_ids": [
+            "vfx_Hit_v14",
+            "FX_Green_Hit",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_MuzzleFlash_v1"
+          ],
+          "top1_distance": 0.43179895430302406,
+          "top1_score": 0.5682010456969759,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx greenlight shrink",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_Greenlight_shrink",
+          "top5_ids": [
+            "FX_Greenlight_shrink",
+            "vfx_LootDrop02_lvl2",
+            "vfx_Fire02_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.15535340871715358,
+          "top1_score": 0.8446465912828465,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx greenlight shrink",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_Greenlight_shrink",
+          "top5_ids": [
+            "FX_Greenlight_shrink",
+            "vfx_Fire02_v2",
+            "vfx_LootDrop02_lvl2",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.24831454468050201,
+          "top1_score": 0.751685455319498,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx greenlight shrink",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_Fire02_v2",
+          "top5_ids": [
+            "vfx_Fire02_v2",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop02_lvl2",
+            "FX_Greenlight_shrink",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.28450382219302284,
+          "top1_score": 0.7154961778069772,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.25,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.25
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx greenlight shrink",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_Fire02_v2",
+          "top5_ids": [
+            "vfx_Fire02_v2",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop02_lvl2",
+            "vfx_GroundSlash_v1_green"
+          ],
+          "top1_distance": 0.32061197886468734,
+          "top1_score": 0.6793880211353127,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx greenlight shrink",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_GroundSlash_v1_green"
+          ],
+          "top1_distance": 0.3723812860337933,
+          "top1_score": 0.6276187139662067,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx light pillar",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_LightPillar",
+          "top5_ids": [
+            "FX_LightPillar",
+            "vfx_MagicOrb02_Tut",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_SwordVFX_v4",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.12526297370452438,
+          "top1_score": 0.8747370262954757,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx light pillar",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_LightPillar",
+          "top5_ids": [
+            "FX_LightPillar",
+            "vfx_LevelUp_v2_blue",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_SwordVFX_v4",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.21140618489399027,
+          "top1_score": 0.7885938151060097,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx light pillar",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "FX_LightPillar",
+          "top5_ids": [
+            "FX_LightPillar",
+            "vfx_LevelUp_v2_blue",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_SwordVFX_v4",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.26883499235363423,
+          "top1_score": 0.7311650076463658,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx light pillar",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "FX_LightPillar",
+          "top5_ids": [
+            "FX_LightPillar",
+            "vfx_LootDrop01_lvl1",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_SwordVFX_v4"
+          ],
+          "top1_distance": 0.32626379981327813,
+          "top1_score": 0.6737362001867219,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx light pillar",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_SwordVFX_v4"
+          ],
+          "top1_distance": 0.36107934578654055,
+          "top1_score": 0.6389206542134594,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx loot drop blue",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_LootDrop_Blue",
+          "top5_ids": [
+            "FX_LootDrop_Blue",
+            "vfx_LootDrop03_lvl3",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.08797921362907735,
+          "top1_score": 0.9120207863709227,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx loot drop blue",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_LootDrop_Blue",
+          "top5_ids": [
+            "FX_LootDrop_Blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop03_lvl3",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.17630852000958303,
+          "top1_score": 0.8236914799904169,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx loot drop blue",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "FX_LootDrop_Blue",
+          "top5_ids": [
+            "FX_LootDrop_Blue",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop03_lvl3",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.2351947242632535,
+          "top1_score": 0.7648052757367465,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx loot drop blue",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "FX_LootDrop_Blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_KassSlash_v0_lite",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.28532468728273097,
+          "top1_score": 0.714675312717269,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx loot drop blue",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_KassSlash_v0_lite",
+            "FX_LootDrop_Blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.3209807652004599,
+          "top1_score": 0.6790192347995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx magic door gold",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_Magic Door_Gold",
+          "top5_ids": [
+            "FX_Magic Door_Gold",
+            "vfx_Portal_v6",
+            "vfx_MagicOrb02_Tut",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.10615275182335804,
+          "top1_score": 0.893847248176642,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx magic door gold",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_Magic Door_Gold",
+          "top5_ids": [
+            "FX_Magic Door_Gold",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_Portal_v6",
+            "vfx_MagicOrb02_Tut",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.20392131208648862,
+          "top1_score": 0.7960786879135113,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx magic door gold",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "FX_Magic Door_Gold",
+            "vfx_LevelUp_v2_blue",
+            "vfx_MeteorRain_v4",
+            "vfx_MagicOrb02_Tut"
+          ],
+          "top1_distance": 0.2563204634620738,
+          "top1_score": 0.7436795365379262,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx magic door gold",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_LevelUp_v2_blue",
+            "vfx_MeteorRain_v4",
+            "vfx_Slash_v2_03",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.2729093758240949,
+          "top1_score": 0.7270906241759051,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx magic door gold",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_Earthbender_v7",
+            "vfx_Slash_v2_03",
+            "vfx_LevelUp_v2_blue",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.2977927443671266,
+          "top1_score": 0.7022072556328733,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx orange slash 1",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_Orange_Slash_1",
+          "top5_ids": [
+            "FX_Orange_Slash_1",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_SwordVFX_v4",
+            "vfx_IceAttack03_v2_orange"
+          ],
+          "top1_distance": 0.105063408888111,
+          "top1_score": 0.894936591111889,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx orange slash 1",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_Orange_Slash_1",
+          "top5_ids": [
+            "FX_Orange_Slash_1",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_GroundSlash_v1_green",
+            "vfx_IceAttack03_v2_orange"
+          ],
+          "top1_distance": 0.2277595773202772,
+          "top1_score": 0.7722404226797228,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx orange slash 1",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "FX_Orange_Slash_1",
+          "top5_ids": [
+            "FX_Orange_Slash_1",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_GroundSlash_v1_green",
+            "vfx_IceAttack03_v2_orange"
+          ],
+          "top1_distance": 0.3095570229417214,
+          "top1_score": 0.6904429770582786,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx orange slash 1",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_GroundSlash_v1_green",
+          "top5_ids": [
+            "vfx_GroundSlash_v1_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "FX_Orange_Slash_1",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.3764750255029552,
+          "top1_score": 0.6235249744970448,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.25,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.25
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx orange slash 1",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_GroundSlash_v1_green",
+          "top5_ids": [
+            "vfx_GroundSlash_v1_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.4530094110337932,
+          "top1_score": 0.5469905889662068,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx pink cross up",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_PinkCross_Up",
+          "top5_ids": [
+            "FX_PinkCross_Up",
+            "vfx_LevelUp_v2_blue",
+            "vfx_MagicOrb02_Tut",
+            "vfx_Fire02_v2",
+            "vfxgraph_StylizedSmoke_v1.6"
+          ],
+          "top1_distance": 0.15122626530856692,
+          "top1_score": 0.848773734691433,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx pink cross up",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_PinkCross_Up",
+          "top5_ids": [
+            "FX_PinkCross_Up",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Slash_v2_03",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.2310260633451577,
+          "top1_score": 0.7689739366548423,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx pink cross up",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "FX_PinkCross_Up",
+          "top5_ids": [
+            "FX_PinkCross_Up",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Slash_v2_03",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.2842259287028849,
+          "top1_score": 0.7157740712971151,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx pink cross up",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_Slash_v2_03",
+            "vfx_ArcanePortal_v1_purple",
+            "FX_PinkCross_Up",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.31746717986015255,
+          "top1_score": 0.6825328201398475,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.25,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.25
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx pink cross up",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_Slash_v2_03",
+          "top5_ids": [
+            "vfx_Slash_v2_03",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.35766750762470234,
+          "top1_score": 0.6423324923752977,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx purple hit 02",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_Purple_Hit_02",
+          "top5_ids": [
+            "FX_Purple_Hit_02",
+            "vfx_Hit_v14",
+            "vfx_Fire02_v2",
+            "vfx_MeteorRain_v4",
+            "vfx_IceAttack03_v2_orange"
+          ],
+          "top1_distance": 0.13981559287283907,
+          "top1_score": 0.8601844071271609,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx purple hit 02",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_Purple_Hit_02",
+          "top5_ids": [
+            "FX_Purple_Hit_02",
+            "vfx_Hit_v14",
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_MeteorRain_v4",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.23098484219034976,
+          "top1_score": 0.7690151578096502,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx purple hit 02",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "FX_Purple_Hit_02",
+          "top5_ids": [
+            "FX_Purple_Hit_02",
+            "vfx_Hit_v14",
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_MeteorRain_v4",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.2917643417353569,
+          "top1_score": 0.7082356582646431,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx purple hit 02",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_SC_Trail_Purple_v1",
+          "top5_ids": [
+            "vfx_SC_Trail_Purple_v1",
+            "FX_Purple_Hit_02",
+            "vfx_Hit_v14",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_MuzzleFlash_v1"
+          ],
+          "top1_distance": 0.34719741809448357,
+          "top1_score": 0.6528025819055164,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx purple hit 02",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_SC_Trail_Purple_v1",
+          "top5_ids": [
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_Hit_v14",
+            "FX_Purple_Hit_02",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_MuzzleFlash_v1"
+          ],
+          "top1_distance": 0.4000969316411265,
+          "top1_score": 0.5999030683588735,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx weapon effect",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "FX_Weapon Effect",
+          "top5_ids": [
+            "FX_Weapon Effect",
+            "vfx_SwordVFX_v4",
+            "vfx_KassSlash_v0_lite",
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2"
+          ],
+          "top1_distance": 0.12807729276178448,
+          "top1_score": 0.8719227072382155,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx weapon effect",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "FX_Weapon Effect",
+          "top5_ids": [
+            "FX_Weapon Effect",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_SwordVFX_v4"
+          ],
+          "top1_distance": 0.2205601021425266,
+          "top1_score": 0.7794398978574734,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx weapon effect",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.23903571335728738,
+          "top1_score": 0.7609642866427127,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx weapon effect",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_Slash_v2_03",
+            "vfx_LootDrop01_lvl1",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.2531668590945564,
+          "top1_score": 0.7468331409054436,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "fx weapon effect",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.27436357770045994,
+          "top1_score": 0.7256364222995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "shield01 orange",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "Shield01_Orange",
+          "top5_ids": [
+            "Shield01_Orange",
+            "vfx_MagicOrb02_Tut",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_OrbExplosion_v1_orange"
+          ],
+          "top1_distance": 0.14351870337618117,
+          "top1_score": 0.8564812966238189,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "shield01 orange",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "Shield01_Orange",
+          "top5_ids": [
+            "Shield01_Orange",
+            "vfx_MagicOrb02_Tut",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.2368659156734648,
+          "top1_score": 0.7631340843265352,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "shield01 orange",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_IceAttack03_v2_orange",
+          "top5_ids": [
+            "vfx_IceAttack03_v2_orange",
+            "Shield01_Orange",
+            "vfx_MagicOrb02_Tut",
+            "vfx_FireAttack_v3_green",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue"
+          ],
+          "top1_distance": 0.29888428746625256,
+          "top1_score": 0.7011157125337475,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "shield01 orange",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.3366591058076035,
+          "top1_score": 0.6633408941923965,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "shield01 orange",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "FX_Fireball",
+            "vfx_Slash_v2_03",
+            "vfx_KassSlash_v0_lite",
+            "vfx_SciFi_Barrier_Dots_v2"
+          ],
+          "top1_distance": 0.3795542027004599,
+          "top1_score": 0.6204457972995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane portal v1 purple",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_Portal_v6",
+            "vfx_ArcaneTornado_v1",
+            "FX_Magic Door_Gold",
+            "vfx_MagicOrb02_Tut"
+          ],
+          "top1_distance": 0.07867180561406051,
+          "top1_score": 0.9213281943859395,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane portal v1 purple",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_Portal_v6",
+            "vfx_ArcaneTornado_v1",
+            "FX_Magic Door_Gold",
+            "vfx_ElectricArc_v1"
+          ],
+          "top1_distance": 0.1415652179217985,
+          "top1_score": 0.8584347820782015,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane portal v1 purple",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_Portal_v6",
+            "vfx_ArcaneTornado_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.18349415946029052,
+          "top1_score": 0.8165058405397094,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane portal v1 purple",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_Portal_v6",
+            "vfx_Slash_v2_03",
+            "vfx_LootDrop04_lvl4",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.22542310099878252,
+          "top1_score": 0.7745768990012175,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane portal v1 purple",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_Earthbender_v7",
+            "vfx_Slash_v2_03",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.2883165133065205,
+          "top1_score": 0.7116834866934795,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane tornado v1",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_ArcaneTornado_v1",
+          "top5_ids": [
+            "vfx_ArcaneTornado_v1",
+            "vfx_ElectricArc_v1",
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.15260482694991706,
+          "top1_score": 0.8473951730500829,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane tornado v1",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_ArcaneTornado_v1",
+            "vfx_ElectricArc_v1",
+            "vfxgraph_Earthbender_v7",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.22644740876233055,
+          "top1_score": 0.7735525912376695,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane tornado v1",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_Earthbender_v7",
+            "vfx_Slash_v2_03",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.24152876006067056,
+          "top1_score": 0.7584712399393294,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane tornado v1",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_Earthbender_v7",
+            "vfx_Slash_v2_03",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.2566101113590106,
+          "top1_score": 0.7433898886409894,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx arcane tornado v1",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_Earthbender_v7",
+            "vfx_Slash_v2_03",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop04_lvl4"
+          ],
+          "top1_distance": 0.27923213830652055,
+          "top1_score": 0.7207678616934794,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx dark oil burst v1",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_DarkOil_Burst_v1",
+          "top5_ids": [
+            "vfx_DarkOil_Burst_v1",
+            "vfx_Fire02_v2",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_Electricity_Burst_v2",
+            "vfxgraph_StylizedSmoke_v1.6"
+          ],
+          "top1_distance": 0.08993992044226035,
+          "top1_score": 0.9100600795577396,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx dark oil burst v1",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_DarkOil_Burst_v1",
+          "top5_ids": [
+            "vfx_DarkOil_Burst_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_Fire02_v2",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.1777671835948499,
+          "top1_score": 0.8222328164051501,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx dark oil burst v1",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_DarkOil_Burst_v1",
+          "top5_ids": [
+            "vfx_DarkOil_Burst_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfxgraph_Earthbender_v7",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.2363186923632429,
+          "top1_score": 0.7636813076367571,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx dark oil burst v1",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_DarkOil_Burst_v1",
+          "top5_ids": [
+            "vfx_DarkOil_Burst_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfxgraph_Earthbender_v7",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.2948702011316359,
+          "top1_score": 0.705129798868364,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx dark oil burst v1",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfxgraph_Earthbender_v7",
+          "top5_ids": [
+            "vfxgraph_Earthbender_v7",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.33734681773250136,
+          "top1_score": 0.6626531822674986,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electric arc v1",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_ElectricArc_v1",
+          "top5_ids": [
+            "vfx_ElectricArc_v1",
+            "vfx_Electricity_Burst_v2",
+            "vfx_SwordVFX_v4",
+            "vfx_FireAttack_v3_green",
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "top1_distance": 0.09540248385006478,
+          "top1_score": 0.9045975161499352,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electric arc v1",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_ElectricArc_v1",
+          "top5_ids": [
+            "vfx_ElectricArc_v1",
+            "vfx_Electricity_Burst_v2",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue",
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "top1_distance": 0.17736128075518331,
+          "top1_score": 0.8226387192448167,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electric arc v1",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_ElectricArc_v1",
+          "top5_ids": [
+            "vfx_ElectricArc_v1",
+            "vfx_Electricity_Burst_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.23200047869192902,
+          "top1_score": 0.767999521308071,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electric arc v1",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ElectricArc_v1",
+            "vfx_FireAttack_v3_green",
+            "vfx_Electricity_Burst_v2",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.2759584232195578,
+          "top1_score": 0.7240415767804422,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electric arc v1",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfxgraph_Earthbender_v7",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.29769691103379325,
+          "top1_score": 0.7023030889662067,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electricity burst v2",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_Electricity_Burst_v2",
+          "top5_ids": [
+            "vfx_Electricity_Burst_v2",
+            "vfx_ElectricArc_v1",
+            "vfx_Fire02_v2",
+            "vfx_IceAttack03_v2_orange",
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "top1_distance": 0.10438915251767589,
+          "top1_score": 0.8956108474823241,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electricity burst v2",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_Electricity_Burst_v2",
+          "top5_ids": [
+            "vfx_Electricity_Burst_v2",
+            "vfx_ElectricArc_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.19007633354764075,
+          "top1_score": 0.8099236664523592,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electricity burst v2",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_Electricity_Burst_v2",
+          "top5_ids": [
+            "vfx_Electricity_Burst_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ElectricArc_v1",
+            "vfx_FireAttack_v3_green",
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "top1_distance": 0.2472011209009507,
+          "top1_score": 0.7527988790990493,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electricity burst v2",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_Electricity_Burst_v2",
+            "vfx_FireAttack_v3_green",
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_ElectricArc_v1"
+          ],
+          "top1_distance": 0.29974802705367787,
+          "top1_score": 0.7002519729463221,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx electricity burst v2",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfxgraph_Earthbender_v7",
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "top1_distance": 0.3486065551933164,
+          "top1_score": 0.6513934448066836,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire02 v2",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_Fire02_v2",
+          "top5_ids": [
+            "vfx_Fire02_v2",
+            "vfx_FireAttack_v3_green",
+            "vfx_IceAttack03_v2_orange",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "FX_Weapon Effect"
+          ],
+          "top1_distance": 0.1452463604277936,
+          "top1_score": 0.8547536395722064,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire02 v2",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_Fire02_v2",
+          "top5_ids": [
+            "vfx_Fire02_v2",
+            "vfx_FireAttack_v3_green",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_LevelUp_v2_blue",
+            "FX_Weapon Effect"
+          ],
+          "top1_distance": 0.21607529964805502,
+          "top1_score": 0.783924700351945,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire02 v2",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.24285743539226085,
+          "top1_score": 0.7571425646077392,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire02 v2",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Fire02_v2",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.25826794155796473,
+          "top1_score": 0.7417320584420353,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire02 v2",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_Earthbender_v7",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.28138370080652053,
+          "top1_score": 0.7186162991934795,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire attack v3 green",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_MeteorRain_v4",
+            "FX_Weapon Effect"
+          ],
+          "top1_distance": 0.125343296496072,
+          "top1_score": 0.874656703503928,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire attack v3 green",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_MeteorRain_v4",
+            "vfx_GroundSlash_v1_green"
+          ],
+          "top1_distance": 0.18513651153920657,
+          "top1_score": 0.8148634884607935,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire attack v3 green",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_LevelUp_v2_blue",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.22499865490129628,
+          "top1_score": 0.7750013450987037,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire attack v3 green",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_IceAttack03_v2_orange"
+          ],
+          "top1_distance": 0.264860798263386,
+          "top1_score": 0.7351392017366141,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx fire attack v3 green",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "FX_LootDrop_Blue"
+          ],
+          "top1_distance": 0.32465401330652055,
+          "top1_score": 0.6753459866934794,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ground slash v1 green",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_GroundSlash_v1_green",
+          "top5_ids": [
+            "vfx_GroundSlash_v1_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_SwordVFX_v4",
+            "FX_Orange_Slash_1"
+          ],
+          "top1_distance": 0.08160486217036983,
+          "top1_score": 0.9183951378296302,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ground slash v1 green",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_GroundSlash_v1_green",
+          "top5_ids": [
+            "vfx_GroundSlash_v1_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_FireAttack_v3_green",
+            "FX_Orange_Slash_1"
+          ],
+          "top1_distance": 0.18565062586785838,
+          "top1_score": 0.8143493741321416,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ground slash v1 green",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_GroundSlash_v1_green",
+          "top5_ids": [
+            "vfx_GroundSlash_v1_green",
+            "vfx_FireAttack_v3_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_Fire02_v2"
+          ],
+          "top1_distance": 0.2550144683328508,
+          "top1_score": 0.7449855316671492,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ground slash v1 green",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_GroundSlash_v1_green",
+          "top5_ids": [
+            "vfx_GroundSlash_v1_green",
+            "vfx_FireAttack_v3_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.32437831079784313,
+          "top1_score": 0.6756216892021569,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ground slash v1 green",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_GroundSlash_v1_green",
+          "top5_ids": [
+            "vfx_GroundSlash_v1_green",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_SC_Trail_Purple_v1"
+          ],
+          "top1_distance": 0.4284240744953317,
+          "top1_score": 0.5715759255046683,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx hit v14",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_Hit_v14",
+          "top5_ids": [
+            "vfx_Hit_v14",
+            "vfx_MeteorRain_v4",
+            "vfx_SwordVFX_v4",
+            "vfx_LevelUp_v2_blue",
+            "FX_Weapon Effect"
+          ],
+          "top1_distance": 0.15724819244527616,
+          "top1_score": 0.8427518075547238,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx hit v14",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_Hit_v14",
+          "top5_ids": [
+            "vfx_Hit_v14",
+            "vfx_MeteorRain_v4",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_SwordVFX_v4"
+          ],
+          "top1_distance": 0.2145169426372159,
+          "top1_score": 0.7854830573627841,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx hit v14",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_Hit_v14",
+          "top5_ids": [
+            "vfx_Hit_v14",
+            "vfx_MeteorRain_v4",
+            "vfx_Slash_v2_03",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.2526961094318424,
+          "top1_score": 0.7473038905681576,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx hit v14",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_Hit_v14",
+          "top5_ids": [
+            "vfx_Hit_v14",
+            "vfx_Slash_v2_03",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_MeteorRain_v4",
+            "vfx_MuzzleFlash_v1"
+          ],
+          "top1_distance": 0.2908752762264689,
+          "top1_score": 0.7091247237735311,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx hit v14",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_Hit_v14",
+          "top5_ids": [
+            "vfx_Hit_v14",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_Slash_v2_03",
+            "vfx_MuzzleFlash_v1",
+            "FX_Purple_Hit_02"
+          ],
+          "top1_distance": 0.3481440264184087,
+          "top1_score": 0.6518559735815913,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ice attack03 v2 orange",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_IceAttack03_v2_orange",
+          "top5_ids": [
+            "vfx_IceAttack03_v2_orange",
+            "vfx_MagicOrb02_Tut",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "FX_Orange_Slash_1"
+          ],
+          "top1_distance": 0.13035646736712564,
+          "top1_score": 0.8696435326328744,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ice attack03 v2 orange",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_IceAttack03_v2_orange",
+          "top5_ids": [
+            "vfx_IceAttack03_v2_orange",
+            "vfx_MagicOrb02_Tut",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.20838406921712593,
+          "top1_score": 0.7916159307828741,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ice attack03 v2 orange",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_IceAttack03_v2_orange",
+          "top5_ids": [
+            "vfx_IceAttack03_v2_orange",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_MagicOrb02_Tut",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue"
+          ],
+          "top1_distance": 0.2604024704504595,
+          "top1_score": 0.7395975295495405,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ice attack03 v2 orange",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_IceAttack03_v2_orange",
+          "top5_ids": [
+            "vfx_IceAttack03_v2_orange",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.31242087168379296,
+          "top1_score": 0.687579128316207,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx ice attack03 v2 orange",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_FireAttack_v3_green",
+            "FX_Fireball"
+          ],
+          "top1_distance": 0.37992318944288417,
+          "top1_score": 0.6200768105571158,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx kass slash v0 lite",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_KassSlash_v0_lite",
+          "top5_ids": [
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_SwordVFX_v4",
+            "FX_Orange_Slash_1",
+            "vfx_GroundSlash_v1_green"
+          ],
+          "top1_distance": 0.1049282562087408,
+          "top1_score": 0.8950717437912592,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx kass slash v0 lite",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_KassSlash_v0_lite",
+          "top5_ids": [
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_GroundSlash_v1_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.2049978299289838,
+          "top1_score": 0.7950021700710161,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx kass slash v0 lite",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_KassSlash_v0_lite",
+          "top5_ids": [
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_LevelUp_v2_blue",
+            "vfx_GroundSlash_v1_green",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.2717108790758125,
+          "top1_score": 0.7282891209241875,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx kass slash v0 lite",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_GroundSlash_v1_green",
+            "vfx_Slash_v2_03",
+            "vfx_KassSlash_v0_lite",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.3264405665557818,
+          "top1_score": 0.6735594334442182,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.25,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.25
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx kass slash v0 lite",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_GroundSlash_v1_green",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.36998857770046,
+          "top1_score": 0.63001142229954,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx level up v2 blue",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop04_lvl4",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_SwordVFX_v4",
+            "vfx_MagicOrb02_Tut"
+          ],
+          "top1_distance": 0.13735739433460697,
+          "top1_score": 0.8626426056653931,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx level up v2 blue",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "FX_LootDrop_Blue",
+            "vfx_LootDrop04_lvl4",
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.19244440559436285,
+          "top1_score": 0.8075555944056372,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx level up v2 blue",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "FX_LootDrop_Blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "top1_distance": 0.22916907976753345,
+          "top1_score": 0.7708309202324666,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx level up v2 blue",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "FX_LootDrop_Blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.265893753940704,
+          "top1_score": 0.734106246059296,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx level up v2 blue",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_KassSlash_v0_lite",
+            "FX_LootDrop_Blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.3209807652004599,
+          "top1_score": 0.6790192347995401,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx lightning01 hit orange",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_Lightning01_Hit_orange",
+          "top5_ids": [
+            "vfx_Lightning01_Hit_orange",
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_MagicOrb02_Tut",
+            "vfx_Hit_v14"
+          ],
+          "top1_distance": 0.09865420997988233,
+          "top1_score": 0.9013457900201176,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx lightning01 hit orange",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_Lightning01_Hit_orange",
+          "top5_ids": [
+            "vfx_Lightning01_Hit_orange",
+            "vfx_Hit_v14",
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_Electricity_Burst_v2",
+            "FX_Purple_Hit_02"
+          ],
+          "top1_distance": 0.17474171791751308,
+          "top1_score": 0.825258282082487,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx lightning01 hit orange",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_Lightning01_Hit_orange",
+          "top5_ids": [
+            "vfx_Lightning01_Hit_orange",
+            "vfx_Hit_v14",
+            "vfx_Electricity_Burst_v2",
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_MuzzleFlash_v1"
+          ],
+          "top1_distance": 0.22546672320926694,
+          "top1_score": 0.774533276790733,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx lightning01 hit orange",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_Lightning01_Hit_orange",
+          "top5_ids": [
+            "vfx_Lightning01_Hit_orange",
+            "vfx_Electricity_Burst_v2",
+            "vfx_Hit_v14",
+            "Shield01_Orange",
+            "vfx_MuzzleFlash_v1"
+          ],
+          "top1_distance": 0.2761917285010208,
+          "top1_score": 0.7238082714989792,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx lightning01 hit orange",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_Lightning01_Hit_orange",
+          "top5_ids": [
+            "vfx_Lightning01_Hit_orange",
+            "vfx_Electricity_Burst_v2",
+            "Shield01_Orange",
+            "vfx_Hit_v14",
+            "vfx_MuzzleFlash_v1"
+          ],
+          "top1_distance": 0.35227923643865156,
+          "top1_score": 0.6477207635613484,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop01 lvl1",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop05_lvl5",
+            "vfx_LootDrop03_lvl3",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop04_lvl4"
+          ],
+          "top1_distance": 0.1239441046974244,
+          "top1_score": 0.8760558953025757,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop01 lvl1",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop05_lvl5",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.18302223353015323,
+          "top1_score": 0.8169777664698468,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop01 lvl1",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.22240765275197247,
+          "top1_score": 0.7775923472480275,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop01 lvl1",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.2530723759516551,
+          "top1_score": 0.7469276240483449,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop01 lvl1",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.27436357770045994,
+          "top1_score": 0.7256364222995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.25,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.25
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop02 lvl2",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_LootDrop02_lvl2",
+          "top5_ids": [
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop05_lvl5",
+            "vfx_LootDrop03_lvl3",
+            "vfx_LootDrop04_lvl4"
+          ],
+          "top1_distance": 0.1399864581749311,
+          "top1_score": 0.860013541825069,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop02 lvl2",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.20573759192627872,
+          "top1_score": 0.7942624080737213,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop02 lvl2",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.23863290874920495,
+          "top1_score": 0.761367091250795,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop02 lvl2",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop04_lvl4",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.25305144249153344,
+          "top1_score": 0.7469485575084666,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop02 lvl2",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.27436357770045994,
+          "top1_score": 0.7256364222995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop03 lvl3",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_LootDrop03_lvl3",
+          "top5_ids": [
+            "vfx_LootDrop03_lvl3",
+            "vfx_LootDrop05_lvl5",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.1322049407106674,
+          "top1_score": 0.8677950592893326,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop03 lvl3",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop03_lvl3",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.20446380239051531,
+          "top1_score": 0.7955361976094847,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop03 lvl3",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop03_lvl3"
+          ],
+          "top1_distance": 0.23632762434293922,
+          "top1_score": 0.7636723756570608,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.2,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.2
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop03 lvl3",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.25154200568594753,
+          "top1_score": 0.7484579943140525,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop03 lvl3",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.27436357770045994,
+          "top1_score": 0.7256364222995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop04 lvl4",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_LootDrop04_lvl4",
+          "top5_ids": [
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop05_lvl5",
+            "vfx_LootDrop03_lvl3",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.12265089735680862,
+          "top1_score": 0.8773491026431914,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop04 lvl4",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_LootDrop04_lvl4",
+          "top5_ids": [
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.19166244293717674,
+          "top1_score": 0.8083375570628233,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop04 lvl4",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop02_lvl2",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.2359584816821376,
+          "top1_score": 0.7640415183178624,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop04 lvl4",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.25506553167211227,
+          "top1_score": 0.7449344683278878,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop04 lvl4",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.27436357770045994,
+          "top1_score": 0.7256364222995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop05 lvl5",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_LootDrop05_lvl5",
+          "top5_ids": [
+            "vfx_LootDrop05_lvl5",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop03_lvl3",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.1169404795316129,
+          "top1_score": 0.8830595204683871,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop05 lvl5",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop05_lvl5",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.20013291776578446,
+          "top1_score": 0.7998670822342155,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop05 lvl5",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_LootDrop01_lvl1",
+          "top5_ids": [
+            "vfx_LootDrop01_lvl1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop05_lvl5",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.23462957006313764,
+          "top1_score": 0.7653704299368623,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.25,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.25
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop05 lvl5",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_LootDrop04_lvl4",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop02_lvl2"
+          ],
+          "top1_distance": 0.2515486739866569,
+          "top1_score": 0.7484513260133431,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx loot drop05 lvl5",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.27436357770045994,
+          "top1_score": 0.7256364222995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx magic orb02 tut",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_MagicOrb02_Tut",
+          "top5_ids": [
+            "vfx_MagicOrb02_Tut",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_ArcaneTornado_v1",
+            "vfx_OrbExplosion_v1_orange",
+            "vfx_Fire02_v2"
+          ],
+          "top1_distance": 0.07727993958504448,
+          "top1_score": 0.9227200604149555,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx magic orb02 tut",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_MagicOrb02_Tut",
+          "top5_ids": [
+            "vfx_MagicOrb02_Tut",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcaneTornado_v1",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.16052536755813063,
+          "top1_score": 0.8394746324418694,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx magic orb02 tut",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_MagicOrb02_Tut",
+          "top5_ids": [
+            "vfx_MagicOrb02_Tut",
+            "vfx_FireAttack_v3_green",
+            "vfx_MeteorRain_v4",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.2160223195401881,
+          "top1_score": 0.7839776804598119,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx magic orb02 tut",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_MagicOrb02_Tut",
+            "vfx_MeteorRain_v4",
+            "vfx_Slash_v2_03",
+            "vfx_ElectricArc_v1"
+          ],
+          "top1_distance": 0.266965794386369,
+          "top1_score": 0.733034205613631,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx magic orb02 tut",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Slash_v2_03",
+            "vfx_MeteorRain_v4",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_ElectricArc_v1"
+          ],
+          "top1_distance": 0.28138370080652053,
+          "top1_score": 0.7186162991934795,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx meteor rain v4",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_MeteorRain_v4",
+          "top5_ids": [
+            "vfx_MeteorRain_v4",
+            "vfx_LootDrop04_lvl4",
+            "vfx_SwordVFX_v4",
+            "vfx_LevelUp_v2_blue",
+            "vfxgraph_StylizedSmoke_v1.6"
+          ],
+          "top1_distance": 0.1094773646180014,
+          "top1_score": 0.8905226353819986,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx meteor rain v4",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_MeteorRain_v4",
+          "top5_ids": [
+            "vfx_MeteorRain_v4",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop04_lvl4",
+            "vfx_FireAttack_v3_green",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.18920408190812357,
+          "top1_score": 0.8107959180918765,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx meteor rain v4",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_MeteorRain_v4",
+          "top5_ids": [
+            "vfx_MeteorRain_v4",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop04_lvl4",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.24235522676820503,
+          "top1_score": 0.757644773231795,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx meteor rain v4",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_MeteorRain_v4",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.2647369093633616,
+          "top1_score": 0.7352630906366384,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx meteor rain v4",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.27436357770045994,
+          "top1_score": 0.7256364222995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx muzzle flash v1",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_MuzzleFlash_v1",
+          "top5_ids": [
+            "vfx_MuzzleFlash_v1",
+            "vfx_Fire02_v2",
+            "FX_Weapon Effect",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.10835583188724895,
+          "top1_score": 0.891644168112751,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx muzzle flash v1",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_MuzzleFlash_v1",
+          "top5_ids": [
+            "vfx_MuzzleFlash_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_Hit_v14",
+            "vfx_Fire02_v2"
+          ],
+          "top1_distance": 0.20022492952827103,
+          "top1_score": 0.799775070471729,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx muzzle flash v1",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_MuzzleFlash_v1",
+          "top5_ids": [
+            "vfx_MuzzleFlash_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Hit_v14",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.2614709946222858,
+          "top1_score": 0.7385290053777143,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx muzzle flash v1",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_MuzzleFlash_v1",
+          "top5_ids": [
+            "vfx_MuzzleFlash_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Hit_v14",
+            "vfx_LootDrop01_lvl1",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.3227170597163005,
+          "top1_score": 0.6772829402836995,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx muzzle flash v1",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_Hit_v14",
+          "top5_ids": [
+            "vfx_Hit_v14",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop01_lvl1",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_MuzzleFlash_v1"
+          ],
+          "top1_distance": 0.38852864180302404,
+          "top1_score": 0.611471358196976,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.2,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.2
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx orb explosion v1 orange",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_MagicOrb02_Tut",
+          "top5_ids": [
+            "vfx_MagicOrb02_Tut",
+            "vfx_OrbExplosion_v1_orange",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.13486718312749602,
+          "top1_score": 0.865132816872504,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx orb explosion v1 orange",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_MagicOrb02_Tut",
+          "top5_ids": [
+            "vfx_MagicOrb02_Tut",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_OrbExplosion_v1_orange",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_LootDrop05_lvl5"
+          ],
+          "top1_distance": 0.22119313274938518,
+          "top1_score": 0.7788068672506148,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx orb explosion v1 orange",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_IceAttack03_v2_orange",
+          "top5_ids": [
+            "vfx_IceAttack03_v2_orange",
+            "vfx_MagicOrb02_Tut",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_FireAttack_v3_green",
+            "vfx_OrbExplosion_v1_orange"
+          ],
+          "top1_distance": 0.27263216841661597,
+          "top1_score": 0.727367831583384,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.2,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.2
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx orb explosion v1 orange",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_IceAttack03_v2_orange",
+          "top5_ids": [
+            "vfx_IceAttack03_v2_orange",
+            "vfx_FireAttack_v3_green",
+            "vfx_MeteorRain_v4",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_MagicOrb02_Tut"
+          ],
+          "top1_distance": 0.31975869046348687,
+          "top1_score": 0.6802413095365132,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx orb explosion v1 orange",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "FX_Fireball",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.36042816103379327,
+          "top1_score": 0.6395718389662067,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx portal v6",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_Portal_v6",
+          "top5_ids": [
+            "vfx_Portal_v6",
+            "vfx_ArcanePortal_v1_purple",
+            "FX_Magic Door_Gold",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.10250541968698051,
+          "top1_score": 0.8974945803130194,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx portal v6",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_Portal_v6",
+          "top5_ids": [
+            "vfx_Portal_v6",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_SciFi_Barrier_Dots_v2"
+          ],
+          "top1_distance": 0.18731577249642972,
+          "top1_score": 0.8126842275035703,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx portal v6",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_Portal_v6",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.24086295973323782,
+          "top1_score": 0.7591370402667622,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx portal v6",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_Slash_v2_03",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.2538066372111459,
+          "top1_score": 0.7461933627888542,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx portal v6",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfxgraph_Earthbender_v7",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.26647451520045995,
+          "top1_score": 0.73352548479954,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sc trail purple v1",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_SC_Trail_Purple_v1",
+          "top5_ids": [
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_SwordVFX_v4",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.12004706663034526,
+          "top1_score": 0.8799529333696547,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sc trail purple v1",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_SC_Trail_Purple_v1",
+          "top5_ids": [
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_LevelUp_v2_blue",
+            "vfx_SwordVFX_v4",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.22511120264368734,
+          "top1_score": 0.7748887973563127,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sc trail purple v1",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_SC_Trail_Purple_v1",
+          "top5_ids": [
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop04_lvl4"
+          ],
+          "top1_distance": 0.2951539599859154,
+          "top1_score": 0.7048460400140846,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sc trail purple v1",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_SC_Trail_Purple_v1",
+          "top5_ids": [
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_LevelUp_v2_blue",
+            "vfx_GroundSlash_v1_green",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.36519671732814346,
+          "top1_score": 0.6348032826718566,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sc trail purple v1",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_ArcanePortal_v1_purple",
+          "top5_ids": [
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_SC_Trail_Purple_v1",
+            "vfx_GroundSlash_v1_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_LootDrop04_lvl4"
+          ],
+          "top1_distance": 0.45977006444288415,
+          "top1_score": 0.5402299355571158,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sci fi barrier dots v2",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_SciFi_Barrier_Dots_v2",
+          "top5_ids": [
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_SwordVFX_v4",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_Fire02_v2"
+          ],
+          "top1_distance": 0.12351242618767277,
+          "top1_score": 0.8764875738123272,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sci fi barrier dots v2",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_SciFi_Barrier_Dots_v2",
+          "top5_ids": [
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.18304042789150893,
+          "top1_score": 0.816959572108491,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sci fi barrier dots v2",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_SciFi_Barrier_Dots_v2",
+          "top5_ids": [
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Slash_v2_03",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.22272576236073305,
+          "top1_score": 0.777274237639267,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sci fi barrier dots v2",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_SciFi_Barrier_Dots_v2",
+          "top5_ids": [
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Slash_v2_03",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.2624110968299571,
+          "top1_score": 0.7375889031700429,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sci fi barrier dots v2",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_FireAttack_v3_green",
+          "top5_ids": [
+            "vfx_FireAttack_v3_green",
+            "vfx_Slash_v2_03",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_LevelUp_v2_blue",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.30316125762470236,
+          "top1_score": 0.6968387423752976,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.3333333333333333,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.3333333333333333
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx slash v2 03",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_Slash_v2_03",
+          "top5_ids": [
+            "vfx_Slash_v2_03",
+            "vfx_KassSlash_v0_lite",
+            "vfx_SwordVFX_v4",
+            "FX_Orange_Slash_1",
+            "vfx_GroundSlash_v1_green"
+          ],
+          "top1_distance": 0.10229422954402645,
+          "top1_score": 0.8977057704559736,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx slash v2 03",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_Slash_v2_03",
+          "top5_ids": [
+            "vfx_Slash_v2_03",
+            "vfx_KassSlash_v0_lite",
+            "vfx_GroundSlash_v1_green",
+            "vfx_SwordVFX_v4",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.19791168171822923,
+          "top1_score": 0.8020883182817707,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx slash v2 03",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_Slash_v2_03",
+          "top5_ids": [
+            "vfx_Slash_v2_03",
+            "vfx_KassSlash_v0_lite",
+            "vfx_GroundSlash_v1_green",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.26165664983436443,
+          "top1_score": 0.7383433501656356,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx slash v2 03",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_Slash_v2_03",
+          "top5_ids": [
+            "vfx_Slash_v2_03",
+            "vfx_LevelUp_v2_blue",
+            "vfx_GroundSlash_v1_green",
+            "vfx_KassSlash_v0_lite",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.3254016179504996,
+          "top1_score": 0.6745983820495004,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx slash v2 03",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_GroundSlash_v1_green",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.36998857770046,
+          "top1_score": 0.63001142229954,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized beam simple",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_StylizedBeam_simple",
+          "top5_ids": [
+            "vfx_StylizedBeam_simple",
+            "vfx_SwordVFX_v4",
+            "vfx_KassSlash_v0_lite",
+            "vfx_FireAttack_v3_green",
+            "vfxgraph_StylizedSmoke_v1.6"
+          ],
+          "top1_distance": 0.11561963281540227,
+          "top1_score": 0.8843803671845978,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized beam simple",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_StylizedBeam_simple",
+          "top5_ids": [
+            "vfx_StylizedBeam_simple",
+            "vfx_SwordVFX_v4",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_KassSlash_v0_lite",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.18791812167864683,
+          "top1_score": 0.8120818783213531,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized beam simple",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_StylizedBeam_simple",
+          "top5_ids": [
+            "vfx_StylizedBeam_simple",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_SwordVFX_v4",
+            "vfx_FireAttack_v3_green",
+            "vfx_KassSlash_v0_lite"
+          ],
+          "top1_distance": 0.23611711425414322,
+          "top1_score": 0.7638828857458568,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized beam simple",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_StylizedBeam_simple",
+          "top5_ids": [
+            "vfx_StylizedBeam_simple",
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_SwordVFX_v4",
+            "vfx_FireAttack_v3_green",
+            "FX_Orange_Slash_1"
+          ],
+          "top1_distance": 0.2843161068296396,
+          "top1_score": 0.7156838931703604,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized beam simple",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_SciFi_Barrier_Dots_v2",
+          "top5_ids": [
+            "vfx_SciFi_Barrier_Dots_v2",
+            "vfx_StylizedBeam_simple",
+            "FX_Orange_Slash_1",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.34106409853379327,
+          "top1_score": 0.6589359014662067,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized orb v2 orange dark blue",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_MagicOrb02_Tut",
+          "top5_ids": [
+            "vfx_MagicOrb02_Tut",
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_OrbExplosion_v1_orange",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_ArcaneTornado_v1"
+          ],
+          "top1_distance": 0.113271305180143,
+          "top1_score": 0.8867286948198569,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized orb v2 orange dark blue",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_StylizedOrb_v2_OrangeDarkBlue",
+          "top5_ids": [
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_MagicOrb02_Tut",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_LevelUp_v2_blue",
+            "vfx_OrbExplosion_v1_orange"
+          ],
+          "top1_distance": 0.19035780830087468,
+          "top1_score": 0.8096421916991253,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized orb v2 orange dark blue",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_StylizedOrb_v2_OrangeDarkBlue",
+          "top5_ids": [
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_MagicOrb02_Tut",
+            "vfx_IceAttack03_v2_orange",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.23959139809269758,
+          "top1_score": 0.7604086019073024,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized orb v2 orange dark blue",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_StylizedOrb_v2_OrangeDarkBlue",
+          "top5_ids": [
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_FireAttack_v3_green",
+            "vfx_MagicOrb02_Tut",
+            "vfx_LevelUp_v2_blue",
+            "vfx_IceAttack03_v2_orange"
+          ],
+          "top1_distance": 0.2888249878845205,
+          "top1_score": 0.7111750121154795,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx stylized orb v2 orange dark blue",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_StylizedOrb_v2_OrangeDarkBlue",
+          "top5_ids": [
+            "vfx_StylizedOrb_v2_OrangeDarkBlue",
+            "vfx_FireAttack_v3_green",
+            "vfx_KassSlash_v0_lite",
+            "FX_Fireball",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.3626753725722548,
+          "top1_score": 0.6373246274277452,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sword vfx v4",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_SwordVFX_v4",
+          "top5_ids": [
+            "vfx_SwordVFX_v4",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "FX_Weapon Effect",
+            "vfx_MeteorRain_v4"
+          ],
+          "top1_distance": 0.11661929139661437,
+          "top1_score": 0.8833807086033856,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sword vfx v4",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_SwordVFX_v4",
+          "top5_ids": [
+            "vfx_SwordVFX_v4",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_FireAttack_v3_green",
+            "vfx_LevelUp_v2_blue"
+          ],
+          "top1_distance": 0.20518905565315265,
+          "top1_score": 0.7948109443468474,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sword vfx v4",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Slash_v2_03",
+            "vfx_FireAttack_v3_green",
+            "vfx_SwordVFX_v4"
+          ],
+          "top1_distance": 0.25077530194326136,
+          "top1_score": 0.7492246980567386,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.2,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.2
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sword vfx v4",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_Slash_v2_03",
+            "vfx_KassSlash_v0_lite",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.26021061224614084,
+          "top1_score": 0.7397893877538592,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx sword vfx v4",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.27436357770045994,
+          "top1_score": 0.7256364222995401,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx tsunami wave v2 blue",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfx_TsunamiWave_v2_blue",
+          "top5_ids": [
+            "vfx_TsunamiWave_v2_blue",
+            "vfx_LevelUp_v2_blue",
+            "vfx_SwordVFX_v4",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "top1_distance": 0.10733210977390256,
+          "top1_score": 0.8926678902260974,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx tsunami wave v2 blue",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfx_TsunamiWave_v2_blue",
+          "top5_ids": [
+            "vfx_TsunamiWave_v2_blue",
+            "vfx_LevelUp_v2_blue",
+            "FX_LootDrop_Blue",
+            "vfx_KassSlash_v0_lite",
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "top1_distance": 0.19554704294033132,
+          "top1_score": 0.8044529570596687,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx tsunami wave v2 blue",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfx_TsunamiWave_v2_blue",
+          "top5_ids": [
+            "vfx_TsunamiWave_v2_blue",
+            "vfx_LevelUp_v2_blue",
+            "FX_LootDrop_Blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.2543569983846171,
+          "top1_score": 0.7456430016153829,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx tsunami wave v2 blue",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfx_TsunamiWave_v2_blue",
+            "FX_LootDrop_Blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.31284297717987175,
+          "top1_score": 0.6871570228201282,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfx tsunami wave v2 blue",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "FX_LootDrop_Blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_LootDrop01_lvl1",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.34431409853379324,
+          "top1_score": 0.6556859014662068,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 0.0,
+          "strict_mrr@5": 0.0,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 0.0,
+          "relaxed_mrr@5": 0.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph earthbender v7",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfxgraph_Earthbender_v7",
+          "top5_ids": [
+            "vfxgraph_Earthbender_v7",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_MeteorRain_v4",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ElectricArc_v1"
+          ],
+          "top1_distance": 0.13948564560350507,
+          "top1_score": 0.8605143543964949,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph earthbender v7",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfxgraph_Earthbender_v7",
+          "top5_ids": [
+            "vfxgraph_Earthbender_v7",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_MeteorRain_v4",
+            "vfx_DarkOil_Burst_v1"
+          ],
+          "top1_distance": 0.1845256494488925,
+          "top1_score": 0.8154743505511075,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph earthbender v7",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfxgraph_Earthbender_v7",
+          "top5_ids": [
+            "vfxgraph_Earthbender_v7",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.21455231867915076,
+          "top1_score": 0.7854476813208493,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph earthbender v7",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfxgraph_Earthbender_v7",
+          "top5_ids": [
+            "vfxgraph_Earthbender_v7",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_Slash_v2_03"
+          ],
+          "top1_distance": 0.24457898790940902,
+          "top1_score": 0.755421012090591,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph earthbender v7",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfxgraph_Earthbender_v7",
+          "top5_ids": [
+            "vfxgraph_Earthbender_v7",
+            "vfx_LevelUp_v2_blue",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.28961899175479644,
+          "top1_score": 0.7103810082452036,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph lightning strike07 blue",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfxgraph_LightningStrike07_blue",
+          "top5_ids": [
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_ElectricArc_v1",
+            "vfx_Lightning01_Hit_orange",
+            "vfx_LevelUp_v2_blue",
+            "vfx_SwordVFX_v4"
+          ],
+          "top1_distance": 0.1158778758915277,
+          "top1_score": 0.8841221241084722,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph lightning strike07 blue",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfxgraph_LightningStrike07_blue",
+          "top5_ids": [
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Electricity_Burst_v2",
+            "vfx_KassSlash_v0_lite",
+            "vfx_ElectricArc_v1"
+          ],
+          "top1_distance": 0.19022481239574585,
+          "top1_score": 0.8097751876042542,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph lightning strike07 blue",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfxgraph_LightningStrike07_blue",
+          "top5_ids": [
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_LevelUp_v2_blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Electricity_Burst_v2",
+            "vfx_FireAttack_v3_green"
+          ],
+          "top1_distance": 0.23978943673189126,
+          "top1_score": 0.7602105632681088,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph lightning strike07 blue",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfxgraph_LightningStrike07_blue",
+          "top5_ids": [
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_LevelUp_v2_blue",
+            "vfx_KassSlash_v0_lite",
+            "vfx_Electricity_Burst_v2",
+            "FX_LootDrop_Blue"
+          ],
+          "top1_distance": 0.2893540610680366,
+          "top1_score": 0.7106459389319634,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph lightning strike07 blue",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfxgraph_LightningStrike07_blue",
+            "vfx_KassSlash_v0_lite",
+            "FX_LootDrop_Blue",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.36340500762470235,
+          "top1_score": 0.6365949923752976,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph stylized smoke v1.6",
+          "repeat": 1,
+          "w_s": 1.0,
+          "w_k": 0.0,
+          "top1_id": "vfxgraph_StylizedSmoke_v1.6",
+          "top5_ids": [
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_DarkOil_Burst_v1",
+            "vfx_LevelUp_v2_blue",
+            "vfx_Fire02_v2",
+            "vfx_Portal_v6"
+          ],
+          "top1_distance": 0.11401876572158764,
+          "top1_score": 0.8859812342784124,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph stylized smoke v1.6",
+          "repeat": 1,
+          "w_s": 0.7,
+          "w_k": 0.3,
+          "top1_id": "vfxgraph_StylizedSmoke_v1.6",
+          "top5_ids": [
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_LevelUp_v2_blue",
+            "vfx_DarkOil_Burst_v1",
+            "vfx_FireAttack_v3_green",
+            "vfx_Fire02_v2"
+          ],
+          "top1_distance": 0.19755252181524935,
+          "top1_score": 0.8024474781847506,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph stylized smoke v1.6",
+          "repeat": 1,
+          "w_s": 0.5,
+          "w_k": 0.5,
+          "top1_id": "vfxgraph_StylizedSmoke_v1.6",
+          "top5_ids": [
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_DarkOil_Burst_v1",
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "top1_distance": 0.25324169254435713,
+          "top1_score": 0.7467583074556429,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph stylized smoke v1.6",
+          "repeat": 1,
+          "w_s": 0.3,
+          "w_k": 0.7,
+          "top1_id": "vfxgraph_StylizedSmoke_v1.6",
+          "top5_ids": [
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_LevelUp_v2_blue",
+            "vfx_FireAttack_v3_green",
+            "vfx_ArcanePortal_v1_purple",
+            "vfxgraph_Earthbender_v7"
+          ],
+          "top1_distance": 0.3089308632734649,
+          "top1_score": 0.6910691367265351,
+          "strict_hit@1": 1.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 1.0,
+          "relaxed_hit@1": 1.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 1.0
+        },
+        {
+          "suite": "Full-44-By-ID",
+          "query_type": "full-id",
+          "query_text": "vfxgraph stylized smoke v1.6",
+          "repeat": 1,
+          "w_s": 0.0,
+          "w_k": 1.0,
+          "top1_id": "vfx_LevelUp_v2_blue",
+          "top5_ids": [
+            "vfx_LevelUp_v2_blue",
+            "vfxgraph_StylizedSmoke_v1.6",
+            "vfx_ArcanePortal_v1_purple",
+            "vfx_FireAttack_v3_green",
+            "vfx_LootDrop01_lvl1"
+          ],
+          "top1_distance": 0.36998857770046,
+          "top1_score": 0.63001142229954,
+          "strict_hit@1": 0.0,
+          "strict_hit@3": 1.0,
+          "strict_mrr@5": 0.5,
+          "relaxed_hit@1": 0.0,
+          "relaxed_hit@3": 1.0,
+          "relaxed_mrr@5": 0.5
+        }
+      ],
+      "queries": [
+        {
+          "query_type": "full-id",
+          "query_text": "fx fireball",
+          "strict_targets": [
+            "FX_Fireball"
+          ],
+          "relaxed_targets": [
+            "FX_Fireball"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx green hit",
+          "strict_targets": [
+            "FX_Green_Hit"
+          ],
+          "relaxed_targets": [
+            "FX_Green_Hit"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx greenlight shrink",
+          "strict_targets": [
+            "FX_Greenlight_shrink"
+          ],
+          "relaxed_targets": [
+            "FX_Greenlight_shrink"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx light pillar",
+          "strict_targets": [
+            "FX_LightPillar"
+          ],
+          "relaxed_targets": [
+            "FX_LightPillar"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx loot drop blue",
+          "strict_targets": [
+            "FX_LootDrop_Blue"
+          ],
+          "relaxed_targets": [
+            "FX_LootDrop_Blue"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx magic door gold",
+          "strict_targets": [
+            "FX_Magic Door_Gold"
+          ],
+          "relaxed_targets": [
+            "FX_Magic Door_Gold"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx orange slash 1",
+          "strict_targets": [
+            "FX_Orange_Slash_1"
+          ],
+          "relaxed_targets": [
+            "FX_Orange_Slash_1"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx pink cross up",
+          "strict_targets": [
+            "FX_PinkCross_Up"
+          ],
+          "relaxed_targets": [
+            "FX_PinkCross_Up"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx purple hit 02",
+          "strict_targets": [
+            "FX_Purple_Hit_02"
+          ],
+          "relaxed_targets": [
+            "FX_Purple_Hit_02"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "fx weapon effect",
+          "strict_targets": [
+            "FX_Weapon Effect"
+          ],
+          "relaxed_targets": [
+            "FX_Weapon Effect"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "shield01 orange",
+          "strict_targets": [
+            "Shield01_Orange"
+          ],
+          "relaxed_targets": [
+            "Shield01_Orange"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx arcane portal v1 purple",
+          "strict_targets": [
+            "vfx_ArcanePortal_v1_purple"
+          ],
+          "relaxed_targets": [
+            "vfx_ArcanePortal_v1_purple"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx arcane tornado v1",
+          "strict_targets": [
+            "vfx_ArcaneTornado_v1"
+          ],
+          "relaxed_targets": [
+            "vfx_ArcaneTornado_v1"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx dark oil burst v1",
+          "strict_targets": [
+            "vfx_DarkOil_Burst_v1"
+          ],
+          "relaxed_targets": [
+            "vfx_DarkOil_Burst_v1"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx electric arc v1",
+          "strict_targets": [
+            "vfx_ElectricArc_v1"
+          ],
+          "relaxed_targets": [
+            "vfx_ElectricArc_v1"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx electricity burst v2",
+          "strict_targets": [
+            "vfx_Electricity_Burst_v2"
+          ],
+          "relaxed_targets": [
+            "vfx_Electricity_Burst_v2"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx fire02 v2",
+          "strict_targets": [
+            "vfx_Fire02_v2"
+          ],
+          "relaxed_targets": [
+            "vfx_Fire02_v2"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx fire attack v3 green",
+          "strict_targets": [
+            "vfx_FireAttack_v3_green"
+          ],
+          "relaxed_targets": [
+            "vfx_FireAttack_v3_green"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx ground slash v1 green",
+          "strict_targets": [
+            "vfx_GroundSlash_v1_green"
+          ],
+          "relaxed_targets": [
+            "vfx_GroundSlash_v1_green"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx hit v14",
+          "strict_targets": [
+            "vfx_Hit_v14"
+          ],
+          "relaxed_targets": [
+            "vfx_Hit_v14"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx ice attack03 v2 orange",
+          "strict_targets": [
+            "vfx_IceAttack03_v2_orange"
+          ],
+          "relaxed_targets": [
+            "vfx_IceAttack03_v2_orange"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx kass slash v0 lite",
+          "strict_targets": [
+            "vfx_KassSlash_v0_lite"
+          ],
+          "relaxed_targets": [
+            "vfx_KassSlash_v0_lite"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx level up v2 blue",
+          "strict_targets": [
+            "vfx_LevelUp_v2_blue"
+          ],
+          "relaxed_targets": [
+            "vfx_LevelUp_v2_blue"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx lightning01 hit orange",
+          "strict_targets": [
+            "vfx_Lightning01_Hit_orange"
+          ],
+          "relaxed_targets": [
+            "vfx_Lightning01_Hit_orange"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx loot drop01 lvl1",
+          "strict_targets": [
+            "vfx_LootDrop01_lvl1"
+          ],
+          "relaxed_targets": [
+            "vfx_LootDrop01_lvl1"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx loot drop02 lvl2",
+          "strict_targets": [
+            "vfx_LootDrop02_lvl2"
+          ],
+          "relaxed_targets": [
+            "vfx_LootDrop02_lvl2"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx loot drop03 lvl3",
+          "strict_targets": [
+            "vfx_LootDrop03_lvl3"
+          ],
+          "relaxed_targets": [
+            "vfx_LootDrop03_lvl3"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx loot drop04 lvl4",
+          "strict_targets": [
+            "vfx_LootDrop04_lvl4"
+          ],
+          "relaxed_targets": [
+            "vfx_LootDrop04_lvl4"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx loot drop05 lvl5",
+          "strict_targets": [
+            "vfx_LootDrop05_lvl5"
+          ],
+          "relaxed_targets": [
+            "vfx_LootDrop05_lvl5"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx magic orb02 tut",
+          "strict_targets": [
+            "vfx_MagicOrb02_Tut"
+          ],
+          "relaxed_targets": [
+            "vfx_MagicOrb02_Tut"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx meteor rain v4",
+          "strict_targets": [
+            "vfx_MeteorRain_v4"
+          ],
+          "relaxed_targets": [
+            "vfx_MeteorRain_v4"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx muzzle flash v1",
+          "strict_targets": [
+            "vfx_MuzzleFlash_v1"
+          ],
+          "relaxed_targets": [
+            "vfx_MuzzleFlash_v1"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx orb explosion v1 orange",
+          "strict_targets": [
+            "vfx_OrbExplosion_v1_orange"
+          ],
+          "relaxed_targets": [
+            "vfx_OrbExplosion_v1_orange"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx portal v6",
+          "strict_targets": [
+            "vfx_Portal_v6"
+          ],
+          "relaxed_targets": [
+            "vfx_Portal_v6"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx sc trail purple v1",
+          "strict_targets": [
+            "vfx_SC_Trail_Purple_v1"
+          ],
+          "relaxed_targets": [
+            "vfx_SC_Trail_Purple_v1"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx sci fi barrier dots v2",
+          "strict_targets": [
+            "vfx_SciFi_Barrier_Dots_v2"
+          ],
+          "relaxed_targets": [
+            "vfx_SciFi_Barrier_Dots_v2"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx slash v2 03",
+          "strict_targets": [
+            "vfx_Slash_v2_03"
+          ],
+          "relaxed_targets": [
+            "vfx_Slash_v2_03"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx stylized beam simple",
+          "strict_targets": [
+            "vfx_StylizedBeam_simple"
+          ],
+          "relaxed_targets": [
+            "vfx_StylizedBeam_simple"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx stylized orb v2 orange dark blue",
+          "strict_targets": [
+            "vfx_StylizedOrb_v2_OrangeDarkBlue"
+          ],
+          "relaxed_targets": [
+            "vfx_StylizedOrb_v2_OrangeDarkBlue"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx sword vfx v4",
+          "strict_targets": [
+            "vfx_SwordVFX_v4"
+          ],
+          "relaxed_targets": [
+            "vfx_SwordVFX_v4"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfx tsunami wave v2 blue",
+          "strict_targets": [
+            "vfx_TsunamiWave_v2_blue"
+          ],
+          "relaxed_targets": [
+            "vfx_TsunamiWave_v2_blue"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfxgraph earthbender v7",
+          "strict_targets": [
+            "vfxgraph_Earthbender_v7"
+          ],
+          "relaxed_targets": [
+            "vfxgraph_Earthbender_v7"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfxgraph lightning strike07 blue",
+          "strict_targets": [
+            "vfxgraph_LightningStrike07_blue"
+          ],
+          "relaxed_targets": [
+            "vfxgraph_LightningStrike07_blue"
+          ]
+        },
+        {
+          "query_type": "full-id",
+          "query_text": "vfxgraph stylized smoke v1.6",
+          "strict_targets": [
+            "vfxgraph_StylizedSmoke_v1.6"
+          ],
+          "relaxed_targets": [
+            "vfxgraph_StylizedSmoke_v1.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

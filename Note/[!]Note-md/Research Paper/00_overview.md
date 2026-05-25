@@ -1,15 +1,23 @@
 # Paper Overview — AI-Powered Retrieval Pipeline of Complex Visual Effects
 
-**Authors**: Ha Hoang Hiep, Doan Nguyen Nam — Hanoi University of Science and Technology
-**Target journal**: Journal of Science and Technology (JST), Smart Systems and Devices (SSaD)
-**Keywords**: computer graphics · information retrieval · large language models · visual effects
-**Source**: [Papers/LaTex Files/v001/v001.tex](../../Papers/LaTex%20Files/v001/v001.tex) · [Papers/LaTex Files/v001/v001.pdf](../../Papers/LaTex%20Files/v001/v001.pdf)
+**Authors**: Ha Hoang Hiep, Doan Nguyen Nam, Le Chi Anh — Hanoi University of Science and Technology.
+
+**Supervisors**: Nguyen Dinh Van, Tran Dai Nam — Hanoi University of Science and Technology.
+
+**Keywords**: computer graphics · information retrieval · large language models · visual effects.
+
+**Source**: [Papers/LaTex Files/v001-IEEE/paper.pdf](../../Papers/LaTex%20Files/v001-IEEE/paper.pdf) · [Papers/LaTex Files/v001-JST/v001.pdf](../../Papers/LaTex%20Files/v001-JST/v001.pdf).
 
 ---
 
 ## Abstract — one paragraph
 
-VFX retrieval from large asset libraries is hard because effect parameters (particle emitters, meshes, shaders, lighting, textures) are opaque and intent is hard to express. We propose a **simulation-based pipeline** treating VFX as **black boxes**, with a **dual representation**: (i) semantic meaning from LLM embeddings, (ii) physical behavior from sampled kinematic trajectories. At query time users give natural language (and optional motion/appearance hints); ranking combines semantic similarity and kinematic distance via user-controlled weights. Experiments show the hybrid improves retrieval over tag-based or semantic-only baselines. Decoupling visual representation from technical implementation enables intuitive design-space exploration and scales for intent-driven VFX discovery.
+    Visual effects (VFX) combine computer-generated imagery with real or digital scenes to create vivid experiences in film, animation, games, and interactive media. However, VFX assets often mix particles, meshes, shaders, lighting, textures, timing, and nested emitters across categories such as fire, smoke, shields, portals, and explosions, making them difficult to organize, reuse, and describe in natural language. This creates a gap between designer intent, visual appearance, and engine-specific parameters. We propose a simulation-based pipeline that treats each VFX asset as a black box. Instead of parsing prefab files or shader graphs, the system runs each effect in the host engine, samples its visible behavior over time, and stores two representations: semantic meaning (S) from vision-language descriptions and LLM embeddings, and physical behavior (K) from sampled motion, color, duration, and component changes. At query time, users provide natural language descriptions and optional motion or appearance hints; ranking combines semantic similarity and kinematic distance through user-controlled weights. Experiments on a small Unity VFX dataset show complementary strengths: the semantic channel supports accurate exact-intent matching, while the kinematic channel helps identify effects with similar motion and physical behavior. Although semantic retrieval is strongest in the current benchmark, light kinematic fusion remains competitive, and oracle-K tests confirm that measured motion descriptors are valuable when motion intent is aligned. By separating appearance from implementation, the pipeline lets users search by intent, appearance, and motion rather than technical parameters, supporting flexible VFX discovery and future adaptation tools.
+---
+
+## Prior inspiration
+
+The semantic/kinematic split used in this project is inspired by **KinemaFX (Zhang et al., 2025)**, which combines language-based VFX intent with motion information for effect exploration. Our pipeline adapts this idea into a black-box retrieval setting: semantic meaning (S) is extracted from rendered VFX descriptions and LLM embeddings, while kinematic behavior (K) is measured from runtime simulation observations instead of requiring users to provide trajectory sketches.
 
 ---
 
@@ -18,7 +26,7 @@ VFX retrieval from large asset libraries is hard because effect parameters (part
 1. **Black-box multi-component kinematic extraction** — per-component motion trails, color histories, shape labels over every simulatable element (particles, meshes, lights, shader geometry), aggregated into a structured distance without per-type special cases.
 2. **Vision-language semantic extraction** — discriminative descriptions from rendered frames fed to a multimodal LLM; more specific than name-only baselines.
 3. **Multimodal search** — semantic + kinematic distances with channel-aware runtime weighting; supports text-only and text+K modes today.
-4. **Benchmarked workflow + adaptation roadmap** — bridges initial retrieval to intent-aligned customization.
+4. **Benchmarked workflow + adaptation roadmap** — includes Full44 semantic/K-weight benchmarks, oracle-K diagnostics, and a path from initial retrieval to intent-aligned customization.
 
 ---
 
@@ -35,18 +43,32 @@ Treat VFX as **opaque, simulatable objects** rather than structured data. Don't 
 | 1 | Introduction | [01_introduction.md](01_introduction.md) |
 | 2 | Related Work | [02_related_work.md](02_related_work.md) |
 | 3 | Methodology | [03_methodology.md](03_methodology.md) |
+| 3b | Figure-driven Methodology Companion | [03b_methodology_figure1_blocks.md](03b_methodology_figure1_blocks.md) |
 | 4 | Experiments and Results | [04_experiments.md](04_experiments.md) |
 | 5 | Limitations and Future Work | [05_limitations_and_future_work.md](05_limitations_and_future_work.md) |
 | 6 | Conclusion | end of [05_limitations_and_future_work.md](05_limitations_and_future_work.md) |
+| Extra | Pipeline and Benchmark Detail | [06_pipeline_benchmark_detail.md](06_pipeline_benchmark_detail.md) |
 
 Appendix has three retrieval-result figures (Fireball / Electric Beam / Portal) at $(w_S, w_K) = (1.0, 0.0)$ — see paper PDF directly.
 
 ---
 
+## Current implementation snapshot
+
+The notes now distinguish the older **v001 Full22** paper run from the newer **Full44** benchmark artifacts:
+
+- v001 paper run: 22 effects, 20 time steps x 8 views = 160 frames/effect, Google/Gemma cloud descriptions.
+- Current local database: 44 effects, 40 time steps x 8 views = 320 frames/effect, local `gemma4:e4b` descriptions, Qwen3 4B semantic embeddings.
+- Current audit: 44 MultiK files, 44 frame folders, 44 per-effect JSON files, 44 Qwen-embedded database records, and no malformed K/schema/embedding issues.
+
+---
+
 ## TL;DR numbers
 
-- Library: 22 effects (prototype scale)
-- Sampling: **N = 20 time steps × V = 8 views = 160 frames/effect**, mid-interval offset
-- Best config on Full22: **semantic-only (1.0, 0.0) → Strict Hit@1 = 0.9545**
-- Query latency: **~2.18 s total**, of which ~99.6% is LLM translation; search itself < 10 ms for N = 22
-- Highest avg score shifts to kinematic-only (0.6069 at (0.0, 1.0)) but rank quality collapses — the **score-vs-rank divergence** pattern cited against prior fusion literature.
+- Current library: **44 effects** in the audited Full44 database.
+- Current capture: **40 time steps x 8 views = 320 frames/effect**.
+- Current strongest Full44 setting: **semantic-only `(w_S, w_K) = (1.0, 0.0)` -> Strict@1 = 0.9545, Strict@3 = 1.0000** with Qwen S embeddings and 20 repeats.
+- Best light mixed-K online query setting: **Google `gemma-4-31b-it` query K at `(0.7, 0.3)` -> Strict@1 = 0.9091, Strict@3 = 0.9773**.
+- K-only Full44 remains weak: heuristic query K reaches **Strict@1 = 0.0909**; Google query K reaches **Strict@1 = 0.1364**.
+- Oracle database-K check reaches **Strict@1/@3/@5 = 1.0000**, showing stored K and the distance function can work when query K is aligned.
+- Practical conclusion: semantic retrieval is currently strongest for exact identity; K is meaningful but query-side K translation/calibration is the main bottleneck.

@@ -19,7 +19,7 @@ if str(SEARCH_BE_DIR) not in sys.path:
     sys.path.insert(0, str(SEARCH_BE_DIR))
 
 try:
-    from .benchmark_common import ensure_parent, load_config, load_google_api_key, resolve_repo_path
+    from .benchmark_common import ensure_parent, load_config, load_google_api_key, load_search_be_env, resolve_repo_path
     from .benchmark_plus import (
         WEIGHT_PAIRS,
         _baseline_queries,
@@ -33,7 +33,7 @@ try:
         write_report,
     )
 except ImportError:
-    from benchmark_common import ensure_parent, load_config, load_google_api_key, resolve_repo_path
+    from benchmark_common import ensure_parent, load_config, load_google_api_key, load_search_be_env, resolve_repo_path
     from benchmark_plus import (
         WEIGHT_PAIRS,
         _baseline_queries,
@@ -203,6 +203,11 @@ def _get_query_k(
     )
     with contextlib.redirect_stdout(io.StringIO()):
         query_k = translator.translate_text_to_k(text)
+    if getattr(translator, "last_used_fallback", False):
+        raise RuntimeError(
+            f"LLM query-K generation failed and fell back to heuristic K for query: {text!r}. "
+            "Not caching fallback as LLM K."
+        )
     cache[key] = query_k
     return query_k
 
@@ -221,11 +226,24 @@ def _run_suite_with_embedder(
     embed_query: Callable[[str], List[float]],
     query_k_cache: Dict[str, Any],
     query_k_mode: str,
+    query_k_cache_path: Path | None,
+    llm_min_interval_seconds: float,
 ) -> Dict[str, Any]:
     rows: List[Dict[str, Any]] = []
     started = time.time()
+    last_uncached_llm_call_at = 0.0
 
     for case in query_cases:
+        cache_model = model if query_k_mode == "llm" else "heuristic"
+        cache_key = _query_k_cache_key(query_k_mode, cache_model, case.text)
+        if query_k_mode == "llm" and cache_key not in query_k_cache and llm_min_interval_seconds > 0:
+            elapsed = time.time() - last_uncached_llm_call_at
+            if last_uncached_llm_call_at > 0 and elapsed < llm_min_interval_seconds:
+                sleep_seconds = llm_min_interval_seconds - elapsed
+                print(f"[benchmark] Rate limit sleep {sleep_seconds:.1f}s before query-K: {case.text}")
+                time.sleep(sleep_seconds)
+            last_uncached_llm_call_at = time.time()
+
         query_k = _get_query_k(
             cache=query_k_cache,
             query_k_mode=query_k_mode,
@@ -236,6 +254,8 @@ def _run_suite_with_embedder(
             google_api_key=google_api_key,
             text=case.text,
         )
+        if query_k_cache_path is not None:
+            _save_query_k_cache(query_k_cache_path, query_k_cache)
         query_s = embed_query(case.text)
 
         for repeat in range(1, repeats + 1):
@@ -351,6 +371,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--suite-mode", choices=["all", "full"], default="all")
     parser.add_argument("--query-k-cache", default=DEFAULT_K_CACHE)
     parser.add_argument(
+        "--llm-rate-limit-per-minute",
+        type=float,
+        default=0.0,
+        help="Throttle uncached LLM query-K calls. Use 15 for Google AI Studio free-tier style limits.",
+    )
+    parser.add_argument(
         "--query-k-mode",
         choices=["llm", "heuristic"],
         default="llm",
@@ -364,14 +390,25 @@ def build_parser() -> argparse.ArgumentParser:
 def run_from_namespace(args: argparse.Namespace) -> None:
     cfg: Dict[str, Any] = {}
     search_cfg: Dict[str, Any] = {}
+    dotenv_cfg = load_search_be_env()
     if str(args.config).strip():
         cfg = load_config(args.config)
         search_cfg = cfg.get("search", {})
 
     source_database = resolve_repo_path(args.database_path)
 
-    provider = (args.provider.strip() or str(search_cfg.get("provider", "google_ai_studio")).strip()).lower()
-    model = args.model.strip() or str(search_cfg.get("model", "gemma-4-31b-it")).strip()
+    provider = (
+        args.provider.strip()
+        or str(search_cfg.get("provider", "")).strip()
+        or dotenv_cfg.get("LLM_PROVIDER", "").strip()
+        or "google_ai_studio"
+    ).lower()
+    model = (
+        args.model.strip()
+        or str(search_cfg.get("model", "")).strip()
+        or dotenv_cfg.get("LLM_MODEL", "").strip()
+        or "gemma-4-31b-it"
+    )
     timeout_seconds = int(args.timeout_seconds) if int(args.timeout_seconds) > 0 else int(search_cfg.get("timeout_seconds", 120))
     max_retries = int(args.max_retries) if int(args.max_retries) >= 0 else int(search_cfg.get("max_retries", 2))
     google_api_key = args.google_api_key.strip() or str(search_cfg.get("google_api_key", "")).strip() or load_google_api_key()
@@ -409,6 +446,8 @@ def run_from_namespace(args: argparse.Namespace) -> None:
 
     cache_path = resolve_repo_path(args.query_k_cache)
     query_k_cache = _load_query_k_cache(cache_path)
+    llm_rate_limit_per_minute = max(0.0, float(args.llm_rate_limit_per_minute))
+    llm_min_interval_seconds = 60.0 / llm_rate_limit_per_minute if llm_rate_limit_per_minute > 0 else 0.0
 
     suite_kwargs = dict(
         repeats=int(args.repeats),
@@ -421,6 +460,8 @@ def run_from_namespace(args: argparse.Namespace) -> None:
         embed_query=embed_query,
         query_k_cache=query_k_cache,
         query_k_mode=args.query_k_mode,
+        query_k_cache_path=cache_path,
+        llm_min_interval_seconds=llm_min_interval_seconds,
     )
 
     suites: List[Dict[str, Any]] = []
@@ -443,6 +484,10 @@ def run_from_namespace(args: argparse.Namespace) -> None:
             {
                 "embedding_mode": args.embedding_mode,
                 "database_path": str(database_path),
+                "query_k_mode": args.query_k_mode,
+                "provider": provider,
+                "model": model,
+                "llm_rate_limit_per_minute": llm_rate_limit_per_minute,
                 "suites": suites,
             },
             ensure_ascii=True,
