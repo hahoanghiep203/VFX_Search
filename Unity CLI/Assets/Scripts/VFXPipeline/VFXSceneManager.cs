@@ -162,6 +162,8 @@ public class VFXSceneManager : MonoBehaviour
         Directory.CreateDirectory(folder);
         var (cam, rt) = SetupCaptureCamera();
 
+        Bounds maxBounds = CalculateMaxBounds(activeInstance, captureDuration);
+
         PlayAllVfx(activeInstance);
         for (int w = 0; w < 5; w++) yield return null;
 
@@ -178,7 +180,7 @@ public class VFXSceneManager : MonoBehaviour
             for (int v = 0; v < vc; v++)
             {
                 string path = Path.Combine(folder, $"{activeInstance.name}_{i}_{v}.png");
-                VFXCore.CaptureView(cam, rt, path, v, vc);
+                VFXCore.CaptureView(cam, rt, path, v, vc, maxBounds);
             }
         }
 
@@ -241,6 +243,8 @@ public class VFXSceneManager : MonoBehaviour
             GameObject prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (prefab == null) { Debug.unityLogger.filterLogType = prevFilter; continue; }
             currentPrefab = prefab;
+            
+            string safeName = prefab.name.Length > 50 ? prefab.name.Substring(0, 50).Trim() : prefab.name;
 
             LoadPrefab(verbose: false);
             Debug.unityLogger.filterLogType = prevFilter;
@@ -254,12 +258,19 @@ public class VFXSceneManager : MonoBehaviour
             // Discover MultiK components
             ResetAllVfx(activeInstance);
             yield return null;
+            if (activeInstance == null)
+            {
+                Debug.LogWarning($"[VFXManager] Skipping {safeName}: destroyed itself immediately.");
+                continue;
+            }
             var mkComponents = VFXMultiCapture.Discover(activeInstance);
 
             // Setup capture camera + output folder
-            string frameFolder = Path.Combine(absoluteOutputPath, "Frames", prefab.name);
+            string frameFolder = Path.Combine(absoluteOutputPath, "Frames", safeName);
             Directory.CreateDirectory(frameFolder);
             var (cam, rt) = SetupCaptureCamera();
+
+            Bounds maxBounds = CalculateMaxBounds(activeInstance, captureDuration);
 
             // Play and capture
             PlayAllVfx(activeInstance);
@@ -282,8 +293,8 @@ public class VFXSceneManager : MonoBehaviour
 
                 for (int v = 0; v < vc; v++)
                 {
-                    string framePath = Path.Combine(frameFolder, $"{prefab.name}_{i}_{v}.png");
-                    VFXCore.CaptureView(cam, rt, framePath, v, vc);
+                    string framePath = Path.Combine(frameFolder, $"{safeName}_{i}_{v}.png");
+                    VFXCore.CaptureView(cam, rt, framePath, v, vc, maxBounds);
                 }
 
                 foreach (var c in mkComponents)
@@ -300,12 +311,12 @@ public class VFXSceneManager : MonoBehaviour
             multiCaptureSettings.duration = captureDuration;
             multiCaptureSettings.frameCount = Mathf.RoundToInt(captureDuration * captureFrameRate);
 
-            string prefabName = prefab.name;
+            string prefabName = safeName;
             string prefabPath = UnityEditor.AssetDatabase.GetAssetPath(prefab);
             string mkPath = Path.Combine(absoluteOutputPath, "MultiK", $"{prefabName}.json");
-            string renderedDir = Path.Combine("Frames", activeInstance.name);
+            string renderedDir = Path.Combine("Frames", safeName);
 
-            VFXMultiCapture.WriteCapture(activeInstance, mkComponents, multiCaptureSettings,
+            VFXMultiCapture.WriteCapture(activeInstance != null ? activeInstance : null, mkComponents, multiCaptureSettings,
                 prefabName, prefabPath, mkPath, renderedDir);
 
             processed++;
@@ -354,6 +365,60 @@ public class VFXSceneManager : MonoBehaviour
         }
     }
 
+    private Bounds CalculateMaxBounds(GameObject instance, float duration)
+    {
+        Bounds maxBounds = new Bounds(SpawnPosition, Vector3.zero);
+        bool hasBounds = false;
+
+        // Reset first
+        ResetAllVfx(instance);
+        
+        // Fast forward simulation
+        float step = 0.1f;
+        for (float t = 0; t <= duration; t += step)
+        {
+            foreach (var ps in instance.GetComponentsInChildren<ParticleSystem>())
+            {
+                // simulate without updating children to avoid double simulation
+                ps.Simulate(step, true, false, false);
+            }
+            
+            foreach (var renderer in instance.GetComponentsInChildren<Renderer>())
+            {
+                // ONLY look at actual VFX renderers. Skip giant standard MeshRenderers (like ground planes).
+                if (!(renderer is ParticleSystemRenderer) && !(renderer is TrailRenderer) && renderer.GetType().Name != "VFXRenderer")
+                {
+                    continue;
+                }
+
+                // Ignore empty bounds
+                if (renderer.bounds.extents.sqrMagnitude > 0.001f)
+                {
+                    if (!hasBounds)
+                    {
+                        maxBounds = renderer.bounds;
+                        hasBounds = true;
+                    }
+                    else
+                    {
+                        maxBounds.Encapsulate(renderer.bounds);
+                    }
+                }
+            }
+        }
+        
+        // Reset again so it plays normally during actual capture
+        ResetAllVfx(instance);
+
+        // Fallback if no renderer emitted anything (or it's completely invisible)
+        if (!hasBounds)
+        {
+            maxBounds = new Bounds(SpawnPosition, new Vector3(5, 5, 5));
+        }
+
+        return maxBounds;
+    }
+
     private (Camera cam, RenderTexture rt) SetupCaptureCamera()
     {
         var camGO = new GameObject("__VFXCam__");
@@ -365,7 +430,9 @@ public class VFXSceneManager : MonoBehaviour
         cam.clearFlags = CameraClearFlags.Skybox;
         cam.farClipPlane = 1000f;
 
-        var rt = new RenderTexture(captureSettings.resolution, captureSettings.resolution, 24, RenderTextureFormat.DefaultHDR);
+        // Create the RenderTexture in sRGB space (LDR) so URP automatically applies 
+        // gamma correction and tonemapping before we save it to a PNG.
+        var rt = new RenderTexture(captureSettings.resolution, captureSettings.resolution, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         cam.targetTexture = rt;
         return (cam, rt);
     }

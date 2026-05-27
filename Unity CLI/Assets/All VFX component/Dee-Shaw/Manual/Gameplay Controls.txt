@@ -1,0 +1,16 @@
+GAMEPLAY CONTROL MANUAL 
+
+1) Right Mouse Click - Spawn Laser & Aim (Look Around)
+
+2) Left Mouse Click  - Shoot Bullets/Projectiles.
+
+3) Scroll Mouse Wheel - Select/Cycle Between Projectiles.
+
+4) Arrow Keys - Movement around the scene.( Forward, Backward, Left, Right)
+
+5) kEYS (Q-P) - Spawn Shield/Force Field.
+
+6) Left Control - Spawn Force Field.
+
+7) Left ALT. - Spawn Shield Shooter.
+
