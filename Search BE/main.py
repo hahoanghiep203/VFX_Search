@@ -87,6 +87,16 @@ def _run_benchmark_top5(forwarded_args: List[str]) -> None:
     )
 
 
+def _run_benchmark_k_menu(forwarded_args: List[str]) -> None:
+    _prepare_import_paths()
+    from benchmark.benchmark_k_menu import build_parser as build_k_menu_parser
+    from benchmark.benchmark_k_menu import run_from_namespace
+
+    parser = build_k_menu_parser()
+    args = parser.parse_args(forwarded_args)
+    run_from_namespace(args)
+
+
 def _run_combine_benchmarks(forwarded_args: List[str]) -> None:
     _prepare_import_paths()
     from benchmark.combine_three_benchmarks import build_parser as build_combine_parser
@@ -116,13 +126,17 @@ def _run_serve(forwarded_args: List[str]) -> None:
 def _run_search(args: argparse.Namespace) -> None:
     _prepare_import_paths()
     from engine import VFXSearchEngine
+    from k_menu import menu_to_k
 
     query_k = None
     if args.query_k_file:
         query_k = json.loads(Path(args.query_k_file).read_text(encoding="utf-8"))
+    if args.query_k_menu_file:
+        query_k_menu = json.loads(Path(args.query_k_menu_file).read_text(encoding="utf-8"))
+        query_k = menu_to_k(query_k_menu)
 
     if not args.query_text and query_k is None:
-        raise ValueError("Provide --query-text or --query-k-file for search command.")
+        raise ValueError("Provide --query-text, --query-k-file, or --query-k-menu-file for search command.")
 
     engine = VFXSearchEngine(args.database_path)
     results = engine.search(
@@ -183,6 +197,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     subparsers.add_parser(
+        "benchmark-k-menu",
+        help="Run S-only, K-menu-only, and S+K benchmark modes.",
+    )
+
+    subparsers.add_parser(
         "combine-benchmarks",
         help="Combine Search BE query10/full22/top5 benchmark reports into one markdown file.",
     )
@@ -203,6 +222,7 @@ def build_parser() -> argparse.ArgumentParser:
     search_parser.add_argument("--database-path", default=default_database, help="Path to database file or folder.")
     search_parser.add_argument("--query-text", default="", help="Natural-language query.")
     search_parser.add_argument("--query-k-file", default="", help="Optional path to JSON file containing query K.")
+    search_parser.add_argument("--query-k-menu-file", default="", help="Optional path to JSON file containing K menu choices.")
     search_parser.add_argument("--w-s", type=float, default=0.3, help="Semantic weight.")
     search_parser.add_argument("--w-k", type=float, default=0.7, help="Kinematic weight.")
     search_parser.add_argument("--top-k", type=int, default=5, help="Number of results to return.")
@@ -239,6 +259,10 @@ def main() -> None:
             _run_benchmark_top5(forwarded_args)
             return
 
+        if command == "benchmark-k-menu":
+            _run_benchmark_k_menu(forwarded_args)
+            return
+
         if command == "combine-benchmarks":
             _run_combine_benchmarks(forwarded_args)
             return
@@ -264,6 +288,10 @@ def main() -> None:
 
     if args.command == "benchmark-top5":
         _run_benchmark_top5([])
+        return
+
+    if args.command == "benchmark-k-menu":
+        _run_benchmark_k_menu([])
         return
 
     if args.command == "combine-benchmarks":

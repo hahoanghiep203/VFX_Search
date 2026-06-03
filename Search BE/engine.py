@@ -957,6 +957,10 @@ class VFXSearchEngine:
             results.append({
                 "id": effect['id'],
                 "distance": total_dist,
+                "d_sem": float(s_dist),
+                "d_kin": float(k_dist),
+                "w_s": float(eff_w_s),
+                "w_k": float(eff_w_k),
                 "S": effect['S'],
                 "K": effect['K']
             })

@@ -15,6 +15,7 @@ Unity CLI/MemoryCaptures/
 Unity CLI/.vscode/
 Unity CLI/.vs/
 Unity CLI/.idea/
+Unity CLI/VFXData/
 
 # Auto-generated solution/project files
 Unity CLI/*.sln

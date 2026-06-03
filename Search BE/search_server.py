@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Dict
 
 from engine import VFXSearchEngine
+from k_menu import menu_options_from_database, menu_to_k
 
 
 SEARCH_BE_DIR = Path(__file__).resolve().parent
@@ -87,6 +88,9 @@ class SearchServerState:
         query_k = payload.get("query_k")
         if query_k is not None and not isinstance(query_k, dict):
             query_k = None
+        query_k_menu = payload.get("query_k_menu")
+        if query_k is None and isinstance(query_k_menu, dict):
+            query_k = menu_to_k(query_k_menu)
 
         w_s = self._as_float(payload, "w_s", self.default_w_s)
         w_k = self._as_float(payload, "w_k", self.default_w_k)
@@ -128,6 +132,9 @@ class SearchServerState:
 
         return {"results": slim_results}
 
+    def k_menu_options(self) -> Dict[str, Any]:
+        return {"options": menu_options_from_database(self.engine.database)}
+
 
 def _make_handler(state: SearchServerState):
     class SearchHandler(BaseHTTPRequestHandler):
@@ -150,6 +157,9 @@ def _make_handler(state: SearchServerState):
                         "records": state.record_count(),
                     }
                 )
+                return
+            if path == "/k-menu-options":
+                self._send_json(state.k_menu_options())
                 return
             self._send_json({"error": "Not Found"}, status=HTTPStatus.NOT_FOUND)
 

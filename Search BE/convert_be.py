@@ -6,6 +6,7 @@ import json
 import math
 import os
 import re
+import time
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -112,6 +113,10 @@ def _clean_llm_output(raw_output: str) -> str:
     elif "```" in output:
         output = output.split("```", 1)[1].split("```", 1)[0].strip()
     return output
+
+
+def _redact_api_keys(message: Any) -> str:
+    return re.sub(r"key=[^&\s)]+", "key=<redacted>", str(message))
 
 
 def _build_semantic_text(effect_name: str, description: str) -> str:
@@ -701,6 +706,7 @@ class SemanticVisionClient:
         google_api_key: str,
         ollama_url: str = "http://localhost:11434/api/generate",
         ollama_num_ctx: int = 8192,
+        min_interval_seconds: float = 0.0,
     ):
         self.provider = provider.lower()
         self.model_name = model_name
@@ -710,8 +716,18 @@ class SemanticVisionClient:
         self.ollama_url = ollama_url
         self.ollama_num_ctx = int(ollama_num_ctx)
         self.google_base_url = "https://generativelanguage.googleapis.com/v1beta/models"
+        self.min_interval_seconds = max(0.0, float(min_interval_seconds))
+        self._last_request_at = 0.0
+
+    def _throttle(self) -> None:
+        if self.min_interval_seconds <= 0.0 or self._last_request_at <= 0.0:
+            return
+        elapsed = time.time() - self._last_request_at
+        if elapsed < self.min_interval_seconds:
+            time.sleep(self.min_interval_seconds - elapsed)
 
     def _generate_with_ollama(self, prompt: str, image_paths: List[str]) -> str:
+        self._throttle()
         images_b64 = [_image_to_base64(p) for p in image_paths]
         payload = {
             "model": self.model_name,
@@ -721,12 +737,14 @@ class SemanticVisionClient:
             "options": {"num_ctx": self.ollama_num_ctx} if self.ollama_num_ctx > 0 else {},
         }
         response = requests.post(self.ollama_url, json=payload, timeout=self.timeout_seconds)
+        self._last_request_at = time.time()
         response.raise_for_status()
         return response.json().get("response", "").strip()
 
     def _generate_with_google(self, prompt: str, image_paths: List[str]) -> str:
         if not self.google_api_key:
             raise ValueError("GOOGLE_API_KEY is missing. Set environment variable or --google-api-key.")
+        self._throttle()
 
         url = f"{self.google_base_url}/{self.model_name}:generateContent?key={self.google_api_key}"
         parts: List[Dict[str, Any]] = [{"text": prompt}]
@@ -746,6 +764,7 @@ class SemanticVisionClient:
         }
 
         response = requests.post(url, json=payload, timeout=self.timeout_seconds)
+        self._last_request_at = time.time()
         response.raise_for_status()
 
         data = response.json()
@@ -796,11 +815,11 @@ class SemanticVisionClient:
                 if attempt == self.max_retries - 1:
                     print(f"{effect_name}: max retries reached.")
             except requests.exceptions.RequestException as ex:
-                print(f"{effect_name}: attempt {attempt + 1} request failed: {ex}")
+                print(f"{effect_name}: attempt {attempt + 1} request failed: {_redact_api_keys(ex)}")
                 if attempt == self.max_retries - 1:
                     print(f"{effect_name}: max retries reached.")
             except Exception as ex:
-                print(f"{effect_name}: semantic extraction error: {ex}")
+                print(f"{effect_name}: semantic extraction error: {_redact_api_keys(ex)}")
                 break
 
         return f"VFX {effect_name} captured from gameplay-like frames."
@@ -981,6 +1000,7 @@ def run_conversion(args: argparse.Namespace) -> None:
         max_retries=args.max_retries,
         google_api_key=google_api_key,
         ollama_num_ctx=args.ollama_num_ctx,
+        min_interval_seconds=(60.0 / args.rate_limit_per_minute if args.rate_limit_per_minute > 0 else 0.0),
     )
 
     source_files = sorted(multik_root.glob("*.json"))
@@ -1000,6 +1020,15 @@ def run_conversion(args: argparse.Namespace) -> None:
             continue
 
         effect_name = raw.get("prefabName") or file_path.stem
+        per_file = output_per_effect_dir / f"{effect_name}.json" if output_per_effect_dir else None
+        if args.resume_existing and per_file and per_file.exists():
+            try:
+                converted_effects.append(json.loads(per_file.read_text(encoding="utf-8")))
+                print(f"[{idx}/{len(source_files)}] {effect_name}: reused existing converted output")
+                continue
+            except json.JSONDecodeError:
+                print(f"[{idx}/{len(source_files)}] {effect_name}: existing output is invalid, regenerating")
+
         frame_paths = _find_frames_for_effect(frames_root, effect_name)
         selected_frames = _select_even_frames(frame_paths, args.max_frames)
         semantic_inputs = selected_frames
@@ -1136,8 +1165,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="view-timelines keeps each camera view temporally coherent; time-rows packs all 8 views per row.",
     )
     parser.add_argument("--max-effects", type=int, default=0, help="Limit number of effects to convert (0 = all).")
+    parser.add_argument(
+        "--resume-existing",
+        action="store_true",
+        help="Reuse existing per-effect converted JSON files from --output-per-effect-dir and continue missing effects.",
+    )
     parser.add_argument("--timeout-seconds", type=int, default=180, help="HTTP timeout in seconds.")
     parser.add_argument("--max-retries", type=int, default=2, help="Retries for model requests.")
+    parser.add_argument(
+        "--rate-limit-per-minute",
+        type=float,
+        default=0.0,
+        help="Throttle semantic model requests. Use 15 for Google AI Studio free-tier style limits.",
+    )
     parser.add_argument(
         "--ollama-num-ctx",
         type=int,
