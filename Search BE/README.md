@@ -158,6 +158,7 @@ Look for:
 
 ```text
 benchmark_prompt_k_<name>.summary.md
+benchmark_prompt_k_<name>.pipeline_timing.json
 benchmark_prompt_k_<name>.normal.s3_k3.report.md
 benchmark_prompt_k_<name>.qwen.s3_k3.report.md
 benchmark_prompt_k_<name>.normal.s3_k3.raw.json
@@ -170,6 +171,18 @@ The summary compares:
 - K-only menu/tag/kinematic retrieval.
 - S+K fusion at S70/K30, S50/K50, and S30/K70.
 - Normal embedding vs Qwen embedding when `--embeddings normal,qwen` is used.
+
+Timing output:
+
+- `<raw>.raw.json` contains `timing.benchmark_wall_seconds`, `timing.total_search_seconds`, `timing.avg_search_seconds`, and `timing.search_run_count` for one embedding benchmark.
+- `benchmark_prompt_k_<name>.pipeline_timing.json` contains the total one-command pipeline time, database build/reuse stage time, case build/reuse stage time, benchmark stage time, combined average search time, and a best-effort Unity record estimate from MultiK metadata.
+- `unity_record_estimate.total_simulation_duration_seconds` is the sum of simulated effect durations recorded in MultiK. It is not exact Unity editor wall-clock time unless the Unity capture script also writes a wall-clock timer.
+
+Check timing after a run:
+
+```powershell
+Get-Content "Search BE/benchmark_artifacts/benchmark_prompt_k_<name>.pipeline_timing.json"
+```
 
 ---
 

@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -142,6 +144,86 @@ def _split_csv(value: str) -> List[str]:
 
 def _level_count(value: str) -> int:
     return len(_split_csv(value))
+
+
+def _load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _parse_datetime(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    if text.endswith("Z"):
+        text = f"{text[:-1]}+00:00"
+    try:
+        return datetime.fromisoformat(text)
+    except ValueError:
+        return None
+
+
+def _expected_database_output(args: argparse.Namespace, artifact_dir: Path, run_name: str) -> Path:
+    if args.semantic_source == "existing":
+        return resolve_repo_path(args.database_path)
+    if args.database_output:
+        return resolve_repo_path(args.database_output)
+    return artifact_dir / f"database.{run_name}.generated.json"
+
+
+def _unity_record_estimate(multik_dir: Path) -> Dict[str, Any]:
+    estimate: Dict[str, Any] = {
+        "multik_dir": str(multik_dir),
+        "note": "Best-effort estimate from MultiK JSON metadata; exact Unity editor wall time requires an explicit Unity-side timer log.",
+        "file_count": 0,
+        "total_simulation_duration_seconds": 0.0,
+        "total_capture_frames": 0,
+    }
+    if not multik_dir.exists():
+        estimate["missing"] = True
+        return estimate
+
+    timestamps: List[datetime] = []
+    for path in multik_dir.rglob("*.json"):
+        try:
+            payload = _load_json(path)
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        estimate["file_count"] += 1
+        for key in ("simulationDuration", "simulation_duration", "durationSeconds"):
+            value = payload.get(key)
+            if isinstance(value, (int, float)):
+                estimate["total_simulation_duration_seconds"] += float(value)
+                break
+        for key in ("captureFrameCount", "frameCount", "capturedFrames"):
+            value = payload.get(key)
+            if isinstance(value, (int, float)):
+                estimate["total_capture_frames"] += int(value)
+                break
+        for key in ("timestamp", "captureTimestamp", "recordedAt", "createdAt"):
+            parsed = _parse_datetime(payload.get(key))
+            if parsed is not None:
+                timestamps.append(parsed)
+                break
+
+    if timestamps:
+        timestamps.sort()
+        estimate["first_timestamp"] = timestamps[0].isoformat()
+        estimate["last_timestamp"] = timestamps[-1].isoformat()
+        estimate["timestamp_span_seconds"] = (timestamps[-1] - timestamps[0]).total_seconds()
+    return estimate
+
+
+def _load_benchmark_timing(raw_path: Path) -> Dict[str, Any]:
+    if not raw_path.exists():
+        return {}
+    try:
+        payload = _load_json(raw_path)
+    except (OSError, json.JSONDecodeError):
+        return {}
+    timing = payload.get("timing") if isinstance(payload, dict) else None
+    return timing if isinstance(timing, dict) else {}
 
 
 def _namespace_from_parser(parser: argparse.ArgumentParser, args: List[str]) -> argparse.Namespace:
@@ -368,12 +450,17 @@ def _write_summary(raw_paths: List[Path], labels: List[str], output_path: Path) 
 
 
 def run_from_namespace(args: argparse.Namespace) -> None:
+    pipeline_started = time.perf_counter()
     _load_env_once()
     artifact_dir = resolve_repo_path(args.artifact_dir)
     artifact_dir.mkdir(parents=True, exist_ok=True)
     input_database = resolve_repo_path(args.database_path)
     run_name = args.name.strip() or _default_run_name(args, input_database)
+    expected_database_output = _expected_database_output(args, artifact_dir, run_name)
+    database_reused_before_run = expected_database_output.exists() and not args.force_convert
+    database_stage_started = time.perf_counter()
     source_database = _resolve_source_database(args, artifact_dir, run_name)
+    database_stage_seconds = time.perf_counter() - database_stage_started
     case_suffix = f"s{_level_count(args.prompt_levels)}_k{_level_count(args.k_levels)}"
     cases_path = resolve_repo_path(args.cases_path) if args.cases_path else artifact_dir / f"prompt_k_cases_{run_name}.{case_suffix}.json"
 
@@ -383,7 +470,10 @@ def run_from_namespace(args: argparse.Namespace) -> None:
     print(f"[one-benchmark] Artifacts: {artifact_dir}")
     print(f"[one-benchmark] Cases: {cases_path}")
 
+    cases_existed_before_run = cases_path.exists() and not args.force_cases
+    case_stage_started = time.perf_counter()
     _build_cases(args, source_database, cases_path)
+    case_stage_seconds = time.perf_counter() - case_stage_started
 
     embeddings = _split_csv(args.embeddings)
     if not embeddings:
@@ -391,6 +481,8 @@ def run_from_namespace(args: argparse.Namespace) -> None:
 
     raw_paths: List[Path] = []
     labels: List[str] = []
+    benchmark_timings: Dict[str, Dict[str, Any]] = {}
+    benchmark_stage_started = time.perf_counter()
     for embedding in embeddings:
         plan = _embedding_plan(args, embedding, source_database, artifact_dir, run_name)
         labels.append(str(plan["label"]))
@@ -407,10 +499,38 @@ def run_from_namespace(args: argparse.Namespace) -> None:
                 case_suffix=case_suffix,
             )
         )
+        benchmark_timings[str(plan["label"])] = _load_benchmark_timing(raw_paths[-1])
+    benchmark_stage_seconds = time.perf_counter() - benchmark_stage_started
 
     if raw_paths and not args.no_summary:
         summary_output = resolve_repo_path(args.summary_output) if args.summary_output else artifact_dir / f"benchmark_prompt_k_{run_name}.summary.md"
         _write_summary(raw_paths, labels[: len(raw_paths)], summary_output)
+
+    total_search_seconds = sum(float(timing.get("total_search_seconds", 0.0)) for timing in benchmark_timings.values())
+    total_search_runs = sum(int(timing.get("search_run_count", 0)) for timing in benchmark_timings.values())
+    timing_payload = {
+        "run_name": run_name,
+        "semantic_source": args.semantic_source,
+        "database_path": str(source_database),
+        "cases_path": str(cases_path),
+        "database_stage_seconds": database_stage_seconds,
+        "database_stage_reused_existing_output": database_reused_before_run,
+        "case_stage_seconds": case_stage_seconds,
+        "case_stage_reused_existing_output": cases_existed_before_run,
+        "benchmark_stage_seconds": benchmark_stage_seconds,
+        "total_pipeline_seconds": time.perf_counter() - pipeline_started,
+        "total_search_seconds": total_search_seconds,
+        "avg_search_seconds": (total_search_seconds / total_search_runs if total_search_runs else 0.0),
+        "search_run_count": total_search_runs,
+        "benchmark_timings": benchmark_timings,
+        "unity_record_estimate": _unity_record_estimate(resolve_repo_path(args.multik_dir)),
+    }
+    timing_path = artifact_dir / f"benchmark_prompt_k_{run_name}.pipeline_timing.json"
+    ensure_parent(timing_path)
+    timing_path.write_text(json.dumps(timing_payload, ensure_ascii=True, indent=2), encoding="utf-8")
+    print(f"[one-benchmark] Pipeline timing: {timing_path}")
+    print(f"[one-benchmark] Total pipeline time: {timing_payload['total_pipeline_seconds']:.2f}s")
+    print(f"[one-benchmark] Average search time: {timing_payload['avg_search_seconds']:.4f}s")
 
 
 def main() -> None:

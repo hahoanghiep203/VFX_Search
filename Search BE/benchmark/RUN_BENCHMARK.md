@@ -89,6 +89,17 @@ Default behavior:
 - Reuses existing cases, raw reports, and embedded databases unless forced.
 - Writes `<raw>.progress.json` and `<raw>.rows.jsonl` during benchmark execution.
 - Writes `benchmark_prompt_k_<name>.summary.md` after all selected embeddings finish.
+- Writes `benchmark_prompt_k_<name>.pipeline_timing.json` with total pipeline time, database build/reuse time, case build/reuse time, benchmark time, average search time, and a best-effort Unity capture estimate.
+
+Timing fields:
+
+- `database_stage_seconds`: time spent creating or reusing the Stage2 database in this one-command run.
+- `case_stage_seconds`: time spent creating or reusing prompt/K benchmark cases.
+- `benchmark_stage_seconds`: total time spent inside selected embedding benchmarks.
+- `total_pipeline_seconds`: total wall time for the one-command runner.
+- `benchmark_timings.<embedding>.benchmark_wall_seconds`: total wall time for one embedding benchmark.
+- `benchmark_timings.<embedding>.avg_search_seconds`: average time for one search call in that benchmark.
+- `unity_record_estimate.total_simulation_duration_seconds`: sum of effect simulation durations found in MultiK files. This is a data-capture estimate, not exact Unity editor wall-clock time unless Unity writes an explicit timer.
 
 Quick smoke test:
 

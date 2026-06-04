@@ -397,6 +397,7 @@ def run_mode(
         w_s, w_k = weights
 
         for repeat in range(1, repeats + 1):
+            search_started = time.perf_counter()
             if mode == "s_only":
                 results = engine.search(query_text=None, query_s=query_s, query_k=None, w_s=1.0, w_k=0.0, top_k=top_k)
                 effective_weights = (1.0, 0.0)
@@ -406,6 +407,7 @@ def run_mode(
             else:
                 results = engine.search(query_text=None, query_s=query_s, query_k=query_k, w_s=w_s, w_k=w_k, top_k=top_k)
                 effective_weights = (w_s, w_k)
+            search_seconds = time.perf_counter() - search_started
 
             top_ids = [str(r.get("id", "N/A")) for r in results]
             top1 = results[0] if results else {"id": "N/A", "distance": 1.0}
@@ -425,6 +427,7 @@ def run_mode(
                     "top5_ids": top_ids,
                     "top1_distance": top1_dist,
                     "top1_score": _score_from_distance(top1_dist),
+                    "search_seconds": search_seconds,
                     "strict_hit@1": _hit_at_k(top_ids, case.strict_targets, 1),
                     "strict_hit@3": _hit_at_k(top_ids, case.strict_targets, 3),
                     "strict_mrr@5": _mrr_at_k(top_ids, case.strict_targets, 5),
@@ -442,11 +445,14 @@ def run_mode(
 
 
 def summarize_rows(suite_name: str, mode: str, rows: List[Dict[str, Any]], duration: float) -> Dict[str, Any]:
+    total_search_seconds = sum(float(row.get("search_seconds", 0.0)) for row in rows)
     summary = {
         "suite": suite_name,
         "mode": mode,
         "runs": len(rows),
         "duration_seconds": duration,
+        "total_search_seconds": total_search_seconds,
+        "avg_search_seconds": (total_search_seconds / len(rows) if rows else 0.0),
         "avg_top1_score": mean(rows, "top1_score"),
         "avg_top1_distance": mean(rows, "top1_distance"),
         "strict_hit@1": mean(rows, "strict_hit@1"),
@@ -477,15 +483,26 @@ def write_report(path: Path, payload: Dict[str, Any]) -> None:
     lines.append(f"- Embedding mode: `{payload['embedding_mode']}`")
     lines.append(f"- Repeats: `{payload['repeats']}`")
     lines.append("")
+    timing = payload.get("timing") if isinstance(payload.get("timing"), dict) else {}
+    if timing:
+        lines.append("## Timing")
+        lines.append("")
+        lines.append(f"- Total benchmark wall time: `{float(timing.get('benchmark_wall_seconds', 0.0)):.2f}` seconds")
+        lines.append(f"- Total measured search time: `{float(timing.get('total_search_seconds', 0.0)):.2f}` seconds")
+        lines.append(f"- Average search time: `{float(timing.get('avg_search_seconds', 0.0)):.4f}` seconds/search")
+        lines.append(f"- Search runs: `{int(timing.get('search_run_count', 0))}`")
+        if float(timing.get("embedding_database_seconds", 0.0)):
+            lines.append(f"- Database re-embedding time: `{float(timing.get('embedding_database_seconds', 0.0)):.2f}` seconds")
+        lines.append("")
     lines.append("## Summary")
     lines.append("")
-    lines.append("| Suite | Mode | wS | wK | Strict @1 | Strict @3 | Relaxed @1 | Relaxed @3 | MRR@5 | Avg score |")
-    lines.append("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    lines.append("| Suite | Mode | wS | wK | Strict @1 | Strict @3 | Relaxed @1 | Relaxed @3 | MRR@5 | Avg score | Avg search (s) |")
+    lines.append("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for result in payload["results"]:
         s = result["summary"]
         first = result["rows"][0] if result["rows"] else {"w_s": 0.0, "w_k": 0.0}
         lines.append(
-            "| {suite} | {mode} | {ws:.1f} | {wk:.1f} | {sh1:.3f} | {sh3:.3f} | {rh1:.3f} | {rh3:.3f} | {mrr:.3f} | {score:.3f} |".format(
+            "| {suite} | {mode} | {ws:.1f} | {wk:.1f} | {sh1:.3f} | {sh3:.3f} | {rh1:.3f} | {rh3:.3f} | {mrr:.3f} | {score:.3f} | {avg_search:.4f} |".format(
                 suite=s["suite"],
                 mode=s["mode"],
                 ws=float(first["w_s"]),
@@ -496,6 +513,7 @@ def write_report(path: Path, payload: Dict[str, Any]) -> None:
                 rh3=s["relaxed_hit@3"],
                 mrr=s["relaxed_mrr@5"],
                 score=s["avg_top1_score"],
+                avg_search=float(s.get("avg_search_seconds", 0.0)),
             )
         )
     lines.append("")
@@ -511,8 +529,10 @@ def write_report(path: Path, payload: Dict[str, Any]) -> None:
 
 
 def run_from_namespace(args: argparse.Namespace) -> None:
+    benchmark_started = time.perf_counter()
     database_path = resolve_repo_path(args.database_path)
     embed_query: Callable[[str], List[float]]
+    embedding_database_seconds = 0.0
 
     if args.embedding_mode == "google":
         source = json.loads(database_path.read_text(encoding="utf-8"))
@@ -527,12 +547,14 @@ def run_from_namespace(args: argparse.Namespace) -> None:
         )
         descriptions = [_effect_description(effect) for effect in effects]
         print(f"[embed] Re-embedding {len(descriptions)} S descriptions with Google {google_embedder.model}")
+        embedding_started = time.perf_counter()
         database_path = _write_reembedded_database(
             source_database=database_path,
             output_database=resolve_repo_path(args.google_embedding_database_output),
             embeddings=google_embedder.embed_documents(descriptions),
             provider={"type": "google_ai_studio", "model": google_embedder.model, "source": "S.description"},
         )
+        embedding_database_seconds += time.perf_counter() - embedding_started
         print(f"[embed] Google embedding database: {database_path}")
 
     if args.embedding_mode == "ollama-qwen3-4b":
@@ -551,12 +573,14 @@ def run_from_namespace(args: argparse.Namespace) -> None:
                 raise ValueError(f"Qwen embedding mode requires a Stage2 database with effects: {database_path}")
             descriptions = [_effect_description(effect) for effect in effects_payload]
             print(f"[embed] Re-embedding {len(descriptions)} S descriptions with Ollama {args.ollama_model}")
+            embedding_started = time.perf_counter()
             database_path = _write_reembedded_database(
                 source_database=database_path,
                 output_database=resolve_repo_path(args.qwen_database_output),
                 embeddings=qwen_embedder.embed_documents(descriptions),
                 provider={"type": "ollama", "model": args.ollama_model, "source": "S.description"},
             )
+            embedding_database_seconds += time.perf_counter() - embedding_started
             print(f"[embed] Qwen embedding database: {database_path}")
         embed_query = qwen_embedder.embed_query
     elif args.embedding_mode == "google":
@@ -646,6 +670,16 @@ def run_from_namespace(args: argparse.Namespace) -> None:
                 )
             )
 
+    all_rows = [row for result in results for row in result.get("rows", [])]
+    total_search_seconds = sum(float(row.get("search_seconds", 0.0)) for row in all_rows)
+    benchmark_wall_seconds = time.perf_counter() - benchmark_started
+    timing = {
+        "benchmark_wall_seconds": benchmark_wall_seconds,
+        "embedding_database_seconds": embedding_database_seconds,
+        "total_search_seconds": total_search_seconds,
+        "avg_search_seconds": (total_search_seconds / len(all_rows) if all_rows else 0.0),
+        "search_run_count": len(all_rows),
+    }
     payload = {
         "database_path": str(database_path),
         "effect_count": len(engine.database),
@@ -659,6 +693,7 @@ def run_from_namespace(args: argparse.Namespace) -> None:
         "fusion_weights": fusion_weights,
         "rows_jsonl": str(rows_jsonl_path),
         "progress_path": str(progress_path),
+        "timing": timing,
         "results": results,
     }
 
@@ -679,6 +714,8 @@ def run_from_namespace(args: argparse.Namespace) -> None:
     print(f"[benchmark] K menu options: {options_path}")
     print(f"[benchmark] Rows JSONL: {rows_jsonl_path}")
     print(f"[benchmark] Progress: {progress_path}")
+    print(f"[benchmark] Total wall time: {benchmark_wall_seconds:.2f}s")
+    print(f"[benchmark] Average search time: {timing['avg_search_seconds']:.4f}s")
 
 
 def main() -> None:
