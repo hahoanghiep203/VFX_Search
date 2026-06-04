@@ -90,6 +90,20 @@ python "Search BE/main.py" benchmark `
   --embeddings normal,qwen
 ```
 
+For slow local Ollama runs, increase both the vision and embedding timeouts:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --semantic-source local `
+  --local-vision-model "gemma4:26b-a4b-it-q4_K_M" `
+  --multik-dir "Search BE/benchmark_artifacts/temp_multik_clean" `
+  --frames-dir "Unity CLI/VFXData/Frames" `
+  --name clean.local_gemma4_26b_long_timeout `
+  --embeddings normal,qwen `
+  --vision-timeout-seconds 1800 `
+  --embedding-timeout-seconds 1800
+```
+
 ### 3. Or Create Database + Run Benchmark With Cloud Gemma
 
 Requires `Search BE/.env` with `GOOGLE_API_KEY=...`.
@@ -296,7 +310,7 @@ python "Search BE/main.py" convert --provider ollama --model gemma4:e4b
 python "Search BE/main.py" benchmark --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" --name clean1004.cloud_gemma4_31b --embeddings normal,qwen
 
 # Generate S locally with Ollama before benchmarking.
-python "Search BE/main.py" benchmark --semantic-source local --local-vision-model "gemma4:e4b" --name clean1004.local_gemma4_e4b --embeddings normal,qwen
+python "Search BE/main.py" benchmark --semantic-source local --local-vision-model "gemma4:e4b" --name clean1004.local_gemma4_e4b --embeddings normal,qwen --vision-timeout-seconds 900 --embedding-timeout-seconds 900
 
 # Generate S with Google AI Studio before benchmarking.
 python "Search BE/main.py" benchmark --semantic-source cloud --cloud-vision-model "gemma-4-31b-it" --name clean1004.cloud_gemma4_31b --embeddings normal,qwen

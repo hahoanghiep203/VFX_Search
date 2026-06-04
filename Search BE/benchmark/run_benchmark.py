@@ -62,7 +62,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--vision-contact-sheet-layout", choices=["view-timelines", "time-rows"], default="view-timelines")
     parser.add_argument("--vision-contact-sheet-view-count", type=int, default=8)
     parser.add_argument("--vision-contact-sheet-rows", type=int, default=8)
-    parser.add_argument("--vision-timeout-seconds", type=int, default=300)
+    parser.add_argument(
+        "--vision-timeout-seconds",
+        type=int,
+        default=900,
+        help="Per-request timeout for semantic VLM calls. Local Ollama models can need 600-1800 seconds.",
+    )
     parser.add_argument("--vision-max-retries", type=int, default=2)
     parser.add_argument("--cloud-rate-limit-per-minute", type=float, default=15.0)
     parser.add_argument("--local-rate-limit-per-minute", type=float, default=0.0)
@@ -90,7 +95,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--ollama-model", default="qwen3-embedding:4b")
     parser.add_argument("--qwen-database-path", default="", help="Existing Qwen-embedded database path. Auto-detected if omitted.")
     parser.add_argument("--reembed-qwen", action="store_true", help="Force Qwen database regeneration from --database-path.")
-    parser.add_argument("--embedding-timeout-seconds", type=int, default=240)
+    parser.add_argument(
+        "--embedding-timeout-seconds",
+        type=int,
+        default=900,
+        help="Per-request timeout for query/database embedding calls. Increase for slow local Ollama embedding.",
+    )
     parser.add_argument("--embedding-batch-size", type=int, default=4)
     parser.add_argument("--ollama-num-ctx", type=int, default=2048)
 

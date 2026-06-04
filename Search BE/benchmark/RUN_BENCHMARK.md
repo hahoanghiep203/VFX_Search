@@ -41,6 +41,20 @@ python "Search BE/main.py" benchmark `
   --embeddings normal,qwen
 ```
 
+Slow local models can need much longer HTTP timeouts. The one-command runner now defaults to 900 seconds for both vision and embedding calls; use 1800 seconds or more for large Ollama models:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --semantic-source local `
+  --local-vision-model "gemma4:26b-a4b-it-q4_K_M" `
+  --multik-dir "Search BE/benchmark_artifacts/temp_multik_clean" `
+  --frames-dir "Unity CLI/VFXData/Frames" `
+  --name clean1004.local_gemma4_26b_long_timeout `
+  --embeddings normal,qwen `
+  --vision-timeout-seconds 1800 `
+  --embedding-timeout-seconds 1800
+```
+
 Cloud Google AI Studio semantic generation:
 
 ```powershell
