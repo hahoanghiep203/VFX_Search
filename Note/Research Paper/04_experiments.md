@@ -1,196 +1,265 @@
-# Section 4: Experiments and Results
+# Section 4: Experiments and Benchmark Results
 
-This section summarizes both the original v001 paper run and the newer Full44 benchmark artifacts. The current Full44 results should be treated as the main implementation evidence because they match the latest audited database and benchmark workflow.
+This file is the current experiment note for the final report. It supersedes the older Full44-only framing and uses the new Search BE benchmark pipeline:
+
+- `Search BE/benchmark/build_prompt_k_cases.py`
+- `Search BE/benchmark/benchmark_k_menu.py`
+- `Search BE/benchmark/run_prompt_k_model_sweep.ps1`
+- `Search BE/benchmark/run_qwen_clean1004_chunked.ps1`
+- `Search BE/benchmark/summarize_prompt_k_benchmarks.py`
+
+The companion benchmark diagram note is:
+
+- `04b_benchmark_pipeline_figure.md`
 
 ---
 
-## 4.1 Evaluation setup
+## 4.1 Evaluation Goal
 
-### Tested weight settings
+The benchmark evaluates whether a Unity VFX prefab can be retrieved using three different search modes:
 
-All main benchmarks use the same five fusion settings:
-
-| Setting | Meaning |
+| Mode | Meaning |
 | --- | --- |
-| `(1.0, 0.0)` | semantic-only retrieval |
-| `(0.7, 0.3)` | semantic-dominant retrieval with light K |
-| `(0.5, 0.5)` | balanced semantic/kinematic retrieval |
-| `(0.3, 0.7)` | kinematic-dominant retrieval |
-| `(0.0, 1.0)` | kinematic-only retrieval |
+| `S only` | Search with semantic text embedding only |
+| `K only` | Search with structured K-menu / kinematic input only |
+| `S + K` | Search with weighted fusion of semantic and kinematic distances |
 
-The score is:
+The main question is not only "which setting finds the exact target?" but also:
 
-$$score(i \mid q) = w_S d_S(i, q) + w_K d_K(i, q)$$
+- How much does richer text help semantic retrieval?
+- How much does richer K-menu input help kinematic retrieval?
+- Does Qwen embedding improve semantic retrieval compared with the normal embedding path?
+- Which fusion weight is strongest when the K input is explicit and aligned?
+
+---
+
+## 4.2 Dataset and Artifacts
+
+The current main benchmark uses the cleaned 1004-effect dataset.
+
+| Item | Value |
+| --- | ---: |
+| Clean effects | 1004 |
+| Semantic prompt levels | 3 |
+| K-menu levels | 3 |
+| Prompt/K cases | 9036 |
+| Retrieval settings | 5 |
+| Rows per full benchmark | 45180 |
+| Top-k | 5 |
+
+Main artifacts:
+
+| Artifact | Path |
+| --- | --- |
+| Normal database | `Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json` |
+| Qwen database | `Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.qwen3_embedding_4b.generated.json` |
+| Prompt/K cases | `Search BE/benchmark_artifacts/prompt_k_cases_clean1004.cloud_gemma4_31b.s3_k3.json` |
+| Normal raw benchmark | `Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.normal.s3_k3.raw.json` |
+| Qwen raw benchmark | `Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.raw.json` |
+| Combined summary | `Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.normal_vs_qwen_summary.md` |
+
+The database descriptions were generated from contact-sheet visual evidence using Google AI Studio Gemma 4 31B. The Qwen database re-embeds the same generated descriptions with local Ollama `qwen3-embedding:4b`.
+
+---
+
+## 4.3 Query Case Design
+
+Each benchmark case has:
+
+- target effect id
+- query text
+- query type
+- strict target list
+- relaxed target list
+- K menu input
+
+The case generator crosses semantic prompt level and K-menu level:
+
+$$1004 \times 3 \times 3 = 9036 \text{ cases}$$
+
+### Semantic Prompt Levels
+
+| Level | Meaning |
+| --- | --- |
+| `simple` | Short user-like query from high-level words/tags |
+| `medium` | Concise visual sentence from the generated description |
+| `complex` | Full generated semantic description |
+
+### K-Menu Levels
+
+| Level | Meaning |
+| --- | --- |
+| `tags` | High-level faceted tags only |
+| `core` | Tags plus shape, role, duration, speed, motion, and color |
+| `full` | Core fields plus count curve and component count |
+
+---
+
+## 4.4 Tested Weights
+
+The benchmark uses five retrieval settings:
+
+| Mode | wS | wK | Meaning |
+| --- | ---: | ---: | --- |
+| `S only` | 1.0 | 0.0 | Semantic text embedding only |
+| `K only` | 0.0 | 1.0 | K-menu / kinematic input only |
+| `S + K` | 0.7 | 0.3 | Semantic-heavy fusion |
+| `S + K` | 0.5 | 0.5 | Balanced fusion |
+| `S + K` | 0.3 | 0.7 | K-heavy fusion |
+
+The search score is:
+
+$$score(i|q)=w_S d_S(i,q)+w_K d_K(i,q)$$
 
 Lower score ranks higher.
 
-### Metrics
+---
 
-| Metric | Interpretation |
+## 4.5 Metrics
+
+| Metric | Meaning |
 | --- | --- |
-| `Strict@1` | exact target is ranked first |
-| `Strict@3` | exact target appears in top 3 |
-| `Strict MRR@5` | reciprocal rank of exact target inside top 5 |
-| `Relaxed@k` | accepts manually defined similar targets for Query10 suites |
-| `Avg Dist` | mean top-1 distance; lower is better |
-| `Avg Score` | `1 - Avg Dist`; higher is better |
+| `Strict@1` | Exact target is ranked first |
+| `Strict@3` | Exact target appears in the top 3 |
+| `Strict MRR@5` | Reciprocal rank of exact target inside top 5 |
+| `Relaxed@1 / Relaxed@3` | Same metrics using relaxed target lists |
+| `Avg score` | Average top-1 similarity score |
 
-For Full44-by-ID queries, strict and relaxed targets are identical.
+For the current 1004-effect benchmark, strict and relaxed targets are currently the same because relaxed human labels have not yet been collected. The survey website exists to collect human usefulness labels for later relaxed evaluation.
 
-### Benchmark groups
+---
 
-| Group | Purpose |
+## 4.6 Main Result: Normal vs Qwen Embedding
+
+This table compares the normal embedding path and Qwen embedding path using the same 1004 effects, same prompt/K case file, and same explicit K-menu input.
+
+| Run | wS | wK | Strict@1 | Strict@3 | MRR@5 | Avg score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| normal | 1.0 | 0.0 | 0.445 | 0.505 | 0.477 | 0.763 |
+| normal | 0.7 | 0.3 | 0.689 | 0.791 | 0.745 | 0.757 |
+| normal | 0.5 | 0.5 | 0.894 | 0.954 | 0.924 | 0.775 |
+| normal | 0.3 | 0.7 | 0.933 | 0.975 | 0.955 | 0.799 |
+| normal | 0.0 | 1.0 | 0.882 | 0.957 | 0.918 | 0.839 |
+| qwen | 1.0 | 0.0 | 0.465 | 0.562 | 0.516 | 0.895 |
+| qwen | 0.7 | 0.3 | 0.804 | 0.879 | 0.843 | 0.865 |
+| qwen | 0.5 | 0.5 | 0.907 | 0.958 | 0.933 | 0.855 |
+| qwen | 0.3 | 0.7 | 0.924 | 0.971 | 0.948 | 0.848 |
+| qwen | 0.0 | 1.0 | 0.882 | 0.957 | 0.918 | 0.839 |
+
+### Interpretation
+
+Qwen improves the semantic channel:
+
+- S-only `Strict@1`: `0.445 -> 0.465`
+- S-only `Strict@3`: `0.505 -> 0.562`
+- S-only `MRR@5`: `0.477 -> 0.516`
+
+The K-only result is identical between normal and Qwen because K-only does not use semantic embeddings.
+
+The best Qwen exact top-1 result is:
+
+| Setting | Strict@1 | Strict@3 | MRR@5 |
+| --- | ---: | ---: | ---: |
+| `S + K`, `wS=0.3`, `wK=0.7` | 0.924 | 0.971 | 0.948 |
+
+The strongest normal result is slightly higher in `Strict@1` at `0.933`, but Qwen gives better semantic-only retrieval and better semantic-heavy fusion.
+
+---
+
+## 4.7 Prompt and K-Menu Granularity
+
+The row-level Qwen analysis shows how input detail changes retrieval quality.
+
+| Group | Rows | Strict@1 | Strict@3 | MRR@5 |
+| --- | ---: | ---: | ---: | ---: |
+| S-only, simple prompt | 3012 | 0.012 | 0.024 | 0.020 |
+| S-only, medium prompt | 3012 | 0.493 | 0.707 | 0.607 |
+| S-only, complex prompt | 3012 | 0.889 | 0.954 | 0.922 |
+| K-only, tags menu | 3012 | 0.736 | 0.886 | 0.809 |
+| K-only, core menu | 3012 | 0.935 | 0.984 | 0.958 |
+| K-only, full menu | 3012 | 0.974 | 1.000 | 0.986 |
+
+### Interpretation
+
+This is one of the most important benchmark findings.
+
+Short simple text is very weak for exact identity retrieval. Medium descriptions are much better, and complex generated descriptions are strong. This means semantic retrieval depends heavily on how much visual detail the query contains.
+
+K-menu retrieval also improves as the K input becomes richer. Tags alone are useful but broad. Core and full K menus become highly discriminative because they include shape, duration, motion, role, count curve, and component information.
+
+The practical conclusion is that the search UI should expose both:
+
+- free text for semantic intent,
+- K-menu controls for explicit behavior constraints.
+
+---
+
+## 4.8 Why K-Heavy Works Here But Failed in Older Text-to-K Runs
+
+Earlier Full44 experiments showed that K-heavy retrieval can perform poorly when query K is generated from short text by heuristics or an LLM. The new 1004-effect benchmark is different because `menu-source=user-file` uses explicit K-menu fields generated from database K.
+
+This separates two problems:
+
+| Problem | Result |
 | --- | --- |
-| Full44 | identity-style queries over the 44-effect current database |
-| Query10 | three 10-query suites: baseline, extended, noisy |
-| Google query-K run | tests LLM-generated query K from Google AI Studio `gemma-4-31b-it` |
-| Oracle database-K run | diagnostic check using each effect's own stored K as the query |
+| Stored K and K distance quality | Strong when K query is aligned |
+| Natural-language-to-K generation | Still difficult and noisy |
+
+Therefore, high K performance in this benchmark should be interpreted as evidence that explicit K-menu search works. It should not be misreported as proof that automatic text-to-K search is solved.
 
 ---
 
-## 4.2 Dataset audit
+## 4.9 Long-Running Benchmark Progress
 
-The current dataset audit passed structural checks.
+The Qwen benchmark was restarted from the completed Qwen embedded database and ran with chunked/progress-writing output.
 
-| Check | Current value |
+Progress artifacts:
+
+- `benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.raw.json.progress.json`
+- `benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.raw.json.rows.jsonl`
+
+Final state:
+
+| Field | Value |
 | --- | ---: |
-| Raw MultiK files | 44 |
-| Frame folders | 44 |
-| Per-effect JSON files | 44 |
-| Contact-sheet folders | 44 |
-| Normal database effects | 44 |
-| Qwen database effects | 44 |
-| Normal embedding lengths | 2048 x 44 |
-| Qwen embedding lengths | 2560 x 44 |
-| Malformed K/schema/embedding issues | 0 |
+| Completed cases | 45180 |
+| Total cases | 45180 |
+| Status | complete |
 
-The audit also flags a few semantic cases for manual review, such as `FX_Orange_Slash_1`, `FX_Weapon Effect`, and `vfx_MagicOrb02_Tut`. These are useful review targets because they show where the generated description, file id, and measured visual palette can disagree.
+This progress-writing workflow is important because full embedding benchmarks can run for hours. The user can inspect progress even without the original terminal session.
 
 ---
 
-## 4.3 Main Full44 result: Qwen S + heuristic query K
+## 4.10 Survey Benchmark Direction
 
-This is the repeated Full44 benchmark with Qwen semantic embeddings and deterministic heuristic query K. There are 44 queries, 5 weight settings, and 20 repeats, producing 880 runs per weight setting.
+The automatic benchmark only checks exact target ids. For VFX search, a non-target result can still be useful if it is visually or behaviorally similar. The survey website is designed to collect human opinion labels.
 
-| wS | wK | Runs | Avg Score | Avg Dist | Strict@1 | Strict@3 | Strict MRR@5 |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1.0 | 0.0 | 880 | 0.8796 | 0.1204 | **0.9545** | **1.0000** | **0.9773** |
-| 0.7 | 0.3 | 880 | 0.7928 | 0.2072 | 0.8636 | **1.0000** | 0.9318 |
-| 0.5 | 0.5 | 880 | 0.7432 | 0.2568 | 0.5682 | 0.8182 | 0.6996 |
-| 0.3 | 0.7 | 880 | 0.7032 | 0.2968 | 0.3182 | 0.5909 | 0.4879 |
-| 0.0 | 1.0 | 880 | 0.6585 | 0.3415 | 0.0909 | 0.2045 | 0.1625 |
+Survey design:
 
-### Interpretation
+- target description
+- target preview using View 2 / 45-degree GIF
+- top-5 results from multiple systems
+- multiple-choice useful-result selection
+- 1--5 ratings for the three retrieval systems
+- server-side answer saving
 
-Semantic-only retrieval is the strongest current setting for exact target identity. A small K contribution preserves top-3 accuracy in this run, but higher K weights reduce rank quality quickly.
-
-This does not mean the measured K representation is useless. It means heuristic query K is not aligned well enough with measured multi-component Unity K to dominate ranking.
+Survey labels can later define relaxed relevance sets, making `Relaxed@k` more meaningful.
 
 ---
 
-## 4.4 Full44 result: Qwen S + Google `gemma-4-31b-it` query K
+## 4.11 Recommended Reporting Claims
 
-This run uses online LLM-generated query K from Google AI Studio, with provider/model loaded from `.env`. It is a 1-repeat Full44 run with 44 queries per weight.
+Safe claims:
 
-| wS | wK | Runs | Avg Score | Avg Dist | Strict@1 | Strict@3 | Strict MRR@5 |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1.0 | 0.0 | 44 | 0.8792 | 0.1208 | **0.9318** | **1.0000** | **0.9659** |
-| 0.7 | 0.3 | 44 | 0.7474 | 0.2526 | 0.9091 | 0.9773 | 0.9489 |
-| 0.5 | 0.5 | 44 | 0.6728 | 0.3272 | 0.5000 | 0.7727 | 0.6576 |
-| 0.3 | 0.7 | 44 | 0.6160 | 0.3840 | 0.2727 | 0.4091 | 0.3417 |
-| 0.0 | 1.0 | 44 | 0.5486 | 0.4514 | 0.1364 | 0.2500 | 0.1875 |
+1. The current pipeline supports semantic-only, K-only, and fused semantic--kinematic retrieval.
+2. Qwen improves semantic-only retrieval compared with the normal embedding baseline.
+3. Explicit K-menu input is highly discriminative on the cleaned 1004-effect dataset.
+4. Richer semantic prompts and richer K menus both improve retrieval quality.
+5. K-heavy retrieval works when K input is explicit and aligned; text-to-K generation remains a separate challenge.
 
-### Interpretation
+Claims to avoid:
 
-The online model improves the light mixed-K setting compared with fully heuristic K, reaching `Strict@1 = 0.9091` and `Strict@3 = 0.9773` at `(0.7, 0.3)`. However, K-heavy settings still degrade sharply.
+1. Do not claim K-only natural-language search is solved.
+2. Do not treat target-derived or user-file K as ordinary free-text query K.
+3. Do not compare models unless the dataset, query cases, K source, and weights are fixed.
 
-The main issue is that a short text query like "vfx arcane tornado v1" does not contain enough information to predict component count, role structure, count curves, detailed motion trails, and HSVA color history. The LLM can imagine a plausible K descriptor, but it is not guaranteed to match the measured Unity telemetry distribution.
-
----
-
-## 4.5 Oracle K diagnostic
-
-Oracle K uses each effect's own stored database K as the query. This is not a user-facing retrieval setup; it is a diagnostic that checks whether the stored K and K distance function are internally coherent.
-
-| Check | Value |
-| --- | ---: |
-| Count | 44 |
-| Strict@1 | 1.0000 |
-| Strict@3 | 1.0000 |
-| Strict@5 | 1.0000 |
-| Non-top1 cases | 0 |
-
-### Interpretation
-
-The oracle result is important because it separates two problems:
-
-- Stored measured K + K distance are valid when query K is aligned.
-- Natural-language-to-K translation is not yet reliable enough for K-heavy search.
-
-This supports a more precise paper claim: the kinematic channel is a useful representation, but query-K calibration remains an open engineering and research problem.
-
----
-
-## 4.6 Query10 benchmark
-
-Query10 has three 10-query suites:
-
-- `Baseline-10`: direct/simple queries.
-- `Extended-10`: more descriptive queries.
-- `Noisy-10`: less exact phrasing.
-
-Current repeated Query10 summary:
-
-| Suite | Runs | Best Avg Score | Best Relaxed@1 | Strict@1 at S-only |
-| --- | ---: | --- | --- | ---: |
-| Baseline-10 | 500 | 0.8603 at `(1.0, 0.0)` | 0.8000 at `(1.0, 0.0)` | 0.8000 |
-| Extended-10 | 500 | 0.8739 at `(1.0, 0.0)` | 1.0000 at `(1.0, 0.0)` | 0.9000 |
-| Noisy-10 | 500 | 0.8516 at `(1.0, 0.0)` | 0.8000 at `(1.0, 0.0)` | 0.6000 |
-
-The semantic-heavy trend is preserved. Unlike the original v001 noisy-query result, the current local heuristic-K run does not show best relaxed accuracy at `(0.7, 0.3)`. This difference is expected because the current run uses a larger dataset, local descriptions/embeddings, and heuristic query K.
-
----
-
-## 4.7 Comparison with v001 Full22
-
-The original v001 paper reported a smaller Full22 benchmark.
-
-| wS | wK | Avg Score | Strict@1 | Strict@3 | MRR@5 |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 1.0 | 0.0 | 0.6026 | 0.9545 | 0.9545 | 0.9659 |
-| 0.7 | 0.3 | 0.5917 | 0.9091 | 0.9545 | 0.9318 |
-| 0.5 | 0.5 | 0.5893 | 0.5909 | 0.8636 | 0.7455 |
-| 0.3 | 0.7 | 0.5938 | 0.4545 | 0.7727 | 0.6023 |
-| 0.0 | 1.0 | 0.6069 | 0.1818 | 0.5000 | 0.3561 |
-
-The main trend is stable across v001 Full22 and current Full44:
-
-- Semantic-only is strongest for exact identity.
-- Light K can remain acceptable.
-- K-heavy ranking lowers Hit@k and MRR.
-- Average score and rank quality can diverge.
-
-The updated Full44 evidence is stronger because it uses a larger audited database and includes the oracle K diagnostic.
-
----
-
-## 4.8 Failure pattern analysis
-
-K-heavy ranking tends to collapse toward broad behavioral neighbors. For example, several K-only misses retrieve generic burst/hit/loot/portal-like effects instead of the intended exact target.
-
-Likely causes:
-
-- Full44 ID-style queries are short and underspecified.
-- Query K is generated from language, while database K is measured from Unity runtime telemetry.
-- K distance includes component count, roles, shape, trail, color, count curves, duration, and tags; a bad query-K guess can overpower a good semantic match.
-- Current database S descriptions were generated by local `gemma4:e4b`, while the latest online query-K run used Google `gemma-4-31b-it`; this is not a same-model workflow.
-
----
-
-## 4.9 Practical conclusions
-
-1. Use semantic-dominant settings for demos and paper headline retrieval accuracy.
-2. Present `(0.7, 0.3)` as the most credible current mixed setting, especially with online Google query K.
-3. Do not claim K-only natural-language retrieval is solved.
-4. Use oracle K as evidence that stored K and the distance function are valid under aligned queries.
-5. Treat query-K calibration, richer prompts, candidate-set reranking, and same-model regeneration as future work.

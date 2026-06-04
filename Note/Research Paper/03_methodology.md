@@ -1,5 +1,9 @@
 # §3 Methodology
 
+Companion diagram/spec file for the final report figure:
+
+- `03b_methodology_pipeline_figure.md`
+
 Library $V = \{v_i\}_{i=1}^N$. For each effect, build dual representation:
 
 $$R_i = (S_i, K_i)$$
@@ -57,7 +61,7 @@ Interact with each asset **only through the engine's runtime simulation API**. N
 ### Sampling procedure
 - Instantiate prefab at world origin with fixed random seed (reproducibility).
 - **Scale-normalize**: largest bounding dimension clamped to 4 world units → consistent spatial framing.
-- Advance simulation through uniformly spaced time steps. The v001 paper run used **N = 20** time steps; the current Full44 artifact workflow uses **40** time steps.
+- Advance simulation through uniformly spaced time steps. The v001 paper run used **N = 20** time steps; the newer full-frame workflow uses **40** time steps.
 
 $$t_k = \frac{T}{N}(k + 0.5), \quad k = 0, 1, \ldots, N-1$$
 
@@ -66,7 +70,7 @@ $$t_k = \frac{T}{N}(k + 0.5), \quad k = 0, 1, \ldots, N-1$$
 - At each step: read observable state of every active component through the runtime API. Complex VFX have multiple components (particles, mesh, lights, shader elements); **each is sampled separately, preserving per-component identity**.
 - At each time step, render from **V = 8 viewpoints** on an orbit above the origin.
   - v001: 20 x 8 = 160 PNG frames per effect.
-  - Current Full44 workflow: 5 seconds at 8 samples per second = 40 time steps, so 40 x 8 = 320 PNG frames per effect.
+  - New full-frame workflow: 5 seconds at 8 samples per second = 40 time steps, so 40 x 8 = 320 PNG frames per effect.
 - Pass frames through a **frame cleaner** that removes captures matching a "no-VFX" reference image → filters empty / near-empty frames before semantic description.
 
 The current artifact workflow writes rendered frames to `Unity CLI/VFXData/Frames` and raw multi-component kinematic captures to `Unity CLI/VFXData/MultiK`. The 45-degree orbit view is also reused for GIF previews in the survey interface because it gives human reviewers a readable single-view summary of the effect.
@@ -88,8 +92,8 @@ For each detected component, the raw capture also stores static metadata when av
 ## 3.3 Semantic representation S
 
 - Rendered frame sequence $I_i^{1:m}$ → Gemma-family VLM → concise textual description emphasizing: material impression, color palette, temporal rhythm, perceived intensity, motion, and high-level intent tags.
-- Current Full44 database descriptions were generated with local Ollama `gemma4:e4b` from full-frame contact-sheet views.
-- Current Full44 Qwen database embeds descriptions with local Ollama `qwen3-embedding:4b`, producing 2560-dimensional semantic vectors.
+- Current v002 benchmark database descriptions were generated from full-frame contact-sheet views with Google AI Studio Gemma 4 31B.
+- The current Qwen benchmark database embeds descriptions with local Ollama `qwen3-embedding:4b`, producing 2560-dimensional semantic vectors.
 - The vision-language output is first stored as readable text:
 
 $$T_i = g_{\text{vlm}}(I_i^{1:m})$$
@@ -106,7 +110,7 @@ $$S_i = f_{\text{embed}}\big(g_{\text{vlm}}(I_i^{1:m})\big)$$
 
 $$d_S(i, q) = \tfrac{1}{2}\big(1 - \cos(S_i, S_q)\big)$$
 
-- Earlier v001 notes used a deterministic hashed embedding fallback to keep retrieval operational when a real query embedding was unavailable. The newer Full44 benchmark uses Qwen semantic embeddings for the database and query-side semantic comparison.
+- Earlier v001 notes used a deterministic hashed embedding fallback to keep retrieval operational when a real query embedding was unavailable. The newer v002 benchmark compares the normal embedding path with Qwen semantic embeddings for database and query-side semantic comparison.
 
 The database keeps both the readable description and the numeric vector. The description is useful for auditing why an asset matches a query; the embedding is the searchable representation. This staged path:
 
@@ -172,7 +176,7 @@ Robust to heterogeneous Stage 1 inputs.
 
 ### Current normalized K fields
 
-The current Full44 normalized K schema is richer than the early v001 shorthand. In addition to duration and component trails, it stores or derives:
+The current normalized K schema is richer than the early v001 shorthand. In addition to duration and component trails, it stores or derives:
 
 - component id
 - component type
@@ -278,10 +282,10 @@ All **one-time offline** — JSON re-used for every subsequent query. Reprocessi
 ### Online query cost
 Bottleneck: **LLM translation** of user text into structured $K_q$ when online query-K generation is enabled. In the v001 timing run, translation took about **2.17 s** and dominated total latency; search itself was below 10 ms at prototype scale. Current local/online timing depends on provider, model, cache state, and rate limits.
 
-Retrieval itself — compute $d_S$ and $d_K$ for all N effects and sort — runs in $O(N \cdot d)$. At the current Full44 scale this remains negligible compared with LLM query translation. For libraries with thousands of effects, the semantic channel can be moved to approximate nearest-neighbor indexing and K reranking can be applied to the top semantic candidates.
+Retrieval itself — compute $d_S$ and $d_K$ for all N effects and sort — runs in $O(N \cdot d)$. At the current 1004-effect scale this remains practical and is still much cheaper than VLM description generation or query embedding. For larger production libraries, the semantic channel can be moved to approximate nearest-neighbor indexing and K reranking can be applied to the top semantic candidates.
 
 ### Evaluation artifacts
-The automated benchmark evaluates known query-target pairs with strict and relaxed Hit@1/3/5, MRR@5, top-1 distance, and final score. Current Full44 runs compare semantic-only, mixed S/K, and K-only settings, including heuristic K, local/online LLM query-K, and oracle database-K variants.
+The automated benchmark evaluates known query-target pairs with strict and relaxed Hit@1/3, MRR@5, top-1 distance, and final score. The current v002 1004-effect benchmark compares semantic-only, K-menu-only, and fused S/K settings using explicit prompt/K-menu cases. Older Full44 runs remain useful as diagnostics for heuristic K, online LLM query-K, and oracle database-K variants.
 
 The main empirical pattern is that semantic-only retrieval remains strongest for exact target lookup, mixed `S70/K30` can remain competitive with stronger query-K generation, and K-only is weak when $K_q$ is produced from natural language. Oracle K retrieval is perfect, which indicates that the stored K descriptors and distance function are internally coherent; the unresolved issue is aligning generated query K with measured Unity telemetry.
 

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title{font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:700;fill:#0f172a}
+      .band{font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;fill:#334155}
+      .box{stroke:#334155;stroke-width:1.5;rx:10;ry:10}
+      .s{fill:#dbeafe}
+      .k{fill:#fed7aa}
+      .db{fill:#dcfce7}
+      .q{fill:#f3e8ff}
+      .out{fill:#e2e8f0}
+      .text{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#0f172a}
+      .small{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:#475569}
+      .formula{font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:700;fill:#111827}
+      .line{stroke:#334155;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#94a3b8;stroke-width:2;stroke-dasharray:8 6;fill:none}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="820" fill="#f8fafc"/>
+  <text x="40" y="52" class="title">Semantic--Kinematic VFX Search Pipeline</text>
+  <text x="42" y="84" class="small">Method figure for Section 3: black-box Unity capture, dual database representation, and online weighted retrieval.</text>
+
+  <rect x="35" y="115" width="660" height="635" fill="#ffffff" stroke="#cbd5e1" rx="14"/>
+  <rect x="725" y="115" width="640" height="635" fill="#ffffff" stroke="#cbd5e1" rx="14"/>
+  <text x="55" y="150" class="band">Stage A: Offline Indexing</text>
+  <text x="745" y="150" class="band">Stage B: Online Search</text>
+
+  <rect x="255" y="180" width="220" height="70" class="box out"/>
+  <text x="275" y="208" class="text">Unity VFX Prefab</text>
+  <text x="275" y="230" class="small">particle, mesh, light, trail, shader</text>
+
+  <rect x="255" y="285" width="220" height="76" class="box out"/>
+  <text x="272" y="312" class="text">Runtime Simulation</text>
+  <text x="272" y="333" class="small">fixed timing, 8 views, MultiK capture</text>
+
+  <path d="M365 250 L365 285" class="line"/>
+
+  <rect x="80" y="410" width="255" height="82" class="box s"/>
+  <text x="102" y="440" class="text">Frames / Contact Sheets</text>
+  <text x="102" y="462" class="small">visual evidence over time</text>
+
+  <rect x="425" y="410" width="255" height="82" class="box k"/>
+  <text x="447" y="440" class="text">MultiK Runtime Telemetry</text>
+  <text x="447" y="462" class="small">metadata + component static data</text>
+  <text x="447" y="480" class="small">frames: t, pos, scale, aabb, color, count</text>
+
+  <path d="M365 361 C365 390 208 385 208 410" class="line"/>
+  <path d="M365 361 C365 390 553 385 553 410" class="line"/>
+
+  <rect x="80" y="535" width="255" height="82" class="box s"/>
+  <text x="102" y="565" class="text">VLM Description</text>
+  <text x="102" y="587" class="small">appearance, motion, likely usage</text>
+
+  <rect x="425" y="535" width="255" height="82" class="box k"/>
+  <text x="447" y="565" class="text">K Normalization + Menu</text>
+  <text x="447" y="587" class="small">duration, role, shape, trail, colorTrail</text>
+  <text x="447" y="605" class="small">countCurve, weight, tags, menu buckets</text>
+
+  <path d="M208 492 L208 535" class="line"/>
+  <path d="M553 492 L553 535" class="line"/>
+
+  <rect x="80" y="660" width="255" height="70" class="box s"/>
+  <text x="102" y="688" class="text">Text Embedding S</text>
+  <text x="102" y="710" class="small">normal / Qwen / Google</text>
+
+  <rect x="425" y="660" width="255" height="70" class="box k"/>
+  <text x="447" y="688" class="text">Structured K Descriptor</text>
+  <text x="447" y="710" class="small">component + tag behavior</text>
+
+  <path d="M208 617 L208 660" class="line"/>
+  <path d="M553 617 L553 660" class="line"/>
+
+  <rect x="775" y="180" width="250" height="76" class="box q"/>
+  <text x="797" y="210" class="text">User Search Input</text>
+  <text x="797" y="232" class="small">text, K menu, or both</text>
+
+  <rect x="785" y="320" width="220" height="78" class="box s"/>
+  <text x="807" y="350" class="text">Text Query</text>
+  <text x="807" y="372" class="small">embed into Sq</text>
+
+  <rect x="1080" y="320" width="220" height="78" class="box k"/>
+  <text x="1102" y="350" class="text">K Menu / Tags</text>
+  <text x="1102" y="372" class="small">convert to query Kq</text>
+
+  <path d="M900 256 C900 285 895 295 895 320" class="line"/>
+  <path d="M900 256 C960 290 1190 295 1190 320" class="line"/>
+
+  <rect x="785" y="475" width="220" height="76" class="box s"/>
+  <text x="807" y="505" class="text">Semantic Distance dS</text>
+  <text x="807" y="527" class="small">cosine(Sq, Si)</text>
+
+  <rect x="1080" y="475" width="220" height="76" class="box k"/>
+  <text x="1102" y="505" class="text">Kinematic Distance dK</text>
+  <text x="1102" y="527" class="small">duration + component + tags</text>
+
+  <path d="M895 398 L895 475" class="line"/>
+  <path d="M1190 398 L1190 475" class="line"/>
+
+  <rect x="900" y="625" width="385" height="82" class="box q"/>
+  <text x="925" y="658" class="formula">score = wS*dS + wK*dK</text>
+  <text x="925" y="682" class="small">weighted fusion with channel availability normalization</text>
+
+  <path d="M895 551 C895 590 1000 595 1035 625" class="line"/>
+  <path d="M1190 551 C1190 590 1145 595 1130 625" class="line"/>
+
+  <rect x="1110" y="735" width="250" height="50" class="box db"/>
+  <text x="1130" y="766" class="text">Ranked Top-k VFX Results</text>
+  <path d="M1092 707 C1092 735 1160 728 1195 735" class="line"/>
+
+  <rect x="595" y="760" width="260" height="44" class="box db"/>
+  <text x="617" y="788" class="text">Database Record R = (S, K)</text>
+
+  <path d="M208 730 C208 770 430 782 595 782" class="line"/>
+  <path d="M553 730 C553 760 570 770 595 782" class="line"/>
+  <path d="M855 782 C900 782 930 560 895 551" class="dash"/>
+  <path d="M855 782 C1020 760 1105 570 1190 551" class="dash"/>
+
+  <text x="62" y="785" class="small">S path: rendered frames -> language -> embedding</text>
+  <text x="62" y="805" class="small">K path: runtime telemetry -> normalized behavior -> menu fields</text>
+</svg>
