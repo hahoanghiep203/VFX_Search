@@ -153,8 +153,7 @@ def build_cases(effects: List[Dict[str, Any]], prompt_levels: List[str], k_level
     return cases
 
 
-def main() -> None:
-    args = build_parser().parse_args()
+def run_from_namespace(args: argparse.Namespace) -> Path:
     database_path = resolve_repo_path(args.database_path)
     effects = load_effects(database_path)
     if args.max_effects > 0:
@@ -171,6 +170,11 @@ def main() -> None:
     print(f"[cases] K levels: {', '.join(k_levels)}")
     print(f"[cases] Cases: {len(cases)}")
     print(f"[cases] Output: {output}")
+    return output
+
+
+def main() -> None:
+    run_from_namespace(build_parser().parse_args())
 
 
 if __name__ == "__main__":

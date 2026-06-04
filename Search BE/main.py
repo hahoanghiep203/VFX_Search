@@ -97,6 +97,16 @@ def _run_benchmark_k_menu(forwarded_args: List[str]) -> None:
     run_from_namespace(args)
 
 
+def _run_benchmark(forwarded_args: List[str]) -> None:
+    _prepare_import_paths()
+    from benchmark.run_benchmark import build_parser as build_benchmark_parser
+    from benchmark.run_benchmark import run_from_namespace
+
+    parser = build_benchmark_parser()
+    args = parser.parse_args(forwarded_args)
+    run_from_namespace(args)
+
+
 def _run_combine_benchmarks(forwarded_args: List[str]) -> None:
     _prepare_import_paths()
     from benchmark.combine_three_benchmarks import build_parser as build_combine_parser
@@ -202,6 +212,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     subparsers.add_parser(
+        "benchmark",
+        help="One-command prompt/K benchmark runner with cases, progress files, and summary report.",
+    )
+
+    subparsers.add_parser(
         "combine-benchmarks",
         help="Combine Search BE query10/full22/top5 benchmark reports into one markdown file.",
     )
@@ -263,6 +278,10 @@ def main() -> None:
             _run_benchmark_k_menu(forwarded_args)
             return
 
+        if command == "benchmark":
+            _run_benchmark(forwarded_args)
+            return
+
         if command == "combine-benchmarks":
             _run_combine_benchmarks(forwarded_args)
             return
@@ -292,6 +311,10 @@ def main() -> None:
 
     if args.command == "benchmark-k-menu":
         _run_benchmark_k_menu([])
+        return
+
+    if args.command == "benchmark":
+        _run_benchmark([])
         return
 
     if args.command == "combine-benchmarks":

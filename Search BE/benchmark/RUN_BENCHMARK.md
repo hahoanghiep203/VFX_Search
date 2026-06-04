@@ -14,6 +14,122 @@ The current full prompt/K benchmark uses:
 - Prompt/K test cases: `prompt_k_cases_<dataset>.<model>.s3_k3.json`
 - Benchmark weights: `1/0`, `0/1`, `7/3`, `5/5`, `3/7`
 
+## One-Command Runner
+
+Use this first. It builds prompt/K cases if they do not exist, runs the selected embedding benchmarks, writes progress files while running, and writes a combined summary report.
+
+Run from the repository root:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
+  --name clean1004.cloud_gemma4_31b `
+  --embeddings normal,qwen
+```
+
+By default, `--semantic-source existing` reuses `--database-path`. To generate a fresh S database before benchmarking, switch the semantic source to `local` or `cloud`.
+
+Local Ollama semantic generation:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --semantic-source local `
+  --local-vision-model "gemma4:e4b" `
+  --multik-dir "Search BE/benchmark_artifacts/temp_multik_clean" `
+  --frames-dir "Unity CLI/VFXData/Frames" `
+  --name clean1004.local_gemma4_e4b `
+  --embeddings normal,qwen
+```
+
+Cloud Google AI Studio semantic generation:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --semantic-source cloud `
+  --cloud-vision-model "gemma-4-31b-it" `
+  --multik-dir "Search BE/benchmark_artifacts/temp_multik_clean" `
+  --frames-dir "Unity CLI/VFXData/Frames" `
+  --name clean1004.cloud_gemma4_31b `
+  --embeddings normal,qwen
+```
+
+Useful model switches:
+
+```powershell
+# Local larger Ollama model
+python "Search BE/main.py" benchmark --semantic-source local --local-vision-model "gemma4:26b-a4b-it-q4_K_M" --name clean1004.local_gemma4_26b --embeddings normal,qwen
+
+# Cloud smaller/faster model
+python "Search BE/main.py" benchmark --semantic-source cloud --cloud-vision-model "gemma-4-26b-a4b-it" --name clean1004.cloud_gemma4_26b --embeddings normal,qwen
+```
+
+Default behavior:
+
+- `--semantic-source existing` reuses an already generated Stage2 database.
+- `--semantic-source local` builds S descriptions with Ollama.
+- `--semantic-source cloud` builds S descriptions with Google AI Studio and defaults to 15 requests/minute.
+- Builds `prompt_k_cases_<name>.s3_k3.json` from the database.
+- Tests prompt levels `simple,medium,complex`.
+- Tests K-menu levels `tags,core,full`.
+- Runs five retrieval settings: S-only, K-only, S70/K30, S50/K50, S30/K70.
+- Reuses existing cases, raw reports, and embedded databases unless forced.
+- Writes `<raw>.progress.json` and `<raw>.rows.jsonl` during benchmark execution.
+- Writes `benchmark_prompt_k_<name>.summary.md` after all selected embeddings finish.
+
+Quick smoke test:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
+  --name smoke_clean1004 `
+  --max-effects 10 `
+  --embeddings normal `
+  --force-cases `
+  --force-benchmark
+```
+
+Run only Qwen from an already embedded Qwen database:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
+  --name clean1004.cloud_gemma4_31b `
+  --embeddings qwen `
+  --qwen-database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.qwen3_embedding_4b.generated.json"
+```
+
+Force regeneration of Qwen embeddings:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
+  --name clean1004.cloud_gemma4_31b `
+  --embeddings qwen `
+  --reembed-qwen `
+  --force-benchmark
+```
+
+Force regeneration of the semantic S database:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --semantic-source cloud `
+  --cloud-vision-model "gemma-4-31b-it" `
+  --name clean1004.cloud_gemma4_31b `
+  --force-convert `
+  --force-cases `
+  --force-benchmark
+```
+
+Run Google embedding comparison:
+
+```powershell
+python "Search BE/main.py" benchmark `
+  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
+  --name clean1004.cloud_gemma4_31b `
+  --embeddings normal,qwen,google001
+```
+
 ## Requirements
 
 Run commands from the repository root:
@@ -32,9 +148,9 @@ Install Python dependencies already used by the project, then make sure these ar
 
 Do not print or commit the real `.env` file.
 
-## Full Sweep
+## Full Model Sweep
 
-The sweep script can generate S descriptions, build prompt/K cases, and run multiple embedding benchmarks.
+Use this when you also want to regenerate semantic descriptions from multiple VLMs. It is heavier than the one-command benchmark runner because it can call local/cloud vision models and rebuild databases.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File "Search BE/benchmark/run_prompt_k_model_sweep.ps1"
@@ -124,9 +240,9 @@ Get-Content "Search BE/benchmark_artifacts/prompt_k_sweep_logs/benchmark.clean10
 Get-Content "Search BE/benchmark_artifacts/prompt_k_sweep_logs/benchmark.clean1004.cloud_gemma4_31b.qwen.chunked.stderr.log" -Tail 80
 ```
 
-## Direct Benchmark Command
+## Direct Low-Level Benchmark Command
 
-Use this when you want full control without the wrapper scripts:
+Use this when you want full control without the one-command runner:
 
 ```powershell
 python "Search BE/benchmark/benchmark_k_menu.py" `
@@ -145,6 +261,7 @@ python "Search BE/benchmark/benchmark_k_menu.py" `
 
 ## Main Files
 
+- `run_benchmark.py`: one-command benchmark orchestrator used by `python "Search BE/main.py" benchmark`.
 - `benchmark_k_menu.py`: runs S-only, K-only, and S+K benchmark modes.
 - `build_prompt_k_cases.py`: builds query cases with simple, medium, and complex S prompts plus tags, core, and full K menus.
 - `run_prompt_k_model_sweep.ps1`: end-to-end sweep across S-generation and embedding models.
@@ -166,4 +283,3 @@ Expected interpretation:
 - High `S only` means semantic descriptions are enough to retrieve the correct VFX.
 - High `K only` means the K menu/tags/kinematic fields are discriminative.
 - Strong `S + K` means semantic text and structured K data complement each other.
-
