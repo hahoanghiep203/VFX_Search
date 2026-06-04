@@ -27,6 +27,108 @@ python "Search BE/main.py" benchmark `
   --embeddings normal,qwen
 ```
 
+## Consensus Clean Dataset
+
+Use this when cleanup is repeated multiple times per model and you want a stable final benchmark subset. The intended workflow is:
+
+1. Run data/image cleanup 3 times for each model or review setting.
+2. Save each run in a separate audit folder.
+3. Merge all audit folders by consensus ranking.
+4. Copy the best `967` VFX JSON files into a fixed clean folder.
+
+Example folder layout:
+
+```text
+Unity CLI/VFXData/CleanupAudit/local_gemma4_31b_run1/
+Unity CLI/VFXData/CleanupAudit/local_gemma4_31b_run2/
+Unity CLI/VFXData/CleanupAudit/local_gemma4_31b_run3/
+Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run1/
+Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run2/
+Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run3/
+```
+
+Each folder should contain:
+
+```text
+vfxdata_cleanup_report.json
+vfx_image_audit_report.json
+vfx_vlm_quality_audit_report.json
+```
+
+Run the rule-based data/image audit first:
+
+```powershell
+python "Search BE/benchmark/analyze_vfxdata_cleanup.py" `
+  --vfxdata "Unity CLI/VFXData" `
+  --output "Unity CLI/VFXData/CleanupAudit/gemma4_31b_run1"
+
+python "Search BE/benchmark/analyze_vfx_images.py" `
+  --vfxdata "Unity CLI/VFXData" `
+  --output "Unity CLI/VFXData/CleanupAudit/gemma4_31b_run1" `
+  --view 2 `
+  --expected-frames 40 `
+  --expected-views 8 `
+  --decode-content
+```
+
+Then run the Gemma VLM quality audit. This sends contact sheets plus a MultiK metadata summary to local Ollama and writes progress every few effects, so it can be resumed:
+
+```powershell
+python "Search BE/benchmark/analyze_vfx_vlm_quality.py" `
+  --multik "Unity CLI/VFXData/MultiK" `
+  --frames-dir "Unity CLI/VFXData/Frames" `
+  --output "Unity CLI/VFXData/CleanupAudit/gemma4_31b_run1" `
+  --model "gemma4:31b-it-q4_K_M" `
+  --timeout-seconds 3600 `
+  --ollama-num-ctx 16384 `
+  --resume `
+  --progress-every 5
+```
+
+Repeat the three audit commands into `gemma4_31b_run2` and `gemma4_31b_run3`, or add other model folders. The consensus builder uses `qualityScore`, `keep/review/remove` status, and detailed reasons from all audit folders.
+
+Build the final best-967 clean folder:
+
+```powershell
+python "Search BE/benchmark/build_consensus_clean_multik.py" `
+  --multik "Unity CLI/VFXData/MultiK" `
+  --audit-glob "Unity CLI/VFXData/CleanupAudit/*_run*" `
+  --target-count 967 `
+  --output "Search BE/benchmark_artifacts/temp_multik_consensus967" `
+  --manifest "Search BE/benchmark_artifacts/temp_multik_consensus967_manifest.json" `
+  --csv "Search BE/benchmark_artifacts/temp_multik_consensus967_ranking.csv" `
+  --report "Search BE/benchmark_artifacts/temp_multik_consensus967_report.md"
+```
+
+The ranking favors effects that repeatedly pass as `keep`, penalizes `review_candidate`, and strongly penalizes hard failures such as invalid JSON, missing frames, empty frames, empty components, and no runtime signal. Use `temp_multik_consensus967` as the `--multik-dir` for database generation and benchmark runs.
+
+For the current cloud Gemma 31B cleanup target, run three full VLM review passes and keep at least 1000 VFX:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File "Search BE/benchmark/run_cloud31b_vlm_consensus_clean.ps1" `
+  -Runs 3 `
+  -TargetCount 1000 `
+  -Model "gemma-4-31b-it" `
+  -RateLimitPerMinute 15 `
+  -TimeoutSeconds 900 `
+  -MaxRetries 4 `
+  -RetryBackoffSeconds 60 `
+  -ProgressEvery 5
+```
+
+This writes:
+
+```text
+Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run1/
+Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run2/
+Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run3/
+Search BE/benchmark_artifacts/temp_multik_cloud31b_consensus1000/
+Search BE/benchmark_artifacts/temp_multik_cloud31b_consensus1000_manifest.json
+Search BE/benchmark_artifacts/temp_multik_cloud31b_consensus1000_report.md
+```
+
+Use `Search BE/benchmark_artifacts/temp_multik_cloud31b_consensus1000` as the clean `--multik-dir` for the next database build.
+
 By default, `--semantic-source existing` reuses `--database-path`. To generate a fresh S database before benchmarking, switch the semantic source to `local` or `cloud`.
 
 Local Ollama semantic generation:
