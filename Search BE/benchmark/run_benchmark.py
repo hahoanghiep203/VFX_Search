@@ -338,7 +338,22 @@ def _embedding_plan(args: argparse.Namespace, embedding: str, source_database: P
     if embedding == "qwen":
         default_qwen = artifact_dir / f"database.{run_name}.qwen3_embedding_4b.generated.json"
         explicit_qwen = resolve_repo_path(args.qwen_database_path) if args.qwen_database_path else default_qwen
-        source_is_qwen = "qwen" in source_database.name.lower() or "qwen3_embedding" in source_database.name.lower()
+        source_is_qwen = False
+        if source_database.exists():
+            try:
+                db_data = _load_json(source_database)
+                if isinstance(db_data, dict):
+                    provider = db_data.get("embeddingProvider", {})
+                    if isinstance(provider, dict) and "qwen" in str(provider.get("model", "")).lower():
+                        source_is_qwen = True
+                    else:
+                        effects = db_data.get("effects", [])
+                        if effects and isinstance(effects, list) and isinstance(effects[0], dict):
+                            emb = effects[0].get("S", {}).get("embedding", [])
+                            if len(emb) == 2560:
+                                source_is_qwen = True
+            except Exception:
+                pass
         if explicit_qwen.exists() and not args.reembed_qwen:
             return {"label": "qwen", "mode": "ollama-qwen3-4b", "database": explicit_qwen, "extra": []}
         if source_is_qwen and not args.reembed_qwen:
