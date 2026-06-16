@@ -8,7 +8,7 @@ Library $V = \{v_i\}_{i=1}^N$. For each effect, build dual representation:
 
 $$R_i = (S_i, K_i)$$
 
-$S_i$ = semantic embedding from rendered frames; $K_i$ = kinematic descriptor from runtime simulation observations. User query $q$ → ranked list → adaptation suggestions for top result.
+$S_i$ = semantic embedding from rendered frames; $K_i$ = kinematic descriptor from recordable runtime behavior. User query $q$ → text-first ranked list → K-menu refinement → optional adaptation suggestions for top result.
 
 ---
 
@@ -17,11 +17,11 @@ $S_i$ = semantic embedding from rendered frames; $K_i$ = kinematic descriptor fr
 Two stages:
 
 1. **Offline indexing** — each effect simulated in Unity, rendered at fixed intervals, transformed into semantic + kinematic descriptors.
-2. **Online retrieval + adaptation** — query encoded, distances computed per modality, scores normalized/fused, LLM generates edit suggestions for top result.
+2. **Online retrieval + adaptation** — query encoded, distances computed per modality, scores normalized/fused, user refines with K-menu choices, and future AI assistance generates edit suggestions for top results.
 
 This bifurcation keeps query latency low while keeping representations physically grounded (see Fig. 1).
 
-Figure 1 should be read as two connected paths. The left/offline path constructs the database by running Unity VFX assets, observing both visual frames and runtime behavior, converting those observations into `S` and `K`, and storing one searchable record per effect. The right/online path converts a user query into semantic and optional kinematic intent, compares it with the database, ranks results by weighted fusion, and feeds the outputs into automated benchmarks, survey interfaces, or later adaptation.
+Figure 1 should be read as two connected paths. The left/offline path constructs the database by running VFX assets in the host engine, observing both visual frames and recordable runtime behavior, converting those observations into `S` and `K`, and storing one searchable record per effect. The right/online path starts with user text, then supports optional K-menu refinement, compares both channels with the database, ranks results by weighted fusion, and feeds the outputs into automated benchmarks, survey interfaces, or later adaptation.
 
 ### Expanded end-to-end pipeline
 
@@ -40,7 +40,7 @@ The practical implementation can be understood as a six-step offline indexer fol
 
 1. Accept a natural-language query.
 2. Embed the query text into the same semantic space as the database descriptions.
-3. Translate the query into optional kinematic intent, either with heuristics or an LLM query-K generator.
+3. Convert optional K-menu choices into query-side kinematic intent. The system may partially suggest menu values from text, but user-visible menu choices are the more reliable current path.
 4. Compute `d_S` and `d_K` against every database effect.
 5. Fuse distances with `(w_S, w_K)`, sort, and return top-k effects with previews and scores.
 
@@ -53,10 +53,10 @@ The important design choice is that the semantic and kinematic channels are buil
 ### The core problem it solves
 Real VFX are opaque: custom shaders, procedural geometry nodes, deeply nested sub-emitter hierarchies, engine-specific scripts — none with a uniform programmatic interface. Parsing prefabs / shader graphs / sub-emitter topologies is **brittle** (breaks on compiled shaders, version-locked assets, proprietary node types). Only works with guaranteed source access and known asset schema — rarely holds in production.
 
-A Unity VFX prefab is therefore treated as an executable effect package rather than as a static file. One prefab may contain particle systems, VFX Graph components, mesh renderers, trail renderers, lights, materials, shaders, animation controllers, nested child objects, and custom scripts. The raw input identity is still preserved (`id`, name, source path), but the representation is derived from what the prefab does when Unity runs it.
+A Unity VFX prefab is therefore treated as an executable effect package rather than as a static file. One prefab may contain particle systems, VFX Graph components, mesh renderers, trail renderers, lights, materials, shaders, animation controllers, nested child objects, and custom scripts. The raw input identity is still preserved (`id`, name, source path), but the representation is derived from what the prefab does when Unity runs it. The same method should transfer to other game engines and 3D applications if they provide equivalent simulation, rendering, and observable-state APIs.
 
 ### The approach
-Interact with each asset **only through the engine's runtime simulation API**. Never read asset files or component graphs. Observe the *output*: world-space positions, colors, sizes of all active elements at each sampled time step. Uniform interface across particle emitters, mesh animators, shader-driven geometry, VFX Graph nodes, or any combination.
+Interact with each asset primarily through the engine's runtime simulation and rendering APIs. Avoid making retrieval depend on asset-file parsing or a fixed internal schema. Observe the output: rendered frames plus recordable runtime data such as positions, colors, sizes, bounds, activity, counts, and timing for supported components. This supports particle emitters, mesh animators, trails, lights, shader-driven geometry when observable, VFX Graph/Niagara-like nodes when extractor support exists, or any combination.
 
 ### Sampling procedure
 - Instantiate prefab at world origin with fixed random seed (reproducibility).
@@ -144,9 +144,17 @@ where $M_i$ = number of simulatable components in effect $v_i$ and each $c_j$ ca
 The converter derives behavior tags from the normalized telemetry, including color (`red`, `orange`, `blue`, `green`, `purple`), motion (`rise`, `fall`, `expand`, `contract`, `swirl`, `linear`), speed (`fast`, `medium`, `slow`), and effect type (`projectile`, `portal`, `hit`, `slash`, `aura`, `shield`, `generic`). These tags provide a compact bridge between raw kinematics and query-level intent.
 
 ### Query-side kinematic descriptor
-Optional kinematic constraints mapped to $K_q$ (shape, motion, duration dropdowns etc.).
 
-When the query is natural language, $K_q$ can be produced in two ways: deterministic heuristics map words such as "blue", "fast", "beam", "slash", or "explosion" into tags and approximate fields; an LLM query-K generator can produce a richer structured descriptor. Current benchmarks show that stored database K is coherent under oracle matching, while natural-language query-K generation remains the hardest calibration step.
+Optional kinematic constraints are mapped to $K_q$ through K-menu choices such as type, element, motion, shape, color, speed, role, duration, count curve, and component count.
+
+Current intended workflow:
+
+1. The user starts with free text for semantic intent.
+2. The system returns initial results.
+3. The user refines with K-menu choices, similar to filters in search, media, game, and marketplace systems.
+4. The backend fuses semantic distance and K-menu distance.
+
+When the query is natural language, $K_q$ can still be produced in two ways: deterministic heuristics map words such as "blue", "fast", "beam", "slash", or "explosion" into tags and approximate fields; an LLM query-K generator can produce a richer structured descriptor. However, the final report should treat automatic prompt-to-K as partially solved only. The clean1004 K-menu benchmark shows that explicit K choices are useful and discriminative, while fully automatic text-to-K generation remains an improvement target.
 
 ### Component distance (for matched components)
 
@@ -187,7 +195,7 @@ The current normalized K schema is richer than the early v001 shorthand. In addi
 - shape label
 - inferred behavior tags
 
-These fields make K useful as a behavioral fingerprint: it can represent whether an effect is a burst, slash, trail, pillar, portal, shield, looping aura, or multi-component layered effect. The benchmark shows that this stored K is internally valid under oracle matching, but query-side K generation is not yet calibrated enough for high K weights.
+These fields make K useful as a behavioral fingerprint: it can represent whether an effect is a burst, slash, trail, pillar, portal, shield, looping aura, or multi-component layered effect. In the user workflow, K works as a similarity and refinement channel for the user's choices and ideas. The clean1004 benchmark shows that explicit K-menu input is highly discriminative; older Full44 diagnostics show that automatic query-side K generation is still less reliable.
 
 A representative normalized record has this form:
 
@@ -247,7 +255,7 @@ The two distances answer different questions. $d_S$ asks whether the effect look
 
 ---
 
-## 3.7 LLM-based adaptation
+## 3.7 AI-assisted adaptation and cross-engine direction
 
 Retrieval narrows candidates; top-ranked is rarely an exact match. Normal artist flow: adjust emission rate, lifetime, speed curves, colors, force fields, mesh shape keys, shader properties, lighting. This manual tuning is the main remaining friction after search.
 
@@ -260,7 +268,7 @@ $K_i$ already encodes the dimensions most likely to need adjustment: duration, c
 3. Submit brief + effect's parameter schema to an LLM → specific parameter-change recommendations.
 
 ### Current status
-Retrieval + benchmarking fully operational. **Adaptation prompt construction is designed but not yet active in the command path.**
+Retrieval + benchmarking are operational. **Adaptation prompt construction is designed but not yet active in the command path.** Cross-engine extraction is also roadmap work: Unity is the current implementation, while Unreal, Blender, and other 3D applications would need their own capture layer that emits the same Stage-2 `R = (S, K)` schema.
 
 Grounding insight: even though $v^*$'s internals are opaque, its **observable behavior** is fully described by $K_{v^*}$. The LLM doesn't need to know how the effect is built — only how its observable behavior differs from the query intent and which surface parameters the artist can adjust.
 
@@ -292,4 +300,4 @@ The main empirical pattern is that semantic-only retrieval remains strongest for
 Human opinion evaluation adds a subjective usefulness layer. The survey presents the target effect, its description, and top-5 results from S-only, S70/K30, and K-only systems. Reviewers can select useful matches and rate each system from 1 to 5, capturing visual usefulness beyond exact target hit metrics.
 
 ### Black-box portability
-Changing rendering backend, upgrading engine, switching pipeline (Built-in / URP / HDRP) does **not** alter the retrieval formulation. Only the extraction script is engine-specific. Downstream schema, embedding, distances, ranking are tool-independent. Direct consequence of refusing to read asset internals.
+Changing rendering backend, upgrading engine, switching pipeline (Built-in / URP / HDRP), or moving to another runtime-capable 3D environment should not alter the retrieval formulation. Only the extraction script is engine/application-specific. Downstream schema, embedding, distances, ranking, benchmark analysis, and K-menu logic are intended to remain tool-independent. This is the direct consequence of treating effects as opaque runtime objects rather than as files with a fixed parseable schema.

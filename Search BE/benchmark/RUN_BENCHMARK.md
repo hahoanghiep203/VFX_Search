@@ -1,412 +1,138 @@
-# Benchmark Run Guide
+# Local Baseline Benchmark
 
-This folder contains the benchmark scripts for comparing VFX retrieval modes:
+The active benchmark path is intentionally narrow:
 
-- `S only`: semantic text embedding search from the query text.
-- `K only`: menu/tag/kinematic metadata search from structured K fields.
-- `S + K`: fused search with configurable semantic and K weights.
+- Vision description model: local Ollama `gemma4:12b`
+- Semantic embedding model: local Ollama `qwen3-embedding:4b`
+- Retrieval modes: `S only`, `K only`, and `S + K`
+- Fusion weights: `1.0/0.0`, `0.7/0.3`, `0.5/0.5`, `0.3/0.7`, `0.0/1.0`
+- Top-k: `5`
 
-The current full prompt/K benchmark uses:
+This follows the report pipeline:
 
-- Clean dataset: `Search BE/benchmark_artifacts/temp_multik_clean`
-- VFX frames: `Unity CLI/VFXData/Frames`
-- Generated S database: `database.<dataset>.<model>.generated.json`
-- Prompt/K test cases: `prompt_k_cases_<dataset>.<model>.s3_k3.json`
-- Benchmark weights: `1/0`, `0/1`, `7/3`, `5/5`, `3/7`
+```text
+Unity MultiK + Frames -> Gemma S.description -> Qwen S.embedding
+K JSON -> K-menu cases -> dS/dK weighted fusion -> top-k metrics
+```
 
-## One-Command Runner
+Run from the repository root.
 
-Use this first. It builds prompt/K cases if they do not exist, runs the selected embedding benchmarks, writes progress files while running, and writes a combined summary report.
+## Reuse An Existing Stage2 Database
 
-Run from the repository root:
+Use this when `S.description` records already exist:
 
 ```powershell
 python "Search BE/main.py" benchmark `
-  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
-  --name clean1004.cloud_gemma4_31b `
-  --embeddings normal,qwen
+  --database-path "Search BE/benchmark_artifacts/database.local_gemma4_12b.generated.json" `
+  --name local_gemma4_12b
 ```
 
-## Consensus Clean Dataset
+Each invocation creates a new detail-named run folder under `Search BE/benchmark_artifacts/`.
+The folder name includes the timestamp, run name, semantic source, vision model, embedding model, case levels, top-k, and weights.
 
-Use this when cleanup is repeated multiple times per model and you want a stable final benchmark subset. The intended workflow is:
-
-1. Run data/image cleanup 3 times for each model or review setting.
-2. Save each run in a separate audit folder.
-3. Merge all audit folders by consensus ranking.
-4. Copy the best `967` VFX JSON files into a fixed clean folder.
-
-Example folder layout:
+Example:
 
 ```text
-Unity CLI/VFXData/CleanupAudit/local_gemma4_31b_run1/
-Unity CLI/VFXData/CleanupAudit/local_gemma4_31b_run2/
-Unity CLI/VFXData/CleanupAudit/local_gemma4_31b_run3/
-Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run1/
-Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run2/
-Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run3/
+Search BE/benchmark_artifacts/
+  20260612_143012__local_gemma4_12b__semantic-existing__vision-gemma4_12b__embed-qwen3-embedding_4b__s3-k3__top5__s100-s70k30-s50k50-s30k70-k100/
 ```
 
-Each folder should contain:
+Inside the folder, files are named by pipeline stage:
 
 ```text
-vfxdata_cleanup_report.json
-vfx_image_audit_report.json
-vfx_vlm_quality_audit_report.json
+00_run_manifest.json
+01_source_database.<vision-model>.json
+02_prompt_k_cases.s3_k3.json
+03_qwen_database.<embedding-model>.json
+03_qwen_database_embeddings.checkpoint.jsonl
+04_benchmark_raw.json
+04_benchmark_rows.jsonl
+04_benchmark_progress.json
+04_query_embeddings.checkpoint.jsonl
+05_benchmark_report.md
+06_k_menu_options.json
+07_pipeline_timing.json
 ```
 
-Run the rule-based data/image audit first:
+Use `--run-dir <folder>` to resume a specific benchmark folder.
 
-```powershell
-python "Search BE/benchmark/analyze_vfxdata_cleanup.py" `
-  --vfxdata "Unity CLI/VFXData" `
-  --output "Unity CLI/VFXData/CleanupAudit/gemma4_31b_run1"
+## Build The Local Gemma Database First
 
-python "Search BE/benchmark/analyze_vfx_images.py" `
-  --vfxdata "Unity CLI/VFXData" `
-  --output "Unity CLI/VFXData/CleanupAudit/gemma4_31b_run1" `
-  --view 2 `
-  --expected-frames 40 `
-  --expected-views 8 `
-  --decode-content
-```
-
-Then run the Gemma VLM quality audit. This sends contact sheets plus a MultiK metadata summary to local Ollama and writes progress every few effects, so it can be resumed:
-
-```powershell
-python "Search BE/benchmark/analyze_vfx_vlm_quality.py" `
-  --multik "Unity CLI/VFXData/MultiK" `
-  --frames-dir "Unity CLI/VFXData/Frames" `
-  --output "Unity CLI/VFXData/CleanupAudit/gemma4_31b_run1" `
-  --model "gemma4:31b-it-q4_K_M" `
-  --timeout-seconds 3600 `
-  --ollama-num-ctx 16384 `
-  --resume `
-  --progress-every 5
-```
-
-Repeat the three audit commands into `gemma4_31b_run2` and `gemma4_31b_run3`, or add other model folders. The consensus builder uses `qualityScore`, `keep/review/remove` status, and detailed reasons from all audit folders.
-
-Build the final best-967 clean folder:
-
-```powershell
-python "Search BE/benchmark/build_consensus_clean_multik.py" `
-  --multik "Unity CLI/VFXData/MultiK" `
-  --audit-glob "Unity CLI/VFXData/CleanupAudit/*_run*" `
-  --target-count 967 `
-  --output "Search BE/benchmark_artifacts/temp_multik_consensus967" `
-  --manifest "Search BE/benchmark_artifacts/temp_multik_consensus967_manifest.json" `
-  --csv "Search BE/benchmark_artifacts/temp_multik_consensus967_ranking.csv" `
-  --report "Search BE/benchmark_artifacts/temp_multik_consensus967_report.md"
-```
-
-The ranking favors effects that repeatedly pass as `keep`, penalizes `review_candidate`, and strongly penalizes hard failures such as invalid JSON, missing frames, empty frames, empty components, and no runtime signal. Use `temp_multik_consensus967` as the `--multik-dir` for database generation and benchmark runs.
-
-For the current cloud Gemma 31B cleanup target, run three full VLM review passes and keep at least 1000 VFX:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "Search BE/benchmark/run_cloud31b_vlm_consensus_clean.ps1" `
-  -Runs 3 `
-  -TargetCount 1000 `
-  -Model "gemma-4-31b-it" `
-  -RateLimitPerMinute 15 `
-  -TimeoutSeconds 900 `
-  -MaxRetries 4 `
-  -RetryBackoffSeconds 60 `
-  -ProgressEvery 5
-```
-
-This writes:
-
-```text
-Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run1/
-Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run2/
-Unity CLI/VFXData/CleanupAudit/cloud_gemma4_31b_run3/
-Search BE/benchmark_artifacts/temp_multik_cloud31b_consensus1000/
-Search BE/benchmark_artifacts/temp_multik_cloud31b_consensus1000_manifest.json
-Search BE/benchmark_artifacts/temp_multik_cloud31b_consensus1000_report.md
-```
-
-Use `Search BE/benchmark_artifacts/temp_multik_cloud31b_consensus1000` as the clean `--multik-dir` for the next database build.
-
-By default, `--semantic-source existing` reuses `--database-path`. To generate a fresh S database before benchmarking, switch the semantic source to `local` or `cloud`.
-
-Local Ollama semantic generation:
+Use this when starting from cleaned MultiK and frame captures:
 
 ```powershell
 python "Search BE/main.py" benchmark `
   --semantic-source local `
-  --local-vision-model "gemma4:e4b" `
+  --database-path "Search BE/benchmark_artifacts/database.local_gemma4_12b.generated.json" `
   --multik-dir "Search BE/benchmark_artifacts/temp_multik_clean" `
   --frames-dir "Unity CLI/VFXData/Frames" `
-  --name clean1004.local_gemma4_e4b `
-  --embeddings normal,qwen
+  --vision-model "gemma4:12b" `
+  --name local_gemma4_12b
 ```
 
-Slow local models can need much longer HTTP timeouts. The one-command runner now defaults to 900 seconds for both vision and embedding calls; use 1800 seconds or more for large Ollama models:
+For a quick smoke test:
 
 ```powershell
 python "Search BE/main.py" benchmark `
   --semantic-source local `
-  --local-vision-model "gemma4:26b-a4b-it-q4_K_M" `
+  --database-path "Search BE/benchmark_artifacts/database.smoke.local_gemma4_12b.generated.json" `
   --multik-dir "Search BE/benchmark_artifacts/temp_multik_clean" `
   --frames-dir "Unity CLI/VFXData/Frames" `
-  --name clean1004.local_gemma4_26b_long_timeout `
-  --embeddings normal,qwen `
-  --vision-timeout-seconds 1800 `
-  --embedding-timeout-seconds 1800
-```
-
-Cloud Google AI Studio semantic generation:
-
-```powershell
-python "Search BE/main.py" benchmark `
-  --semantic-source cloud `
-  --cloud-vision-model "gemma-4-31b-it" `
-  --multik-dir "Search BE/benchmark_artifacts/temp_multik_clean" `
-  --frames-dir "Unity CLI/VFXData/Frames" `
-  --name clean1004.cloud_gemma4_31b `
-  --embeddings normal,qwen
-```
-
-Useful model switches:
-
-```powershell
-# Local larger Ollama model
-python "Search BE/main.py" benchmark --semantic-source local --local-vision-model "gemma4:26b-a4b-it-q4_K_M" --name clean1004.local_gemma4_26b --embeddings normal,qwen
-
-# Cloud smaller/faster model
-python "Search BE/main.py" benchmark --semantic-source cloud --cloud-vision-model "gemma-4-26b-a4b-it" --name clean1004.cloud_gemma4_26b --embeddings normal,qwen
-```
-
-Default behavior:
-
-- `--semantic-source existing` reuses an already generated Stage2 database.
-- `--semantic-source local` builds S descriptions with Ollama.
-- `--semantic-source cloud` builds S descriptions with Google AI Studio and defaults to 15 requests/minute.
-- Builds `prompt_k_cases_<name>.s3_k3.json` from the database.
-- Tests prompt levels `simple,medium,complex`.
-- Tests K-menu levels `tags,core,full`.
-- Runs five retrieval settings: S-only, K-only, S70/K30, S50/K50, S30/K70.
-- Reuses existing cases, raw reports, and embedded databases unless forced.
-- Writes `<raw>.progress.json` and `<raw>.rows.jsonl` during benchmark execution.
-- Writes `benchmark_prompt_k_<name>.summary.md` after all selected embeddings finish.
-- Writes `benchmark_prompt_k_<name>.pipeline_timing.json` with total pipeline time, database build/reuse time, case build/reuse time, benchmark time, average search time, and a best-effort Unity capture estimate.
-
-Timing fields:
-
-- `database_stage_seconds`: time spent creating or reusing the Stage2 database in this one-command run.
-- `case_stage_seconds`: time spent creating or reusing prompt/K benchmark cases.
-- `benchmark_stage_seconds`: total time spent inside selected embedding benchmarks.
-- `total_pipeline_seconds`: total wall time for the one-command runner.
-- `benchmark_timings.<embedding>.benchmark_wall_seconds`: total wall time for one embedding benchmark.
-- `benchmark_timings.<embedding>.avg_search_seconds`: average time for one search call in that benchmark.
-- `unity_record_estimate.total_simulation_duration_seconds`: sum of effect simulation durations found in MultiK files. This is a data-capture estimate, not exact Unity editor wall-clock time unless Unity writes an explicit timer.
-
-Quick smoke test:
-
-```powershell
-python "Search BE/main.py" benchmark `
-  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
-  --name smoke_clean1004 `
-  --max-effects 10 `
-  --embeddings normal `
+  --name smoke_local_gemma4_12b `
+  --max-effects 5 `
   --force-cases `
   --force-benchmark
 ```
 
-Run only Qwen from an already embedded Qwen database:
+## Checkpoints
 
-```powershell
-python "Search BE/main.py" benchmark `
-  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
-  --name clean1004.cloud_gemma4_31b `
-  --embeddings qwen `
-  --qwen-database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.qwen3_embedding_4b.generated.json"
-```
-
-Force regeneration of Qwen embeddings:
-
-```powershell
-python "Search BE/main.py" benchmark `
-  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
-  --name clean1004.cloud_gemma4_31b `
-  --embeddings qwen `
-  --reembed-qwen `
-  --force-benchmark
-```
-
-Force regeneration of the semantic S database:
-
-```powershell
-python "Search BE/main.py" benchmark `
-  --semantic-source cloud `
-  --cloud-vision-model "gemma-4-31b-it" `
-  --name clean1004.cloud_gemma4_31b `
-  --force-convert `
-  --force-cases `
-  --force-benchmark
-```
-
-Run Google embedding comparison:
-
-```powershell
-python "Search BE/main.py" benchmark `
-  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.generated.json" `
-  --name clean1004.cloud_gemma4_31b `
-  --embeddings normal,qwen,google001
-```
-
-## Requirements
-
-Run commands from the repository root:
-
-```powershell
-cd "D:\F1\VFXsearch"
-```
-
-Install Python dependencies already used by the project, then make sure these are available:
-
-- Python 3.10 or newer.
-- Ollama, when using `qwen3-embedding:4b`.
-- `Search BE/.env` with `GOOGLE_API_KEY=...`, when using Google AI Studio models.
-- Unity frame captures under `Unity CLI/VFXData/Frames`.
-- Multi-K JSON data under `Search BE/benchmark_artifacts/temp_multik_clean`.
-
-Do not print or commit the real `.env` file.
-
-## Full Model Sweep
-
-Use this when you also want to regenerate semantic descriptions from multiple VLMs. It is heavier than the one-command benchmark runner because it can call local/cloud vision models and rebuild databases.
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "Search BE/benchmark/run_prompt_k_model_sweep.ps1"
-```
-
-Useful filters:
-
-```powershell
-# Run only one S-generation profile.
-powershell -NoProfile -ExecutionPolicy Bypass -File "Search BE/benchmark/run_prompt_k_model_sweep.ps1" -OnlyProfile cloud_gemma4_31b
-
-# Run only one embedding mode.
-powershell -NoProfile -ExecutionPolicy Bypass -File "Search BE/benchmark/run_prompt_k_model_sweep.ps1" -OnlyEmbedding qwen
-
-# Skip S generation if the database already exists.
-powershell -NoProfile -ExecutionPolicy Bypass -File "Search BE/benchmark/run_prompt_k_model_sweep.ps1" -SkipConvert
-```
-
-Available S-generation profiles in the script:
-
-- `cloud_gemma4_31b`
-- `cloud_gemma4_26b`
-- `cloud_gemini35_flash`
-- `cloud_gemini31_pro`
-- `local_gemma4_e4b`
-
-Available embedding modes:
-
-- `normal`: the existing local semantic embedding path.
-- `qwen`: Ollama `qwen3-embedding:4b`.
-- `google001`: Google `gemini-embedding-001`.
-
-The Google S-generation profiles use a 15 request/minute rate limit.
-
-## Restart From Existing Qwen Database
-
-If the Qwen embedded database already exists, restart only the benchmark and skip database embedding:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "Search BE/benchmark/run_qwen_clean1004_chunked.ps1"
-```
-
-This uses:
+Long local runs are resumable by default.
 
 ```text
-Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.qwen3_embedding_4b.generated.json
+*.embeddings.jsonl          Qwen document embedding checkpoint
+*.query_embeddings.jsonl    Qwen query embedding checkpoint
+*.rows.jsonl                completed benchmark rows
+*.progress.json             current progress and ETA
 ```
 
-and writes:
-
-```text
-Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.report.md
-Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.raw.json
-Search BE/benchmark_artifacts/k_menu_options_clean1004.cloud_gemma4_31b.qwen.json
-```
-
-## Watch Progress
-
-The benchmark now writes sidecar progress files while it runs.
-
-Progress snapshot:
+To restart row generation from scratch, pass:
 
 ```powershell
-Get-Content "Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.raw.json.progress.json"
+--force-benchmark
 ```
 
-Recent completed result rows:
+To resume an existing run folder:
 
 ```powershell
-Get-Content "Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.raw.json.rows.jsonl" -Tail 5
+python "Search BE/main.py" benchmark `
+  --run-dir "Search BE/benchmark_artifacts/<run-folder>"
 ```
 
-Check active benchmark processes:
+To force Qwen document re-embedding, pass:
 
 ```powershell
-Get-CimInstance Win32_Process |
-  Where-Object { $_.CommandLine -match "benchmark_k_menu.py|run_qwen_clean1004_chunked.ps1|run_prompt_k_model_sweep.ps1" } |
-  Select-Object ProcessId,ParentProcessId,CommandLine |
-  Format-List
+--reembed-qwen
 ```
 
-Check benchmark logs:
+To force Gemma `S.description` regeneration, pass:
 
 ```powershell
-Get-ChildItem "Search BE/benchmark_artifacts/prompt_k_sweep_logs"
-Get-Content "Search BE/benchmark_artifacts/prompt_k_sweep_logs/benchmark.clean1004.cloud_gemma4_31b.qwen.chunked.stdout.log" -Tail 80
-Get-Content "Search BE/benchmark_artifacts/prompt_k_sweep_logs/benchmark.clean1004.cloud_gemma4_31b.qwen.chunked.stderr.log" -Tail 80
+--semantic-source local --force-database
 ```
 
-## Direct Low-Level Benchmark Command
-
-Use this when you want full control without the one-command runner:
+## Progress
 
 ```powershell
-python "Search BE/benchmark/benchmark_k_menu.py" `
-  --database-path "Search BE/benchmark_artifacts/database.clean1004.cloud_gemma4_31b.qwen3_embedding_4b.generated.json" `
-  --suite-mode full `
-  --query-source user-file `
-  --user-query-file "Search BE/benchmark_artifacts/prompt_k_cases_clean1004.cloud_gemma4_31b.s3_k3.json" `
-  --menu-source user-file `
-  --fusion-weights "0.7,0.3;0.5,0.5;0.3,0.7" `
-  --output-report "Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.report.md" `
-  --output-raw "Search BE/benchmark_artifacts/benchmark_prompt_k_clean1004.cloud_gemma4_31b.qwen.s3_k3.raw.json" `
-  --output-menu-options "Search BE/benchmark_artifacts/k_menu_options_clean1004.cloud_gemma4_31b.qwen.json" `
-  --embedding-mode ollama-qwen3-4b `
-  --progress-every 10
+Get-Content "Search BE/benchmark_artifacts/<raw>.progress.json"
+Get-Content "Search BE/benchmark_artifacts/<raw>.rows.jsonl" -Tail 5
 ```
 
-## Main Files
+## Outputs
 
-- `run_benchmark.py`: one-command benchmark orchestrator used by `python "Search BE/main.py" benchmark`.
-- `benchmark_k_menu.py`: runs S-only, K-only, and S+K benchmark modes.
-- `build_prompt_k_cases.py`: builds query cases with simple, medium, and complex S prompts plus tags, core, and full K menus.
-- `run_prompt_k_model_sweep.ps1`: end-to-end sweep across S-generation and embedding models.
-- `run_qwen_clean1004_chunked.ps1`: restart Qwen benchmark from the already-built Qwen embedded database.
-- `summarize_prompt_k_benchmarks.py`: combines benchmark results into summary tables.
+The report table contains the core metrics used by `Note/Research Paper/04_experiments.md`:
 
-## Output Meaning
-
-Key metrics:
-
-- `strict_hit@1`: target prefab is ranked first.
-- `strict_hit@3`: target prefab appears in the top 3.
-- `strict_mrr@5`: reciprocal rank of the target within top 5.
-- `relaxed_hit@1` and `relaxed_hit@3`: same idea, but allows relaxed target matches.
-- `avg_top1_score`: score converted from top-1 distance.
-
-Expected interpretation:
-
-- High `S only` means semantic descriptions are enough to retrieve the correct VFX.
-- High `K only` means the K menu/tags/kinematic fields are discriminative.
-- Strong `S + K` means semantic text and structured K data complement each other.
+- `Strict@1`
+- `Strict@3`
+- `Strict MRR@5`
+- average top-1 score
+- average search latency

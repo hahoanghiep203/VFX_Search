@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System.IO;
+using System.Text;
 using UnityEngine.VFX;
 using UnityEngine.Rendering.Universal;
 using VFXPipeline;
@@ -140,8 +141,9 @@ public class VFXSceneManager : MonoBehaviour
         multiCaptureSettings.duration = captureDuration;
         multiCaptureSettings.frameCount = Mathf.RoundToInt(captureDuration * captureFrameRate);
 
-        string outputPath = Path.Combine(absoluteOutputPath, "MultiK", $"{prefabName}.json");
-        string renderedDir = Path.Combine("Frames", instance.name);
+        string captureStem = BuildCaptureStem(sourcePrefab, prefabPath, prefabName);
+        string outputPath = Path.Combine(absoluteOutputPath, "MultiK", $"{captureStem}.json");
+        string renderedDir = Path.Combine("Frames", captureStem);
 
         VFXMultiCapture.WriteCapture(instance, components, multiCaptureSettings,
             prefabName, prefabPath, outputPath, renderedDir);
@@ -158,7 +160,17 @@ public class VFXSceneManager : MonoBehaviour
     private IEnumerator CaptureFramesRoutine()
     {
         string absolutePath = Path.Combine(Application.dataPath, "..", outputRoot);
-        string folder = Path.Combine(absolutePath, "Frames", activeInstance.name);
+        string prefabName = currentPrefab != null ? currentPrefab.name : activeInstance.name.Replace("VFX_Instance_", "");
+        string prefabPath = "SceneInstance";
+#if UNITY_EDITOR
+        if (currentPrefab != null)
+        {
+            string p = UnityEditor.AssetDatabase.GetAssetPath(currentPrefab);
+            if (!string.IsNullOrEmpty(p)) prefabPath = p;
+        }
+#endif
+        string captureStem = BuildCaptureStem(currentPrefab, prefabPath, prefabName);
+        string folder = Path.Combine(absolutePath, "Frames", captureStem);
         Directory.CreateDirectory(folder);
         var (cam, rt) = SetupCaptureCamera();
 
@@ -179,7 +191,7 @@ public class VFXSceneManager : MonoBehaviour
 
             for (int v = 0; v < vc; v++)
             {
-                string path = Path.Combine(folder, $"{activeInstance.name}_{i}_{v}.png");
+                string path = Path.Combine(folder, $"{captureStem}_{i}_{v}.png");
                 VFXCore.CaptureView(cam, rt, path, v, vc, maxBounds);
             }
         }
@@ -244,7 +256,9 @@ public class VFXSceneManager : MonoBehaviour
             if (prefab == null) { Debug.unityLogger.filterLogType = prevFilter; continue; }
             currentPrefab = prefab;
             
-            string safeName = prefab.name.Length > 50 ? prefab.name.Substring(0, 50).Trim() : prefab.name;
+            string displayName = prefab.name;
+            string prefabPath = UnityEditor.AssetDatabase.GetAssetPath(prefab);
+            string captureStem = BuildCaptureStem(prefab, prefabPath, displayName);
 
             LoadPrefab(verbose: false);
             Debug.unityLogger.filterLogType = prevFilter;
@@ -260,13 +274,13 @@ public class VFXSceneManager : MonoBehaviour
             yield return null;
             if (activeInstance == null)
             {
-                Debug.LogWarning($"[VFXManager] Skipping {safeName}: destroyed itself immediately.");
+                Debug.LogWarning($"[VFXManager] Skipping {displayName}: destroyed itself immediately.");
                 continue;
             }
             var mkComponents = VFXMultiCapture.Discover(activeInstance);
 
             // Setup capture camera + output folder
-            string frameFolder = Path.Combine(absoluteOutputPath, "Frames", safeName);
+            string frameFolder = Path.Combine(absoluteOutputPath, "Frames", captureStem);
             Directory.CreateDirectory(frameFolder);
             var (cam, rt) = SetupCaptureCamera();
 
@@ -293,7 +307,7 @@ public class VFXSceneManager : MonoBehaviour
 
                 for (int v = 0; v < vc; v++)
                 {
-                    string framePath = Path.Combine(frameFolder, $"{safeName}_{i}_{v}.png");
+                    string framePath = Path.Combine(frameFolder, $"{captureStem}_{i}_{v}.png");
                     VFXCore.CaptureView(cam, rt, framePath, v, vc, maxBounds);
                 }
 
@@ -311,10 +325,9 @@ public class VFXSceneManager : MonoBehaviour
             multiCaptureSettings.duration = captureDuration;
             multiCaptureSettings.frameCount = Mathf.RoundToInt(captureDuration * captureFrameRate);
 
-            string prefabName = safeName;
-            string prefabPath = UnityEditor.AssetDatabase.GetAssetPath(prefab);
-            string mkPath = Path.Combine(absoluteOutputPath, "MultiK", $"{prefabName}.json");
-            string renderedDir = Path.Combine("Frames", safeName);
+            string prefabName = displayName;
+            string mkPath = Path.Combine(absoluteOutputPath, "MultiK", $"{captureStem}.json");
+            string renderedDir = Path.Combine("Frames", captureStem);
 
             VFXMultiCapture.WriteCapture(activeInstance != null ? activeInstance : null, mkComponents, multiCaptureSettings,
                 prefabName, prefabPath, mkPath, renderedDir);
@@ -333,6 +346,59 @@ public class VFXSceneManager : MonoBehaviour
     }
 
     // ───────────────────── Helpers ─────────────────────
+
+    private static string BuildCaptureStem(GameObject prefab, string prefabPath, string displayName)
+    {
+        string readableName = SanitizeFileStem(displayName);
+        string stableId = "";
+#if UNITY_EDITOR
+        if (prefab != null)
+        {
+            string assetPath = UnityEditor.AssetDatabase.GetAssetPath(prefab);
+            string guid = UnityEditor.AssetDatabase.AssetPathToGUID(assetPath);
+            if (!string.IsNullOrEmpty(guid))
+                stableId = guid.Length > 12 ? guid.Substring(0, 12) : guid;
+        }
+#endif
+        if (string.IsNullOrEmpty(stableId))
+            stableId = StableHash($"{prefabPath}|{displayName}");
+
+        return $"{readableName}__{stableId}";
+    }
+
+    private static string SanitizeFileStem(string value)
+    {
+        string text = string.IsNullOrWhiteSpace(value) ? "VFX" : value.Trim();
+        char[] invalid = Path.GetInvalidFileNameChars();
+        var builder = new StringBuilder(text.Length);
+
+        foreach (char ch in text)
+        {
+            if (System.Array.IndexOf(invalid, ch) >= 0 || char.IsControl(ch))
+                builder.Append('_');
+            else
+                builder.Append(ch);
+        }
+
+        string sanitized = builder.ToString().Trim().TrimEnd('.');
+        if (sanitized.Length > 80)
+            sanitized = sanitized.Substring(0, 80).Trim().TrimEnd('.');
+        return string.IsNullOrWhiteSpace(sanitized) ? "VFX" : sanitized;
+    }
+
+    private static string StableHash(string value)
+    {
+        unchecked
+        {
+            uint hash = 2166136261;
+            foreach (char ch in value ?? "")
+            {
+                hash ^= ch;
+                hash *= 16777619;
+            }
+            return hash.ToString("x8");
+        }
+    }
 
     private static void PlayAllVfx(GameObject instance)
     {

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1360" viewBox="0 0 2200 1360">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<rect x="18.0" y="18.0" width="2164.0" height="1324.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.2" rx="16" ry="16"/>
+<text x="44" y="56" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="42" font-weight="700">Clean1004 Dataset Sample</text>
+<text x="44" y="94" fill="#475569" font-family="Arial,Helvetica,sans-serif" font-size="26">Representative single-frame crops selected from clean1004 captures; each panel shows one high-activity frame.</text>
+<rect x="44.0" y="126.0" width="510.0" height="338.0" fill="#dbeafe" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="62.0" y="160.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Fire projectile</text>
+<text x="62.0" y="190.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">FX_Fireball</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_01_FX_Fireball_best.png" x="182" y="206" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="578.0" y="126.0" width="510.0" height="338.0" fill="#fed7aa" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="596.0" y="160.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Beam / hit</text>
+<text x="596.0" y="190.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">FX_Green_Hit</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_02_FX_Green_Hit_best.png" x="716" y="206" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="1112.0" y="126.0" width="510.0" height="338.0" fill="#dcfce7" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="1130.0" y="160.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Portal</text>
+<text x="1130.0" y="190.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">vfx_ArcanePortal_v1_purple</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_03_vfx_ArcanePortal_v1_purple_best.png" x="1250" y="206" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="1646.0" y="126.0" width="510.0" height="338.0" fill="#f3e8ff" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="1664.0" y="160.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Shield</text>
+<text x="1664.0" y="190.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">Shield01_Orange</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_04_Shield01_Orange_best.png" x="1784" y="206" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="44.0" y="498.0" width="510.0" height="338.0" fill="#dbeafe" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="62.0" y="532.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Lightning</text>
+<text x="62.0" y="562.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">vfxgraph_LightningStrike07_blue</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_05_vfxgraph_LightningStrike07_blue_best.png" x="182" y="578" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="578.0" y="498.0" width="510.0" height="338.0" fill="#fed7aa" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="596.0" y="532.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Wave</text>
+<text x="596.0" y="562.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">vfx_TsunamiWave_v2_blue</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_06_vfx_TsunamiWave_v2_blue_best.png" x="716" y="578" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="1112.0" y="498.0" width="510.0" height="338.0" fill="#dcfce7" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="1130.0" y="532.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Smoke</text>
+<text x="1130.0" y="562.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">vfxgraph_StylizedSmoke_v1.6</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_07_vfxgraph_StylizedSmoke_v1.6_best.png" x="1250" y="578" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="1646.0" y="498.0" width="510.0" height="338.0" fill="#f3e8ff" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="1664.0" y="532.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Meteor</text>
+<text x="1664.0" y="562.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">vfx_MeteorRain_v4</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_08_vfx_MeteorRain_v4_best.png" x="1784" y="578" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="44.0" y="870.0" width="510.0" height="338.0" fill="#dbeafe" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="62.0" y="904.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Loot drop</text>
+<text x="62.0" y="934.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">FX_LootDrop_Blue</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_09_FX_LootDrop_Blue_best.png" x="182" y="950" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="578.0" y="870.0" width="510.0" height="338.0" fill="#fed7aa" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="596.0" y="904.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Sword slash</text>
+<text x="596.0" y="934.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">vfx_SwordVFX_v4</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_10_vfx_SwordVFX_v4_best.png" x="716" y="950" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="1112.0" y="870.0" width="510.0" height="338.0" fill="#dcfce7" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="1130.0" y="904.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Tornado</text>
+<text x="1130.0" y="934.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">vfx_ArcaneTornado_v1</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_11_vfx_ArcaneTornado_v1_best.png" x="1250" y="950" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+<rect x="1646.0" y="870.0" width="510.0" height="338.0" fill="#f3e8ff" stroke="#334155" stroke-width="2" rx="10" ry="10"/>
+<text x="1664.0" y="904.0" fill="#0f172a" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700">Dark burst</text>
+<text x="1664.0" y="934.0" fill="#334155" font-family="Arial,Helvetica,sans-serif" font-size="22">vfx_DarkOil_Burst_v1</text>
+<image href="clean1004_fig_assets/clean1004_dataset_sample_12_vfx_DarkOil_Burst_v1_best.png" x="1784" y="950" width="234" height="234" preserveAspectRatio="xMidYMid meet"/>
+</svg>

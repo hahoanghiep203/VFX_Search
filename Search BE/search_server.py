@@ -201,9 +201,9 @@ def build_parser() -> argparse.ArgumentParser:
     _load_local_env()
 
     parser = argparse.ArgumentParser(description="Run HTTP server for Unity VFX search UI.")
-    default_database = str(REPO_ROOT / "Unity CLI" / "VFXData" / "Representations")
-    default_llm_provider = os.getenv("LLM_PROVIDER", "google_ai_studio")
-    default_llm_model = os.getenv("LLM_MODEL", "gemma-4-31b-it")
+    default_database = str(REPO_ROOT / "Search BE" / "benchmark_artifacts" / "database.local_gemma4_12b.qwen3_embedding_4b.generated.json")
+    default_llm_provider = os.getenv("LLM_PROVIDER", "ollama")
+    default_llm_model = os.getenv("LLM_MODEL", "gemma4:12b")
     default_google_api_key = os.getenv("GOOGLE_API_KEY", "")
     parser.add_argument("--host", default="127.0.0.1", help="Host to bind.")
     parser.add_argument("--port", type=int, default=8008, help="Port to bind.")

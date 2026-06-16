@@ -10,6 +10,7 @@ from typing import List
 
 SEARCH_BE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SEARCH_BE_DIR.parent
+DEFAULT_DATABASE = REPO_ROOT / "Search BE" / "benchmark_artifacts" / "database.local_gemma4_12b.qwen3_embedding_4b.generated.json"
 
 
 def _load_local_env() -> None:
@@ -17,8 +18,8 @@ def _load_local_env() -> None:
     if not env_path.exists():
         return
 
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
+    for raw_line in env_path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw_line.strip().lstrip("\ufeff")
         if not line or line.startswith("#") or "=" not in line:
             continue
 
@@ -30,10 +31,9 @@ def _load_local_env() -> None:
 
 
 def _prepare_import_paths() -> None:
-    for path in (SEARCH_BE_DIR,):
-        path_str = str(path)
-        if path.exists() and path_str not in sys.path:
-            sys.path.insert(0, path_str)
+    path_str = str(SEARCH_BE_DIR)
+    if SEARCH_BE_DIR.exists() and path_str not in sys.path:
+        sys.path.insert(0, path_str)
 
 
 def _run_convert(forwarded_args: List[str]) -> None:
@@ -41,9 +41,7 @@ def _run_convert(forwarded_args: List[str]) -> None:
     from convert_be import build_parser as build_convert_parser
     from convert_be import run_conversion
 
-    parser = build_convert_parser()
-    args = parser.parse_args(forwarded_args)
-    run_conversion(args)
+    run_conversion(build_convert_parser().parse_args(forwarded_args))
 
 
 def _run_clean_frames(forwarded_args: List[str]) -> None:
@@ -51,50 +49,7 @@ def _run_clean_frames(forwarded_args: List[str]) -> None:
     from frame_cleaner import build_parser as build_clean_parser
     from frame_cleaner import run_from_namespace
 
-    parser = build_clean_parser()
-    args = parser.parse_args(forwarded_args)
-    run_from_namespace(args)
-
-
-def _run_benchmark_plus(forwarded_args: List[str]) -> None:
-    _prepare_import_paths()
-    from benchmark.benchmark_plus import build_parser as build_benchmark_plus_parser
-    from benchmark.benchmark_plus import run_from_namespace
-
-    parser = build_benchmark_plus_parser()
-    args = parser.parse_args(forwarded_args)
-    run_from_namespace(args)
-
-
-def _run_benchmark_top5(forwarded_args: List[str]) -> None:
-    _prepare_import_paths()
-    from benchmark.intent_weight_top5_compare import build_parser as build_top5_parser
-    from benchmark.intent_weight_top5_compare import run as run_top5
-
-    parser = build_top5_parser()
-    args = parser.parse_args(forwarded_args)
-    run_top5(
-        config_path=args.config,
-        database_path_arg=args.database_path,
-        provider_arg=args.provider,
-        model_arg=args.model,
-        timeout_seconds_arg=int(args.timeout_seconds),
-        max_retries_arg=int(args.max_retries),
-        google_api_key_arg=args.google_api_key,
-        top_k=int(args.top_k),
-        output_report=args.output_report,
-        output_raw=args.output_raw,
-    )
-
-
-def _run_benchmark_k_menu(forwarded_args: List[str]) -> None:
-    _prepare_import_paths()
-    from benchmark.benchmark_k_menu import build_parser as build_k_menu_parser
-    from benchmark.benchmark_k_menu import run_from_namespace
-
-    parser = build_k_menu_parser()
-    args = parser.parse_args(forwarded_args)
-    run_from_namespace(args)
+    run_from_namespace(build_clean_parser().parse_args(forwarded_args))
 
 
 def _run_benchmark(forwarded_args: List[str]) -> None:
@@ -102,25 +57,7 @@ def _run_benchmark(forwarded_args: List[str]) -> None:
     from benchmark.run_benchmark import build_parser as build_benchmark_parser
     from benchmark.run_benchmark import run_from_namespace
 
-    parser = build_benchmark_parser()
-    args = parser.parse_args(forwarded_args)
-    run_from_namespace(args)
-
-
-def _run_combine_benchmarks(forwarded_args: List[str]) -> None:
-    _prepare_import_paths()
-    from benchmark.combine_three_benchmarks import build_parser as build_combine_parser
-    from benchmark.combine_three_benchmarks import combine_reports
-
-    parser = build_combine_parser()
-    args = parser.parse_args(forwarded_args)
-    out = combine_reports(
-        query10_report=args.query10_report,
-        full22_report=args.full22_report,
-        top5_report=args.top5_report,
-        output_report=args.output_report,
-    )
-    print(f"[combine] Combined report: {out}")
+    run_from_namespace(build_benchmark_parser().parse_args(forwarded_args))
 
 
 def _run_serve(forwarded_args: List[str]) -> None:
@@ -128,9 +65,7 @@ def _run_serve(forwarded_args: List[str]) -> None:
     from search_server import build_parser as build_server_parser
     from search_server import run_from_namespace
 
-    parser = build_server_parser()
-    args = parser.parse_args(forwarded_args)
-    run_from_namespace(args)
+    run_from_namespace(build_server_parser().parse_args(forwarded_args))
 
 
 def _run_search(args: argparse.Namespace) -> None:
@@ -146,7 +81,7 @@ def _run_search(args: argparse.Namespace) -> None:
         query_k = menu_to_k(query_k_menu)
 
     if not args.query_text and query_k is None:
-        raise ValueError("Provide --query-text, --query-k-file, or --query-k-menu-file for search command.")
+        raise ValueError("Provide --query-text, --query-k-file, or --query-k-menu-file.")
 
     engine = VFXSearchEngine(args.database_path)
     results = engine.search(
@@ -171,164 +106,68 @@ def _run_search(args: argparse.Namespace) -> None:
     print("Search results:")
     for idx, result in enumerate(results, start=1):
         print(f"{idx}. {result['id']} | distance={result['distance']:.4f}")
+        print(f"   d_sem={result.get('d_sem', 0.0):.4f} d_kin={result.get('d_kin', 0.0):.4f}")
         print(f"   tags={result['K'].get('tags', {})}")
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description=(
-            "Modular runner for VFXsearch (notebook-like workflow). "
-            "Use subcommands to run conversion, search, and frame cleaning as separate modules."
-        )
+        description="VFXsearch backend runner for conversion, local baseline benchmarking, serving, and search."
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("convert", help="Run Stage1 MultiK/Frames to Stage2 database conversion.")
+    subparsers.add_parser("clean-frames", help="Move frames similar to the no-VFX reference image.")
+    subparsers.add_parser("benchmark", help="Run the local Gemma4:12B + Qwen3 baseline benchmark.")
+    subparsers.add_parser("serve", help="Run the HTTP search backend.")
 
-    convert_parser = subparsers.add_parser(
-        "convert",
-        help="Run the Stage1->Stage2 converter module (forwards args to Search BE/convert_be.py).",
-    )
-
-    clean_parser = subparsers.add_parser(
-        "clean-frames",
-        help=(
-            "Remove/move frames similar to NO_FX reference image "
-            "(forwards args to Search BE/frame_cleaner.py)."
-        ),
-    )
-
-    subparsers.add_parser(
-        "benchmark-plus",
-        help="Run Search BE benchmark plus suites (query10/noisy/full22).",
-    )
-
-    subparsers.add_parser(
-        "benchmark-top5",
-        help="Run Search BE 5-intent x 5-weight Top5 timing benchmark.",
-    )
-
-    subparsers.add_parser(
-        "benchmark-k-menu",
-        help="Run S-only, K-menu-only, and S+K benchmark modes.",
-    )
-
-    subparsers.add_parser(
-        "benchmark",
-        help="One-command prompt/K benchmark runner with cases, progress files, and summary report.",
-    )
-
-    subparsers.add_parser(
-        "combine-benchmarks",
-        help="Combine Search BE query10/full22/top5 benchmark reports into one markdown file.",
-    )
-
-    subparsers.add_parser(
-        "serve",
-        help="Run HTTP search backend for Unity UI integration.",
-    )
-
-    default_database = str(REPO_ROOT / "Unity CLI" / "VFXData" / "MultiK")
-    default_llm_provider = os.getenv("LLM_PROVIDER", "google_ai_studio")
-    default_llm_model = os.getenv("LLM_MODEL", "gemma-4-31b-it")
+    default_llm_provider = os.getenv("LLM_PROVIDER", "ollama")
+    default_llm_model = os.getenv("LLM_MODEL", "gemma4:12b")
     default_google_api_key = os.getenv("GOOGLE_API_KEY", "")
-    search_parser = subparsers.add_parser(
-        "search",
-        help="Run search module with text query and optional K JSON query.",
-    )
-    search_parser.add_argument("--database-path", default=default_database, help="Path to database file or folder.")
+    search_parser = subparsers.add_parser("search", help="Run one search from the command line.")
+    search_parser.add_argument("--database-path", default=str(DEFAULT_DATABASE), help="Stage2 database JSON.")
     search_parser.add_argument("--query-text", default="", help="Natural-language query.")
-    search_parser.add_argument("--query-k-file", default="", help="Optional path to JSON file containing query K.")
-    search_parser.add_argument("--query-k-menu-file", default="", help="Optional path to JSON file containing K menu choices.")
+    search_parser.add_argument("--query-k-file", default="", help="Optional JSON file containing query K.")
+    search_parser.add_argument("--query-k-menu-file", default="", help="Optional JSON file containing K-menu choices.")
     search_parser.add_argument("--w-s", type=float, default=0.3, help="Semantic weight.")
     search_parser.add_argument("--w-k", type=float, default=0.7, help="Kinematic weight.")
     search_parser.add_argument("--top-k", type=int, default=5, help="Number of results to return.")
-    search_parser.add_argument("--llm-provider", default=default_llm_provider, choices=["ollama", "google_ai_studio"], help="LLM provider for text->K translation.")
-    search_parser.add_argument("--llm-model", default=default_llm_model, help="LLM model name.")
-    search_parser.add_argument("--llm-timeout-seconds", type=int, default=120, help="LLM request timeout in seconds.")
-    search_parser.add_argument("--llm-max-retries", type=int, default=2, help="Max retries for text->K translation.")
-    search_parser.add_argument("--google-api-key", default=default_google_api_key, help="Google API key (used with google_ai_studio provider).")
-    search_parser.add_argument("--output-json", default="", help="Optional output path for full JSON search results.")
-
+    search_parser.add_argument(
+        "--llm-provider",
+        default=default_llm_provider,
+        choices=["ollama", "google_ai_studio"],
+        help="Provider for optional text-to-K translation.",
+    )
+    search_parser.add_argument("--llm-model", default=default_llm_model, help="Model for optional text-to-K translation.")
+    search_parser.add_argument("--llm-timeout-seconds", type=int, default=120)
+    search_parser.add_argument("--llm-max-retries", type=int, default=2)
+    search_parser.add_argument("--google-api-key", default=default_google_api_key)
+    search_parser.add_argument("--output-json", default="", help="Optional output path for full JSON results.")
     return parser
 
 
 def main() -> None:
     _load_local_env()
-
-    if len(sys.argv) > 1:
+    forwarded = {"convert", "clean-frames", "benchmark", "serve"}
+    if len(sys.argv) > 1 and sys.argv[1] in forwarded:
         command = sys.argv[1]
         forwarded_args = sys.argv[2:]
-
         if command == "convert":
             _run_convert(forwarded_args)
             return
-
         if command == "clean-frames":
             _run_clean_frames(forwarded_args)
             return
-
-        if command == "benchmark-plus":
-            _run_benchmark_plus(forwarded_args)
-            return
-
-        if command == "benchmark-top5":
-            _run_benchmark_top5(forwarded_args)
-            return
-
-        if command == "benchmark-k-menu":
-            _run_benchmark_k_menu(forwarded_args)
-            return
-
         if command == "benchmark":
             _run_benchmark(forwarded_args)
             return
-
-        if command == "combine-benchmarks":
-            _run_combine_benchmarks(forwarded_args)
-            return
-
         if command == "serve":
             _run_serve(forwarded_args)
             return
 
-    parser = build_parser()
-    args = parser.parse_args()
-
-    if args.command == "convert":
-        _run_convert([])
-        return
-
-    if args.command == "clean-frames":
-        _run_clean_frames([])
-        return
-
-    if args.command == "benchmark-plus":
-        _run_benchmark_plus([])
-        return
-
-    if args.command == "benchmark-top5":
-        _run_benchmark_top5([])
-        return
-
-    if args.command == "benchmark-k-menu":
-        _run_benchmark_k_menu([])
-        return
-
-    if args.command == "benchmark":
-        _run_benchmark([])
-        return
-
-    if args.command == "combine-benchmarks":
-        _run_combine_benchmarks([])
-        return
-
-    if args.command == "serve":
-        _run_serve([])
-        return
-
+    args = build_parser().parse_args()
     if args.command == "search":
         _run_search(args)
         return
-
     raise ValueError(f"Unsupported command: {args.command}")
 
 

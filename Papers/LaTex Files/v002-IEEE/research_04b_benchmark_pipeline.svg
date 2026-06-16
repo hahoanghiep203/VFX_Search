@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title{font-family:Arial,Helvetica,sans-serif;font-size:36px;font-weight:700;fill:#0f172a}
+      .bandtitle{font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:700;fill:#334155}
+      .box{stroke:#334155;stroke-width:1.6;rx:10;ry:10}
+      .data{fill:#e2e8f0}
+      .s{fill:#dbeafe}
+      .k{fill:#fed7aa}
+      .run{fill:#f3e8ff}
+      .out{fill:#dcfce7}
+      .text{font-family:Arial,Helvetica,sans-serif;font-size:20px;fill:#0f172a}
+      .small{font-family:Arial,Helvetica,sans-serif;font-size:15px;fill:#475569}
+      .metric{font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:700;fill:#111827}
+      .line{stroke:#334155;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="900" fill="#f8fafc"/>
+  <text x="40" y="50" class="title">Prompt + K-Menu Benchmark Pipeline</text>
+  <text x="42" y="82" class="small">Benchmark figure for Section 4: dataset cleanup, case generation, S/K/fusion runs, progress writing, reports, and survey artifacts.</text>
+
+  <rect x="35" y="115" width="1330" height="235" fill="#ffffff" stroke="#cbd5e1" rx="14"/>
+  <rect x="35" y="370" width="1330" height="260" fill="#ffffff" stroke="#cbd5e1" rx="14"/>
+  <rect x="35" y="655" width="1330" height="235" fill="#ffffff" stroke="#cbd5e1" rx="14"/>
+
+  <text x="60" y="150" class="bandtitle">Stage A: Data Preparation</text>
+  <text x="60" y="405" class="bandtitle">Stage B: Benchmark Execution</text>
+  <text x="60" y="690" class="bandtitle">Stage C: Analysis and Survey</text>
+
+  <rect x="60" y="178" width="230" height="94" class="box data"/>
+  <text x="82" y="214" class="text">Raw Unity VFXData</text>
+  <text x="82" y="240" class="small">Frames + MultiK JSON</text>
+
+  <rect x="325" y="178" width="230" height="94" class="box data"/>
+  <text x="347" y="214" class="text">Audit + Cleanup</text>
+  <text x="347" y="240" class="small">remove failed / empty captures</text>
+
+  <rect x="590" y="178" width="230" height="94" class="box data"/>
+  <text x="612" y="214" class="text">Clean Dataset</text>
+  <text x="612" y="240" class="small">1004 VFX effects</text>
+
+  <rect x="835" y="158" width="255" height="132" class="box run"/>
+  <text x="857" y="192" class="text">Convert + Build DB</text>
+  <text x="857" y="218" class="small">S descriptions from contact sheets</text>
+  <text x="857" y="240" class="small">K normalization from MultiK</text>
+  <text x="857" y="262" class="small">resume + rate limit support</text>
+
+  <rect x="1120" y="146" width="240" height="74" class="box s"/>
+  <text x="1142" y="190" class="text">Normal Database</text>
+
+  <rect x="1120" y="246" width="240" height="74" class="box s"/>
+  <text x="1142" y="276" class="text">Qwen Embedded</text>
+  <text x="1142" y="302" class="text">Database</text>
+
+  <path d="M290 225 L325 225" class="line"/>
+  <path d="M555 225 L590 225" class="line"/>
+  <path d="M820 225 L835 225" class="line"/>
+  <path d="M1090 206 C1105 206 1105 183 1120 183" class="line"/>
+  <path d="M1090 238 C1105 238 1105 283 1120 283" class="line"/>
+
+  <rect x="80" y="430" width="300" height="130" class="box k"/>
+  <text x="102" y="462" class="text">Build Prompt + K Cases</text>
+  <text x="102" y="488" class="small">3 S levels: simple / medium / complex</text>
+  <text x="102" y="512" class="small">3 K levels: tags / core / full</text>
+  <text x="102" y="536" class="small">1004 x 3 x 3 = 9036 cases</text>
+
+  <rect x="425" y="430" width="270" height="130" class="box run"/>
+  <text x="447" y="462" class="text">Benchmark Runner</text>
+  <text x="447" y="488" class="small">query-source=user-file</text>
+  <text x="447" y="512" class="small">menu-source=user-file</text>
+  <text x="447" y="536" class="small">top-k = 5</text>
+
+  <rect x="740" y="415" width="300" height="160" class="box run"/>
+  <text x="762" y="446" class="text">Retrieval Settings</text>
+  <text x="762" y="472" class="small">S only: wS=1.0, wK=0.0</text>
+  <text x="762" y="494" class="small">K only: wS=0.0, wK=1.0</text>
+  <text x="762" y="516" class="small">S+K: 0.7 / 0.3</text>
+  <text x="762" y="538" class="small">S+K: 0.5 / 0.5</text>
+  <text x="762" y="560" class="small">S+K: 0.3 / 0.7</text>
+
+  <rect x="1090" y="405" width="280" height="94" class="box out"/>
+  <text x="1112" y="436" class="text">Progress JSON</text>
+  <text x="1112" y="462" class="small">completed cases, ETA,</text>
+  <text x="1112" y="484" class="small">current task</text>
+
+  <rect x="1090" y="525" width="280" height="94" class="box out"/>
+  <text x="1112" y="556" class="text">Rows JSONL</text>
+  <text x="1112" y="582" class="small">one completed benchmark</text>
+  <text x="1112" y="604" class="small">row per line</text>
+
+  <path d="M1240 320 C1240 345 900 345 600 345 C260 345 20 350 20 430 L20 495 L80 495" class="line"/>
+  <path d="M380 495 L425 495" class="line"/>
+  <path d="M695 495 L740 495" class="line"/>
+  <path d="M1040 458 C1060 458 1068 452 1090 452" class="line"/>
+  <path d="M1040 532 C1060 532 1068 572 1090 572" class="line"/>
+
+  <rect x="80" y="720" width="260" height="100" class="box out"/>
+  <text x="102" y="752" class="text">Final Raw JSON</text>
+  <text x="102" y="778" class="small">all rows + run summaries</text>
+  <text x="102" y="800" class="small">45180 rows per full run</text>
+
+  <rect x="380" y="720" width="260" height="100" class="box out"/>
+  <text x="402" y="752" class="text">Markdown Report</text>
+  <text x="402" y="778" class="small">Strict@1, Strict@3, MRR@5</text>
+  <text x="402" y="800" class="small">Avg score by weight</text>
+
+  <rect x="680" y="720" width="260" height="100" class="box out"/>
+  <text x="702" y="752" class="text">Model Summary</text>
+  <text x="702" y="778" class="small">normal vs Qwen comparison</text>
+  <text x="702" y="800" class="small">prompt and K granularity</text>
+
+  <rect x="980" y="720" width="280" height="100" class="box out"/>
+  <text x="1002" y="752" class="text">Survey Website</text>
+  <text x="1002" y="778" class="small">View-2 GIF previews + ratings</text>
+  <text x="1002" y="800" class="small">human opinion benchmark</text>
+
+  <path d="M1230 619 C1230 642 870 642 550 642 C230 642 20 650 20 705 L20 770 L80 770" class="line"/>
+  <path d="M340 770 L380 770" class="line"/>
+  <path d="M640 770 L680 770" class="line"/>
+  <path d="M940 770 L980 770" class="line"/>
+
+  <rect x="60" y="845" width="1280" height="42" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+  <text x="82" y="872" class="metric">Main result fields: Strict@1, Strict@3, MRR@5, Relaxed@1, Relaxed@3, Avg score. Main cases: 9036. Main rows: 45180.</text>
+</svg>

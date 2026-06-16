@@ -1,100 +1,206 @@
 # §5 Limitations and Future Work, §6 Conclusion
 
-Prototype status: directional viability demonstrated, but several limitations bound how far the [04_experiments.md](04_experiments.md) numbers generalize.
+Prototype status: the clean1004 benchmark demonstrates a working AI-assisted semantic--kinematic retrieval pipeline, but several limitations bound how far the current numbers generalize.
 
 ---
 
 ## 5.1 Limitations
 
-### Incomplete kinematic capture
-- Stage 1 sampler operates only on `ParticleSystem`; activates but **never reads from `VisualEffect` (VFX Graph)**.
-- Primary cause of earlier K-only collapse in v001 Full22, and still a risk for any asset whose visible behavior is not fully exposed to the sampler.
-- Sampling capped at **2 seconds**.
-- Shape classification reduces every effect to one of **{circle, sphere, cylinder}**.
-- Color distance uses **only the hue channel**.
-- Together these compress the kinematic signal.
+### No human relevance labels yet
 
-### Query-K alignment remains the main bottleneck
-- Current Full44 oracle K retrieval is perfect (`Strict@1/@3/@5 = 1.0000`), so stored K and the distance function are internally coherent when query K is aligned.
-- Natural-language query K is much weaker: Google `gemma-4-31b-it` query K reaches only `Strict@1 = 0.1364` under K-only Full44 retrieval.
-- Short ID-style queries often do not specify component count, motion curves, duration, count curves, role structure, or color history.
-- The LLM therefore produces a plausible imagined descriptor, while the database stores measured Unity telemetry. These two distributions are related but not calibrated.
+This is the strongest current limitation.
 
-### Semantic channel and dataset scale
-- The current Full44 database uses real Qwen3 4B semantic embeddings, improving over the earlier hashed fallback path.
-- Strong semantic-only performance still partly reflects vocabulary consistency between generated descriptions and ID-like benchmark queries.
-- The current library has 44 effects: larger than v001 Full22, but still much smaller than a production VFX marketplace or studio asset library.
-- Some semantic audit cases still need manual review because file ids, generated descriptions, and measured visual palettes can disagree.
-- Import failures and engine-specific asset issues may exclude shader- and pipeline-sensitive assets, creating selection bias.
-- Weight pairs tested at coarse intervals, so the reported best setting is best-of-tested, not a global optimum.
+The clean1004 benchmark evaluates exact-id retrieval: it checks whether the known target prefab appears at rank 1, rank 3, or inside the top 5. That is useful for controlled evaluation, but VFX search is not only exact-target lookup. A different effect may still satisfy the user's idea if it has similar color, shape, motion, timing, intensity, or gameplay purpose.
 
-### External LLM dependency + missing artist evaluation
-- Both offline description generation and online query translation depend on external LLM calls.
-- Translation dominated the v001 timing run (about 2.17 s under Google AI Studio `gemma-4-31b-it`); current timing depends on provider, cache state, model, and rate limit.
-- Provider outages or parse failures cascade into degraded representations.
-- Evaluation is **entirely automated retrieval metrics (Hit@k, MRR@5)**. These measure whether the target ranks correctly but **not edit effort, iteration count, or perceived relevance** for practicing artists — the actual determinants of creative utility.
-- **No structured user study has been conducted.**
+Without human relevance labels:
+
+- `Relaxed@k` is not yet meaningful.
+- The system cannot measure whether non-target results are useful alternatives.
+- The report cannot claim reduced artist search time or adaptation effort.
+- K-menu and S+K improvements are retrieval signals, not yet validated creative-utility results.
+
+The survey website should therefore become the next major evaluation step. Reviewers should see the target preview, target description, and top-k results from S-only, K-only, and S+K systems, then select useful alternatives and rate result quality.
+
+### Explicit K-menu does not fully solve automatic text-to-K
+
+The clean1004 benchmark uses explicit K-menu fields generated from target records. This is valuable because it shows that the normalized K representation and K distance are highly discriminative when query-side K is aligned.
+
+However, the result should be framed carefully:
+
+- K-menu search **partially solves** the query-side K problem by exposing behavior controls directly to the user.
+- It does **not** prove that arbitrary free text can be converted into complete and accurate K automatically.
+- Automatic prompt-to-K remains a future improvement, especially for short queries such as `fireball`, `blue shield`, or `green magic aura`.
+
+The practical workflow should therefore be text-first search followed by K-menu refinement, not hidden text-to-K-only search.
+
+### Dataset licensing and intellectual-property risk
+
+The clean1004 dataset is built from VFX assets gathered from internet sources and multiple collections. This improves diversity, but it creates a reporting and deployment limitation.
+
+The final report should clarify:
+
+- whether the assets are used only for internal research and benchmarking,
+- whether asset files, previews, or derived artifacts will be redistributed,
+- whether each collection has known license terms,
+- whether public release should include only metadata/results rather than raw assets.
+
+This is not only a legal issue. Licensing constraints affect reproducibility because other researchers may not be able to access the same asset collection.
+
+### Dataset quality, duplication, and coverage bias
+
+Using multiple collections helps avoid a single-pack benchmark, but it can introduce:
+
+- duplicated or near-duplicated VFX,
+- uneven category coverage,
+- inconsistent art style,
+- inconsistent naming conventions,
+- weak captures or visually unclear effects,
+- overrepresentation of common categories such as fire, magic, hits, or slashes.
+
+The final report should not claim full production-library generalization yet. It can claim a 1004-effect Unity benchmark assembled from multiple VFX sources, with the caveat that category balance and duplicate analysis need further audit.
+
+### Telemetry is bounded by what the host engine exposes
+
+`K` is recordable runtime behavior. This is a strength because it avoids fragile file parsing, but it also means K is limited by what the extractor and host engine can observe.
+
+Some behavior may remain partially hidden:
+
+- shader-only color or dissolve logic,
+- GPU-side VFX Graph / Niagara internals,
+- procedural geometry with no direct component telemetry,
+- custom scripts that affect appearance indirectly,
+- post-processing or lighting interactions,
+- effects whose visible behavior depends on scene context.
+
+This will always be a challenge for black-box VFX indexing. The goal is not perfect reconstruction; the goal is a useful behavioral fingerprint for search and refinement.
+
+### Model dependency and generated-description bias
+
+Semantic descriptions depend on the VLM, prompt, contact-sheet layout, and visual quality of captured frames. Different models may describe the same effect differently, and longer generated descriptions may overfit exact target identity in automatic benchmarks.
+
+The report should state:
+
+- S-only results depend on description quality and embedding model choice.
+- Qwen improves the semantic channel in the current benchmark, but model comparisons should keep dataset, descriptions, query cases, and weights fixed.
+- Generated text should be audited for mismatches between asset name, visible color, and described behavior.
+
+### Exact benchmark does not yet measure end-user workflow
+
+The intended workflow is:
+
+1. user searches with text,
+2. user inspects visual results,
+3. user refines with K menus,
+4. system reranks with S+K,
+5. future AI assistance suggests adaptation edits.
+
+The current automatic benchmark measures ranking accuracy, not the full workflow. It does not yet measure search time, number of iterations, perceived relevance, edit effort, or final artist satisfaction.
 
 ---
 
 ## 5.2 Future Work
 
-Priority ordering matters — §5.2.1 is the highest-impact next step because later changes depend on a real semantic distribution.
+### 5.2.1 Human relevance survey and relaxed labels
 
-### 5.2.1 Same-model semantic regeneration + Z-score calibration
-The current Full44 benchmark uses local `gemma4:e4b` for database descriptions, Qwen3 4B for semantic embeddings, and Google `gemma-4-31b-it` for the latest online query-K run. For final paper-quality numbers, regenerate the semantic descriptions with the same online model used for query-K generation, then re-embed with Qwen3 4B and rebuild the database.
+Highest priority: collect human labels.
 
-Because real embeddings and K distances have different empirical distributions, apply **Z-score normalization** before fusion so $(w_S, w_K)$ control equal contributions:
+The survey should ask reviewers to judge whether retrieved results are useful alternatives, not only whether the exact target appears. These labels can produce:
 
-$$\tilde d = \frac{d - \mu}{\sigma} \qquad \text{score}(i \mid q) = w_S\,\tilde d_S(i, q) + w_K\,\tilde d_K(i, q)$$
+- relaxed target sets,
+- `Relaxed@1`, `Relaxed@3`, `Relaxed@5`,
+- system preference comparisons,
+- qualitative failure cases,
+- evidence for whether K-menu refinement improves perceived usefulness.
 
-Calibration stats stored alongside the library index, refreshed on embedding-pipeline rebuild.
+This directly addresses the strongest limitation.
 
-**Implication**: the current finding that semantic-only is optimal should be re-established after same-model regeneration and calibration before the kinematic formula is retuned.
+### 5.2.2 Search-engine and retrieval literature expansion
 
-### 5.2.2 Complete kinematic capture + dataset expansion
-- Extend sampler to read from **VFX Graph components** (bounding box, dominant color, lifetime).
-- Make **duration cap per-effect configurable** (lift 2 s ceiling).
-- Incorporate **saturation and value** alongside hue in color distance.
-- Broaden **shape vocabulary** beyond 3 classes.
-- Add query-K calibration: generate K from richer text prompts, map short queries to coarse K tags before full component matching, or rerank K only within the top semantic candidates.
+The related-work section should add a search/retrieval foundation:
 
-Validate on an expanded library of **100–200 effects** with explicit coverage:
-- Effect categories: hit, explosion, projectile, aura, environmental, UI.
-- Element types: fire, ice, electric, earth, shadow, arcane.
-- Document per-asset import compatibility instead of silently filtering.
+- lexical ranking and BM25,
+- vector-space retrieval,
+- dense semantic retrieval,
+- approximate nearest-neighbor indexing,
+- faceted search,
+- exploratory search,
+- relevance feedback and interactive refinement.
 
-### 5.2.3 Artist-facing interface + cross-engine scaling
-- **Visual UI** presenting top-k thumbnails with kinematic tags, previewable in-engine, supporting iterative refinement queries ("find more like this, but faster") — required before an artist user study can measure whether the system reduces search/adaptation time in practice.
-- **Cross-engine demonstration**: adapt Stage 1 extraction to **Blender** (via `bpy.context.scene.frame_set`) and **Unreal Niagara** — would show the downstream retrieval stack is tool-agnostic. Stage 2 JSON schema (`id`, `S`, `K`, `prefabPath`) serves as neutral interchange format.
+This matters because the final interface is closer to a search engine with filters than to a pure generative AI system.
+
+### 5.2.3 Better prompt-to-K assistance
+
+K menus already give users direct control, but the system can still assist by suggesting likely K choices from text.
+
+Future options:
+
+- map short queries to coarse K tags first,
+- let the user confirm or edit suggested K facets,
+- generate K only after a semantic top-k candidate set is available,
+- rerank with K only inside the top semantic candidates,
+- learn prompt-to-K calibration from future human-labeled interactions.
+
+The target should be assisted K selection, not fully hidden automatic K generation.
+
+### 5.2.4 Cross-engine and 3D-application extraction
+
+Unity is the current implementation, but the final research direction is broader:
+
+- Unreal Engine / Niagara extraction,
+- Blender particle or geometry-node extraction,
+- other runtime-capable 3D tools,
+- standardized Stage-2 JSON schema: `id`, `source`, `S`, `K`, artifact paths, provenance.
+
+Only the capture layer should change. The downstream semantic description, embedding, K normalization, database record, search, ranking, and benchmark analysis should remain mostly engine-independent.
+
+### 5.2.5 Telemetry expansion
+
+Improve K coverage by adding or strengthening:
+
+- VFX Graph / Niagara observable bounds and color proxies,
+- shader/dissolve/alpha behavior when observable,
+- saturation/value in color distance, not only hue,
+- richer shape vocabulary such as ring, cone, disc, beam, trail, pillar,
+- scene-context metadata when effects depend on lighting or post-processing,
+- duplicate and near-duplicate detection.
+
+### 5.2.6 AI-assisted adaptation after retrieval
+
+After a user selects a candidate, future AI assistance can compare user intent and candidate behavior:
+
+$$\Delta K = K_q - K_{v^*}$$
+
+Then the system can suggest edits such as:
+
+- make the effect faster/slower,
+- increase/decrease duration,
+- shift color,
+- add/remove trail behavior,
+- make motion more radial or directional,
+- reduce component density,
+- adjust emission rate or lifetime.
+
+This should be framed as a roadmap, not a completed result.
 
 ---
 
 ## §6 Conclusion
 
-- **Black-box dual-representation pipeline** for complex VFX retrieval, interacting with each asset only through the host engine's runtime simulation API.
-- From sampled time steps and **V = 8 camera viewpoints** (v001: 20 x 8 frames/effect; current Full44: 40 x 8 frames/effect), construct $R = (S, K)$:
-  - $S$ = semantic embedding from vision-language descriptions of rendered frames
-  - $K$ = structured multi-component kinematic descriptor with per-component motion trails, color histories, shape labels across every simulatable element
-- Retrieve via **explicit user-controlled weighted fusion** of the two channel distances.
+This project extends semantic--kinematic retrieval beyond particle-effect-specific systems such as KinemaFX toward a broader black-box VFX retrieval pipeline for game engines and 3D applications.
 
-### Headline findings (prototype scale)
-- **Semantic-only weighting dominates exact identity search** on the current Full44 benchmark (`Strict@1 = 0.9545`, `Strict@3 = 1.0000`).
-- A light kinematic component remains viable with online query-K generation (`Strict@1 = 0.9091`, `Strict@3 = 0.9773` at `(0.7, 0.3)` with Google `gemma-4-31b-it` query K).
-- Oracle K retrieval is perfect (`Strict@1/@3/@5 = 1.0000`), showing stored measured K is valid when query K is aligned.
-- K-heavy natural-language retrieval remains unsolved because query-side K is not calibrated to measured Unity telemetry.
-- Retrieval computation is cheap at current scale; LLM query translation is the main latency cost when enabled.
+The core method treats each VFX asset as an executable runtime object. The system captures rendered evidence and recordable behavior, then stores:
 
-### Honest caveats
-- Full44 is still small compared with production libraries.
-- Query-K alignment is the main bottleneck.
-- Incomplete VFX Graph kinematic capture remains a risk.
-- No artist user study yet.
+- `S`: semantic meaning from AI-generated visual descriptions and text embeddings,
+- `K`: recordable kinematic/runtime behavior exposed through structured descriptors and K-menu fields.
 
-Authors hope the black-box, dual-representation design inspires further research on intent-driven VFX retrieval and adaptation.
+The clean1004 benchmark is the main result. It shows that:
 
----
+- semantic text retrieval supports natural-language intent,
+- explicit K-menu input is highly discriminative for behavior/similarity search,
+- richer S prompts and richer K menus improve retrieval quality,
+- fused S+K search is strongest when both channels are aligned,
+- K-menu search partially solves user-side K control, while fully automatic text-to-K remains future work.
 
-## Acknowledgments
+The practical design lesson is text-first search followed by K-menu refinement. Users should be able to search like they do in familiar systems: begin with a phrase, inspect results, then narrow using structured filters. For VFX, those filters should expose behavior: motion, speed, duration, shape, color, effect type, count curve, and component complexity.
 
-Authors thank Hanoi University of Science and Technology for supporting this research; colleagues and reviewers for constructive feedback on pipeline design and benchmark methodology.
+The main unresolved evidence gap is human relevance. Exact target retrieval is useful, but final claims about creative utility require artist/user labels showing whether returned effects are visually and behaviorally acceptable alternatives.

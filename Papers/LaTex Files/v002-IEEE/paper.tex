@@ -1,500 +1,173 @@
-%%
-%% AI-Powered Retrieval Pipeline of Complex Visual Effects
-%% v002 IEEE version
-%%
 \documentclass[conference]{IEEEtran}
 
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{textcomp}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
 \usepackage{array}
-\usepackage{listings}
 \usepackage[hidelinks]{hyperref}
 
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\lstset{
-  basicstyle=\ttfamily\footnotesize,
-  breaklines=true,
-  frame=single,
-  backgroundcolor=\color{gray!5},
-  showstringspaces=false
-}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 
 \begin{document}
 
-\title{Semantic--Kinematic Retrieval for Complex Unity Visual Effects}
+\title{AI-Assisted Semantic--Kinematic Retrieval for Game-Engine Visual Effects}
 
 \author{
-\IEEEauthorblockN{Ha Hoang Hiep, Doan Nguyen Nam, Van Dinh Nguyen}
+\IEEEauthorblockN{Hiep Hoang Ha, Nam Nguyen Doan, Anh Chi Le, Van Dinh Nguyen}
 \IEEEauthorblockA{School of Electrical and Electronic Engineering\\
 Hanoi University of Science and Technology, Hanoi, Vietnam\\
-Email: \{Hiep.HH224270, Nam.DN224298, van.nguyendinh\}@sis.hust.edu.vn}
+Email: \{Hiep.HH224270, Nam.DN224298, Anh.LC224296, van.nguyendinh\}@sis.hust.edu.vn}
 }
 
 \maketitle
 
 \begin{abstract}
-Searching for visual effects (VFX) is difficult because production effects are not simple image assets: a single prefab can combine particle systems, meshes, trails, lights, material animation, shader-driven transparency, nested child objects, and timing-dependent behavior. File names and manual tags are often too sparse to express the difference between, for example, a fireball, a fire ring, a projectile trail, and an expanding area-of-effect burst. This paper presents a simulation-based retrieval pipeline for Unity VFX assets that represents each prefab with two complementary channels. The semantic channel $S$ describes what the effect looks like and how a user would name it; it is generated from multi-view frame/contact-sheet evidence using a vision-language model and then embedded for text retrieval. The kinematic channel $K$ describes how the effect behaves over time; it stores normalized runtime measurements including duration, component roles, shapes, motion trails, color histories, count curves, and faceted tags. At query time, the system supports semantic text search, structured K-menu search, and weighted $S+K$ fusion. We evaluate the pipeline on a cleaned 1004-prefab Unity VFX dataset with 9036 explicit prompt/K-menu query cases, plus legacy Full44 and diagnostic benchmarks. Results show that structured K-menu input is highly effective when query-side K is explicit and aligned with the stored telemetry, while semantic-only retrieval remains important for natural-language intent. The findings support a practical conclusion: VFX retrieval should expose semantic and kinematic controls separately, because user intent often contains both meaning and motion but these signals fail differently.
+Visual effects (VFX) in games and 3D applications are difficult to search because they combine particles, meshes, shaders, lighting, timing, procedural animation, and nested emitters. File names and manual tags often miss how an effect moves, expands, changes color, or behaves over time. Prior work such as KinemaFX shows that semantic and kinematic information can support particle-effect exploration, but production VFX libraries need a broader engine-level retrieval pipeline for heterogeneous assets. This paper presents an AI-assisted black-box retrieval method that runs each Unity VFX asset, captures rendered evidence and recordable runtime behavior, and stores a semantic representation $S$ from vision-language descriptions plus a kinematic representation $K$ from duration, motion, color evolution, component activity, shape, and tags. Users search with natural language first and then refine results with explicit K-menu controls, similar to faceted search. Experiments on the clean1004 Unity VFX benchmark show that semantic retrieval supports natural-language intent, explicit K-menu input is highly discriminative for behavioral similarity, and fused $S+K$ retrieval is strongest when both channels are aligned.
 \end{abstract}
 
 \begin{IEEEkeywords}
-visual effects, information retrieval, semantic search, kinematic descriptors, vision-language models, Unity, particle systems
+Computer graphics, information retrieval, visual effects, large language models, vision-language models
 \end{IEEEkeywords}
 
-% =============================================================================
 \section{Introduction}
-% =============================================================================
 
-Visual effects (VFX) are central to games, animation, film, and interactive media. They communicate events and state changes such as attacks, impacts, spells, movement, pickups, damage, healing, portals, warnings, and environmental reactions. Although many VFX are visually small, they are technically complex. A single Unity prefab may include several particle systems, shader-animated meshes, light sources, trail renderers, nested sub-objects, texture sheets, material parameters, and timing rules. The same visible intent can also be implemented through different internal mechanisms across asset packs and render pipelines.
+Visual effects are central to games and interactive 3D applications. They communicate attacks, impacts, portals, shields, pickups, warnings, motion, and environmental changes. Although an individual effect may appear small on screen, its implementation can include multiple particle systems, mesh renderers, shader-driven material changes, trail renderers, lights, animation clips, nested emitters, and timing rules. These properties make VFX different from ordinary image, mesh, or texture assets.
 
-This complexity makes VFX retrieval harder than ordinary image or mesh search. Asset names are often inconsistent, such as \textit{FX\_01}, \textit{Explosion\_v3}, or \textit{Magic\_Hit\_Blue}. Even descriptive names are incomplete: two effects called ``fireball'' may differ in trajectory, expansion, lifetime, color transition, secondary smoke, or impact behavior. Manual folder browsing does not scale when the library contains hundreds or thousands of prefabs. Non-expert users may know the desired intent---for example, ``slow blue healing circle,'' ``fast orange slash,'' or ``red portal with smoke''---but not the engine parameters required to find or edit it.
+The practical search problem is that VFX libraries are often organized by folders, short file names, or manually assigned tags. These labels are useful but incomplete. Two assets called ``fireball'' may differ in speed, lifetime, smoke, trail behavior, explosion shape, and color transition. Conversely, a fire spiral and an ice spiral may have similar motion but different semantic appearance. A user may know the intended effect, such as ``fast orange slash'' or ``slow blue defensive shield,'' without knowing the engine parameters or the asset-pack naming convention.
 
-Recent generative systems can synthesize images, videos, and 3D objects from text~\cite{poole2022dreamfusion,lin2022magic3d,bartal2022text2live}, but production-ready real-time VFX still need engine constraints, authored particle behavior, material setup, and runtime performance. Therefore retrieval and reuse of authored VFX assets remains a practical workflow. The challenge is to index effects by what users perceive and by how the effect moves, rather than by file names or internal implementation details.
+This work treats VFX search as a dual-representation retrieval problem. The semantic channel $S$ describes what the effect looks like and how a user might name it. The kinematic channel $K$ describes measurable runtime behavior, including duration, motion, shape, component roles, count curves, and color evolution. The intended workflow is text-first search followed by K-menu refinement. The menu does not replace natural language; it exposes behavioral filters that natural language alone may express weakly or ambiguously.
 
-\subsection{Semantic and Kinematic Intent}
+Our contributions are: (1) a black-box Unity capture pipeline that records rendered frames and runtime-observable behavior without parsing prefab files or shader graphs; (2) a dual representation $R=(S,K)$ combining vision-language semantic descriptions with normalized kinematic descriptors; (3) a retrieval backend supporting $S$-only, $K$-only, and weighted $S+K$ modes; and (4) a clean1004 benchmark over 1004 Unity VFX effects and 9036 prompt/K-menu query cases.
 
-We separate VFX retrieval into two complementary dimensions:
-\begin{itemize}
-    \item \textbf{Semantic representation} ($S$): appearance, material impression, element type, color, and perceived gameplay purpose.
-    \item \textbf{Kinematic representation} ($K$): motion, expansion, duration, component activity, color evolution, count curves, and shape over time.
-\end{itemize}
-
-These dimensions are related but not interchangeable. A fire spiral and an ice spiral can share a kinematic structure while differing semantically. A fireball and a fire ring can share semantic tags but differ in trajectory, shape, and lifetime. Text-only retrieval tends to overemphasize semantic labels, while motion-only retrieval can return behaviorally similar but visually wrong effects. Prior work such as KinemaFX~\cite{zhang2025kinemafx} similarly highlights the importance of motion information in VFX exploration. Our system adapts this idea to a retrieval setting where the VFX library is treated as a collection of executable black-box prefabs.
-
-\subsection{Contributions}
-
-This paper makes four contributions:
-\begin{enumerate}
-    \item A black-box Unity capture pipeline that records rendered frames and runtime-observable kinematic data from heterogeneous VFX prefabs without parsing prefab YAML or shader graphs.
-    \item A dual database representation $R=(S,K)$ that stores vision-language semantic descriptions and structured kinematic telemetry for each effect.
-    \item A search backend supporting $S$-only text retrieval, $K$-only menu/tag retrieval, and weighted $S+K$ fusion.
-    \item A benchmark methodology over a cleaned 1004-effect dataset with explicit prompt levels, K-menu levels, multiple fusion weights, and progress-writing artifacts for long runs.
-\end{enumerate}
-
-The main empirical claim is not that one channel dominates all use cases. Instead, the evidence shows that $S$ and $K$ answer different retrieval questions. Semantic search is natural for free-text user intent. Structured K-menu search is powerful when the user can specify behavior through tags and controls. Fusion is useful but must be calibrated because poorly aligned query-side K can overpower correct semantic evidence.
-
-% =============================================================================
 \section{Related Work}
-% =============================================================================
 
-\subsection{Design Space Exploration}
+Particle systems have been a standard representation for fuzzy and dynamic phenomena since Reeves~\cite{reeves}. Modern real-time VFX extend this idea with nested components, shaders, GPU simulation, lights, and material animation. Search and reuse therefore require both visual and behavioral understanding.
 
-High-dimensional visual design has long been studied as a browsing and optimization problem. Design Galleries~\cite{marks1997design} proposed generating and arranging parameter-space samples for visual comparison. Sequential Gallery~\cite{koyama2020sequential} and related Bayesian optimization methods provide interactive refinement for visual design. Design Adjectives~\cite{shimizu2020adjectives} maps subjective language to parameter spaces, including particle systems. Our work follows this intent-driven direction but focuses on retrieval from an existing VFX library rather than direct parameter optimization. It also separates semantic and kinematic matching so that users can search by appearance, behavior, or both.
+Intent-driven design tools show that interactive visual search benefits from parameter-space exploration. Design Galleries~\cite{designgalleries} and Sequential Gallery~\cite{sequentialgallery} organize visual alternatives for comparison, while Design Adjectives~\cite{designadjectives} maps descriptive words to parameter spaces. Our work is related, but instead of optimizing a parameterized generator, it retrieves from existing game-engine assets.
 
-\subsection{Vision-Language Retrieval}
+Vision-language retrieval methods such as CLIP~\cite{clip} support text-to-image matching, and dense retrieval and approximate nearest-neighbor methods provide scalable ranking mechanisms~\cite{dpr,hnsw}. VFX retrieval is harder than single-image retrieval because temporal behavior matters. A single still frame can miss whether an effect expands, loops, emits trails, or ends in an impact. We therefore describe rendered evidence over time and pair it with runtime telemetry.
 
-CLIP~\cite{radford2021clip} and later video-language retrieval work~\cite{tsang2021clip2video,zhang2022clipguide,wang2024unified} show that language can be aligned with visual content for retrieval. VFX, however, are temporal and multi-component: a single frame often misses the key behavior. Our pipeline therefore uses ordered multi-view frame contact sheets to generate textual descriptions with a vision-language model before embedding the description. This intermediate text is also auditable: if retrieval fails, the generated description can be inspected by a human.
+KinemaFX~\cite{kinemafx} is the closest related work because it explicitly combines semantic and kinematic information for particle-effect exploration. This paper differs in emphasis. Rather than relying on a user-drawn trajectory as the primary query signal, the proposed system indexes a production-style Unity library by running each prefab as a black box. The query workflow starts from natural language and adds explicit K-menu controls when the user wants behavioral refinement.
 
-\subsection{VFX Authoring and Motion-Based Interfaces}
+\section{Semantic--Kinematic Pipeline}
 
-Particle systems were introduced by Reeves~\cite{reeves1983particles} and remain a foundation for real-time effects. Modern engines add layers of emitters, shader animation, GPU simulation, and material effects. KinemaFX~\cite{zhang2025kinemafx} is the closest related system, combining language and trajectory input for particle effect exploration. Our work differs in three ways. First, it indexes existing Unity prefabs by running them rather than requiring a user sketch. Second, it uses rendered frames for semantic description and runtime telemetry for K, avoiding direct dependence on internal asset schemas. Third, it exposes the semantic/kinematic weight as a user-controllable retrieval parameter instead of hiding the balance in a single learned score.
-
-% =============================================================================
-\section{System Overview}
-% =============================================================================
-
-Let $V=\{v_i\}_{i=1}^{N}$ be a VFX library. For every prefab $v_i$, the system builds a dual record
+Let $V=\{v_i\}_{i=1}^{N}$ be a library of VFX assets. For each effect $v_i$, the system builds a record
 \begin{equation}
     R_i=(S_i,K_i),
 \end{equation}
-where $S_i$ is the semantic representation and $K_i$ is the kinematic representation. The system has two stages:
-\begin{enumerate}
-    \item \textbf{Offline indexing}: Unity runs the prefab, captures frames, extracts telemetry, generates semantic text, embeds the semantic text, normalizes K, and writes one database record per effect.
-    \item \textbf{Online retrieval}: the user provides text and optionally K-menu choices; the backend computes $d_S$ and/or $d_K$ to every database record, fuses distances with weights, and returns top-$k$ results.
-\end{enumerate}
+where $S_i$ is the semantic representation and $K_i$ is the kinematic representation. The pipeline has an offline indexing stage and an online retrieval stage, summarized in Fig.~\ref{fig:pipeline}.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.96\textwidth]{figure1.PNG}
-\caption{Dual-channel VFX retrieval pipeline. The offline stage treats each Unity prefab as an executable black box, captures multi-view frames and runtime behavior, and stores $R=(S,K)$ in a searchable database. The online stage converts text and optional K-menu input into query representations, computes semantic and kinematic distances, fuses them with user weights, and returns ranked effects.}
+\includegraphics[width=0.96\textwidth]{research_03b_methodology_pipeline.pdf}
+\caption{Semantic--kinematic VFX search pipeline. The offline stage runs Unity VFX assets, captures frame evidence and runtime behavior, then stores semantic and kinematic records. The online stage retrieves ranked effects by text search, K-menu search, or weighted fusion.}
 \label{fig:pipeline}
 \end{figure*}
 
-The practical implementation is split across Unity and Search BE. Unity is responsible for simulation, frame capture, and raw MultiK telemetry. Search BE is responsible for conversion, semantic description generation, embedding, K normalization, database construction, search, benchmarks, and survey deliverables.
+\subsection{Black-Box Capture}
 
-% =============================================================================
-\section{Offline Indexing}
-% =============================================================================
+The input unit is a Unity VFX prefab. A prefab may contain particle systems, visual-effect graphs, mesh renderers, trail renderers, lights, materials, scripts, and child objects. Instead of parsing engine files, the system instantiates the prefab in a controlled scene and observes its runtime behavior. This black-box choice makes the method less dependent on asset-pack structure, Unity version, or shader implementation. If the host engine can run and render the effect, the indexer can collect evidence.
 
-\subsection{VFX Prefab as Input}
+During capture, the system samples the effect at fixed time steps and multiple camera views. Rendered frames are grouped into contact sheets so that a vision-language model can describe temporal appearance in one compact input. Runtime telemetry is captured through MultiK-style records, including component type, role, active time, world position, scale, bounds, color trail, alpha behavior, count curve, and tags. Shader-only or hidden GPU behavior may still be imperfectly observed, but the method captures the engine-visible behavior that is available at runtime.
 
-The input unit is a Unity VFX prefab. A prefab is a reusable asset object that can instantiate a complete effect in a scene. It may contain multiple child objects and component types, including \texttt{ParticleSystem}, \texttt{VisualEffect}, \texttt{MeshRenderer}, \texttt{TrailRenderer}, \texttt{Light}, materials, animation clips, and scripts. The system preserves the prefab id and source path, but it does not rely on the internal file format as the main representation. Instead, the prefab is treated as an executable object: run it, observe it, and describe the result.
+\subsection{Semantic and Kinematic Records}
 
-This black-box choice is important because production asset packs are heterogeneous. Parsing YAML or shader graphs requires engine-version-specific assumptions and fails when an effect is compiled, nested, or shader-driven. Runtime observation gives a more stable interface: if the engine can simulate and render the effect, the indexer can collect evidence.
+The semantic representation $S_i$ is generated from visual evidence. A vision-language model describes the contact sheet with appearance, color, element type, likely usage, and motion cues. The description is embedded by the search backend, producing a vector representation for natural-language retrieval. This intermediate text is useful because it is inspectable: a failed retrieval can be traced to a weak or incorrect generated description.
 
-\subsection{Simulation and Frame Capture}
-
-Each prefab is loaded into a controlled capture scene and simulated with fixed timing and camera placement. The current full capture workflow records 40 time steps and 8 orbiting camera views, producing up to 320 rendered frames per effect. The time samples use mid-interval sampling:
+The kinematic representation $K_i$ stores measurable behavior. In the current implementation,
 \begin{equation}
-    t_k=\frac{T}{N}(k+0.5), \quad k=0,\ldots,N-1,
+K_i=\{\mathrm{duration}, \{c_j\}_{j=1}^{M_i}, \mathrm{tags}\},
 \end{equation}
-where $T$ is the effect duration estimate and $N$ is the number of temporal samples. The offset avoids the empty start and empty end of short-lived effects.
+where each component $c_j$ stores normalized fields such as role, shape, motion, speed, color trail, count curve, and component weight. Tags summarize interpretable facets such as color, projectile, slash, shield, smoke, portal, rise, expand, loop, or burst. These facets are exposed to the user as K-menu controls.
 
-The 8 camera views make the semantic capture less dependent on one viewpoint. The workflow can also group frames into contact sheets. A contact sheet preserves temporal order and camera view while reducing the number of model calls needed for semantic description. The survey interface later reuses a readable 45-degree view as GIF or preview media because it gives humans a compact view of motion.
+\subsection{Retrieval}
 
-\subsection{Kinematic Telemetry}
-
-The raw MultiK capture stores runtime-observable behavior. The available fields vary by component type, but the current normalized schema can include:
-\begin{itemize}
-    \item component id and type;
-    \item role such as core, trail, flash, aura, debris, or light;
-    \item duration and active time window;
-    \item world-space position, scale, and bounds;
-    \item shape label;
-    \item HSVA color trail;
-    \item alpha and emissive behavior;
-    \item count or alive curve;
-    \item component weight;
-    \item inferred color, motion, speed, element, and type tags.
-\end{itemize}
-
-The raw telemetry is converted into compact per-effect $K$. A simplified record is:
-\begin{lstlisting}[language={},caption={Simplified normalized K descriptor.},label={lst:kjson}]
-{
-  "duration": 5.0,
-  "components": [{
-    "id": "Particle_up_(1)",
-    "type": "particleSystem",
-    "role": "core",
-    "shape": "sphere",
-    "trail": [[0.42, 0.58, -0.77], ...],
-    "colorTrail": [{"h": 0.05, "s": 1.0, "v": 1.0, "a": 1.0}, ...],
-    "countCurve": [0, 4, 12, 18, 8, 2, 0, 0],
-    "weight": 12.4
-  }],
-  "tags": {
-    "color": ["orange"],
-    "motion": ["rise", "expand"],
-    "speed": ["slow"],
-    "type": ["projectile"]
-  }
-}
-\end{lstlisting}
-
-\subsection{Semantic Description}
-
-The semantic pipeline converts rendered evidence into language. For each effect, selected frames or view-timeline contact sheets are sent to a vision-language model with an instruction to describe appearance, motion, and likely game usage in one or two concise sentences. The generated description is stored as $T_i$ and then embedded:
+Given a query $q$, semantic distance is computed by embedding the text query and comparing it to $S_i$:
 \begin{equation}
-    S_i=f_{\text{embed}}(T_i).
+d_S(q,i)=1-\cos(e_q,e_i).
 \end{equation}
-
-The current 1004-effect cloud database uses Google AI Studio Gemma 4 31B for description generation from contact sheets. The Qwen benchmark database re-embeds these generated descriptions with local Ollama \texttt{qwen3-embedding:4b}, producing 2560-dimensional vectors. The normal baseline uses the existing Search BE embedding path.
-
-\subsection{Database Record}
-
-After conversion, a database record contains:
-\begin{itemize}
-    \item effect id and prefab path;
-    \item generated semantic description;
-    \item semantic embedding and embedding provider metadata;
-    \item normalized K descriptor;
-    \item source artifact paths and provenance.
-\end{itemize}
-
-The combined database is a JSON object with an effect count and an array of records. Search BE can load this combined database or a folder of per-effect JSON files.
-
-% =============================================================================
-\section{Retrieval Model}
-% =============================================================================
-
-\subsection{Semantic Distance}
-
-For a text query $q$, the backend embeds the query into the same semantic space as the database:
+K-menu distance compares selected behavior fields against $K_i$. Numeric fields such as duration are normalized, categorical fields use exact or set overlap, and component-level scores are aggregated into an effect-level distance $d_K(q,i)$. Weighted fusion ranks effects by
 \begin{equation}
-    S_q=f_{\text{embed}}(q).
+\mathrm{score}(q,i)=w_S d_S(q,i)+w_K d_K(q,i),
 \end{equation}
-Semantic distance is cosine distance:
-\begin{equation}
-    d_S(i,q)=\frac{1}{2}\left(1-\cos(S_i,S_q)\right).
-\end{equation}
-Lower $d_S$ means the query and effect description are closer.
+where lower score ranks higher. The benchmark evaluates $S$-only, $K$-only, and $S+K$ weights of 70/30, 50/50, and 30/70.
 
-\subsection{Kinematic Distance}
+\section{Benchmark, Implementation, and Results}
 
-The K side can come from explicit K-menu input, target-derived diagnostic K, or text-derived heuristic K. A K-menu query can include tags, effect type, element, motion, shape, color, speed, role, duration, count curve, and component count. Search BE converts the menu to a query descriptor $K_q$ and compares it with each stored $K_i$.
+The implementation is split between Unity and Search BE. Unity handles simulation, frame capture, and raw runtime telemetry. Search BE handles conversion, semantic description generation, embedding, K normalization, database construction, search, benchmark execution, and report generation. Long benchmark runs write progress JSON and row-level JSONL files so incomplete runs can be inspected and resumed.
 
-The current component distance combines trail, color, and shape:
-\begin{equation}
-    D_{\mathrm{comp}}=0.5D_{\mathrm{trail}}+0.3D_{\mathrm{color}}+0.2D_{\mathrm{shape}}.
-\end{equation}
-The aggregate K distance is:
-\begin{equation}
-    d_K(i,q)=0.20D_{\mathrm{dur}}+0.45D_{\mathrm{compTerm}}+0.35D_{\mathrm{tag}}.
-\end{equation}
-$D_{\mathrm{compTerm}}$ uses greedy component matching with penalties for unmatched components and count mismatch. $D_{\mathrm{tag}}$ is a Jaccard-style distance over faceted tags. This design allows both numeric motion and discrete menu tags to influence K-only retrieval.
+The main benchmark is clean1004, a cleaned dataset of 1004 Unity VFX effects assembled from multiple VFX sources. Each retained effect has frame or contact-sheet evidence, generated semantic text, normalized K, and searchable database records. The benchmark crosses three semantic prompt levels with three K-menu levels, producing $1004\times3\times3=9036$ query cases. Each embedding run evaluates five retrieval settings, producing 45180 rows.
 
-\subsection{Weighted Fusion}
-
-The final score is:
-\begin{equation}
-    \mathrm{score}(i|q)=w_S^{\mathrm{eff}}d_S(i,q)+w_K^{\mathrm{eff}}d_K(i,q).
-\end{equation}
-Lower score ranks higher. The effective weights are normalized when one channel is absent. The benchmark evaluates:
-\begin{equation}
-    (w_S,w_K)\in\{(1,0),(0.7,0.3),(0.5,0.5),(0.3,0.7),(0,1)\}.
-\end{equation}
-
-The same database therefore supports three user modes:
-\begin{itemize}
-    \item \textbf{S-only}: free-text semantic search.
-    \item \textbf{K-only}: menu/tag/behavior search.
-    \item \textbf{S+K}: mixed search where text provides intent and K constrains behavior.
-\end{itemize}
-
-% =============================================================================
-\section{Implementation}
-% =============================================================================
-
-\subsection{Search BE Command Surface}
-
-The implementation is organized around a Python backend called Search BE. The core command paths are:
-\begin{itemize}
-    \item \texttt{convert}: read Unity MultiK and frame outputs, generate semantic descriptions, embed them, normalize K, and write the Stage-2 database.
-    \item \texttt{search}: run text, K, or mixed search against a database.
-    \item \texttt{benchmark-k-menu}: run S-only, K-only, and S+K benchmark variants.
-    \item \texttt{serve}: expose HTTP endpoints for search and K-menu options.
-\end{itemize}
-
-The backend also includes scripts for dataset cleanup, image audit, prompt/K case generation, benchmark summaries, and long-running model sweeps. These scripts are deliberately file-based: each stage writes JSON or Markdown artifacts that can be inspected independently. This makes the workflow reproducible and debuggable even when model calls take hours.
-
-\subsection{K Menu Construction}
-
-The K-menu layer converts raw structured telemetry into user-facing options. The menu is intentionally closer to genre/tag search than to raw numeric telemetry. Its fields include effect type, element, motion, shape, color, speed, role, duration, count curve, and component count. Internally, the menu is converted back into a query-side $K_q$ descriptor for distance computation.
-
-This design was introduced because natural language alone does not reliably specify detailed K. A phrase such as ``green magic aura'' may imply color and effect type, but it does not specify whether the aura expands, pulses, rotates, loops, or contains many sub-components. Explicit menu input lets a user provide those behavioral constraints directly.
-
-\subsection{Progress and Recovery}
-
-The full benchmark can be long-running because the query case file contains thousands of prompts and because some embedding models are local or rate-limited. The benchmark runner therefore writes two sidecar files while executing: a JSON progress snapshot and a JSONL row stream. If the process stalls or is interrupted after database construction, the run can restart directly from the existing embedded database instead of regenerating semantic descriptions or re-embedding all database records.
-
-This is particularly important for the Qwen embedding benchmark. Database re-embedding is expensive but only needs to be completed once. After the Qwen database exists, the benchmark can use it as the input database and only compute query embeddings and search rows.
-
-% =============================================================================
-\section{Benchmark Design}
-% =============================================================================
-
-\subsection{Dataset}
-
-The main v002 benchmark uses a cleaned 1004-effect Unity VFX dataset derived from raw MultiK captures and frame folders. The cleaning step removes or excludes prefabs with empty, unclear, or failed capture data before database construction. Each retained effect has normalized K data and generated semantic text. The main cloud semantic database contains 1004 records, and the Qwen semantic database contains the same 1004 records re-embedded with \texttt{qwen3-embedding:4b}.
-
-\begin{table}[!t]
+\begin{figure}[!t]
 \centering
-\caption{Main v002 benchmark dataset and artifact configuration.}
-\label{tab:dataset}
-\footnotesize
-\begin{tabularx}{\columnwidth}{lY}
-\toprule
-Item & Value \\
-\midrule
-Dataset & Cleaned Unity VFX prefab dataset \\
-Effects & 1004 \\
-Frame capture & 40 time steps $\times$ 8 views, up to 320 frames/effect \\
-Semantic model & Google AI Studio Gemma 4 31B for cloud database descriptions \\
-Embedding models & Search BE normal embedding; Ollama \texttt{qwen3-embedding:4b} \\
-Query cases & 9036 explicit prompt/K-menu cases \\
-Benchmark rows & 45180 rows for five retrieval settings \\
-K input & Explicit user-file K menu for prompt/K benchmark \\
-Top-$k$ & 5 \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\includegraphics[width=\columnwidth]{figures/clean1004_dataset_sample.pdf}
+\caption{Representative clean1004 samples. Each panel shows one high-activity frame used to make the benchmark easier to inspect visually.}
+\label{fig:dataset}
+\end{figure}
 
-\subsection{Prompt and K-Menu Cases}
+Fig.~\ref{fig:dataset} illustrates why VFX retrieval needs both semantic and behavioral evidence. The dataset includes projectiles, beams, portals, shields, smoke, waves, slashes, and other effects whose visual categories are often clear but whose behavior differs in speed, lifetime, shape, direction, and component composition. The benchmark therefore evaluates prompt detail and K-menu detail separately rather than treating all query information as plain text.
 
-The prompt/K benchmark creates multiple cases per target effect. Each case combines a semantic prompt level with a K-menu level.
-
-Semantic prompt levels are:
-\begin{itemize}
-    \item \textbf{Simple}: short search-like text.
-    \item \textbf{Medium}: more visual and behavioral detail.
-    \item \textbf{Complex}: longer generated description with appearance, motion, and usage.
-\end{itemize}
-
-K-menu levels are:
-\begin{itemize}
-    \item \textbf{Tags}: high-level type, element, color, or motion tags.
-    \item \textbf{Core}: tags plus major structured fields such as shape, role, duration, and speed.
-    \item \textbf{Full}: the most complete menu representation, including component/count-curve information when available.
-\end{itemize}
-
-The benchmark stores cases as JSON objects with target id, query text, strict target list, relaxed target list, query type label, and K-menu input. In the current full 1004-effect benchmark, strict and relaxed targets are identical because the target is the exact prefab id. The human survey website can later provide relaxed relevance labels.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{research_04b_benchmark_pipeline.pdf}
+\caption{Benchmark execution flow for clean1004. The benchmark cleans captured Unity artifacts, rebuilds comparable semantic/kinematic databases, generates prompt and K-menu query cases, runs S-only, K-only, and fused retrieval settings, and writes progress and result artifacts.}
+\label{fig:benchmarkflow}
+\end{figure*}
 
 \subsection{Metrics}
 
-We report:
-\begin{itemize}
-    \item \textbf{Strict@1}: exact target is ranked first.
-    \item \textbf{Strict@3}: exact target appears in top 3.
-    \item \textbf{Strict MRR@5}: reciprocal rank of exact target within top 5.
-    \item \textbf{Relaxed@1/3}: same calculation using relaxed target sets.
-    \item \textbf{Avg top-1 score}: score converted from top-1 distance.
-\end{itemize}
-
-For the main 1004-effect prompt/K benchmark, strict and relaxed values are equal because each case currently accepts only the exact target. Future survey labels can define broader relaxed sets.
-
-\subsection{Progress-Writing Runs}
-
-The full Qwen benchmark can run for hours because the query side must embed many unique text prompts. The benchmark runner therefore writes progress sidecar files:
-\begin{itemize}
-    \item \texttt{<raw>.progress.json}: current task, completed cases, elapsed time, speed, and ETA.
-    \item \texttt{<raw>.rows.jsonl}: one completed row per line.
-\end{itemize}
-These files make long-running experiments inspectable without waiting for the final raw JSON and report.
-
-% =============================================================================
-\section{Results}
-% =============================================================================
-
-\subsection{Normal Embedding on 1004 Effects}
-
-Table~\ref{tab:normal1004} reports the completed normal-embedding prompt/K benchmark over 9036 query cases. Because K-menu input is explicit and target-aligned, K-only and K-heavy settings perform strongly. S-only is lower because the normal embedding baseline is weaker for the broad prompt set and because simple/medium/complex query text varies widely in length and specificity.
+The benchmark reports three exact-target metrics. Strict@1 is 1 when the original target effect is ranked first. Strict@3 is 1 when the target appears in the top three. MRR@5 is the reciprocal rank of the target inside the top five, or zero if it is absent. These metrics test whether a query reconstructs the source effect. They do not yet measure whether alternative results are creatively acceptable, because human relevance labels have not been collected.
 
 \begin{table}[!t]
-\centering
-\caption{1004-effect prompt/K benchmark with normal embedding.}
-\label{tab:normal1004}
-\footnotesize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{lccccc}
-\toprule
-Mode & $w_S$ & $w_K$ & Str.@1 & Str.@3 & MRR@5 \\
-\midrule
-S only & 1.0 & 0.0 & 0.445 & 0.505 & 0.477 \\
-K only & 0.0 & 1.0 & 0.882 & 0.957 & 0.918 \\
-S+K & 0.7 & 0.3 & 0.689 & 0.791 & 0.745 \\
-S+K & 0.5 & 0.5 & 0.894 & 0.954 & 0.924 \\
-S+K & 0.3 & 0.7 & 0.933 & 0.975 & 0.955 \\
-\bottomrule
+\caption{Clean1004 Benchmark Summary}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|P{0.24\columnwidth}|C{0.11\columnwidth}|C{0.11\columnwidth}|C{0.13\columnwidth}|C{0.13\columnwidth}|C{0.13\columnwidth}|}
+\hline
+\textbf{Run} & \textbf{$w_S$} & \textbf{$w_K$} & \textbf{S@1} & \textbf{S@3} & \textbf{MRR@5} \\
+\hline
+normal S-only & 1.0 & 0.0 & 0.445 & 0.505 & 0.477 \\
+\hline
+normal S50/K50 & 0.5 & 0.5 & 0.894 & 0.954 & 0.924 \\
+\hline
+normal S30/K70 & 0.3 & 0.7 & 0.933 & 0.975 & 0.955 \\
+\hline
+normal K-only & 0.0 & 1.0 & 0.882 & 0.957 & 0.918 \\
+\hline
+qwen S-only & 1.0 & 0.0 & 0.465 & 0.562 & 0.516 \\
+\hline
+qwen S70/K30 & 0.7 & 0.3 & 0.804 & 0.879 & 0.843 \\
+\hline
+qwen S50/K50 & 0.5 & 0.5 & 0.907 & 0.958 & 0.933 \\
+\hline
+qwen S30/K70 & 0.3 & 0.7 & 0.924 & 0.971 & 0.948 \\
+\hline
 \end{tabular}
+\label{tab:results}
+\end{center}
 \end{table}
 
-\subsection{Qwen Embedding on 1004 Effects}
+Table~\ref{tab:results} shows that semantic-only retrieval is useful but insufficient for exact VFX matching. Qwen embedding improves semantic-only Strict@1 from 0.445 to 0.465 and Strict@3 from 0.505 to 0.562. The stronger improvement appears when semantic evidence is combined with K-menu information. Qwen S50/K50 reaches Strict@1 of 0.907 and MRR@5 of 0.933, while normal S50/K50 reaches Strict@1 of 0.894.
 
-Table~\ref{tab:qwen1004} reports the completed Qwen run. It uses the same 9036 query cases and the same explicit K-menu input, but the semantic channel is re-embedded with local Ollama \texttt{qwen3-embedding:4b}. This isolates the effect of replacing the semantic embedding model while keeping the database records, K menu, weights, and target set fixed. Compared with the normal baseline, Qwen improves S-only Strict@1 from 0.445 to 0.465 and Strict@3 from 0.505 to 0.562. The strongest exact top-1 setting is K-heavy fusion at $(w_S,w_K)=(0.3,0.7)$, reaching Strict@1 0.924 and Strict@3 0.971.
+K-heavy fusion is strongest in aggregate. Normal S30/K70 reaches Strict@1 of 0.933 and MRR@5 of 0.955, while Qwen S30/K70 reaches Strict@1 of 0.924 and MRR@5 of 0.948. K-only also performs well because the benchmark K-menu input is explicit and aligned with the stored K record. This result proves that K descriptors are discriminative for behavioral similarity, but it should not be overclaimed as automatic text-to-K understanding.
 
-\begin{table}[!t]
-\centering
-\caption{1004-effect prompt/K benchmark with Qwen3-Embedding-4B.}
-\label{tab:qwen1004}
-\footnotesize
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{lccccc}
-\toprule
-Mode & $w_S$ & $w_K$ & Str.@1 & Str.@3 & MRR@5 \\
-\midrule
-S only & 1.0 & 0.0 & 0.465 & 0.562 & 0.516 \\
-K only & 0.0 & 1.0 & 0.882 & 0.957 & 0.918 \\
-S+K & 0.7 & 0.3 & 0.804 & 0.879 & 0.843 \\
-S+K & 0.5 & 0.5 & 0.907 & 0.958 & 0.933 \\
-S+K & 0.3 & 0.7 & 0.924 & 0.971 & 0.948 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Prompt and menu granularity also matter. S-only simple prompts are weak because many effects share broad labels such as shield, fire, or hit. Richer semantic descriptions include shape, motion, and visual character. K-only tags are useful but broad; core and full K menus are much more discriminative because they include duration, role, motion, shape, and component behavior. These findings support the proposed workflow: users start with text, inspect candidates, then refine behavior through explicit K-menu controls.
 
-\subsection{Prompt and Menu Granularity}
-
-The raw rows also show why the benchmark separates semantic prompt levels from K-menu levels. Table~\ref{tab:granularity} reports grouped Qwen results. Short simple prompts are intentionally hard: they resemble user search phrases and often lack enough visual detail for exact identity retrieval. Medium prompts improve substantially. Complex prompts are strongest because they include generated visual and temporal descriptions. On the K side, tag-only input is useful but broad, while core and full K menus become much more discriminative.
-
-\begin{table}[!t]
-\centering
-\caption{Qwen grouped results by prompt and K-menu granularity.}
-\label{tab:granularity}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
-\toprule
-Group & Rows & Str.@1 & Str.@3 \\
-\midrule
-S-only, simple prompt & 3012 & 0.012 & 0.024 \\
-S-only, medium prompt & 3012 & 0.493 & 0.707 \\
-S-only, complex prompt & 3012 & 0.889 & 0.954 \\
-\midrule
-K-only, tags menu & 3012 & 0.736 & 0.886 \\
-K-only, core menu & 3012 & 0.935 & 0.984 \\
-K-only, full menu & 3012 & 0.974 & 1.000 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-This result supports the interface direction of the project. If a user supplies only a very short text query, semantic retrieval has limited evidence. If the interface also lets the user specify K-menu fields, the system gains direct behavioral constraints. Conversely, if the user writes a rich semantic description, the semantic channel can become highly accurate even without K.
-
-\subsection{Legacy Full44 and Diagnostic Findings}
-
-Earlier Full44 experiments remain useful because they isolate different failure modes. With Qwen semantic embeddings and heuristic query K, semantic-only retrieval achieved high exact-target retrieval, while K-heavy settings degraded. A Google Gemma query-K run improved the light mixed setting but still degraded under K-heavy weights. An oracle database-K diagnostic, where each effect queries with its own stored K, returned perfect top-1 matching. These findings show that stored K and K distance are internally meaningful, but natural-language-to-K translation is the difficult part.
-
-\begin{table}[!t]
-\centering
-\caption{Legacy Full44 diagnostic summary from research notes.}
-\label{tab:legacy}
-\footnotesize
-\begin{tabularx}{\columnwidth}{lCCC}
-\toprule
-Run & Best Str.@1 & Best Str.@3 & Key reading \\
-\midrule
-Qwen + heuristic K & 0.9545 & 1.0000 & S-only strongest for identity \\
-Google query-K & 0.9318 & 1.0000 & Light K is credible; K-heavy drops \\
-Oracle database-K & 1.0000 & 1.0000 & Stored K and K distance are coherent \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Interpretation}
-
-The normal 1004-effect benchmark and the Full44 diagnostics together clarify when K helps. If K is generated automatically from short text, it can be noisy because a phrase such as ``red aura'' does not specify component count, trail shape, count curve, duration, or color evolution. In that setting, high K weight can push the correct semantic match down the ranking. If K is supplied explicitly through a menu, the signal is much stronger. This is why the K-only and K-heavy 1004-effect explicit-menu benchmark performs well.
-
-This distinction matters for product design. A search interface should not hide K behind a brittle text-to-K translator. It should expose K as a menu/filter surface: users can choose effect type, element, shape, motion, speed, duration, count behavior, and component complexity. Text remains useful for semantic intent, while K menus give direct control over behavior.
-
-% =============================================================================
-\section{Survey Interface}
-% =============================================================================
-
-Automatic metrics only measure whether the expected target id appears in the top-$k$ list. VFX retrieval also needs human judgment because several effects can be useful even when they are not the exact target. To support this, the project includes a survey website that shows a target description, target preview media, and top-5 results from multiple retrieval settings. Reviewers can choose multiple useful results and rate the three retrieval modes. The survey stores responses on a server instead of relying on local export buttons.
-
-The survey design uses View 2, a 45-degree camera view, because it gives human reviewers a readable summary of the effect without forcing them to interpret all eight views. Animated GIF previews are preferred over static contact sheets for survey deployment because motion is central to VFX relevance.
-
-% =============================================================================
-\section{Discussion}
-% =============================================================================
-
-\subsection{Why S and K Should Remain Separate}
-
-The dual representation is useful because it preserves two different notions of similarity. $S$ answers ``what does this look like and mean?'' $K$ answers ``how does this move and evolve?'' Combining them into one opaque embedding would make it harder to diagnose failures. Separate channels let the system show whether a result was retrieved because it was semantically close, kinematically close, or both.
-
-\subsection{Why K-Only Can Be High or Low}
-
-K-only performance depends heavily on how query-side K is created. Target-derived or explicit K-menu input is structured and aligned with the database, so K-only can be high. Heuristic or LLM-generated K from short text is less reliable, so K-heavy search can be low. This does not contradict the value of K; it identifies query-K construction as the bottleneck.
-
-\subsection{Model Effects}
-
-The system separates semantic description generation from semantic embedding. The VLM creates text from frames; the embedding model maps text into vector space. Changing either model can change retrieval. Therefore model comparisons should fix all other settings when possible. The v002 benchmark compares normal embedding and Qwen embedding on the same cloud-generated description database and the same prompt/K cases.
-
-\subsection{Scalability}
-
-The current backend uses brute-force ranking over all effects. For a 1004-effect dataset this is practical and simple to audit. For much larger libraries, approximate nearest-neighbor indexing can accelerate the semantic channel, while K filtering can reduce candidate sets before fusion. The progress-writing benchmark artifacts also show that embedding model calls, not final ranking, dominate long experiment time.
-
-% =============================================================================
 \section{Limitations}
-% =============================================================================
 
-The current work has several limitations. First, runtime telemetry coverage depends on what Unity exposes and what the extractor supports. Particle systems are easier to measure than shader-only or VFX Graph effects. Second, K normalization is heuristic and may overweight component count or tags in some cases. Third, the 1004-effect benchmark uses exact id targets; it does not yet include human-labeled relaxed similarity groups. Fourth, the semantic descriptions depend on the VLM prompt and model quality. Fifth, the benchmark is conducted on a specific Unity asset collection, so additional libraries are needed to test generalization.
+The benchmark does not yet include human relevance labels. Strict exact-id retrieval is useful for controlled evaluation, but creative search often accepts visually or behaviorally similar alternatives. A top-ranked result can be useful even if it is not the original target. Human labels are needed to evaluate relaxed relevance and practical artist usefulness.
 
-% =============================================================================
-\section{Future Work}
-% =============================================================================
+The dataset is built from Unity VFX collections gathered from multiple sources. This improves variety compared with a single asset pack, but it also creates licensing and reproducibility concerns. Any public release must separate code, metadata, and assets carefully. The current pipeline is implemented in Unity, but the black-box design is intended to transfer to other runtime-capable environments such as Unreal Engine and Blender.
 
-Future work should improve four areas. First, query-K generation should move from hidden text-to-K prediction toward an explicit user-facing K menu with clear options and previewable filters. Second, VFX Graph and shader-only telemetry should be captured more completely. Third, human survey responses should be used to define relaxed relevance sets and compare automatic metrics with perceived usefulness. Fourth, retrieval should be connected to adaptation: after the user selects a result, the system can compute a structured difference between query K and effect K, then suggest edits to duration, color, emission rate, motion, or component weights.
+Telemetry coverage is another limitation. Some shader-only, GPU-only, or Visual Effect Graph behavior may be difficult to measure through ordinary runtime component fields. The semantic channel can still observe rendered evidence, but the K channel may miss hidden behavior. Finally, K-menu input in the benchmark is explicit; automatic free-text-to-K generation remains only partially addressed by the current menu workflow.
 
-% =============================================================================
 \section{Conclusion}
-% =============================================================================
 
-This paper presented a semantic--kinematic retrieval pipeline for Unity VFX prefabs. The system treats each prefab as a black-box executable effect, captures rendered frame evidence and runtime behavior, stores a dual representation $R=(S,K)$, and supports semantic text search, structured K-menu search, and weighted fusion. The 1004-effect benchmark shows that explicit K-menu input can be highly discriminative, while semantic retrieval remains essential for free-text intent. The key design lesson is that VFX search should expose both semantic and kinematic controls: users need to search not only for what an effect is, but also for how it moves.
+This paper presented a semantic--kinematic retrieval pipeline for game-engine visual effects. The method runs each Unity VFX asset as a black box, captures rendered evidence and runtime behavior, and stores a dual record $R=(S,K)$. Search supports natural-language semantic retrieval, explicit K-menu retrieval, and weighted fusion. The clean1004 benchmark shows that semantic retrieval supports user intent, K-menu retrieval is highly discriminative for behavior, and fused $S+K$ retrieval is strongest when both channels are aligned. The practical conclusion is that VFX search should not rely only on text or only on motion. A useful system should let users describe the desired effect in natural language and then refine behavior with clear kinematic controls.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

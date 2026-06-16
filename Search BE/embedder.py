@@ -1,16 +1,20 @@
+from __future__ import annotations
+
 import os
-import sys
 from typing import List, Optional
 
-import numpy as np
+import requests
 
-REPO_DIR = os.path.join(os.path.dirname(__file__), "qwen3_vl_repo")
-EMBED_MODEL_ID = "Qwen/Qwen3-VL-Embedding-2B"
-EMBED_DIM = 2048
-INSTRUCTION = "Retrieve VFX particle effects relevant to the user query."
 
-_embedder = None
-_available = None
+EMBED_MODEL_ID = os.getenv("OLLAMA_EMBED_MODEL", "qwen3-embedding:4b")
+EMBED_DIM = int(os.getenv("OLLAMA_EMBED_DIM", "2560"))
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+INSTRUCTION = os.getenv(
+    "OLLAMA_QUERY_INSTRUCTION",
+    "Retrieve Unity VFX particle effects relevant to the user query.",
+)
+
+_available: bool | None = None
 
 
 def is_available() -> bool:
@@ -18,50 +22,54 @@ def is_available() -> bool:
     if _available is not None:
         return _available
     try:
-        import torch
-        _available = torch.cuda.is_available() and os.path.isdir(REPO_DIR)
-    except ImportError:
+        response = requests.get(f"{OLLAMA_URL}/api/tags", timeout=2)
+        _available = response.status_code < 400
+    except requests.RequestException:
         _available = False
     return _available
 
 
-def _get_embedder():
-    global _embedder
-    if _embedder is not None:
-        return _embedder
-    if not is_available():
-        raise RuntimeError("Qwen3-VL not available (no CUDA or repo not found)")
+def _embed(texts: List[str], *, timeout_seconds: int | None = None) -> List[List[float]]:
+    if not texts:
+        return []
 
-    import torch
-    if REPO_DIR not in sys.path:
-        sys.path.insert(0, REPO_DIR)
-
-    from src.models.qwen3_vl_embedding import Qwen3VLEmbedder
-
-    print(f"Loading {EMBED_MODEL_ID} ...")
-    _embedder = Qwen3VLEmbedder(
-        model_name_or_path=EMBED_MODEL_ID,
-        torch_dtype=torch.bfloat16,
+    response = requests.post(
+        f"{OLLAMA_URL}/api/embed",
+        json={
+            "model": EMBED_MODEL_ID,
+            "input": texts,
+            "options": {"num_ctx": int(os.getenv("OLLAMA_EMBED_NUM_CTX", "2048"))},
+        },
+        timeout=timeout_seconds or int(os.getenv("OLLAMA_EMBED_TIMEOUT_SECONDS", "900")),
     )
-    print(f"Embedder ready (VRAM: {torch.cuda.memory_allocated()/1e9:.2f} GB)")
-    return _embedder
+    if response.status_code >= 400:
+        detail = response.text.strip()
+        raise RuntimeError(f"Ollama embed failed for {EMBED_MODEL_ID}: HTTP {response.status_code}: {detail}")
+
+    payload = response.json()
+    embeddings = payload.get("embeddings")
+    if not isinstance(embeddings, list) or len(embeddings) != len(texts):
+        raise ValueError(f"Unexpected Ollama embedding response: {payload}")
+    return [[float(x) for x in embedding] for embedding in embeddings]
+
+
+def _format_query(text: str) -> str:
+    clean = str(text or "vfx effect").strip() or "vfx effect"
+    if not INSTRUCTION.strip():
+        return clean
+    return f"Instruct: {INSTRUCTION.strip()}\nQuery: {clean}"
 
 
 def embed_query(text: str) -> List[float]:
-    emb = _get_embedder()
-    inputs = [{"text": text, "instruction": INSTRUCTION}]
-    vecs = emb.process(inputs)
-    return vecs[0].cpu().float().numpy().tolist()
+    return _embed([_format_query(text)])[0]
 
 
 def embed_effect(description: str, frame_path: Optional[str] = None) -> List[float]:
-    emb = _get_embedder()
-    if frame_path and os.path.isfile(frame_path):
-        inp = {"text": description, "image": frame_path}
-    else:
-        inp = {"text": description}
-    vecs = emb.process([inp])
-    return vecs[0].cpu().float().numpy().tolist()
+    # The current benchmark embeds the generated S.description text. The frame
+    # parameter is kept for the older converter call signature.
+    del frame_path
+    text = str(description or "vfx effect").strip() or "vfx effect"
+    return _embed([text])[0]
 
 
 def get_dim() -> int:

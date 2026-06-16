@@ -8,7 +8,7 @@ This note is a figure-ready explanation for the current method/search pipeline. 
 - `Search BE/search_server.py`
 - `Search BE/k_menu.py`
 
-The goal of this figure is to show how a Unity VFX prefab becomes a searchable dual representation `R = (S, K)`, then how user text and K-menu input are ranked by weighted fusion.
+The goal of this figure is to show how a Unity VFX prefab, or more generally a game-engine / 3D-application VFX asset, becomes a searchable dual representation `R = (S, K)`, then how user text and K-menu input are ranked by weighted fusion.
 
 Editable SVG asset:
 
@@ -18,13 +18,13 @@ Editable SVG asset:
 
 ## Figure Title
 
-**Semantic--Kinematic VFX Search Pipeline**
+**AI-Assisted Semantic--Kinematic VFX Search Pipeline**
 
 ---
 
 ## One-Sentence Caption
 
-The method treats every Unity VFX prefab as a black-box executable effect, captures visual frames and runtime kinematic telemetry, converts them into semantic `S` and kinematic `K` database records, then retrieves effects by semantic text search, K-menu search, or weighted `S + K` fusion.
+The method treats each VFX asset as a black-box executable runtime object, captures visual frames and recordable kinematic telemetry, converts them into semantic `S` and kinematic `K` database records, then retrieves effects by text-first semantic search, K-menu refinement, or weighted `S + K` fusion.
 
 ---
 
@@ -35,7 +35,7 @@ Use a left-to-right two-stage diagram:
 ```text
 STAGE A: OFFLINE INDEXING                            STAGE B: ONLINE SEARCH
 
-[Unity VFX Prefab]
+[Game-engine / 3D-application VFX Asset]
         |
         v
 [Runtime Simulation + Capture]
@@ -57,7 +57,7 @@ STAGE A: OFFLINE INDEXING                            STAGE B: ONLINE SEARCH
           =================================
                       |
                       v
-              [User Search Input]
+[User Search Input]
         |------------------------------|
         v                              v
 [Text Query q]                    [K Menu / Tags / Filters]
@@ -75,7 +75,7 @@ STAGE A: OFFLINE INDEXING                            STAGE B: ONLINE SEARCH
               [Ranked Top-k VFX Results]
                        |
                        v
-        [Preview / Survey / Future Adaptation]
+[Preview / Survey / Future AI-Assisted Adaptation]
 ```
 
 ---
@@ -87,7 +87,7 @@ This can be pasted into a Mermaid renderer and exported as SVG/PNG.
 ```mermaid
 flowchart LR
     subgraph A["Stage A: Offline Indexing"]
-        P["Unity VFX Prefab<br/>particle systems, VFX Graph, mesh, trail, light, shaders"]
+        P["VFX Asset<br/>Unity prefab today; extensible to Unreal / Blender / 3D apps"]
         C["Runtime Simulation + Capture<br/>fixed scene, fixed timing, 8 camera views"]
         F["Multi-view Frames / Contact Sheets<br/>visual evidence over time"]
         M["MultiK Runtime Telemetry<br/>prefab metadata, component type/role/static data, per-frame t/pos/scale/aabb/color/alpha/count/velocity"]
@@ -114,7 +114,7 @@ flowchart LR
         DK["Kinematic Distance dK<br/>duration + component + tag distance"]
         Fuse["Weighted Fusion<br/>score = wS*dS + wK*dK"]
         Top["Ranked Top-k VFX Results"]
-        Out["Preview / Survey / Future Adaptation"]
+        Out["Preview / Survey / Future AI-Assisted Adaptation"]
 
         Q --> QT --> QE --> DS
         Q --> QKMenu --> QK --> DK
@@ -132,11 +132,11 @@ flowchart LR
 
 ### 1. Unity VFX Prefab
 
-A VFX prefab is the executable asset unit. It may contain particle systems, VFX Graph components, mesh renderers, trail renderers, lights, materials, animation clips, and nested child objects. The system does not assume the prefab has a clean internal schema. It records the prefab identity, but the searchable representation is derived from the effect's observed runtime behavior.
+A VFX prefab is the current executable asset unit in Unity. More generally, the method treats a VFX asset in a game engine or 3D application as something that can be simulated, rendered, and observed. It may contain particle systems, VFX Graph/Niagara-like components, mesh renderers, trail renderers, lights, materials, animation clips, shaders, and nested child objects. The system does not assume the asset has a clean internal schema. It records the asset identity, but the searchable representation is derived from observed runtime behavior.
 
 Reader questions:
 
-- What is the input asset unit: an image, a mesh, or a Unity prefab?
+- What is the input asset unit in the current implementation, and how would it map to another engine/application?
 - Why is a prefab treated as an executable effect instead of a static file?
 - What information is preserved before simulation, such as id and prefab path?
 - What internal prefab details does the method intentionally avoid depending on?
@@ -291,6 +291,8 @@ The current backend supports three input styles:
 - K menu only: structured behavior/tag search
 - text + K menu: mixed semantic--kinematic search
 
+The final user-facing workflow should emphasize text first, then K-menu refinement. K-menu-only search is useful for benchmarking and expert filtering, but the report's practical workflow is closer to ordinary search systems: write a query, inspect results, then narrow by structured facets.
+
 The CLI path supports `--query-text`, `--query-k-file`, and `--query-k-menu-file`. The server path accepts `query_text`, `query_k`, or `query_k_menu`.
 
 Reader questions:
@@ -381,4 +383,4 @@ For the final report image:
 
 ## Short Figure Caption for IEEE Paper
 
-**Fig. X. Semantic--kinematic VFX retrieval pipeline.** Each Unity prefab is simulated as a black-box effect. Rendered frames produce semantic descriptions and embeddings (`S`), while runtime telemetry produces normalized kinematic descriptors and K-menu fields (`K`). At query time, text and optional K-menu input are converted into query-side `S_q` and `K_q`; the engine ranks effects by weighted fusion of semantic and kinematic distance.
+**Fig. X. AI-assisted semantic--kinematic VFX retrieval pipeline.** Each VFX asset is simulated as a black-box runtime object. Rendered frames produce semantic descriptions and embeddings (`S`), while recordable runtime telemetry produces normalized kinematic descriptors and K-menu fields (`K`). At query time, users search primarily with text and refine with optional K-menu controls; the engine ranks effects by weighted fusion of semantic and kinematic distance.

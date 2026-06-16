@@ -1,6 +1,6 @@
 # 04c Benchmark Result: Clean1004 S/K Retrieval
 
-This note summarizes the previous complete clean1004 benchmark. It is intended as a paper-ready result section that can be shortened later for the final IEEE manuscript.
+This note summarizes the complete clean1004 benchmark. It should be treated as the main paper-ready result section and shortened later for the final report. Older Full44 experiments should be presented only as diagnostics for text-to-K and oracle-K behavior.
 
 ---
 
@@ -45,7 +45,7 @@ Two embedding/database variants are compared:
 | normal | Existing Search BE embedding path | `database.clean1004.cloud_gemma4_31b.generated.json` |
 | qwen | Ollama `qwen3-embedding:4b` | `database.clean1004.cloud_gemma4_31b.qwen3_embedding_4b.generated.json` |
 
-Important scope note: this benchmark uses explicit `user-file` K-menu inputs generated from the target records. Therefore, the K-only and S+K results test whether the normalized K representation is discriminative when a user or interface provides aligned K fields. It does not prove that free text can already be converted into perfect K automatically.
+Important scope note: this benchmark uses explicit `user-file` K-menu inputs generated from the target records. Therefore, the K-only and S+K results test whether the normalized K representation is discriminative when a user or interface provides aligned K fields. This partially supports the K-menu workflow, where users choose behavior facets directly. It does not prove that arbitrary free text can already be converted into perfect K automatically.
 
 ---
 
@@ -119,6 +119,16 @@ Medium prompts become usable because they add more visual and behavioral detail.
 
 Complex prompts are strongest because they resemble full generated descriptions. The normal run reaches perfect exact retrieval in this subset, while Qwen reaches Strict@1 = 0.889 and Strict@3 = 0.954. This does not mean normal embeddings are universally better; it means the normal embedding/database path was especially aligned with these generated descriptions in this benchmark configuration.
 
+Example semantic prompt levels:
+
+| Level | Example |
+| --- | --- |
+| simple | `blue magic shield` |
+| medium | `A blue circular shield expands outward with glowing particles.` |
+| complex | `A bright blue magical barrier forms as a circular aura, expands from the center, emits small spark particles, then fades gradually as a defensive effect.` |
+
+The report should explain that these levels intentionally measure how much semantic detail the search system receives.
+
 ---
 
 ## 6. K-Menu Granularity
@@ -136,6 +146,16 @@ K-menu detail has a direct effect on retrieval accuracy. Tags-only search is use
 Core K-menu search is much more discriminative because it includes stronger structured descriptors, such as shape, motion, color behavior, temporal behavior, spatial pattern, density, and high-level runtime cues.
 
 Full K-menu search performs best, reaching Strict@1 = 0.974 and Strict@3 = 1.000. This supports the design decision to expose a K menu in the search interface: when users can provide structured visual/kinematic constraints, the search space can be narrowed much more effectively than with broad text tags alone.
+
+Example K-menu levels:
+
+| Level | Example |
+| --- | --- |
+| tags | `type: shield`, `element: magic`, `color: blue`, `motion: expand` |
+| core | `shape: circle`, `role: aura`, `duration: medium`, `speed: slow`, `motion: expand`, `color: blue` |
+| full | `countCurve: sustain`, `componentCount: multi`, plus the core fields above |
+
+In final wording, define K as recordable runtime behavior exposed through choices. K-menu search is not a hidden replacement for text; it is a faceted behavioral refinement surface.
 
 ---
 
@@ -182,7 +202,7 @@ The best aggregate setting is K-heavy fusion, especially S30/K70. This does not 
 
 Earlier experiments showed cases where higher K weight reduced Strict@3 or Relaxed@5. The clean1004 prompt/K-menu benchmark clarifies the likely reason: K works well when query K is accurate and normalized, but it can hurt retrieval when query K is generated poorly from text or does not match the database K format.
 
-Therefore, low K-heavy performance is not necessarily evidence that K is weak. It can also indicate a query-construction problem. This benchmark separates that issue by using explicit K-menu inputs.
+Therefore, low K-heavy performance is not necessarily evidence that K is weak. It can also indicate a query-construction problem. This benchmark separates that issue by using explicit K-menu inputs. The practical conclusion is that users should be allowed to select K facets directly after an initial text search.
 
 ---
 
@@ -196,6 +216,7 @@ The clean1004 benchmark supports the following claims:
 4. S+K fusion is stronger than S-only in most practical settings, especially when query text is short or medium length.
 5. Qwen3-Embedding-4B improves the semantic channel compared with the normal embedding path, especially in semantic-heavy settings.
 6. The system should expose both natural-language search and K-menu refinement, because they solve different parts of the retrieval problem.
+7. The intended workflow is text-first search followed by K-menu filtering/refinement, similar to common search and media-browsing interfaces.
 
 ---
 
@@ -208,6 +229,8 @@ This result should be reported with several limitations:
 | Exact-id evaluation | The automatic benchmark checks whether the exact target prefab is retrieved. It does not fully measure whether visually similar alternatives are acceptable to users. |
 | Explicit K input | K-menu queries are generated from target records. This tests K discriminativeness, not automatic free-text-to-K generation. |
 | Dataset quality | The clean1004 dataset is cleaner than the raw 1k+ set, but it may still contain weak captures, near-duplicates, unclear effects, or effects whose visual evidence is incomplete. |
+| Dataset licensing / IP | If assets are crawled from internet sources or multiple collections, the report should clarify that they are used for internal research/benchmarking and should not be redistributed without license review. |
+| Dataset bias | Multiple collections increase diversity but can introduce uneven categories, inconsistent quality, naming bias, and duplicated or near-duplicated effects. |
 | Model dependency | Semantic descriptions were generated by Gemma 4 31B. Different VLMs may produce different S quality and therefore different S-only results. |
 | No human relevance labels yet | Human survey evaluation is still required to validate relaxed visual similarity and usefulness. |
 
@@ -215,7 +238,7 @@ This result should be reported with several limitations:
 
 ## 11. Paper-Ready Summary
 
-The clean1004 benchmark evaluates VFX retrieval over 1004 Unity effects using semantic descriptions, normalized kinematic K-menu data, and weighted S/K fusion. The benchmark contains 9036 prompt/K query cases and 45180 retrieval rows per embedding configuration. Results show that S-only retrieval depends strongly on prompt detail, while explicit K-menu retrieval is highly discriminative. Full K-only search reaches Strict@1 = 0.974 and Strict@3 = 1.000, and the best aggregate fused setting reaches Strict@1 = 0.933 with S30/K70. Qwen3-Embedding-4B improves the semantic channel, especially in S-only and S70/K30 settings. These results support a combined semantic-kinematic search interface where users can search by text and refine results with structured K controls.
+The clean1004 benchmark evaluates VFX retrieval over 1004 Unity effects using semantic descriptions, normalized kinematic K-menu data, and weighted S/K fusion. The benchmark contains 9036 prompt/K query cases and 45180 retrieval rows per embedding configuration. Results show that S-only retrieval depends strongly on prompt detail, while explicit K-menu retrieval is highly discriminative. Full K-only search reaches Strict@1 = 0.974 and Strict@3 = 1.000, and the best aggregate fused setting reaches Strict@1 = 0.933 with S30/K70. Qwen3-Embedding-4B improves the semantic channel, especially in S-only and S70/K30 settings. These results support a combined semantic-kinematic search interface where users begin with text and refine results with structured K controls.
 
 ---
 
