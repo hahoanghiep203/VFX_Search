@@ -1,0 +1,1000 @@
+﻿id	prefabName	prefabPath
+Abstract Muzzle Flash__2f30322fa9f7	Abstract Muzzle Flash	Assets/VFX Prefabs/Abstract Muzzle Flash.prefab
+Abstract smoke__ea419a5c00f3	Abstract smoke	Assets/VFX Prefabs/Abstract smoke.prefab
+AoE slash blue__035ce8c9cfc3	AoE slash blue	Assets/VFX Prefabs/AoE slash blue.prefab
+AoE slash green__8a43d9f68490	AoE slash green	Assets/VFX Prefabs/AoE slash green.prefab
+AoE slash orange__1336648bc1d8	AoE slash orange	Assets/VFX Prefabs/AoE slash orange.prefab
+Area_circles_blue__cdc919a43bba	Area_circles_blue	Assets/VFX Prefabs/Area_circles_blue.prefab
+Area_fire_red__af0d06ad2f47	Area_fire_red	Assets/VFX Prefabs/Area_fire_red.prefab
+Area_heal_green__690951f4781b	Area_heal_green	Assets/VFX Prefabs/Area_heal_green.prefab
+Area_magic_multicolor__81a74a0aefeb	Area_magic_multicolor	Assets/VFX Prefabs/Area_magic_multicolor.prefab
+Area_star_ellow__07a977963523	Area_star_ellow	Assets/VFX Prefabs/Area_star_ellow.prefab
+Atom Muzzle Flash__dce14ec5ee8d	Atom Muzzle Flash	Assets/VFX Prefabs/Atom Muzzle Flash.prefab
+Atomic Crusher__e1f416af8e6b	Atomic Crusher	Assets/VFX Prefabs/Atomic Crusher.prefab
+Aura Buff__247a3e752e93	Aura Buff	Assets/VFX Prefabs/Aura Buff.prefab
+Aura Burn__5357b7f40e14	Aura Burn	Assets/VFX Prefabs/Aura Burn.prefab
+Aura Lightning__88b14fae91f3	Aura Lightning	Assets/VFX Prefabs/Aura Lightning.prefab
+Aura Smell__a765deefa9e0	Aura Smell	Assets/VFX Prefabs/Aura Smell.prefab
+Aura Smoke__778a281a2188	Aura Smoke	Assets/VFX Prefabs/Aura Smoke.prefab
+Aura__0e1cda184928	Aura 	Assets/VFX Prefabs/Aura .prefab
+Ball__f1fca55934f2	Ball	Assets/VFX Prefabs/Ball.prefab
+Ball2__10a7ec2a2783	Ball2	Assets/VFX Prefabs/Ball2.prefab
+Basic Hit 2__212ef1a41838	Basic Hit 2	Assets/VFX Prefabs/Basic Hit 2.prefab
+Basic Hit 7__4790206eadc8	Basic Hit 7	Assets/VFX Prefabs/Basic Hit 7.prefab
+Basic Hit__47096eff328e	Basic Hit 	Assets/VFX Prefabs/Basic Hit .prefab
+Basic Slash Blue__74c549d1b06b	Basic Slash Blue	Assets/VFX Prefabs/Basic Slash Blue.prefab
+BloodEffect1__f63523b97f3a	BloodEffect1	Assets/VFX Prefabs/BloodEffect1.prefab
+BloodEffect2__d4a66304d960	BloodEffect2	Assets/VFX Prefabs/BloodEffect2.prefab
+BloodEffect3__a489745b26b0	BloodEffect3	Assets/VFX Prefabs/BloodEffect3.prefab
+BloodEffect4__eeb4d07e4172	BloodEffect4	Assets/VFX Prefabs/BloodEffect4.prefab
+BloodEffect5__5aac6238f524	BloodEffect5	Assets/VFX Prefabs/BloodEffect5.prefab
+BlueBall__4248ba95366d	BlueBall	Assets/VFX Prefabs/BlueBall.prefab
+Bolt Muzzle Flssh__a3bd8b6e416a	Bolt Muzzle Flssh	Assets/VFX Prefabs/Bolt Muzzle Flssh.prefab
+Bolt__4219909653a7	Bolt	Assets/VFX Prefabs/Bolt.prefab
+Bubble_Explosion__5831d4dc9642	Bubble_Explosion	Assets/VFX Prefabs/Bubble_Explosion.prefab
+Bubbles__26f962d1c27c	Bubbles	Assets/VFX Prefabs/Bubbles.prefab
+Bubbles_Burst__673dd86dc059	Bubbles_Burst	Assets/VFX Prefabs/Bubbles_Burst.prefab
+Bubbles_HighPerformance__c3b9975886e3	Bubbles_HighPerformance	Assets/VFX Prefabs/Bubbles_HighPerformance.prefab
+Bubbles_Mobile__72ffacdd8bc7	Bubbles_Mobile	Assets/VFX Prefabs/Bubbles_Mobile.prefab
+Bubbles_Vertical_Loop__a500764f1a0d	Bubbles_Vertical_Loop	Assets/VFX Prefabs/Bubbles_Vertical_Loop.prefab
+Buff - Copy__97c43495f80a	Buff - Copy	Assets/VFX Prefabs/Buff - Copy.prefab
+Buff__a92a42a21259	Buff	Assets/VFX Prefabs/Buff.prefab
+Buff2__68849d937b32	Buff2	Assets/VFX Prefabs/Buff2.prefab
+Buff3__4f1e87ee37fd	Buff3	Assets/VFX Prefabs/Buff3.prefab
+Cartoon FX - Big Impact HDR__04566b3cbc8e	Cartoon FX - Big Impact HDR	Assets/VFX Prefabs/Cartoon FX - Big Impact HDR.prefab
+Cartoon FX - Electric Explosion__d2b931f090dc	Cartoon FX - Electric Explosion	Assets/VFX Prefabs/Cartoon FX - Electric Explosion.prefab
+Cartoon FX - Explosion 1__e07c44961e2b	Cartoon FX - Explosion 1	Assets/VFX Prefabs/Cartoon FX - Explosion 1.prefab
+Cartoon FX - Explosion 2__dab1a2718bf4	Cartoon FX - Explosion 2	Assets/VFX Prefabs/Cartoon FX - Explosion 2.prefab
+Cartoon FX - Explosion Smoke 1__5a104c06d104	Cartoon FX - Explosion Smoke 1	Assets/VFX Prefabs/Cartoon FX - Explosion Smoke 1.prefab
+Cartoon FX - Hit A (Red)__626a13c32e61	Cartoon FX - Hit A (Red)	Assets/VFX Prefabs/Cartoon FX - Hit A (Red).prefab
+Cartoon FX - Hit B (Blue)__03040aa9d6a0	Cartoon FX - Hit B (Blue)	Assets/VFX Prefabs/Cartoon FX - Hit B (Blue).prefab
+Cartoon FX - Hit B 3D (Blue)__5c7b9a9363e8	Cartoon FX - Hit B 3D (Blue)	Assets/VFX Prefabs/Cartoon FX - Hit B 3D (Blue).prefab
+Cartoon FX - Hit C 3D__8054afccd459	Cartoon FX - Hit C 3D	Assets/VFX Prefabs/Cartoon FX - Hit C 3D.prefab
+Cartoon FX - Hit C__75f1028a0760	Cartoon FX - Hit C	Assets/VFX Prefabs/Cartoon FX - Hit C.prefab
+Cartoon FX - Hit D 3D (Yellow)__72a587827999	Cartoon FX - Hit D 3D (Yellow)	Assets/VFX Prefabs/Cartoon FX - Hit D 3D (Yellow).prefab
+Cartoon FX - Hit Sparks HDR__154809ff1421	Cartoon FX - Hit Sparks HDR	Assets/VFX Prefabs/Cartoon FX - Hit Sparks HDR.prefab
+Cartoon FX - Impact Contrast__2e869e0ec678	Cartoon FX - Impact Contrast	Assets/VFX Prefabs/Cartoon FX - Impact Contrast.prefab
+Cartoon FX - Impact Glowing HDR (Blue)__9b8b442e202b	Cartoon FX - Impact Glowing HDR (Blue)	Assets/VFX Prefabs/Cartoon FX - Impact Glowing HDR (Blue).prefab
+Cartoon FX - Lava Splash__f74afed0065a	Cartoon FX - Lava Splash	Assets/VFX Prefabs/Cartoon FX - Lava Splash.prefab
+Cartoon FX - Lightning Beam Hit Point__33acf1fcaf6d	Cartoon FX - Lightning Beam Hit Point	Assets/VFX Prefabs/Cartoon FX - Lightning Beam Hit Point.prefab
+Cartoon FX - Magic Poof__93a58babf59c	Cartoon FX - Magic Poof	Assets/VFX Prefabs/Cartoon FX - Magic Poof.prefab
+Cartoon FX - Slash (Blue)__f97caad70f21	Cartoon FX - Slash (Blue)	Assets/VFX Prefabs/Cartoon FX - Slash (Blue).prefab
+Cartoon FX - Sparks Impact__2b17cce7e5ba	Cartoon FX - Sparks Impact	Assets/VFX Prefabs/Cartoon FX - Sparks Impact.prefab
+CFXR Electrified 3__effb650189dc	CFXR Electrified 3	Assets/VFX Prefabs/CFXR Electrified 3.prefab
+CFXR Explosion 1__3ef3ae421f71	CFXR Explosion 1	Assets/VFX Prefabs/CFXR Explosion 1.prefab
+CFXR Explosion Smoke 2 Solo (HDR)__4bda94453d2c	CFXR Explosion Smoke 2 Solo (HDR)	Assets/VFX Prefabs/CFXR Explosion Smoke 2 Solo (HDR).prefab
+CFXR Fire Breath__c4ed38c72957	CFXR Fire Breath	Assets/VFX Prefabs/CFXR Fire Breath.prefab
+CFXR Fire__043176b6a68b	CFXR Fire	Assets/VFX Prefabs/CFXR Fire.prefab
+CFXR Flash__59a35ab9f68e	CFXR Flash	Assets/VFX Prefabs/CFXR Flash.prefab
+CFXR Hit A (Red)__5c755f9bc525	CFXR Hit A (Red)	Assets/VFX Prefabs/CFXR Hit A (Red).prefab
+CFXR Hit D 3D (Yellow)__265d3a5ba699	CFXR Hit D 3D (Yellow)	Assets/VFX Prefabs/CFXR Hit D 3D (Yellow).prefab
+CFXR Impact Glowing HDR (Blue)__6398d43fe79e	CFXR Impact Glowing HDR (Blue)	Assets/VFX Prefabs/CFXR Impact Glowing HDR (Blue).prefab
+CFXR Magic Poof__c4f829cb7dd4	CFXR Magic Poof	Assets/VFX Prefabs/CFXR Magic Poof.prefab
+CFXR Smoke Source 3D__e509867be4f8	CFXR Smoke Source 3D	Assets/VFX Prefabs/CFXR Smoke Source 3D.prefab
+CFXR Water Ripples__5a8d99fb9526	CFXR Water Ripples	Assets/VFX Prefabs/CFXR Water Ripples.prefab
+CFXR Water Splash (Smaller)__326e86d5729c	CFXR Water Splash (Smaller)	Assets/VFX Prefabs/CFXR Water Splash (Smaller).prefab
+CFXR2 Blood (Directional)__8f8fe1232362	CFXR2 Blood (Directional)	Assets/VFX Prefabs/CFXR2 Blood (Directional).prefab
+CFXR2 Blood Shape Splash__15483e51212e	CFXR2 Blood Shape Splash	Assets/VFX Prefabs/CFXR2 Blood Shape Splash.prefab
+CFXR2 Broken Heart__7c2a9b83b809	CFXR2 Broken Heart	Assets/VFX Prefabs/CFXR2 Broken Heart.prefab
+CFXR2 Cartoon Fight (Loop)__90375796f996	CFXR2 Cartoon Fight (Loop)	Assets/VFX Prefabs/CFXR2 Cartoon Fight (Loop).prefab
+CFXR2 Firewall A__2af5562ce69f	CFXR2 Firewall A	Assets/VFX Prefabs/CFXR2 Firewall A.prefab
+CFXR2 Ground Hit__87ee7299dd44	CFXR2 Ground Hit	Assets/VFX Prefabs/CFXR2 Ground Hit.prefab
+CFXR2 Poison Cloud__bbeeb0ddc213	CFXR2 Poison Cloud	Assets/VFX Prefabs/CFXR2 Poison Cloud.prefab
+CFXR2 Shiny Item (Loop)__e2c1ac940434	CFXR2 Shiny Item (Loop)	Assets/VFX Prefabs/CFXR2 Shiny Item (Loop).prefab
+CFXR2 Skull Head Alt__463cf9f7af46	CFXR2 Skull Head Alt	Assets/VFX Prefabs/CFXR2 Skull Head Alt.prefab
+CFXR2 Souls Escape__b5c8ca7ed10b	CFXR2 Souls Escape	Assets/VFX Prefabs/CFXR2 Souls Escape.prefab
+CFXR2 Sparks Rain__798157bad735	CFXR2 Sparks Rain	Assets/VFX Prefabs/CFXR2 Sparks Rain.prefab
+CFXR2 WW Enemy Explosion__7ec363c8df42	CFXR2 WW Enemy Explosion	Assets/VFX Prefabs/CFXR2 WW Enemy Explosion.prefab
+CFXR2 WW Explosion__2e1e9506f590	CFXR2 WW Explosion	Assets/VFX Prefabs/CFXR2 WW Explosion.prefab
+CFXR3 Fire Explosion B__99bc28c0d45f	CFXR3 Fire Explosion B	Assets/VFX Prefabs/CFXR3 Fire Explosion B.prefab
+CFXR3 Hit Electric C (Air)__6718dc24203d	CFXR3 Hit Electric C (Air)	Assets/VFX Prefabs/CFXR3 Hit Electric C (Air).prefab
+CFXR3 Hit Fire B (Air)__3ed0d324122d	CFXR3 Hit Fire B (Air)	Assets/VFX Prefabs/CFXR3 Hit Fire B (Air).prefab
+CFXR3 Hit Ice B (Air)__6f34ef0d986e	CFXR3 Hit Ice B (Air)	Assets/VFX Prefabs/CFXR3 Hit Ice B (Air).prefab
+CFXR3 Hit Leaves A (Lit)__ceec7516237b	CFXR3 Hit Leaves A (Lit)	Assets/VFX Prefabs/CFXR3 Hit Leaves A (Lit).prefab
+CFXR3 Hit Light B (Air)__bbf9e36a48d6	CFXR3 Hit Light B (Air)	Assets/VFX Prefabs/CFXR3 Hit Light B (Air).prefab
+CFXR3 Hit Misc A__83036083a4eb	CFXR3 Hit Misc A	Assets/VFX Prefabs/CFXR3 Hit Misc A.prefab
+CFXR3 Hit Misc F Smoke__9fe8f8b3288e	CFXR3 Hit Misc F Smoke	Assets/VFX Prefabs/CFXR3 Hit Misc F Smoke.prefab
+CFXR3 LightGlow A (Loop)__acdb90624a40	CFXR3 LightGlow A (Loop)	Assets/VFX Prefabs/CFXR3 LightGlow A (Loop).prefab
+CFXR3 Magic Aura A (Runic)__a71be3e7990e	CFXR3 Magic Aura A (Runic)	Assets/VFX Prefabs/CFXR3 Magic Aura A (Runic).prefab
+CFXR3 Shield Leaves A (Lit)__e1385af346f4	CFXR3 Shield Leaves A (Lit)	Assets/VFX Prefabs/CFXR3 Shield Leaves A (Lit).prefab
+CFXR4 Bouncing Glows Bubble (Blue Purple)__f6fd568b816c	CFXR4 Bouncing Glows Bubble (Blue Purple)	Assets/VFX Prefabs/CFXR4 Bouncing Glows Bubble (Blue Purple).prefab
+CFXR4 Falling Stars__85b062a5517c	CFXR4 Falling Stars	Assets/VFX Prefabs/CFXR4 Falling Stars.prefab
+CFXR4 Firework 1 Cyan-Purple (HDR)__ae07f2a45f14	CFXR4 Firework 1 Cyan-Purple (HDR)	Assets/VFX Prefabs/CFXR4 Firework 1 Cyan-Purple (HDR).prefab
+CFXR4 Firework HDR Shoot Single (Random Color)__afa54037ffe6	CFXR4 Firework HDR Shoot Single (Random Color)	Assets/VFX Prefabs/CFXR4 Firework HDR Shoot Single (Random Color).prefab
+CFXR4 Rain Falling__f514474ff8e9	CFXR4 Rain Falling	Assets/VFX Prefabs/CFXR4 Rain Falling.prefab
+CFXR4 Rain Splashes__ac009bb7498f	CFXR4 Rain Splashes	Assets/VFX Prefabs/CFXR4 Rain Splashes.prefab
+CFXR4 Sun__af6c1e3f046e	CFXR4 Sun	Assets/VFX Prefabs/CFXR4 Sun.prefab
+CFXR4 Sword Hit FIRE (Cross)__1fd2749f2a40	CFXR4 Sword Hit FIRE (Cross)	Assets/VFX Prefabs/CFXR4 Sword Hit FIRE (Cross).prefab
+CFXR4 Sword Hit ICE (Cross)__0c2509361b13	CFXR4 Sword Hit ICE (Cross)	Assets/VFX Prefabs/CFXR4 Sword Hit ICE (Cross).prefab
+CFXR4 Sword Hit PLAIN (Cross)__b85d21f3b8fe	CFXR4 Sword Hit PLAIN (Cross)	Assets/VFX Prefabs/CFXR4 Sword Hit PLAIN (Cross).prefab
+CFXR4 Sword Trail FIRE (360 Spiral)__57a776ff377f	CFXR4 Sword Trail FIRE (360 Spiral)	Assets/VFX Prefabs/CFXR4 Sword Trail FIRE (360 Spiral).prefab
+CFXR4 Sword Trail FIRE (360 Thin Spiral)__b3416c8b2e3c	CFXR4 Sword Trail FIRE (360 Thin Spiral)	Assets/VFX Prefabs/CFXR4 Sword Trail FIRE (360 Thin Spiral).prefab
+CFXR4 Sword Trail ICE (360 Spiral)__69d8f05fda84	CFXR4 Sword Trail ICE (360 Spiral)	Assets/VFX Prefabs/CFXR4 Sword Trail ICE (360 Spiral).prefab
+CFXR4 Sword Trail ICE (360 Thin Spiral)__d552e90926df	CFXR4 Sword Trail ICE (360 Thin Spiral)	Assets/VFX Prefabs/CFXR4 Sword Trail ICE (360 Thin Spiral).prefab
+CFXR4 Sword Trail PLAIN (360 Spiral)__95b8d3d65b5d	CFXR4 Sword Trail PLAIN (360 Spiral)	Assets/VFX Prefabs/CFXR4 Sword Trail PLAIN (360 Spiral).prefab
+CFXR4 Sword Trail PLAIN (360 Thin Spiral)__2b987d41506d	CFXR4 Sword Trail PLAIN (360 Thin Spiral)	Assets/VFX Prefabs/CFXR4 Sword Trail PLAIN (360 Thin Spiral).prefab
+Charge slash blue__8b20002c2b69	Charge slash blue	Assets/VFX Prefabs/Charge slash blue.prefab
+Charge slash purple__df9374346b76	Charge slash purple	Assets/VFX Prefabs/Charge slash purple.prefab
+Charge slash red__000832214335	Charge slash red	Assets/VFX Prefabs/Charge slash red.prefab
+Confetti_blast_multicolor__2e79f16be10f	Confetti_blast_multicolor	Assets/VFX Prefabs/Confetti_blast_multicolor.prefab
+Confetti_directional_multicolor__ed962e35f7fa	Confetti_directional_multicolor	Assets/VFX Prefabs/Confetti_directional_multicolor.prefab
+CraterOutProj__200e6a032ec6	CraterOutProj	Assets/VFX Prefabs/CraterOutProj.prefab
+Crystal effect blue__491bd2f8e55e	Crystal effect blue	Assets/VFX Prefabs/Crystal effect blue.prefab
+Crystal effect green__00bba72dbda2	Crystal effect green	Assets/VFX Prefabs/Crystal effect green.prefab
+Crystal effect red__8c49b35febea	Crystal effect red	Assets/VFX Prefabs/Crystal effect red.prefab
+Crystals crossfade 2__b1ae5055f08b	Crystals crossfade 2	Assets/VFX Prefabs/Crystals crossfade 2.prefab
+Crystals crossfade__46009f57772e	Crystals crossfade	Assets/VFX Prefabs/Crystals crossfade.prefab
+Crystals front attack__645ebd7cef59	Crystals front attack	Assets/VFX Prefabs/Crystals front attack.prefab
+Cube__417d95259df9	Cube	Assets/VFX Prefabs/Cube.prefab
+Dard magic shoot__d03268a44064	Dard magic shoot	Assets/VFX Prefabs/Dard magic shoot.prefab
+Dark Stripes__fd09e814b245	Dark Stripes	Assets/VFX Prefabs/Dark Stripes.prefab
+DarkBall__176790904455	DarkBall	Assets/VFX Prefabs/DarkBall.prefab
+DarkBall2__7a52d3ff698a	DarkBall2	Assets/VFX Prefabs/DarkBall2.prefab
+DarkEffect1__232bdd92f4fb	DarkEffect1	Assets/VFX Prefabs/DarkEffect1.prefab
+DarkEffect2__5bb3ae442157	DarkEffect2	Assets/VFX Prefabs/DarkEffect2.prefab
+DarkEffect3__928ba7472ba7	DarkEffect3	Assets/VFX Prefabs/DarkEffect3.prefab
+DarkEffect4__5e4b23aa90cd	DarkEffect4	Assets/VFX Prefabs/DarkEffect4.prefab
+DarkEffect5__1129ca32d1c4	DarkEffect5	Assets/VFX Prefabs/DarkEffect5.prefab
+DeadBall__537a18d45863	DeadBall	Assets/VFX Prefabs/DeadBall.prefab
+DeadExplode__bf350f60afac	DeadExplode	Assets/VFX Prefabs/DeadExplode.prefab
+Death magic circle - Copy__3fdbf782d690	Death magic circle - Copy	Assets/VFX Prefabs/Death magic circle - Copy.prefab
+Death magic circle__3bdca15d736d	Death magic circle	Assets/VFX Prefabs/Death magic circle.prefab
+Debuff__a58aa9a78f2b	Debuff	Assets/VFX Prefabs/Debuff.prefab
+DesertDust__60c086b2cd53	DesertDust	Assets/VFX Prefabs/DesertDust.prefab
+DesertDust_HighPerformance__0bdc454a8724	DesertDust_HighPerformance	Assets/VFX Prefabs/DesertDust_HighPerformance.prefab
+DesertDust_Mobile__894cbfa5bb89	DesertDust_Mobile	Assets/VFX Prefabs/DesertDust_Mobile.prefab
+DirtyEffect1__f959855c62e1	DirtyEffect1	Assets/VFX Prefabs/DirtyEffect1.prefab
+DirtyEffect2__98c2e6b3233a	DirtyEffect2	Assets/VFX Prefabs/DirtyEffect2.prefab
+DirtyEffect3__fd55f423bdde	DirtyEffect3	Assets/VFX Prefabs/DirtyEffect3.prefab
+DirtyEffect4__2e5527bf4141	DirtyEffect4	Assets/VFX Prefabs/DirtyEffect4.prefab
+DirtyEffect5__b0ae7e97d0ea	DirtyEffect5	Assets/VFX Prefabs/DirtyEffect5.prefab
+Double Slash__3fee2e03e4bd	Double Slash	Assets/VFX Prefabs/Double Slash.prefab
+Dust ground__41494896fc96	Dust ground	Assets/VFX Prefabs/Dust ground.prefab
+Dust hemisphere loop__3535ca9d47f2	Dust hemisphere loop	Assets/VFX Prefabs/Dust hemisphere loop.prefab
+Dust loop__2d8c2dfad6d2	Dust loop	Assets/VFX Prefabs/Dust loop.prefab
+Dust puff__803ecf87f61d	Dust puff	Assets/VFX Prefabs/Dust puff.prefab
+Dust_permanently_blue__4e12b3c53c0f	Dust_permanently_blue	Assets/VFX Prefabs/Dust_permanently_blue.prefab
+DustSmoke_A__e5df5caad603	DustSmoke_A	Assets/VFX Prefabs/DustSmoke_A.prefab
+Effect_01__e48c7d7ec430	Effect_01	Assets/VFX Prefabs/Effect_01.prefab
+Effect_02__f7efb0d9df22	Effect_02	Assets/VFX Prefabs/Effect_02.prefab
+Effect_03__c17698f595aa	Effect_03	Assets/VFX Prefabs/Effect_03.prefab
+Effect_04__11380b47be58	Effect_04	Assets/VFX Prefabs/Effect_04.prefab
+Effect_05__6746092d79f3	Effect_05	Assets/VFX Prefabs/Effect_05.prefab
+Effect_06__876cb26c7c6a	Effect_06	Assets/VFX Prefabs/Effect_06.prefab
+Effect_07__1625b0df1596	Effect_07	Assets/VFX Prefabs/Effect_07.prefab
+Effect_08__d50f5f5d5a17	Effect_08	Assets/VFX Prefabs/Effect_08.prefab
+Electric Bolt Muzzle Flash__82abe87bc1f5	Electric Bolt Muzzle Flash	Assets/VFX Prefabs/Electric Bolt Muzzle Flash.prefab
+Electric Bolt__a52cb79ca283	Electric Bolt	Assets/VFX Prefabs/Electric Bolt.prefab
+Electric__e8f315bff093	Electric	Assets/VFX Prefabs/Electric.prefab
+Electro hit__a164e676dbbd	Electro hit	Assets/VFX Prefabs/Electro hit.prefab
+Electro slash__4aa9f30a28a7	Electro slash	Assets/VFX Prefabs/Electro slash.prefab
+ElementalArrow__45cba24a6a53	ElementalArrow	Assets/VFX Prefabs/ElementalArrow.prefab
+ElementalArrow2__a8d60f6853b5	ElementalArrow2	Assets/VFX Prefabs/ElementalArrow2.prefab
+ElementalBall__9826389809c2	ElementalBall	Assets/VFX Prefabs/ElementalBall.prefab
+ElementalBall2__4231a198856f	ElementalBall2	Assets/VFX Prefabs/ElementalBall2.prefab
+ElementalBall3__9a8672522358	ElementalBall3	Assets/VFX Prefabs/ElementalBall3.prefab
+ElementalBall4__5da4c531ae00	ElementalBall4	Assets/VFX Prefabs/ElementalBall4.prefab
+Explode__a905d8e5159f	Explode	Assets/VFX Prefabs/Explode.prefab
+Explode10__4d69b7855b5e	Explode10	Assets/VFX Prefabs/Explode10.prefab
+Explode11__196ff0dbab9b	Explode11	Assets/VFX Prefabs/Explode11.prefab
+Explode2__bf6ce3cd3c47	Explode2	Assets/VFX Prefabs/Explode2.prefab
+Explode3__ae7c95212507	Explode3	Assets/VFX Prefabs/Explode3.prefab
+Explode4__c0a15d884e5e	Explode4	Assets/VFX Prefabs/Explode4.prefab
+Explode5__176c17a1cb4e	Explode5	Assets/VFX Prefabs/Explode5.prefab
+Explode6__738d308a031b	Explode6	Assets/VFX Prefabs/Explode6.prefab
+Explode7__ba4d2d4d346b	Explode7	Assets/VFX Prefabs/Explode7.prefab
+Explode8__be7d9c7b953f	Explode8	Assets/VFX Prefabs/Explode8.prefab
+Explode9__450dff828997	Explode9	Assets/VFX Prefabs/Explode9.prefab
+Explosion - Copy__8eb503696b88	Explosion - Copy	Assets/VFX Prefabs/Explosion - Copy.prefab
+Explosion Slash__8436419d5cd7	Explosion Slash 	Assets/VFX Prefabs/Explosion Slash .prefab
+Explosion__f881607407b1	Explosion	Assets/VFX Prefabs/Explosion.prefab
+Explosion_A__779aa8c25fbd	Explosion_A	Assets/VFX Prefabs/Explosion_A.prefab
+Explosion01__b3d8264aa7d2	Explosion01	Assets/VFX Prefabs/Explosion01.prefab
+Explosion02__2dc5347a4424	Explosion02	Assets/VFX Prefabs/Explosion02.prefab
+Explosion03__151b49b11ab5	Explosion03	Assets/VFX Prefabs/Explosion03.prefab
+Explosion2__8b940ede2c20	Explosion2	Assets/VFX Prefabs/Explosion2.prefab
+Explosion3__3f1d919251d3	Explosion3	Assets/VFX Prefabs/Explosion3.prefab
+Explosion4__1b0efe600cd9	Explosion4	Assets/VFX Prefabs/Explosion4.prefab
+Explosion5__33384af7b24a	Explosion5	Assets/VFX Prefabs/Explosion5.prefab
+Explosion6__f3613b783548	Explosion6	Assets/VFX Prefabs/Explosion6.prefab
+Explosion7__f99757c34490	Explosion7	Assets/VFX Prefabs/Explosion7.prefab
+Explosion8__53d301af6d66	Explosion8	Assets/VFX Prefabs/Explosion8.prefab
+Explosion9__10b506478f43	Explosion9	Assets/VFX Prefabs/Explosion9.prefab
+ExplosionEffect__7b346dd5b9c8	ExplosionEffect	Assets/VFX Prefabs/ExplosionEffect.prefab
+ExplosionEffect2__a09fc9d98d9a	ExplosionEffect2	Assets/VFX Prefabs/ExplosionEffect2.prefab
+ExplosionEffect3__f55f0defa3c6	ExplosionEffect3	Assets/VFX Prefabs/ExplosionEffect3.prefab
+ExplosionEffect4__3b686fba4d20	ExplosionEffect4	Assets/VFX Prefabs/ExplosionEffect4.prefab
+ExplosionEffect5__6abcdaf8c8fd	ExplosionEffect5	Assets/VFX Prefabs/ExplosionEffect5.prefab
+FantasyEffect__958065eadd2d	FantasyEffect	Assets/VFX Prefabs/FantasyEffect.prefab
+FantasySun__0dc8a4111881	FantasySun	Assets/VFX Prefabs/FantasySun.prefab
+FantasySun2__7676f997c96a	FantasySun2	Assets/VFX Prefabs/FantasySun2.prefab
+Feathers buff__3822f73d30b3	Feathers buff	Assets/VFX Prefabs/Feathers buff.prefab
+Fierol Shield__5f52fd247f58	Fierol Shield	Assets/VFX Prefabs/Fierol Shield.prefab
+Fire Ball__21927731a1f4	Fire Ball	Assets/VFX Prefabs/Fire Ball.prefab
+Fire Effects Blue__14dfd592f3ca	Fire Effects Blue	Assets/VFX Prefabs/Fire Effects Blue.prefab
+Fire Effects Green__76cdbc7b4e49	Fire Effects Green	Assets/VFX Prefabs/Fire Effects Green.prefab
+Fire Effects Purple__3c0de2607c58	Fire Effects Purple	Assets/VFX Prefabs/Fire Effects Purple.prefab
+Fire Effects Red__8c51410e4f57	Fire Effects Red	Assets/VFX Prefabs/Fire Effects Red.prefab
+Fire Effects White__7ac53a0c1e23	Fire Effects White	Assets/VFX Prefabs/Fire Effects White.prefab
+Fire Hit__39f852c28f9c	Fire Hit 	Assets/VFX Prefabs/Fire Hit .prefab
+Fire_A__8b47f39d91e6	Fire_A	Assets/VFX Prefabs/Fire_A.prefab
+Fire_B__83f5e574addf	Fire_B	Assets/VFX Prefabs/Fire_B.prefab
+Fire01__a9f3cc968bdb	Fire01	Assets/VFX Prefabs/Fire01.prefab
+Fire02__ef30331bc4c4	Fire02	Assets/VFX Prefabs/Fire02.prefab
+Fire03__c219e4dcb49b	Fire03	Assets/VFX Prefabs/Fire03.prefab
+FireArea__bbd1860d44f6	FireArea	Assets/VFX Prefabs/FireArea.prefab
+FireBall - Copy - Copy__1b85934f3ab9	FireBall - Copy - Copy	Assets/VFX Prefabs/FireBall - Copy - Copy.prefab
+FireBall - Copy__6ff1350c2a91	FireBall - Copy	Assets/VFX Prefabs/FireBall - Copy.prefab
+Fireball 1__729d1c0a3114	Fireball 1	Assets/VFX Prefabs/Fireball 1.prefab
+Fireball 2__1e410ee1c035	Fireball 2	Assets/VFX Prefabs/Fireball 2.prefab
+FireBall Hit__5fc1f0adc481	FireBall Hit	Assets/VFX Prefabs/FireBall Hit.prefab
+FireBall Muzzle Flash__7d42bdecaa31	FireBall Muzzle Flash	Assets/VFX Prefabs/FireBall Muzzle Flash.prefab
+FireBall__a590c04abd57	FireBall	Assets/VFX Prefabs/FireBall.prefab
+FireBall2__973eb0a45c83	FireBall2	Assets/VFX Prefabs/FireBall2.prefab
+FireBall3__0ffc584583b8	FireBall3	Assets/VFX Prefabs/FireBall3.prefab
+FireEffect1__8ab6c72f39c0	FireEffect1	Assets/VFX Prefabs/FireEffect1.prefab
+FireEffect10__52dd769f34e1	FireEffect10	Assets/VFX Prefabs/FireEffect10.prefab
+FireEffect2__16009fa64e3a	FireEffect2	Assets/VFX Prefabs/FireEffect2.prefab
+FireEffect3__966021b078d7	FireEffect3	Assets/VFX Prefabs/FireEffect3.prefab
+FireEffect4__235a720370e6	FireEffect4	Assets/VFX Prefabs/FireEffect4.prefab
+FireEffect5__ede8520cf1c5	FireEffect5	Assets/VFX Prefabs/FireEffect5.prefab
+FireEffect6__cb06feeea80f	FireEffect6	Assets/VFX Prefabs/FireEffect6.prefab
+FireEffect7__0b0b903a29e4	FireEffect7	Assets/VFX Prefabs/FireEffect7.prefab
+FireEffect8__0ae9615e1166	FireEffect8	Assets/VFX Prefabs/FireEffect8.prefab
+Fireflies__bfd029cf9208	Fireflies	Assets/VFX Prefabs/Fireflies.prefab
+Flame - Copy__ab22dfee5ddd	Flame - Copy	Assets/VFX Prefabs/Flame - Copy.prefab
+Flame__d205bba4d197	Flame	Assets/VFX Prefabs/Flame.prefab
+Flame2__79ea71ffadab	Flame2	Assets/VFX Prefabs/Flame2.prefab
+FlameEmission - Copy__aeae58bf37a6	FlameEmission - Copy	Assets/VFX Prefabs/FlameEmission - Copy.prefab
+FlameEmission__e8ee802c7104	FlameEmission	Assets/VFX Prefabs/FlameEmission.prefab
+FlameEmissionEffect__c1be73621596	FlameEmissionEffect	Assets/VFX Prefabs/FlameEmissionEffect.prefab
+FlameEmissionEffect2__3cde9190eee0	FlameEmissionEffect2	Assets/VFX Prefabs/FlameEmissionEffect2.prefab
+FlameEmissionEffect3__79ca18d189d3	FlameEmissionEffect3	Assets/VFX Prefabs/FlameEmissionEffect3.prefab
+FlameEmissionEffect4__db250ba3f5dd	FlameEmissionEffect4	Assets/VFX Prefabs/FlameEmissionEffect4.prefab
+FlameEmissionEffect5__9da6bfaf697a	FlameEmissionEffect5	Assets/VFX Prefabs/FlameEmissionEffect5.prefab
+Flash_blue_purple__7c19ad7a926f	Flash_blue_purple	Assets/VFX Prefabs/Flash_blue_purple.prefab
+Flash_ellow__aa122f157eac	Flash_ellow	Assets/VFX Prefabs/Flash_ellow.prefab
+Flash_ellow_pink__2c27f6103c83	Flash_ellow_pink	Assets/VFX Prefabs/Flash_ellow_pink.prefab
+Flash_magic_blue_pink__064c608c3a27	Flash_magic_blue_pink	Assets/VFX Prefabs/Flash_magic_blue_pink.prefab
+Flash_magic_ellow_blue__895c6d094b6b	Flash_magic_ellow_blue	Assets/VFX Prefabs/Flash_magic_ellow_blue.prefab
+Flash_round_ellow__dcd90c497619	Flash_round_ellow	Assets/VFX Prefabs/Flash_round_ellow.prefab
+Flash_star_ellow_green__052d5f6cf7d3	Flash_star_ellow_green	Assets/VFX Prefabs/Flash_star_ellow_green.prefab
+Flash_star_ellow_purple__b219c04f384e	Flash_star_ellow_purple	Assets/VFX Prefabs/Flash_star_ellow_purple.prefab
+FogVFX__b4ca059b1c85	FogVFX	Assets/VFX Prefabs/FogVFX.prefab
+Freeze circle__0e5709a7ddb7	Freeze circle	Assets/VFX Prefabs/Freeze circle.prefab
+FX_BloodSplatter__8c27aeead6d9	FX_BloodSplatter	Assets/VFX Prefabs/FX_BloodSplatter.prefab
+FX_DirtSplatter__834c99069a12	FX_DirtSplatter	Assets/VFX Prefabs/FX_DirtSplatter.prefab
+FX_Dust_Prefab_01__c83a45822d0d	FX_Dust_Prefab_01	Assets/VFX Prefabs/FX_Dust_Prefab_01.prefab
+FX_Dust_Prefab_02__cd427f0dc853	FX_Dust_Prefab_02	Assets/VFX Prefabs/FX_Dust_Prefab_02.prefab
+FX_Dust_Prefab_03__1570b78163aa	FX_Dust_Prefab_03	Assets/VFX Prefabs/FX_Dust_Prefab_03.prefab
+FX_Explosion_Rubble__079954accd64	FX_Explosion_Rubble	Assets/VFX Prefabs/FX_Explosion_Rubble.prefab
+FX_Fire__756d99540142	FX_Fire	Assets/VFX Prefabs/FX_Fire.prefab
+FX_Fire_01__ba3421ba5a7c	FX_Fire_01	Assets/VFX Prefabs/FX_Fire_01.prefab
+FX_Fire_01_2__e09571f065fb	FX_Fire_01_2	Assets/VFX Prefabs/FX_Fire_01_2.prefab
+FX_Fire_02__165cac302b0c	FX_Fire_02	Assets/VFX Prefabs/FX_Fire_02.prefab
+FX_Fire_02_2__c5d6fe0d0194	FX_Fire_02_2	Assets/VFX Prefabs/FX_Fire_02_2.prefab
+FX_Fire_03__11c9a5d587e0	FX_Fire_03	Assets/VFX Prefabs/FX_Fire_03.prefab
+FX_Fire_03_2__bd1386d4ee37	FX_Fire_03_2	Assets/VFX Prefabs/FX_Fire_03_2.prefab
+FX_Fire_04__43ca6b4775bf	FX_Fire_04	Assets/VFX Prefabs/FX_Fire_04.prefab
+FX_Fire_04_2__500aab03fdfb	FX_Fire_04_2	Assets/VFX Prefabs/FX_Fire_04_2.prefab
+FX_Fire_05 _2__6d21e44e5609	FX_Fire_05 _2	Assets/VFX Prefabs/FX_Fire_05 _2.prefab
+FX_Fire_05__952b3b2d104d	FX_Fire_05	Assets/VFX Prefabs/FX_Fire_05.prefab
+FX_Fire_06__2362f9aec918	FX_Fire_06	Assets/VFX Prefabs/FX_Fire_06.prefab
+FX_Fire_06_2__6faa8b607611	FX_Fire_06_2	Assets/VFX Prefabs/FX_Fire_06_2.prefab
+FX_Fireball__c6a8cd49602f	FX_Fireball	Assets/VFX Prefabs/FX_Fireball.prefab
+FX_Fireworks_Blue_Large__5702e2a6fea8	FX_Fireworks_Blue_Large	Assets/VFX Prefabs/FX_Fireworks_Blue_Large.prefab
+FX_Fireworks_Blue_Small__6636b3078b09	FX_Fireworks_Blue_Small 	Assets/VFX Prefabs/FX_Fireworks_Blue_Small .prefab
+FX_Fireworks_Green_Large__26d069e6f78e	FX_Fireworks_Green_Large	Assets/VFX Prefabs/FX_Fireworks_Green_Large.prefab
+FX_Fireworks_Green_Small__cd4d7020429c	FX_Fireworks_Green_Small	Assets/VFX Prefabs/FX_Fireworks_Green_Small.prefab
+FX_Fireworks_Yellow_Large__0f75f6db4a31	FX_Fireworks_Yellow_Large	Assets/VFX Prefabs/FX_Fireworks_Yellow_Large.prefab
+FX_Fireworks_Yellow_Small__6586ff0f1412	FX_Fireworks_Yellow_Small	Assets/VFX Prefabs/FX_Fireworks_Yellow_Small.prefab
+FX_FlameThrower__5cd5599e01f3	FX_FlameThrower	Assets/VFX Prefabs/FX_FlameThrower.prefab
+FX_Green_Hit__4d39364c3452	FX_Green_Hit	Assets/VFX Prefabs/FX_Green_Hit.prefab
+FX_Greenlight_shrink__53e93c11ce31	FX_Greenlight_shrink	Assets/VFX Prefabs/FX_Greenlight_shrink.prefab
+FX_LightPillar__1a365a88a020	FX_LightPillar	Assets/VFX Prefabs/FX_LightPillar.prefab
+FX_LootDrop_Blue__b5b0c13c7565	FX_LootDrop_Blue	Assets/VFX Prefabs/FX_LootDrop_Blue.prefab
+FX_Magic Door_Gold__4f379ba8b8ae	FX_Magic Door_Gold	Assets/VFX Prefabs/FX_Magic Door_Gold.prefab
+FX_Orange_Slash_1__84e815f0697e	FX_Orange_Slash_1	Assets/VFX Prefabs/FX_Orange_Slash_1.prefab
+FX_PinkCross_Up__230ad4e350a0	FX_PinkCross_Up	Assets/VFX Prefabs/FX_PinkCross_Up.prefab
+FX_Purple_Hit_02__cec0669a5d16	FX_Purple_Hit_02	Assets/VFX Prefabs/FX_Purple_Hit_02.prefab
+FX_Smoke__ab1112643ee5	FX_Smoke	Assets/VFX Prefabs/FX_Smoke.prefab
+FX_Steam__5b6c2f68addb	FX_Steam	Assets/VFX Prefabs/FX_Steam.prefab
+FX_TireSmoke__d7bf18dd2042	FX_TireSmoke	Assets/VFX Prefabs/FX_TireSmoke.prefab
+FX_WaterSplash__e49403f034d7	FX_WaterSplash	Assets/VFX Prefabs/FX_WaterSplash.prefab
+FX_WaterSplatter__263867d4955e	FX_WaterSplatter	Assets/VFX Prefabs/FX_WaterSplatter.prefab
+FX_Weapon Effect__2b8f8c76112a	FX_Weapon Effect	Assets/VFX Prefabs/FX_Weapon Effect.prefab
+Glowing orbs__5ada718ad8ee	Glowing orbs	Assets/VFX Prefabs/Glowing orbs.prefab
+Green hit__3138a83bedbd	Green hit	Assets/VFX Prefabs/Green hit.prefab
+Ground AOE explosion__3dd508865822	Ground AOE explosion	Assets/VFX Prefabs/Ground AOE explosion.prefab
+Ground spikes__fffb77091d23	Ground spikes	Assets/VFX Prefabs/Ground spikes.prefab
+Grow Ball__c9d17dd98d59	Grow Ball	Assets/VFX Prefabs/Grow Ball.prefab
+Healing - Copy - Copy__c2891704bd64	Healing - Copy - Copy	Assets/VFX Prefabs/Healing - Copy - Copy.prefab
+Healing - Copy__1245b8d2997d	Healing - Copy	Assets/VFX Prefabs/Healing - Copy.prefab
+Healing 2__a81392873652	Healing 2	Assets/VFX Prefabs/Healing 2.prefab
+Healing buff__d0e33492ce1b	Healing buff	Assets/VFX Prefabs/Healing buff.prefab
+Healing circle__12a56ee46300	Healing circle	Assets/VFX Prefabs/Healing circle.prefab
+Healing__eae66d887cc6	Healing	Assets/VFX Prefabs/Healing.prefab
+Heart__f87e7926fd58	Heart	Assets/VFX Prefabs/Heart.prefab
+Hit - Copy - Copy - Copy - Copy - Copy - Copy__fc8cba88ea74	Hit - Copy - Copy - Copy - Copy - Copy - Copy	Assets/VFX Prefabs/Hit - Copy - Copy - Copy - Copy - Copy - Copy.prefab
+Hit - Copy - Copy - Copy - Copy - Copy__2e8edab296dc	Hit - Copy - Copy - Copy - Copy - Copy	Assets/VFX Prefabs/Hit - Copy - Copy - Copy - Copy - Copy.prefab
+Hit - Copy - Copy - Copy - Copy__6a04e6855848	Hit - Copy - Copy - Copy - Copy	Assets/VFX Prefabs/Hit - Copy - Copy - Copy - Copy.prefab
+Hit - Copy - Copy - Copy__8e8e29b81bff	Hit - Copy - Copy - Copy	Assets/VFX Prefabs/Hit - Copy - Copy - Copy.prefab
+Hit - Copy - Copy__53fe2e90a3c8	Hit - Copy - Copy	Assets/VFX Prefabs/Hit - Copy - Copy.prefab
+Hit - Copy__25846d7f6ce4	Hit - Copy	Assets/VFX Prefabs/Hit - Copy.prefab
+Hit Missile__de06c3f1511a	Hit Missile	Assets/VFX Prefabs/Hit Missile.prefab
+Hit__5bc18941ec06	Hit	Assets/VFX Prefabs/Hit.prefab
+Hit_01__af44cbf49172	Hit_01	Assets/VFX Prefabs/Hit_01.prefab
+Hit_02__8c8d8385f96b	Hit_02	Assets/VFX Prefabs/Hit_02.prefab
+HitBlood__6c86c599d7bf	HitBlood	Assets/VFX Prefabs/HitBlood.prefab
+HitBlood_HighPerformance__021a2f7a2c5b	HitBlood_HighPerformance	Assets/VFX Prefabs/HitBlood_HighPerformance.prefab
+HitBlood_Mobile__2c4b2397ab17	HitBlood_Mobile	Assets/VFX Prefabs/HitBlood_Mobile.prefab
+HitCrystal__cd50a4d1576a	HitCrystal	Assets/VFX Prefabs/HitCrystal.prefab
+HitEffect_A__643639841fb5	HitEffect_A	Assets/VFX Prefabs/HitEffect_A.prefab
+HitEffect_B__3fe0df07025a	HitEffect_B	Assets/VFX Prefabs/HitEffect_B.prefab
+HitRock01__dc1d5ca3304b	HitRock01	Assets/VFX Prefabs/HitRock01.prefab
+HitRock02__6fb79962b572	HitRock02	Assets/VFX Prefabs/HitRock02.prefab
+Hole - Copy__7f4cd5201474	Hole - Copy	Assets/VFX Prefabs/Hole - Copy.prefab
+Hole__5372b37f496b	Hole	Assets/VFX Prefabs/Hole.prefab
+Holy hit__e190bf97c041	Holy hit	Assets/VFX Prefabs/Holy hit.prefab
+HolyEffect__45e1ff7c7e20	HolyEffect	Assets/VFX Prefabs/HolyEffect.prefab
+HolyEffect2__4c95c351eec9	HolyEffect2	Assets/VFX Prefabs/HolyEffect2.prefab
+HolyEffect3__869a6fc2dd1f	HolyEffect3	Assets/VFX Prefabs/HolyEffect3.prefab
+HolyEffect4__a410dd85a1c4	HolyEffect4	Assets/VFX Prefabs/HolyEffect4.prefab
+HolyEffect5__53d5cd0c91ad	HolyEffect5	Assets/VFX Prefabs/HolyEffect5.prefab
+Ice arrow__c91967e27b8a	Ice arrow	Assets/VFX Prefabs/Ice arrow.prefab
+Ice freeze skill - Copy__2c2969d36024	Ice freeze skill - Copy	Assets/VFX Prefabs/Ice freeze skill - Copy.prefab
+Ice freeze skill__653866134638	Ice freeze skill	Assets/VFX Prefabs/Ice freeze skill.prefab
+Ice Hit__5bc9a0bf98f6	Ice Hit 	Assets/VFX Prefabs/Ice Hit .prefab
+IceBall__4a208ba3b61f	IceBall	Assets/VFX Prefabs/IceBall.prefab
+IceCloud__b97184e0833f	IceCloud	Assets/VFX Prefabs/IceCloud.prefab
+IceEffect1__09a9233e871e	IceEffect1	Assets/VFX Prefabs/IceEffect1.prefab
+IceEffect2__74b43d611dce	IceEffect2	Assets/VFX Prefabs/IceEffect2.prefab
+IceEffect3__a538c26b827a	IceEffect3	Assets/VFX Prefabs/IceEffect3.prefab
+IceEffect4__8fdf283554cb	IceEffect4	Assets/VFX Prefabs/IceEffect4.prefab
+IceEffect5__981de5cd3dd7	IceEffect5	Assets/VFX Prefabs/IceEffect5.prefab
+Kunai - Copy__32b4d105eb24	Kunai - Copy	Assets/VFX Prefabs/Kunai - Copy.prefab
+Kunai__3fb31ce22fa3	Kunai	Assets/VFX Prefabs/Kunai.prefab
+Kunai10__6832f280b462	Kunai10	Assets/VFX Prefabs/Kunai10.prefab
+Kunai2 - Copy__fcede021350c	Kunai2 - Copy	Assets/VFX Prefabs/Kunai2 - Copy.prefab
+Kunai2__4e354172ca9d	Kunai2	Assets/VFX Prefabs/Kunai2.prefab
+Kunai3 - Copy__3c00fc772aa9	Kunai3 - Copy	Assets/VFX Prefabs/Kunai3 - Copy.prefab
+Kunai3__48dfdee99b41	Kunai3	Assets/VFX Prefabs/Kunai3.prefab
+Kunai4 - Copy__09c66c661ba5	Kunai4 - Copy	Assets/VFX Prefabs/Kunai4 - Copy.prefab
+Kunai4__83847459a29a	Kunai4	Assets/VFX Prefabs/Kunai4.prefab
+Kunai5 - Copy__22798f483a28	Kunai5 - Copy	Assets/VFX Prefabs/Kunai5 - Copy.prefab
+Kunai5__feb7745303eb	Kunai5	Assets/VFX Prefabs/Kunai5.prefab
+Kunai6__a837874212f6	Kunai6	Assets/VFX Prefabs/Kunai6.prefab
+Kunai7__24337e0a2d80	Kunai7	Assets/VFX Prefabs/Kunai7.prefab
+Kunai8__c9bc18128d24	Kunai8	Assets/VFX Prefabs/Kunai8.prefab
+Kunai9__1704a7b6fc66	Kunai9	Assets/VFX Prefabs/Kunai9.prefab
+Laser AOE__4d3c8045dd88	Laser AOE	Assets/VFX Prefabs/Laser AOE.prefab
+Laser bombardment__41caabb81e9b	Laser bombardment	Assets/VFX Prefabs/Laser bombardment.prefab
+Laser bombardment2__43cd9440a6b0	Laser bombardment2	Assets/VFX Prefabs/Laser bombardment2.prefab
+Laser bombardment3__6422340191d2	Laser bombardment3	Assets/VFX Prefabs/Laser bombardment3.prefab
+Laser bombardment4__ff9eb0a0f998	Laser bombardment4	Assets/VFX Prefabs/Laser bombardment4.prefab
+LaserFire__2773c6c2c174	LaserFire	Assets/VFX Prefabs/LaserFire.prefab
+LaserFire2__e16ef38aa341	LaserFire2	Assets/VFX Prefabs/LaserFire2.prefab
+Leaves shield__a0db8e7ecdf0	Leaves shield	Assets/VFX Prefabs/Leaves shield.prefab
+Lightning attack__bf79162d73e1	Lightning attack	Assets/VFX Prefabs/Lightning attack.prefab
+Lightning aura__4d9a3b35b3bc	Lightning aura	Assets/VFX Prefabs/Lightning aura.prefab
+Lightning Hit Blue__fcb74f28d107	Lightning Hit Blue	Assets/VFX Prefabs/Lightning Hit Blue.prefab
+Lightning strike skill__d49e8961a0a0	Lightning strike skill	Assets/VFX Prefabs/Lightning strike skill.prefab
+LightningBall - Copy__8bd82d4797b2	LightningBall - Copy	Assets/VFX Prefabs/LightningBall - Copy.prefab
+LightningBall__2c557f8333c6	LightningBall	Assets/VFX Prefabs/LightningBall.prefab
+LightningBall2 - Copy__c4b10940b241	LightningBall2 - Copy	Assets/VFX Prefabs/LightningBall2 - Copy.prefab
+LightningBall2__d667c498c736	LightningBall2	Assets/VFX Prefabs/LightningBall2.prefab
+LightningCloud__a4af0d82b003	LightningCloud	Assets/VFX Prefabs/LightningCloud.prefab
+LightningEffect1__c3680525f45d	LightningEffect1	Assets/VFX Prefabs/LightningEffect1.prefab
+LightningEffect2__517d26ab6aa4	LightningEffect2	Assets/VFX Prefabs/LightningEffect2.prefab
+LightningEffect3__9cab460f692a	LightningEffect3	Assets/VFX Prefabs/LightningEffect3.prefab
+LightningEffect4__11b1afecad1b	LightningEffect4	Assets/VFX Prefabs/LightningEffect4.prefab
+LightningEffect5__0b6e1ebc5f3b	LightningEffect5	Assets/VFX Prefabs/LightningEffect5.prefab
+LightningOutProj__9fd8a703d69f	LightningOutProj	Assets/VFX Prefabs/LightningOutProj.prefab
+LightningRotateBall__9c001e713c3e	LightningRotateBall	Assets/VFX Prefabs/LightningRotateBall.prefab
+LightningState__7099a8c65c75	LightningState	Assets/VFX Prefabs/LightningState.prefab
+LightningState2__7c687a441409	LightningState2	Assets/VFX Prefabs/LightningState2.prefab
+LightningState3__58f9ce12da61	LightningState3	Assets/VFX Prefabs/LightningState3.prefab
+LightningStrikeProjector__483ca73d3272	LightningStrikeProjector	Assets/VFX Prefabs/LightningStrikeProjector.prefab
+LigthningArrow__f668eb933cc5	LigthningArrow	Assets/VFX Prefabs/LigthningArrow.prefab
+Line Muzzle Flash__11b1aaa406c0	Line Muzzle Flash	Assets/VFX Prefabs/Line Muzzle Flash.prefab
+Line_Attack__7ed388d4b0a0	Line_Attack	Assets/VFX Prefabs/Line_Attack.prefab
+Live Hit__ebfb186d5be3	Live Hit	Assets/VFX Prefabs/Live Hit.prefab
+Live Shield Shooters__79c1347f4885	Live Shield Shooters	Assets/VFX Prefabs/Live Shield Shooters.prefab
+Live Shield__21e1a9fc2a43	Live Shield	Assets/VFX Prefabs/Live Shield.prefab
+Logo__5aa01cae601f	Logo	Assets/VFX Prefabs/Logo.prefab
+Love aura__43d1d06cf70f	Love aura	Assets/VFX Prefabs/Love aura.prefab
+Love hit__356cf4dca146	Love hit	Assets/VFX Prefabs/Love hit.prefab
+Love Hit__bddb971e34eb	Love Hit 	Assets/VFX Prefabs/Love Hit .prefab
+Magic arrow__cdf5105e83ab	Magic arrow	Assets/VFX Prefabs/Magic arrow.prefab
+Magic Ball Missile Spawn__5acc40a3593a	Magic Ball Missile Spawn	Assets/VFX Prefabs/Magic Ball Missile Spawn.prefab
+Magic buff__f61a463d2bbc	Magic buff	Assets/VFX Prefabs/Magic buff.prefab
+Magic circle - Copy - Copy__a2a060732547	Magic circle - Copy - Copy	Assets/VFX Prefabs/Magic circle - Copy - Copy.prefab
+Magic circle - Copy__ea1491dfdf98	Magic circle - Copy	Assets/VFX Prefabs/Magic circle - Copy.prefab
+Magic circle 2__48c5715f9603	Magic circle 2	Assets/VFX Prefabs/Magic circle 2.prefab
+Magic circle__dc081e8ab471	Magic circle	Assets/VFX Prefabs/Magic circle.prefab
+Magic Hit 2__20fda529c996	Magic Hit 2	Assets/VFX Prefabs/Magic Hit 2.prefab
+Magic shield blue__b99922c2f59b	Magic shield blue	Assets/VFX Prefabs/Magic shield blue.prefab
+Magic shield pink__5156d6689efb	Magic shield pink	Assets/VFX Prefabs/Magic shield pink.prefab
+Magic shield yellow__d2ffbc8b168c	Magic shield yellow	Assets/VFX Prefabs/Magic shield yellow.prefab
+MagicCircleExplode__ea4ce2b1817a	MagicCircleExplode	Assets/VFX Prefabs/MagicCircleExplode.prefab
+MagicCircleRelease__fc9060798411	MagicCircleRelease	Assets/VFX Prefabs/MagicCircleRelease.prefab
+MagicCube__2c39fb930164	MagicCube	Assets/VFX Prefabs/MagicCube.prefab
+MagicEffect__87845abcf6b5	MagicEffect	Assets/VFX Prefabs/MagicEffect.prefab
+MagicEffect10__11e125d5598e	MagicEffect10	Assets/VFX Prefabs/MagicEffect10.prefab
+MagicEffect11__50264093ec1b	MagicEffect11	Assets/VFX Prefabs/MagicEffect11.prefab
+MagicEffect12__57d5dba2f864	MagicEffect12	Assets/VFX Prefabs/MagicEffect12.prefab
+MagicEffect13__415765bf8eba	MagicEffect13	Assets/VFX Prefabs/MagicEffect13.prefab
+MagicEffect14__e4dd53e24821	MagicEffect14	Assets/VFX Prefabs/MagicEffect14.prefab
+MagicEffect15__9fadb700aef4	MagicEffect15	Assets/VFX Prefabs/MagicEffect15.prefab
+MagicEffect16__cae666ec014b	MagicEffect16	Assets/VFX Prefabs/MagicEffect16.prefab
+MagicEffect17__7ba4370105d1	MagicEffect17	Assets/VFX Prefabs/MagicEffect17.prefab
+MagicEffect18__2dcbc9695b77	MagicEffect18	Assets/VFX Prefabs/MagicEffect18.prefab
+MagicEffect19__fe43bf22562f	MagicEffect19	Assets/VFX Prefabs/MagicEffect19.prefab
+MagicEffect2__4f70ceb47dc8	MagicEffect2	Assets/VFX Prefabs/MagicEffect2.prefab
+MagicEffect20__28e29d76acf6	MagicEffect20	Assets/VFX Prefabs/MagicEffect20.prefab
+MagicEffect3__61bd94d01790	MagicEffect3	Assets/VFX Prefabs/MagicEffect3.prefab
+MagicEffect4__b6fbdf1aa5fb	MagicEffect4	Assets/VFX Prefabs/MagicEffect4.prefab
+MagicEffect5__55da70703668	MagicEffect5	Assets/VFX Prefabs/MagicEffect5.prefab
+MagicEffect6__71b814182aa6	MagicEffect6	Assets/VFX Prefabs/MagicEffect6.prefab
+MagicEffect7__23316634838e	MagicEffect7	Assets/VFX Prefabs/MagicEffect7.prefab
+MagicEffect8__762a37725813	MagicEffect8	Assets/VFX Prefabs/MagicEffect8.prefab
+MagicEffect9__908906b602e3	MagicEffect9	Assets/VFX Prefabs/MagicEffect9.prefab
+Mana wall - Copy__ec8f2079929b	Mana wall - Copy	Assets/VFX Prefabs/Mana wall - Copy.prefab
+Mana wall__1fc25210aae1	Mana wall	Assets/VFX Prefabs/Mana wall.prefab
+MedicalEffect1__be5912b8efa9	MedicalEffect1	Assets/VFX Prefabs/MedicalEffect1.prefab
+MedicalEffect2__91c2dabd8446	MedicalEffect2	Assets/VFX Prefabs/MedicalEffect2.prefab
+MedicalEffect3__cee97d1a6888	MedicalEffect3	Assets/VFX Prefabs/MedicalEffect3.prefab
+MedicalEffect4__8ac7c51da848	MedicalEffect4	Assets/VFX Prefabs/MedicalEffect4.prefab
+MedicalEffect5__85ec79291501	MedicalEffect5	Assets/VFX Prefabs/MedicalEffect5.prefab
+Meteor rain__751270bd7948	Meteor rain	Assets/VFX Prefabs/Meteor rain.prefab
+MeteorOutProj__522b8f099866	MeteorOutProj	Assets/VFX Prefabs/MeteorOutProj.prefab
+Meteors AOE__3355f6bfa6db	Meteors AOE	Assets/VFX Prefabs/Meteors AOE.prefab
+msVFX_Stylized Smoke 1__d3015b7eea38	msVFX_Stylized Smoke 1	Assets/VFX Prefabs/msVFX_Stylized Smoke 1.prefab
+msVFX_Stylized Smoke 2__f91edac4d13f	msVFX_Stylized Smoke 2	Assets/VFX Prefabs/msVFX_Stylized Smoke 2.prefab
+msVFX_Stylized Smoke 3__24fa55c4f138	msVFX_Stylized Smoke 3	Assets/VFX Prefabs/msVFX_Stylized Smoke 3.prefab
+msVFX_Stylized Smoke 4__3b7f2c753d43	msVFX_Stylized Smoke 4	Assets/VFX Prefabs/msVFX_Stylized Smoke 4.prefab
+Multiple Slash 2__6c21e7a6e514	Multiple Slash 2 	Assets/VFX Prefabs/Multiple Slash 2 .prefab
+MuzzleFlash__9bf79f2d846a	MuzzleFlash	Assets/VFX Prefabs/MuzzleFlash.prefab
+Plazma sphere__4db85d1e064b	Plazma sphere	Assets/VFX Prefabs/Plazma sphere.prefab
+Plexus AoE__709b0bd6b0b6	Plexus AoE	Assets/VFX Prefabs/Plexus AoE.prefab
+Plexus__bad5794a53f5	Plexus	Assets/VFX Prefabs/Plexus.prefab
+Poison__2ffc588afbc8	Poison	Assets/VFX Prefabs/Poison.prefab
+PoisonEffect1__a4e7a232c05e	PoisonEffect1	Assets/VFX Prefabs/PoisonEffect1.prefab
+PoisonEffect2__a3c75a37f28d	PoisonEffect2	Assets/VFX Prefabs/PoisonEffect2.prefab
+PoisonEffect3__efd1c88455c4	PoisonEffect3	Assets/VFX Prefabs/PoisonEffect3.prefab
+PoisonEffect4__2e8b906739ef	PoisonEffect4	Assets/VFX Prefabs/PoisonEffect4.prefab
+PoisonEffect5__4aaef6017055	PoisonEffect5	Assets/VFX Prefabs/PoisonEffect5.prefab
+PoisonExplode__9d9788338b7e	PoisonExplode	Assets/VFX Prefabs/PoisonExplode.prefab
+Portal - Copy__c98be9ff8d0b	Portal - Copy	Assets/VFX Prefabs/Portal - Copy.prefab
+Portal blue__45e0f06c7501	Portal blue	Assets/VFX Prefabs/Portal blue.prefab
+Portal green__13c990b8270c	Portal green	Assets/VFX Prefabs/Portal green.prefab
+Portal red__52c7d057cba5	Portal red	Assets/VFX Prefabs/Portal red.prefab
+Portal yellow__5ad33d58a66a	Portal yellow	Assets/VFX Prefabs/Portal yellow.prefab
+Portal__a087aa2c7016	Portal	Assets/VFX Prefabs/Portal.prefab
+Portal2 - Copy__a8d006cd19a6	Portal2 - Copy	Assets/VFX Prefabs/Portal2 - Copy.prefab
+Portal2__0f158be916b4	Portal2	Assets/VFX Prefabs/Portal2.prefab
+Portal3__06c8e33ce02e	Portal3	Assets/VFX Prefabs/Portal3.prefab
+PortalEffect__eae1624132da	PortalEffect	Assets/VFX Prefabs/PortalEffect.prefab
+PortalEffect2__03ae23e2a026	PortalEffect2	Assets/VFX Prefabs/PortalEffect2.prefab
+PortalEffect3__e139c99a5ed3	PortalEffect3	Assets/VFX Prefabs/PortalEffect3.prefab
+PortalEffect4__c7235ac1b5d8	PortalEffect4	Assets/VFX Prefabs/PortalEffect4.prefab
+PortalEffect5__47636b78c0c5	PortalEffect5	Assets/VFX Prefabs/PortalEffect5.prefab
+Power Shield__fcc310d10953	Power Shield	Assets/VFX Prefabs/Power Shield.prefab
+ppfxBeam__7851310234b5	ppfxBeam	Assets/VFX Prefabs/ppfxBeam.prefab
+ppfxBeamElectric__18f9adde5c21	ppfxBeamElectric	Assets/VFX Prefabs/ppfxBeamElectric.prefab
+ppfxDustWall__195837128b19	ppfxDustWall	Assets/VFX Prefabs/ppfxDustWall.prefab
+ppfxElectricExplosion__b9d295024c7c	ppfxElectricExplosion	Assets/VFX Prefabs/ppfxElectricExplosion.prefab
+ppfxElectricWall__623292563a59	ppfxElectricWall	Assets/VFX Prefabs/ppfxElectricWall.prefab
+ppfxExplosionFireball01__64d48cc8be38	ppfxExplosionFireball01	Assets/VFX Prefabs/ppfxExplosionFireball01.prefab
+ppfxExplosionFireball02__f015702b92b6	ppfxExplosionFireball02	Assets/VFX Prefabs/ppfxExplosionFireball02.prefab
+ppfxExplosionFireball03__d16a9cc0aece	ppfxExplosionFireball03	Assets/VFX Prefabs/ppfxExplosionFireball03.prefab
+ppfxExplosionGasBig__40956557a285	ppfxExplosionGasBig	Assets/VFX Prefabs/ppfxExplosionGasBig.prefab
+ppfxExplosionGasSmall__5b36ee50e038	ppfxExplosionGasSmall	Assets/VFX Prefabs/ppfxExplosionGasSmall.prefab
+ppfxExplosionHeavy__14d59fd63a84	ppfxExplosionHeavy	Assets/VFX Prefabs/ppfxExplosionHeavy.prefab
+ppfxExplosionHeavyDust__85ae66f49848	ppfxExplosionHeavyDust	Assets/VFX Prefabs/ppfxExplosionHeavyDust.prefab
+ppfxFastSparksExplosion__fcee421d39e0	ppfxFastSparksExplosion	Assets/VFX Prefabs/ppfxFastSparksExplosion.prefab
+ppfxFireSmallSmoke__02d820be370c	ppfxFireSmallSmoke	Assets/VFX Prefabs/ppfxFireSmallSmoke.prefab
+ppfxFlareSmokeBlue__69d8b9705963	ppfxFlareSmokeBlue	Assets/VFX Prefabs/ppfxFlareSmokeBlue.prefab
+ppfxFlareSmokeOrange__2e6bc23a3ec8	ppfxFlareSmokeOrange	Assets/VFX Prefabs/ppfxFlareSmokeOrange.prefab
+ppfxGroundDust__02dfeae7971c	ppfxGroundDust	Assets/VFX Prefabs/ppfxGroundDust.prefab
+ppfxGroundExplosionHit__d6a69ab869fa	ppfxGroundExplosionHit	Assets/VFX Prefabs/ppfxGroundExplosionHit.prefab
+ppfxGroundFire__6305ed9bdc62	ppfxGroundFire	Assets/VFX Prefabs/ppfxGroundFire.prefab
+ppfxHyperspeed__3f1a06897ae0	ppfxHyperspeed	Assets/VFX Prefabs/ppfxHyperspeed.prefab
+ppfxLightningSphere__1a26ace046c4	ppfxLightningSphere	Assets/VFX Prefabs/ppfxLightningSphere.prefab
+ppfxMeteor__ea7f0a965d6d	ppfxMeteor	Assets/VFX Prefabs/ppfxMeteor.prefab
+ppfxOrbBlueTrail__72726e476163	ppfxOrbBlueTrail	Assets/VFX Prefabs/ppfxOrbBlueTrail.prefab
+ppfxOrbGreen__a2780c9e9f47	ppfxOrbGreen	Assets/VFX Prefabs/ppfxOrbGreen.prefab
+ppfxOrbLightning__363680259df7	ppfxOrbLightning	Assets/VFX Prefabs/ppfxOrbLightning.prefab
+ppfxPipelineFire__1732f8aca45b	ppfxPipelineFire	Assets/VFX Prefabs/ppfxPipelineFire.prefab
+ppfxRay__4b3e2799610d	ppfxRay	Assets/VFX Prefabs/ppfxRay.prefab
+ppfxRayHorizontal__dd24ecb011a2	ppfxRayHorizontal	Assets/VFX Prefabs/ppfxRayHorizontal.prefab
+ppfxRayRing01__bb1fce0d59fd	ppfxRayRing01	Assets/VFX Prefabs/ppfxRayRing01.prefab
+ppfxRayRing02__577a2c804c53	ppfxRayRing02	Assets/VFX Prefabs/ppfxRayRing02.prefab
+ppfxRaySniper__5aed69264a3e	ppfxRaySniper	Assets/VFX Prefabs/ppfxRaySniper.prefab
+ppfxRingFx__3a5baf7eac06	ppfxRingFx	Assets/VFX Prefabs/ppfxRingFx.prefab
+ppfxSmokeBig__b482e2091e2d	ppfxSmokeBig	Assets/VFX Prefabs/ppfxSmokeBig.prefab
+ppfxSmokeTurbulence01__d8449a52c698	ppfxSmokeTurbulence01	Assets/VFX Prefabs/ppfxSmokeTurbulence01.prefab
+ppfxSmokeTurbulence02__9952f8fb5ca7	ppfxSmokeTurbulence02	Assets/VFX Prefabs/ppfxSmokeTurbulence02.prefab
+ppfxSparkles__50c6dc24fab4	ppfxSparkles	Assets/VFX Prefabs/ppfxSparkles.prefab
+ppfxThickSmoke__2b04f023797e	ppfxThickSmoke	Assets/VFX Prefabs/ppfxThickSmoke.prefab
+Puff__21461e6c060b	Puff	Assets/VFX Prefabs/Puff.prefab
+PuffLarge__045d5fbbf816	PuffLarge	Assets/VFX Prefabs/PuffLarge.prefab
+RadiationCloud__f68c55851f48	RadiationCloud	Assets/VFX Prefabs/RadiationCloud.prefab
+Rage Attack Spawn__49e476ac0025	Rage Attack Spawn	Assets/VFX Prefabs/Rage Attack Spawn.prefab
+Rage Mode Attack Hit__60fe2ccb7e91	Rage Mode Attack Hit	Assets/VFX Prefabs/Rage Mode Attack Hit.prefab
+Rage Mode Ground Attack__a3653448cce0	Rage Mode Ground Attack 	Assets/VFX Prefabs/Rage Mode Ground Attack .prefab
+Rain01__9a71a8331026	Rain01	Assets/VFX Prefabs/Rain01.prefab
+Rain02__c5eb7fee3d39	Rain02	Assets/VFX Prefabs/Rain02.prefab
+RainbowExplode__45a042ad0039	RainbowExplode	Assets/VFX Prefabs/RainbowExplode.prefab
+RainbowExplode2__7da46ba1a424	RainbowExplode2	Assets/VFX Prefabs/RainbowExplode2.prefab
+Red energy explosion__867c572a5be6	Red energy explosion	Assets/VFX Prefabs/Red energy explosion.prefab
+Ring Shield__50abebaae411	Ring Shield	Assets/VFX Prefabs/Ring Shield.prefab
+RuneOfMagic__ab8125ffea4d	RuneOfMagic	Assets/VFX Prefabs/RuneOfMagic.prefab
+Shadow Hit (NEW)__da34d66431c8	Shadow Hit (NEW)	Assets/VFX Prefabs/Shadow Hit (NEW).prefab
+Shield buff__acd1463ce2d6	Shield buff	Assets/VFX Prefabs/Shield buff.prefab
+Shield01_Blue__0f9332518990	Shield01_Blue	Assets/VFX Prefabs/Shield01_Blue.prefab
+Shield01_Orange__34bd8eda6467	Shield01_Orange	Assets/VFX Prefabs/Shield01_Orange.prefab
+Shield01_Purple__eb55c9e199c4	Shield01_Purple	Assets/VFX Prefabs/Shield01_Purple.prefab
+Shine_blue__9442d241d2d8	Shine_blue	Assets/VFX Prefabs/Shine_blue.prefab
+Shine_ellow__b6e54acc881a	Shine_ellow	Assets/VFX Prefabs/Shine_ellow.prefab
+Shine_pink__2a409ab125c5	Shine_pink	Assets/VFX Prefabs/Shine_pink.prefab
+Shiny Slash__87167b19fb4a	Shiny Slash 	Assets/VFX Prefabs/Shiny Slash .prefab
+ShockWave__5cbc53782622	ShockWave	Assets/VFX Prefabs/ShockWave.prefab
+Smoke AOE explosion__9de2fa19f039	Smoke AOE explosion	Assets/VFX Prefabs/Smoke AOE explosion.prefab
+Smoke ground__253510ecf8d6	Smoke ground	Assets/VFX Prefabs/Smoke ground.prefab
+Smoke hemisphere loop__7cd1504d167e	Smoke hemisphere loop	Assets/VFX Prefabs/Smoke hemisphere loop.prefab
+Smoke loop__842eb98046e1	Smoke loop	Assets/VFX Prefabs/Smoke loop.prefab
+Smoke Muzzle Flash__9be294591ed7	Smoke Muzzle Flash	Assets/VFX Prefabs/Smoke Muzzle Flash.prefab
+Smoke puff__4e91ed1a8efe	Smoke puff	Assets/VFX Prefabs/Smoke puff.prefab
+Smoke vortex__f9d979336678	Smoke vortex	Assets/VFX Prefabs/Smoke vortex.prefab
+Smoke_Ball__fee8276ccd0c	Smoke_Ball	Assets/VFX Prefabs/Smoke_Ball.prefab
+smoke_thick__d26aaf76e6e2	smoke_thick	Assets/VFX Prefabs/smoke_thick.prefab
+smoke_thin__b07739ad126c	smoke_thin	Assets/VFX Prefabs/smoke_thin.prefab
+Smoke01__3b89a0b81c18	Smoke01	Assets/VFX Prefabs/Smoke01.prefab
+Smoke02__0f137b5c393c	Smoke02	Assets/VFX Prefabs/Smoke02.prefab
+Smoke03__fd64a30dd68a	Smoke03	Assets/VFX Prefabs/Smoke03.prefab
+Smoke04__638c8ca438a1	Smoke04	Assets/VFX Prefabs/Smoke04.prefab
+Snow AOE__05ce920d6299	Snow AOE	Assets/VFX Prefabs/Snow AOE.prefab
+Snow circle - Copy__023252a6b6c5	Snow circle - Copy	Assets/VFX Prefabs/Snow circle - Copy.prefab
+Snow circle__37ab7e60d7b7	Snow circle	Assets/VFX Prefabs/Snow circle.prefab
+Snow hit__0edef91621bb	Snow hit	Assets/VFX Prefabs/Snow hit.prefab
+Snow slash__ca6705a3f907	Snow slash	Assets/VFX Prefabs/Snow slash.prefab
+Snow__5124dc2491c4	Snow	Assets/VFX Prefabs/Snow.prefab
+Snow02__f7015adae504	Snow02	Assets/VFX Prefabs/Snow02.prefab
+Spark__18c0a8b63ea8	Spark	Assets/VFX Prefabs/Spark.prefab
+Sparking__96536afb634b	Sparking	Assets/VFX Prefabs/Sparking.prefab
+Sparking2__50f1c35dedf5	Sparking2	Assets/VFX Prefabs/Sparking2.prefab
+Sparking3__b26161bd088b	Sparking3	Assets/VFX Prefabs/Sparking3.prefab
+Sparkle_ellow__49057b33ea71	Sparkle_ellow	Assets/VFX Prefabs/Sparkle_ellow.prefab
+Sparks blue__14078f8f7064	Sparks blue	Assets/VFX Prefabs/Sparks blue.prefab
+Sparks explode blue__1095a5c9f65b	Sparks explode blue	Assets/VFX Prefabs/Sparks explode blue.prefab
+Sparks explode green__4e273c58acd2	Sparks explode green	Assets/VFX Prefabs/Sparks explode green.prefab
+Sparks explode pink__48e196c36363	Sparks explode pink	Assets/VFX Prefabs/Sparks explode pink.prefab
+Sparks explode red__d8703a33a4eb	Sparks explode red	Assets/VFX Prefabs/Sparks explode red.prefab
+Sparks explode white__830e92a3f95c	Sparks explode white	Assets/VFX Prefabs/Sparks explode white.prefab
+Sparks explode yellow__c483142edbf3	Sparks explode yellow	Assets/VFX Prefabs/Sparks explode yellow.prefab
+Sparks flashing blue__fb66a85d95aa	Sparks flashing blue	Assets/VFX Prefabs/Sparks flashing blue.prefab
+Sparks flashing green__9b99dafe7fbb	Sparks flashing green	Assets/VFX Prefabs/Sparks flashing green.prefab
+Sparks flashing pink__658d046b38b9	Sparks flashing pink	Assets/VFX Prefabs/Sparks flashing pink.prefab
+Sparks flashing red__6fec83286328	Sparks flashing red	Assets/VFX Prefabs/Sparks flashing red.prefab
+Sparks flashing white__45c1a9f607b5	Sparks flashing white	Assets/VFX Prefabs/Sparks flashing white.prefab
+Sparks flashing yellow__44a5acc7be8b	Sparks flashing yellow	Assets/VFX Prefabs/Sparks flashing yellow.prefab
+Sparks green__324fc9687c94	Sparks green	Assets/VFX Prefabs/Sparks green.prefab
+Sparks pink__e4a831baccba	Sparks pink	Assets/VFX Prefabs/Sparks pink.prefab
+Sparks red__0d3a2dc2176f	Sparks red	Assets/VFX Prefabs/Sparks red.prefab
+Sparks white__010733280c7c	Sparks white	Assets/VFX Prefabs/Sparks white.prefab
+Sparks yellow__c4af6be39e87	Sparks yellow	Assets/VFX Prefabs/Sparks yellow.prefab
+Spears rain__a3be5ede888c	Spears rain	Assets/VFX Prefabs/Spears rain.prefab
+Sphere Shield__2f4b69c35457	Sphere Shield	Assets/VFX Prefabs/Sphere Shield.prefab
+SpirEmission__13f5b71c9b5e	SpirEmission	Assets/VFX Prefabs/SpirEmission.prefab
+Splash__172998df6730	Splash	Assets/VFX Prefabs/Splash.prefab
+Star aura__354b6251e950	Star aura	Assets/VFX Prefabs/Star aura.prefab
+Star hit__98c4704d0fd7	Star hit	Assets/VFX Prefabs/Star hit.prefab
+Star_A__cc461484bcaf	Star_A	Assets/VFX Prefabs/Star_A.prefab
+Star_B__2547a66872eb	Star_B	Assets/VFX Prefabs/Star_B.prefab
+StarCore Blue__ea663b5319e5	StarCore Blue	Assets/VFX Prefabs/StarCore Blue.prefab
+StarCore Green__47c547e91bdd	StarCore Green	Assets/VFX Prefabs/StarCore Green.prefab
+StarCore Red__a128e5f2cc43	StarCore Red	Assets/VFX Prefabs/StarCore Red.prefab
+StarCore__244b633c88d2	StarCore	Assets/VFX Prefabs/StarCore.prefab
+StaticBarrier_Dots_BlueOrange__d5b5438f3560	StaticBarrier_Dots_BlueOrange	Assets/VFX Prefabs/StaticBarrier_Dots_BlueOrange.prefab
+StaticBarrier_Hex_Blue__d0cfdcd9a159	StaticBarrier_Hex_Blue	Assets/VFX Prefabs/StaticBarrier_Hex_Blue.prefab
+StaticBarrier_SmoothWave_RedBlue__8413788b2338	StaticBarrier_SmoothWave_RedBlue	Assets/VFX Prefabs/StaticBarrier_SmoothWave_RedBlue.prefab
+StaticBarrier_SmoothWave_RedBlue02__e4a98f673dcb	StaticBarrier_SmoothWave_RedBlue02	Assets/VFX Prefabs/StaticBarrier_SmoothWave_RedBlue02.prefab
+StaticBarrier_Truchet_BlueOrange__2b1ad2558d84	StaticBarrier_Truchet_BlueOrange	Assets/VFX Prefabs/StaticBarrier_Truchet_BlueOrange.prefab
+StaticBarrier_Truchet_BlueOrange02__3e682eba9116	StaticBarrier_Truchet_BlueOrange02	Assets/VFX Prefabs/StaticBarrier_Truchet_BlueOrange02.prefab
+Stone slash__3407e378c048	Stone slash	Assets/VFX Prefabs/Stone slash.prefab
+Stones hit__9b21333b068a	Stones hit	Assets/VFX Prefabs/Stones hit.prefab
+StormCloud__fbe02a07d24e	StormCloud	Assets/VFX Prefabs/StormCloud.prefab
+Stun__b6d3e2e4b8df	Stun	Assets/VFX Prefabs/Stun.prefab
+SummonMagicCircle__3aa143f52a2c	SummonMagicCircle	Assets/VFX Prefabs/SummonMagicCircle.prefab
+SummonMagicCircle2__2f18c32efccd	SummonMagicCircle2	Assets/VFX Prefabs/SummonMagicCircle2.prefab
+SummonMagicCircle3__bf73c6d90c4e	SummonMagicCircle3	Assets/VFX Prefabs/SummonMagicCircle3.prefab
+Swamp__1fc7dfffb398	Swamp	Assets/VFX Prefabs/Swamp.prefab
+SwampBall__bc015426619e	SwampBall	Assets/VFX Prefabs/SwampBall.prefab
+SwampEffect1__6d766c2cbb18	SwampEffect1	Assets/VFX Prefabs/SwampEffect1.prefab
+SwampEffect2__25b0ebb28d2a	SwampEffect2	Assets/VFX Prefabs/SwampEffect2.prefab
+SwampEffect3__89d80f8b472d	SwampEffect3	Assets/VFX Prefabs/SwampEffect3.prefab
+SwampEffect4__1181ab18118e	SwampEffect4	Assets/VFX Prefabs/SwampEffect4.prefab
+SwampEffect5__9ff13e265a1e	SwampEffect5	Assets/VFX Prefabs/SwampEffect5.prefab
+Teleport__1eb833340b41	Teleport	Assets/VFX Prefabs/Teleport.prefab
+vfx_AirExplosion_v1_orange__f6c9aac6811b	vfx_AirExplosion_v1_orange	Assets/VFX Prefabs/vfx_AirExplosion_v1_orange.prefab
+vfx_AirExplosion_v1_purple__0c00ce6b20e8	vfx_AirExplosion_v1_purple	Assets/VFX Prefabs/vfx_AirExplosion_v1_purple.prefab
+vfx_AirExplosion_v2_blue__70a2676df533	vfx_AirExplosion_v2_blue	Assets/VFX Prefabs/vfx_AirExplosion_v2_blue.prefab
+vfx_AirExplosion_v2_orange__da641b455577	vfx_AirExplosion_v2_orange	Assets/VFX Prefabs/vfx_AirExplosion_v2_orange.prefab
+VFX_Arcade_01__fe2205740225	VFX_Arcade_01	Assets/VFX Prefabs/VFX_Arcade_01.prefab
+VFX_Arcade_02__c92836c3a8e0	VFX_Arcade_02	Assets/VFX Prefabs/VFX_Arcade_02.prefab
+VFX_Arcade_03__cd3d579a2d65	VFX_Arcade_03	Assets/VFX Prefabs/VFX_Arcade_03.prefab
+vfx_ArcanePortal_v1_purple__659b1c8686ba	vfx_ArcanePortal_v1_purple	Assets/VFX Prefabs/vfx_ArcanePortal_v1_purple.prefab
+vfx_ArcanePortal_v10_WhiteGreen__db876f7b3bed	vfx_ArcanePortal_v10_WhiteGreen	Assets/VFX Prefabs/vfx_ArcanePortal_v10_WhiteGreen.prefab
+vfx_ArcanePortal_v11_Yellow__fa2872fd42bf	vfx_ArcanePortal_v11_Yellow	Assets/VFX Prefabs/vfx_ArcanePortal_v11_Yellow.prefab
+vfx_ArcanePortal_v12_Aqua__f9522e28e23f	vfx_ArcanePortal_v12_Aqua	Assets/VFX Prefabs/vfx_ArcanePortal_v12_Aqua.prefab
+vfx_ArcanePortal_v2_orange__1689edd73da1	vfx_ArcanePortal_v2_orange	Assets/VFX Prefabs/vfx_ArcanePortal_v2_orange.prefab
+vfx_ArcanePortal_v3_blue__117f8b04005d	vfx_ArcanePortal_v3_blue	Assets/VFX Prefabs/vfx_ArcanePortal_v3_blue.prefab
+vfx_ArcanePortal_v4_PinkLightBlue__956a37e86a1a	vfx_ArcanePortal_v4_PinkLightBlue	Assets/VFX Prefabs/vfx_ArcanePortal_v4_PinkLightBlue.prefab
+vfx_ArcanePortal_v5_Red__2e06ab91ce02	vfx_ArcanePortal_v5_Red	Assets/VFX Prefabs/vfx_ArcanePortal_v5_Red.prefab
+vfx_ArcanePortal_v6_YellowBlue__0cb2fcb337f1	vfx_ArcanePortal_v6_YellowBlue	Assets/VFX Prefabs/vfx_ArcanePortal_v6_YellowBlue.prefab
+vfx_ArcanePortal_v7_WhiteBlue__47092dd9b21e	vfx_ArcanePortal_v7_WhiteBlue	Assets/VFX Prefabs/vfx_ArcanePortal_v7_WhiteBlue.prefab
+vfx_ArcanePortal_v8_Green__4cdb6fb44e70	vfx_ArcanePortal_v8_Green	Assets/VFX Prefabs/vfx_ArcanePortal_v8_Green.prefab
+vfx_ArcanePortal_v9_BlueOrange__4ab2af1961d3	vfx_ArcanePortal_v9_BlueOrange	Assets/VFX Prefabs/vfx_ArcanePortal_v9_BlueOrange.prefab
+vfx_ArcaneTornado_v1__c64be321f314	vfx_ArcaneTornado_v1	Assets/VFX Prefabs/vfx_ArcaneTornado_v1.prefab
+VFX_Blood_01__171dda363e9e	VFX_Blood_01	Assets/VFX Prefabs/VFX_Blood_01.prefab
+VFX_Blood_02__bfd016bff164	VFX_Blood_02	Assets/VFX Prefabs/VFX_Blood_02.prefab
+vfx_Blood_Burst_v1__84430e5241bc	vfx_Blood_Burst_v1	Assets/VFX Prefabs/vfx_Blood_Burst_v1.prefab
+vfx_Blood_Burst_v2__5fee0044ea70	vfx_Blood_Burst_v2	Assets/VFX Prefabs/vfx_Blood_Burst_v2.prefab
+vfx_Blood_Loop_v1__a09cf3e7081e	vfx_Blood_Loop_v1	Assets/VFX Prefabs/vfx_Blood_Loop_v1.prefab
+vfx_Blood_Loop_v2__19d4acc3f036	vfx_Blood_Loop_v2	Assets/VFX Prefabs/vfx_Blood_Loop_v2.prefab
+vfx_Blood_Loop_v3__70fff844d24b	vfx_Blood_Loop_v3	Assets/VFX Prefabs/vfx_Blood_Loop_v3.prefab
+VFX_Classic_01__50a810bfd705	VFX_Classic_01	Assets/VFX Prefabs/VFX_Classic_01.prefab
+VFX_Classic_02__6e57a3cf9435	VFX_Classic_02	Assets/VFX Prefabs/VFX_Classic_02.prefab
+VFX_Classic_03__7c6d9bb9c899	VFX_Classic_03	Assets/VFX Prefabs/VFX_Classic_03.prefab
+VFX_Classic_04__500c1d6ddd48	VFX_Classic_04	Assets/VFX Prefabs/VFX_Classic_04.prefab
+VFX_Critical_01__bad3cf055489	VFX_Critical_01	Assets/VFX Prefabs/VFX_Critical_01.prefab
+VFX_Critical_02__a4e76a0f922f	VFX_Critical_02	Assets/VFX Prefabs/VFX_Critical_02.prefab
+vfx_DarkOil_Burst_v1__73d58d3fba53	vfx_DarkOil_Burst_v1	Assets/VFX Prefabs/vfx_DarkOil_Burst_v1.prefab
+vfx_DarkOil_Loop_v1__d6b212739246	vfx_DarkOil_Loop_v1	Assets/VFX Prefabs/vfx_DarkOil_Loop_v1.prefab
+vfx_ElectricArc_simple__7ccaf08c3279	vfx_ElectricArc_simple	Assets/VFX Prefabs/vfx_ElectricArc_simple.prefab
+vfx_ElectricArc_v1__731145790dfb	vfx_ElectricArc_v1	Assets/VFX Prefabs/vfx_ElectricArc_v1.prefab
+vfx_ElectricArc_v2_Blue__a8a78e0acfa1	vfx_ElectricArc_v2_Blue	Assets/VFX Prefabs/vfx_ElectricArc_v2_Blue.prefab
+vfx_ElectricArc_v2_Green__8f5d99a401f8	vfx_ElectricArc_v2_Green	Assets/VFX Prefabs/vfx_ElectricArc_v2_Green.prefab
+vfx_ElectricArc_v2_Purple__fa8e0e401548	vfx_ElectricArc_v2_Purple	Assets/VFX Prefabs/vfx_ElectricArc_v2_Purple.prefab
+vfx_Electricity_Burst_v1__f8445660c338	vfx_Electricity_Burst_v1	Assets/VFX Prefabs/vfx_Electricity_Burst_v1.prefab
+vfx_Electricity_Burst_v2__e9ea42ab0389	vfx_Electricity_Burst_v2	Assets/VFX Prefabs/vfx_Electricity_Burst_v2.prefab
+vfx_Electricity_Burst_v3__301c820ff03c	vfx_Electricity_Burst_v3	Assets/VFX Prefabs/vfx_Electricity_Burst_v3.prefab
+vfx_Electricity_Burst_v4__7e50c37e6bfe	vfx_Electricity_Burst_v4	Assets/VFX Prefabs/vfx_Electricity_Burst_v4.prefab
+vfx_Electricity_Burst_v5__3dd043953f57	vfx_Electricity_Burst_v5	Assets/VFX Prefabs/vfx_Electricity_Burst_v5.prefab
+vfx_Electricity_Loop_v1__f55c5dceee8c	vfx_Electricity_Loop_v1	Assets/VFX Prefabs/vfx_Electricity_Loop_v1.prefab
+vfx_Electricity_Loop_v2__71435323e3e5	vfx_Electricity_Loop_v2	Assets/VFX Prefabs/vfx_Electricity_Loop_v2.prefab
+vfx_Electricity_Loop_v3__a7176b3cfb99	vfx_Electricity_Loop_v3	Assets/VFX Prefabs/vfx_Electricity_Loop_v3.prefab
+vfx_Electricity_Loop_v4__89055c9a2ff9	vfx_Electricity_Loop_v4	Assets/VFX Prefabs/vfx_Electricity_Loop_v4.prefab
+vfx_Electricity_Loop_v5__3dd81ac3ed6b	vfx_Electricity_Loop_v5	Assets/VFX Prefabs/vfx_Electricity_Loop_v5.prefab
+vfx_ElectricityDirectional_v1__94735960e654	vfx_ElectricityDirectional_v1	Assets/VFX Prefabs/vfx_ElectricityDirectional_v1.prefab
+vfx_ElectricityDirectional_v1_01__d6261f6d4c65	vfx_ElectricityDirectional_v1_01	Assets/VFX Prefabs/vfx_ElectricityDirectional_v1_01.prefab
+vfx_ElectricityDirectional_v2__f18d7227517a	vfx_ElectricityDirectional_v2	Assets/VFX Prefabs/vfx_ElectricityDirectional_v2.prefab
+vfx_ElectricityDirectional_v2_01__19cd517da021	vfx_ElectricityDirectional_v2_01	Assets/VFX Prefabs/vfx_ElectricityDirectional_v2_01.prefab
+vfx_ElectricitySpherical_v1__b2b0d289c408	vfx_ElectricitySpherical_v1	Assets/VFX Prefabs/vfx_ElectricitySpherical_v1.prefab
+vfx_ElectricitySpherical_v2__c40a87dc8c21	vfx_ElectricitySpherical_v2	Assets/VFX Prefabs/vfx_ElectricitySpherical_v2.prefab
+VFX_Fire_01_Big__e91fa0fac941	VFX_Fire_01_Big	Assets/VFX Prefabs/VFX_Fire_01_Big.prefab
+VFX_Fire_01_Big_Simple__244b1cc8940b	VFX_Fire_01_Big_Simple	Assets/VFX Prefabs/VFX_Fire_01_Big_Simple.prefab
+VFX_Fire_01_Big_Smoke__8206b722d115	VFX_Fire_01_Big_Smoke	Assets/VFX Prefabs/VFX_Fire_01_Big_Smoke.prefab
+VFX_Fire_01_Medium__98c5ce036f68	VFX_Fire_01_Medium	Assets/VFX Prefabs/VFX_Fire_01_Medium.prefab
+VFX_Fire_01_Medium_Simple__86cf272c3290	VFX_Fire_01_Medium_Simple	Assets/VFX Prefabs/VFX_Fire_01_Medium_Simple.prefab
+VFX_Fire_01_Medium_Smoke__e01f2e62cf41	VFX_Fire_01_Medium_Smoke	Assets/VFX Prefabs/VFX_Fire_01_Medium_Smoke.prefab
+VFX_Fire_01_Small__4e35892e4c54	VFX_Fire_01_Small	Assets/VFX Prefabs/VFX_Fire_01_Small.prefab
+VFX_Fire_Floor_01__2ee7574cb121	VFX_Fire_Floor_01	Assets/VFX Prefabs/VFX_Fire_Floor_01.prefab
+VFX_Fire_Floor_02__11fa2034a1fc	VFX_Fire_Floor_02	Assets/VFX Prefabs/VFX_Fire_Floor_02.prefab
+vfx_Fire01_v1__7b399ef86211	vfx_Fire01_v1	Assets/VFX Prefabs/vfx_Fire01_v1.prefab
+vfx_Fire01_v2__187be5509bca	vfx_Fire01_v2	Assets/VFX Prefabs/vfx_Fire01_v2.prefab
+vfx_Fire01_v3__ab9ca76b20ed	vfx_Fire01_v3	Assets/VFX Prefabs/vfx_Fire01_v3.prefab
+vfx_Fire01_v4__647b69257a2a	vfx_Fire01_v4	Assets/VFX Prefabs/vfx_Fire01_v4.prefab
+vfx_Fire01_v5__74c8f94aa959	vfx_Fire01_v5	Assets/VFX Prefabs/vfx_Fire01_v5.prefab
+vfx_Fire01_v6__8eddcaaefb95	vfx_Fire01_v6	Assets/VFX Prefabs/vfx_Fire01_v6.prefab
+vfx_Fire01_v7__e4bc1b1bb323	vfx_Fire01_v7	Assets/VFX Prefabs/vfx_Fire01_v7.prefab
+vfx_Fire01_v8__c89db98f35cc	vfx_Fire01_v8	Assets/VFX Prefabs/vfx_Fire01_v8.prefab
+vfx_Fire02_v1__b40b9ad51c68	vfx_Fire02_v1	Assets/VFX Prefabs/vfx_Fire02_v1.prefab
+vfx_Fire02_v2__8b878ced89e0	vfx_Fire02_v2	Assets/VFX Prefabs/vfx_Fire02_v2.prefab
+vfx_Fire02_v3__59edf36fe48f	vfx_Fire02_v3	Assets/VFX Prefabs/vfx_Fire02_v3.prefab
+vfx_Fire02_v4__b2a6c79421d6	vfx_Fire02_v4	Assets/VFX Prefabs/vfx_Fire02_v4.prefab
+vfx_FireAttack_lite_v1_orange__805cbedb3e09	vfx_FireAttack_lite_v1_orange	Assets/VFX Prefabs/vfx_FireAttack_lite_v1_orange.prefab
+vfx_FireAttack_lite_v2_purple__d3bb609bafa1	vfx_FireAttack_lite_v2_purple	Assets/VFX Prefabs/vfx_FireAttack_lite_v2_purple.prefab
+vfx_FireAttack_lite_v3_blue__9561a0e2b80c	vfx_FireAttack_lite_v3_blue	Assets/VFX Prefabs/vfx_FireAttack_lite_v3_blue.prefab
+vfx_FireAttack_lite_v4_green__fd0de5015430	vfx_FireAttack_lite_v4_green	Assets/VFX Prefabs/vfx_FireAttack_lite_v4_green.prefab
+vfx_FireAttack_v1_orange__cb57df2e2247	vfx_FireAttack_v1_orange	Assets/VFX Prefabs/vfx_FireAttack_v1_orange.prefab
+vfx_FireAttack_v2_purple__04d13aca00d5	vfx_FireAttack_v2_purple	Assets/VFX Prefabs/vfx_FireAttack_v2_purple.prefab
+vfx_FireAttack_v3_green__86ef98f0acb4	vfx_FireAttack_v3_green	Assets/VFX Prefabs/vfx_FireAttack_v3_green.prefab
+vfx_FireAttack_v4_blue__7fc2bcfd1874	vfx_FireAttack_v4_blue	Assets/VFX Prefabs/vfx_FireAttack_v4_blue.prefab
+vfx_FireAttack_v5_orange__8afd249a43fb	vfx_FireAttack_v5_orange 	Assets/VFX Prefabs/vfx_FireAttack_v5_orange .prefab
+vfx_FireAttack_v6_orange__fb31006d16bf	vfx_FireAttack_v6_orange	Assets/VFX Prefabs/vfx_FireAttack_v6_orange.prefab
+vfx_FireAttack_v7_purple__0a54e4a81bc7	vfx_FireAttack_v7_purple	Assets/VFX Prefabs/vfx_FireAttack_v7_purple.prefab
+vfx_FireAttack_v8_orange__b750ad23ca90	vfx_FireAttack_v8_orange	Assets/VFX Prefabs/vfx_FireAttack_v8_orange.prefab
+vfx_FireTornado_v1__3d55d269a0a0	vfx_FireTornado_v1	Assets/VFX Prefabs/vfx_FireTornado_v1.prefab
+vfx_FireTornado_v2_simple__fcf8b4f795d5	vfx_FireTornado_v2_simple	Assets/VFX Prefabs/vfx_FireTornado_v2_simple.prefab
+vfx_FireTornadoTest_v1__836039a3a19f	vfx_FireTornadoTest_v1	Assets/VFX Prefabs/vfx_FireTornadoTest_v1.prefab
+vfx_GroundSlash_simple__285c8358430e	vfx_GroundSlash_simple	Assets/VFX Prefabs/vfx_GroundSlash_simple.prefab
+vfx_GroundSlash_v1_green__3b7357f1184c	vfx_GroundSlash_v1_green	Assets/VFX Prefabs/vfx_GroundSlash_v1_green.prefab
+vfx_GroundSlash_v1_orange__46d215680097	vfx_GroundSlash_v1_orange	Assets/VFX Prefabs/vfx_GroundSlash_v1_orange.prefab
+vfx_GroundSlash_v1_purple__11086311de07	vfx_GroundSlash_v1_purple	Assets/VFX Prefabs/vfx_GroundSlash_v1_purple.prefab
+vfx_Hit_v1__c86032e58acc	vfx_Hit_v1	Assets/VFX Prefabs/vfx_Hit_v1.prefab
+vfx_Hit_v10__c03d7347ce37	vfx_Hit_v10	Assets/VFX Prefabs/vfx_Hit_v10.prefab
+vfx_Hit_v11__ec6288cee2e0	vfx_Hit_v11	Assets/VFX Prefabs/vfx_Hit_v11.prefab
+vfx_Hit_v12__8c21c35dc8ab	vfx_Hit_v12	Assets/VFX Prefabs/vfx_Hit_v12.prefab
+vfx_Hit_v13__e9ce40ab1a7b	vfx_Hit_v13	Assets/VFX Prefabs/vfx_Hit_v13.prefab
+vfx_Hit_v14__a53d55780c5d	vfx_Hit_v14	Assets/VFX Prefabs/vfx_Hit_v14.prefab
+vfx_Hit_v15__05514ce44db9	vfx_Hit_v15	Assets/VFX Prefabs/vfx_Hit_v15.prefab
+vfx_Hit_v16__e826d10be470	vfx_Hit_v16	Assets/VFX Prefabs/vfx_Hit_v16.prefab
+vfx_Hit_v17__e5f071157be8	vfx_Hit_v17	Assets/VFX Prefabs/vfx_Hit_v17.prefab
+vfx_Hit_v18__d9bf724f0108	vfx_Hit_v18	Assets/VFX Prefabs/vfx_Hit_v18.prefab
+vfx_Hit_v2__dec72ea192fe	vfx_Hit_v2	Assets/VFX Prefabs/vfx_Hit_v2.prefab
+vfx_Hit_v3__ae18b3194fc4	vfx_Hit_v3	Assets/VFX Prefabs/vfx_Hit_v3.prefab
+vfx_Hit_v4__a8facc11f551	vfx_Hit_v4	Assets/VFX Prefabs/vfx_Hit_v4.prefab
+vfx_Hit_v5__814614d841c9	vfx_Hit_v5	Assets/VFX Prefabs/vfx_Hit_v5.prefab
+vfx_Hit_v6__0287e491d11e	vfx_Hit_v6	Assets/VFX Prefabs/vfx_Hit_v6.prefab
+vfx_Hit_v7__38e898beec5d	vfx_Hit_v7	Assets/VFX Prefabs/vfx_Hit_v7.prefab
+vfx_Hit_v8__5fe16a0405b2	vfx_Hit_v8	Assets/VFX Prefabs/vfx_Hit_v8.prefab
+vfx_Hit_v9__f7cd776cc88b	vfx_Hit_v9	Assets/VFX Prefabs/vfx_Hit_v9.prefab
+vfx_IceAttack01_v1__631ec90a9921	vfx_IceAttack01_v1	Assets/VFX Prefabs/vfx_IceAttack01_v1.prefab
+vfx_IceAttack01_v2_orange__808bbd76effa	vfx_IceAttack01_v2_orange	Assets/VFX Prefabs/vfx_IceAttack01_v2_orange.prefab
+vfx_IceAttack01_v3_AoE__88f9326b23ca	vfx_IceAttack01_v3_AoE	Assets/VFX Prefabs/vfx_IceAttack01_v3_AoE.prefab
+vfx_IceAttack02_v1__ccd5c8deed75	vfx_IceAttack02_v1	Assets/VFX Prefabs/vfx_IceAttack02_v1.prefab
+vfx_IceAttack02_v2_orange__2c8c7c24dc17	vfx_IceAttack02_v2_orange	Assets/VFX Prefabs/vfx_IceAttack02_v2_orange.prefab
+vfx_IceAttack02_v3_AoE__9db80a1b9e65	vfx_IceAttack02_v3_AoE	Assets/VFX Prefabs/vfx_IceAttack02_v3_AoE.prefab
+vfx_IceAttack03_v1__801943c2e0e4	vfx_IceAttack03_v1	Assets/VFX Prefabs/vfx_IceAttack03_v1.prefab
+vfx_IceAttack03_v2_orange__a26cd484496e	vfx_IceAttack03_v2_orange	Assets/VFX Prefabs/vfx_IceAttack03_v2_orange.prefab
+vfx_IceAttack03_v3_AoE__a085919fcbe0	vfx_IceAttack03_v3_AoE	Assets/VFX Prefabs/vfx_IceAttack03_v3_AoE.prefab
+vfx_Impact_v1__c0a52d1b1dde	vfx_Impact_v1	Assets/VFX Prefabs/vfx_Impact_v1.prefab
+VFX_ImpactClassic01_1.1.0__841004c4c6a3	VFX_ImpactClassic01_1.1.0	Assets/VFX Prefabs/VFX_ImpactClassic01_1.1.0.prefab
+VFX_ImpactCritical_1.1.0_Pink__ecb38e0319a6	VFX_ImpactCritical_1.1.0_Pink	Assets/VFX Prefabs/VFX_ImpactCritical_1.1.0_Pink.prefab
+VFX_ImpactCross_1.1.0__9c692d73cd82	VFX_ImpactCross_1.1.0	Assets/VFX Prefabs/VFX_ImpactCross_1.1.0.prefab
+VFX_ImpactToon_1.1.0__1468eeb0963d	VFX_ImpactToon_1.1.0	Assets/VFX Prefabs/VFX_ImpactToon_1.1.0.prefab
+vfx_KassSlash_v0_lite__088c865f7754	vfx_KassSlash_v0_lite	Assets/VFX Prefabs/vfx_KassSlash_v0_lite.prefab
+vfx_KassSlash_v1_purple__bf0456ffc237	vfx_KassSlash_v1_purple	Assets/VFX Prefabs/vfx_KassSlash_v1_purple.prefab
+vfx_KassSlash_v10_green__9a862045734d	vfx_KassSlash_v10_green	Assets/VFX Prefabs/vfx_KassSlash_v10_green.prefab
+vfx_KassSlash_v11_green_dark__a020a32dc52e	vfx_KassSlash_v11_green_dark	Assets/VFX Prefabs/vfx_KassSlash_v11_green_dark.prefab
+vfx_KassSlash_v2_dark__67c6f380d14f	vfx_KassSlash_v2_dark	Assets/VFX Prefabs/vfx_KassSlash_v2_dark.prefab
+vfx_KassSlash_v3_orange__72cf1d343498	vfx_KassSlash_v3_orange	Assets/VFX Prefabs/vfx_KassSlash_v3_orange.prefab
+vfx_KassSlash_v4_purple_dark__978de860ee56	vfx_KassSlash_v4_purple_dark	Assets/VFX Prefabs/vfx_KassSlash_v4_purple_dark.prefab
+vfx_KassSlash_v5_orange_dark__b52a08e0e9a1	vfx_KassSlash_v5_orange_dark	Assets/VFX Prefabs/vfx_KassSlash_v5_orange_dark.prefab
+vfx_KassSlash_v6_purple_orange__9eb9a17fecd0	vfx_KassSlash_v6_purple_orange	Assets/VFX Prefabs/vfx_KassSlash_v6_purple_orange.prefab
+vfx_KassSlash_v7_purple_orange_dark__098476ec4713	vfx_KassSlash_v7_purple_orange_dark	Assets/VFX Prefabs/vfx_KassSlash_v7_purple_orange_dark.prefab
+vfx_KassSlash_v8_blue__f7b5aa3a18c3	vfx_KassSlash_v8_blue	Assets/VFX Prefabs/vfx_KassSlash_v8_blue.prefab
+vfx_KassSlash_v9_blue_dark__003e982af04f	vfx_KassSlash_v9_blue_dark	Assets/VFX Prefabs/vfx_KassSlash_v9_blue_dark.prefab
+vfx_LevelUp_v1_blue__2e2e720a814d	vfx_LevelUp_v1_blue	Assets/VFX Prefabs/vfx_LevelUp_v1_blue.prefab
+vfx_LevelUp_v1_orange__f6b7f023f55f	vfx_LevelUp_v1_orange	Assets/VFX Prefabs/vfx_LevelUp_v1_orange.prefab
+vfx_LevelUp_v1_purple__5d13ff7e40a4	vfx_LevelUp_v1_purple	Assets/VFX Prefabs/vfx_LevelUp_v1_purple.prefab
+vfx_LevelUp_v2_blue__b7a0802d7087	vfx_LevelUp_v2_blue	Assets/VFX Prefabs/vfx_LevelUp_v2_blue.prefab
+vfx_LevelUp_v2_orange__a796a2f2e260	vfx_LevelUp_v2_orange	Assets/VFX Prefabs/vfx_LevelUp_v2_orange.prefab
+vfx_LevelUp_v2_purple__30b533ef7774	vfx_LevelUp_v2_purple	Assets/VFX Prefabs/vfx_LevelUp_v2_purple.prefab
+vfx_Lightning_Loop_blue__fe80f4c2b8fe	vfx_Lightning_Loop_blue	Assets/VFX Prefabs/vfx_Lightning_Loop_blue.prefab
+vfx_Lightning_Loop_green__ea2d3503ac47	vfx_Lightning_Loop_green	Assets/VFX Prefabs/vfx_Lightning_Loop_green.prefab
+vfx_Lightning_Loop_purple__ed03821fe007	vfx_Lightning_Loop_purple	Assets/VFX Prefabs/vfx_Lightning_Loop_purple.prefab
+vfx_Lightning_Loop_yellow__2705104670d1	vfx_Lightning_Loop_yellow	Assets/VFX Prefabs/vfx_Lightning_Loop_yellow.prefab
+vfx_Lightning01_Hit_blue__9810f37519cd	vfx_Lightning01_Hit_blue	Assets/VFX Prefabs/vfx_Lightning01_Hit_blue.prefab
+vfx_Lightning01_Hit_green__8147d076df57	vfx_Lightning01_Hit_green	Assets/VFX Prefabs/vfx_Lightning01_Hit_green.prefab
+vfx_Lightning01_Hit_orange__aa9c617922a2	vfx_Lightning01_Hit_orange	Assets/VFX Prefabs/vfx_Lightning01_Hit_orange.prefab
+vfx_Lightning01_Hit_red__8f15bc4a7051	vfx_Lightning01_Hit_red	Assets/VFX Prefabs/vfx_Lightning01_Hit_red.prefab
+vfx_Lightning04_Hit_blue__9d9e6f5fdf3a	vfx_Lightning04_Hit_blue	Assets/VFX Prefabs/vfx_Lightning04_Hit_blue.prefab
+vfx_Lightning04_Hit_green__bf1564e2d430	vfx_Lightning04_Hit_green	Assets/VFX Prefabs/vfx_Lightning04_Hit_green.prefab
+vfx_Lightning04_Hit_orange__429bb432dec9	vfx_Lightning04_Hit_orange	Assets/VFX Prefabs/vfx_Lightning04_Hit_orange.prefab
+vfx_Lightning04_Hit_red__3f5ca2b0b798	vfx_Lightning04_Hit_red	Assets/VFX Prefabs/vfx_Lightning04_Hit_red.prefab
+vfx_LootDrop01_lvl1__e0bac451f777	vfx_LootDrop01_lvl1	Assets/VFX Prefabs/vfx_LootDrop01_lvl1.prefab
+vfx_LootDrop01_lvl2__d92d591fd78b	vfx_LootDrop01_lvl2	Assets/VFX Prefabs/vfx_LootDrop01_lvl2.prefab
+vfx_LootDrop01_lvl3__b493d6266fa8	vfx_LootDrop01_lvl3	Assets/VFX Prefabs/vfx_LootDrop01_lvl3.prefab
+vfx_LootDrop01_lvl4__63cbf68c0da2	vfx_LootDrop01_lvl4	Assets/VFX Prefabs/vfx_LootDrop01_lvl4.prefab
+vfx_LootDrop01_lvl5__f0894671d753	vfx_LootDrop01_lvl5	Assets/VFX Prefabs/vfx_LootDrop01_lvl5.prefab
+vfx_LootDrop02_lvl1__454b595cc369	vfx_LootDrop02_lvl1	Assets/VFX Prefabs/vfx_LootDrop02_lvl1.prefab
+vfx_LootDrop02_lvl2__7089e80793ac	vfx_LootDrop02_lvl2	Assets/VFX Prefabs/vfx_LootDrop02_lvl2.prefab
+vfx_LootDrop02_lvl3__b31b20f26fc6	vfx_LootDrop02_lvl3	Assets/VFX Prefabs/vfx_LootDrop02_lvl3.prefab
+vfx_LootDrop02_lvl4__b0c12f302015	vfx_LootDrop02_lvl4	Assets/VFX Prefabs/vfx_LootDrop02_lvl4.prefab
+vfx_LootDrop02_lvl5__609e1db73d1b	vfx_LootDrop02_lvl5	Assets/VFX Prefabs/vfx_LootDrop02_lvl5.prefab
+vfx_LootDrop03_lvl3__5f5044d17cc5	vfx_LootDrop03_lvl3	Assets/VFX Prefabs/vfx_LootDrop03_lvl3.prefab
+vfx_LootDrop03_lvl4__74a5fe4234ce	vfx_LootDrop03_lvl4	Assets/VFX Prefabs/vfx_LootDrop03_lvl4.prefab
+vfx_LootDrop03_lvl5__5e1eb1a2328c	vfx_LootDrop03_lvl5	Assets/VFX Prefabs/vfx_LootDrop03_lvl5.prefab
+vfx_LootDrop04_lvl1__2e47174c4170	vfx_LootDrop04_lvl1	Assets/VFX Prefabs/vfx_LootDrop04_lvl1.prefab
+vfx_LootDrop04_lvl2__2bbe7d045e02	vfx_LootDrop04_lvl2	Assets/VFX Prefabs/vfx_LootDrop04_lvl2.prefab
+vfx_LootDrop04_lvl3__37873aa10a0a	vfx_LootDrop04_lvl3	Assets/VFX Prefabs/vfx_LootDrop04_lvl3.prefab
+vfx_LootDrop04_lvl4__8371179ce8f7	vfx_LootDrop04_lvl4	Assets/VFX Prefabs/vfx_LootDrop04_lvl4.prefab
+vfx_LootDrop04_lvl5__cfb34a286724	vfx_LootDrop04_lvl5	Assets/VFX Prefabs/vfx_LootDrop04_lvl5.prefab
+vfx_LootDrop05_lvl1__ab6882cc4890	vfx_LootDrop05_lvl1	Assets/VFX Prefabs/vfx_LootDrop05_lvl1.prefab
+vfx_LootDrop05_lvl2__d73d685b2253	vfx_LootDrop05_lvl2	Assets/VFX Prefabs/vfx_LootDrop05_lvl2.prefab
+vfx_LootDrop05_lvl3__94fb054ef3ec	vfx_LootDrop05_lvl3	Assets/VFX Prefabs/vfx_LootDrop05_lvl3.prefab
+vfx_LootDrop05_lvl4__41d37209a9e3	vfx_LootDrop05_lvl4	Assets/VFX Prefabs/vfx_LootDrop05_lvl4.prefab
+vfx_LootDrop05_lvl5__2a90edca7c1d	vfx_LootDrop05_lvl5	Assets/VFX Prefabs/vfx_LootDrop05_lvl5.prefab
+vfx_MagicOrb01__6fad63cc1d8e	vfx_MagicOrb01	Assets/VFX Prefabs/vfx_MagicOrb01.prefab
+vfx_MagicOrb02__3696af3b3fee	vfx_MagicOrb02	Assets/VFX Prefabs/vfx_MagicOrb02.prefab
+vfx_MagicOrb03__f8d7744b4bb9	vfx_MagicOrb03	Assets/VFX Prefabs/vfx_MagicOrb03.prefab
+vfx_MagicOrb04__7db70376d185	vfx_MagicOrb04	Assets/VFX Prefabs/vfx_MagicOrb04.prefab
+vfx_MagicOrb05__91296a7cabb8	vfx_MagicOrb05	Assets/VFX Prefabs/vfx_MagicOrb05.prefab
+vfx_MagicOrb06__843174c18d28	vfx_MagicOrb06	Assets/VFX Prefabs/vfx_MagicOrb06.prefab
+vfx_MagicOrb07__af0ba7edacb3	vfx_MagicOrb07	Assets/VFX Prefabs/vfx_MagicOrb07.prefab
+vfx_MagicOrb08__50474b0ec9e0	vfx_MagicOrb08	Assets/VFX Prefabs/vfx_MagicOrb08.prefab
+vfx_MagicOrb09__aefac6433452	vfx_MagicOrb09	Assets/VFX Prefabs/vfx_MagicOrb09.prefab
+vfx_MeteorRain_v1__c6e821bd3938	vfx_MeteorRain_v1	Assets/VFX Prefabs/vfx_MeteorRain_v1.prefab
+vfx_MeteorRain_v2__2fedfa2fb556	vfx_MeteorRain_v2	Assets/VFX Prefabs/vfx_MeteorRain_v2.prefab
+vfx_MeteorRain_v3__9430271215d1	vfx_MeteorRain_v3	Assets/VFX Prefabs/vfx_MeteorRain_v3.prefab
+vfx_MeteorRain_v4__d13abe5c2498	vfx_MeteorRain_v4	Assets/VFX Prefabs/vfx_MeteorRain_v4.prefab
+vfx_MeteorRain_v5__2610e0e73b69	vfx_MeteorRain_v5	Assets/VFX Prefabs/vfx_MeteorRain_v5.prefab
+vfx_MeteorRain_v6__31ec2a3ffcf7	vfx_MeteorRain_v6	Assets/VFX Prefabs/vfx_MeteorRain_v6.prefab
+vfx_MeteorRain_v7__ef6eea9ace5c	vfx_MeteorRain_v7	Assets/VFX Prefabs/vfx_MeteorRain_v7.prefab
+vfx_Muzzle_v1__37c7a3c553e2	vfx_Muzzle_v1	Assets/VFX Prefabs/vfx_Muzzle_v1.prefab
+vfx_MuzzleFlash_v10__43148c66e9e9	vfx_MuzzleFlash_v10	Assets/VFX Prefabs/vfx_MuzzleFlash_v10.prefab
+vfx_MuzzleFlash_v2__a59ff2fc4090	vfx_MuzzleFlash_v2	Assets/VFX Prefabs/vfx_MuzzleFlash_v2.prefab
+vfx_MuzzleFlash_v3__e47ee3b1cecd	vfx_MuzzleFlash_v3	Assets/VFX Prefabs/vfx_MuzzleFlash_v3.prefab
+vfx_MuzzleFlash_v4__5abb44553c1c	vfx_MuzzleFlash_v4	Assets/VFX Prefabs/vfx_MuzzleFlash_v4.prefab
+vfx_MuzzleFlash_v5__dba9c1304df6	vfx_MuzzleFlash_v5	Assets/VFX Prefabs/vfx_MuzzleFlash_v5.prefab
+vfx_MuzzleFlash_v6__ca4287f18ac9	vfx_MuzzleFlash_v6	Assets/VFX Prefabs/vfx_MuzzleFlash_v6.prefab
+vfx_MuzzleFlash_v7__51605e3fb580	vfx_MuzzleFlash_v7	Assets/VFX Prefabs/vfx_MuzzleFlash_v7.prefab
+vfx_MuzzleFlash_v8__37c8c0e5e292	vfx_MuzzleFlash_v8	Assets/VFX Prefabs/vfx_MuzzleFlash_v8.prefab
+vfx_MuzzleFlash_v9__4da9f03d01b0	vfx_MuzzleFlash_v9	Assets/VFX Prefabs/vfx_MuzzleFlash_v9.prefab
+vfx_OnlyExplosion_v1_orange__8842dd40c600	vfx_OnlyExplosion_v1_orange	Assets/VFX Prefabs/vfx_OnlyExplosion_v1_orange.prefab
+vfx_OnlyExplosion_v1_purple__38171c444132	vfx_OnlyExplosion_v1_purple	Assets/VFX Prefabs/vfx_OnlyExplosion_v1_purple.prefab
+vfx_OnlyExplosion_v2_orange__6698158950e1	vfx_OnlyExplosion_v2_orange	Assets/VFX Prefabs/vfx_OnlyExplosion_v2_orange.prefab
+vfx_OnlyExplosion_v2_purple__4bf3f0a30a97	vfx_OnlyExplosion_v2_purple	Assets/VFX Prefabs/vfx_OnlyExplosion_v2_purple.prefab
+vfx_OrbExplosion_v1_blue__19aa9c86e950	vfx_OrbExplosion_v1_blue	Assets/VFX Prefabs/vfx_OrbExplosion_v1_blue.prefab
+vfx_OrbExplosion_v1_orange__6029125aadd2	vfx_OrbExplosion_v1_orange	Assets/VFX Prefabs/vfx_OrbExplosion_v1_orange.prefab
+vfx_OrbExplosion_v2_orange__de1df0d01c06	vfx_OrbExplosion_v2_orange	Assets/VFX Prefabs/vfx_OrbExplosion_v2_orange.prefab
+vfx_OrbExplosion_v2_purple__ecb732d7e6fe	vfx_OrbExplosion_v2_purple	Assets/VFX Prefabs/vfx_OrbExplosion_v2_purple.prefab
+VFX_Poison_01__5b4f9bd7f869	VFX_Poison_01	Assets/VFX Prefabs/VFX_Poison_01.prefab
+VFX_Poison_02__ace9fc22d488	VFX_Poison_02	Assets/VFX Prefabs/VFX_Poison_02.prefab
+vfx_Portal_v1__3b382f2efb91	vfx_Portal_v1	Assets/VFX Prefabs/vfx_Portal_v1.prefab
+vfx_Portal_v10__7812805c086c	vfx_Portal_v10	Assets/VFX Prefabs/vfx_Portal_v10.prefab
+vfx_Portal_v2__681a1148322c	vfx_Portal_v2	Assets/VFX Prefabs/vfx_Portal_v2.prefab
+vfx_Portal_v3__cefd4b66b9ff	vfx_Portal_v3	Assets/VFX Prefabs/vfx_Portal_v3.prefab
+vfx_Portal_v4__0e53223a3c58	vfx_Portal_v4	Assets/VFX Prefabs/vfx_Portal_v4.prefab
+vfx_Portal_v5__bd8314a022da	vfx_Portal_v5	Assets/VFX Prefabs/vfx_Portal_v5.prefab
+vfx_Portal_v6__62d345a10166	vfx_Portal_v6	Assets/VFX Prefabs/vfx_Portal_v6.prefab
+vfx_Portal_v7__f3136ac1f818	vfx_Portal_v7	Assets/VFX Prefabs/vfx_Portal_v7.prefab
+vfx_Portal_v8__a8131c712c4c	vfx_Portal_v8	Assets/VFX Prefabs/vfx_Portal_v8.prefab
+vfx_Portal_v9__1d79c4965592	vfx_Portal_v9	Assets/VFX Prefabs/vfx_Portal_v9.prefab
+vfx_Projectile_v1__a9984cdc0e2e	vfx_Projectile_v1	Assets/VFX Prefabs/vfx_Projectile_v1.prefab
+vfx_RadioactiveWaste_Burst_v1__999821caa4d6	vfx_RadioactiveWaste_Burst_v1	Assets/VFX Prefabs/vfx_RadioactiveWaste_Burst_v1.prefab
+vfx_RadioactiveWaste_Loop_v1__912f032a35b4	vfx_RadioactiveWaste_Loop_v1	Assets/VFX Prefabs/vfx_RadioactiveWaste_Loop_v1.prefab
+vfx_SC_DragonAttack_v1__6156eea5f760	vfx_SC_DragonAttack_v1	Assets/VFX Prefabs/vfx_SC_DragonAttack_v1.prefab
+vfx_SC_DragonAttack_v2__e7398715a19d	vfx_SC_DragonAttack_v2	Assets/VFX Prefabs/vfx_SC_DragonAttack_v2.prefab
+vfx_SC_EagleAttack_v1__7bfc2c68663d	vfx_SC_EagleAttack_v1	Assets/VFX Prefabs/vfx_SC_EagleAttack_v1.prefab
+vfx_SC_TigerAttack_lite__18aed22ead5f	vfx_SC_TigerAttack_lite	Assets/VFX Prefabs/vfx_SC_TigerAttack_lite.prefab
+vfx_SC_TigerAttack_v1__25cc122a7cc1	vfx_SC_TigerAttack_v1	Assets/VFX Prefabs/vfx_SC_TigerAttack_v1.prefab
+vfx_SC_TigerAttack_v2__948ac72a5b74	vfx_SC_TigerAttack_v2	Assets/VFX Prefabs/vfx_SC_TigerAttack_v2.prefab
+vfx_SC_TigerAttack_v3__70c8949c7367	vfx_SC_TigerAttack_v3	Assets/VFX Prefabs/vfx_SC_TigerAttack_v3.prefab
+vfx_SC_TigerAttack_v4__5c8465405356	vfx_SC_TigerAttack_v4	Assets/VFX Prefabs/vfx_SC_TigerAttack_v4.prefab
+vfx_SC_Trail_Purple_v1__828148e2838a	vfx_SC_Trail_Purple_v1	Assets/VFX Prefabs/vfx_SC_Trail_Purple_v1.prefab
+vfx_SciFi_Barrier_Dots_v1__2364d3452798	vfx_SciFi_Barrier_Dots_v1	Assets/VFX Prefabs/vfx_SciFi_Barrier_Dots_v1.prefab
+vfx_SciFi_Barrier_Dots_v2__f19e297c679b	vfx_SciFi_Barrier_Dots_v2	Assets/VFX Prefabs/vfx_SciFi_Barrier_Dots_v2.prefab
+vfx_SciFi_Barrier_Dots_v3__474dc3028348	vfx_SciFi_Barrier_Dots_v3	Assets/VFX Prefabs/vfx_SciFi_Barrier_Dots_v3.prefab
+vfx_SciFi_Barrier_Hex_v1__0591ffccd770	vfx_SciFi_Barrier_Hex_v1	Assets/VFX Prefabs/vfx_SciFi_Barrier_Hex_v1.prefab
+vfx_SciFi_Barrier_Hex_v2__e14a4f8d7340	vfx_SciFi_Barrier_Hex_v2	Assets/VFX Prefabs/vfx_SciFi_Barrier_Hex_v2.prefab
+vfx_SciFi_Barrier_Hex_v3__b099c35d0c4a	vfx_SciFi_Barrier_Hex_v3	Assets/VFX Prefabs/vfx_SciFi_Barrier_Hex_v3.prefab
+vfx_SciFi_Barrier_Truchet_v1__4303c15e2301	vfx_SciFi_Barrier_Truchet_v1	Assets/VFX Prefabs/vfx_SciFi_Barrier_Truchet_v1.prefab
+vfx_SciFi_Barrier_Truchet_v2__c56dcdb62b9c	vfx_SciFi_Barrier_Truchet_v2	Assets/VFX Prefabs/vfx_SciFi_Barrier_Truchet_v2.prefab
+vfx_SciFi_Barrier_Truchet_v3__dfdd05073381	vfx_SciFi_Barrier_Truchet_v3	Assets/VFX Prefabs/vfx_SciFi_Barrier_Truchet_v3.prefab
+vfx_SciFi_Barrier_Wavy_v1__0e3abcc22669	vfx_SciFi_Barrier_Wavy_v1	Assets/VFX Prefabs/vfx_SciFi_Barrier_Wavy_v1.prefab
+vfx_SciFi_Barrier_Wavy_v2__47d5ba8c8d9c	vfx_SciFi_Barrier_Wavy_v2	Assets/VFX Prefabs/vfx_SciFi_Barrier_Wavy_v2.prefab
+vfx_SciFi_Barrier_Wavy_v3__0a4c341c5593	vfx_SciFi_Barrier_Wavy_v3	Assets/VFX Prefabs/vfx_SciFi_Barrier_Wavy_v3.prefab
+vfx_Shield01__6e138796342f	vfx_Shield01	Assets/VFX Prefabs/vfx_Shield01.prefab
+vfx_Shield01_orange__24aa57fb9a1b	vfx_Shield01_orange	Assets/VFX Prefabs/vfx_Shield01_orange.prefab
+vfx_Shield02__dcd69ddfe880	vfx_Shield02	Assets/VFX Prefabs/vfx_Shield02.prefab
+vfx_ShieldRipples01_orange__ed26a26ea2a5	vfx_ShieldRipples01_orange	Assets/VFX Prefabs/vfx_ShieldRipples01_orange.prefab
+vfx_ShieldRipples01_purple__d98c9f0f816a	vfx_ShieldRipples01_purple	Assets/VFX Prefabs/vfx_ShieldRipples01_purple.prefab
+vfx_ShieldRipples01_red__9f98b6665ed6	vfx_ShieldRipples01_red	Assets/VFX Prefabs/vfx_ShieldRipples01_red.prefab
+vfx_ShieldRipples02_orange 1__d87c9ccbfe8a	vfx_ShieldRipples02_orange 1	Assets/VFX Prefabs/vfx_ShieldRipples02_orange 1.prefab
+vfx_Slash_simple__fd39470489a6	vfx_Slash_simple	Assets/VFX Prefabs/vfx_Slash_simple.prefab
+vfx_Slash_v1_01__273433765d50	vfx_Slash_v1_01	Assets/VFX Prefabs/vfx_Slash_v1_01.prefab
+vfx_Slash_v1_02__4c505bbad884	vfx_Slash_v1_02	Assets/VFX Prefabs/vfx_Slash_v1_02.prefab
+vfx_Slash_v1_03__2542324d1689	vfx_Slash_v1_03	Assets/VFX Prefabs/vfx_Slash_v1_03.prefab
+vfx_Slash_v2_01__04be848da429	vfx_Slash_v2_01 	Assets/VFX Prefabs/vfx_Slash_v2_01 .prefab
+vfx_Slash_v2_02__5d6f0f62cb99	vfx_Slash_v2_02	Assets/VFX Prefabs/vfx_Slash_v2_02.prefab
+vfx_Slash_v2_03__ba6157a754d0	vfx_Slash_v2_03	Assets/VFX Prefabs/vfx_Slash_v2_03.prefab
+vfx_Slash_v3_01__b4313033e473	vfx_Slash_v3_01 	Assets/VFX Prefabs/vfx_Slash_v3_01 .prefab
+vfx_Slash_v3_02__ad7c8639dc1e	vfx_Slash_v3_02	Assets/VFX Prefabs/vfx_Slash_v3_02.prefab
+vfx_Slash_v3_03__56d06fdca1ab	vfx_Slash_v3_03	Assets/VFX Prefabs/vfx_Slash_v3_03.prefab
+vfx_StylizedBeam_simple__eac3a51456ac	vfx_StylizedBeam_simple	Assets/VFX Prefabs/vfx_StylizedBeam_simple.prefab
+vfx_StylizedBeam_v1__e83c04ec0579	vfx_StylizedBeam_v1	Assets/VFX Prefabs/vfx_StylizedBeam_v1.prefab
+vfx_StylizedBeam_v2__3ce6cc08171c	vfx_StylizedBeam_v2	Assets/VFX Prefabs/vfx_StylizedBeam_v2.prefab
+vfx_StylizedBeam_v3__cefa8982aef0	vfx_StylizedBeam_v3	Assets/VFX Prefabs/vfx_StylizedBeam_v3.prefab
+vfx_StylizedBeam_v4__71ff6ee6c2fd	vfx_StylizedBeam_v4	Assets/VFX Prefabs/vfx_StylizedBeam_v4.prefab
+vfx_StylizedOrb_v1__71a2d71ecdde	vfx_StylizedOrb_v1	Assets/VFX Prefabs/vfx_StylizedOrb_v1.prefab
+vfx_StylizedOrb_v2_Aqua__6c5699914439	vfx_StylizedOrb_v2_Aqua	Assets/VFX Prefabs/vfx_StylizedOrb_v2_Aqua.prefab
+vfx_StylizedOrb_v2_BlackYellow__8dd45a41f7ef	vfx_StylizedOrb_v2_BlackYellow	Assets/VFX Prefabs/vfx_StylizedOrb_v2_BlackYellow.prefab
+vfx_StylizedOrb_v2_blue__b71c67d36dc2	vfx_StylizedOrb_v2_blue	Assets/VFX Prefabs/vfx_StylizedOrb_v2_blue.prefab
+vfx_StylizedOrb_v2_BlueRed__394903856bb4	vfx_StylizedOrb_v2_BlueRed	Assets/VFX Prefabs/vfx_StylizedOrb_v2_BlueRed.prefab
+vfx_StylizedOrb_v2_green__8b040e54f2fa	vfx_StylizedOrb_v2_green	Assets/VFX Prefabs/vfx_StylizedOrb_v2_green.prefab
+vfx_StylizedOrb_v2_GreenPurple__0ff28c06adb0	vfx_StylizedOrb_v2_GreenPurple	Assets/VFX Prefabs/vfx_StylizedOrb_v2_GreenPurple.prefab
+vfx_StylizedOrb_v2_orange__b5d5b3da6860	vfx_StylizedOrb_v2_orange	Assets/VFX Prefabs/vfx_StylizedOrb_v2_orange.prefab
+vfx_StylizedOrb_v2_orange-blue__a4cce128f6d7	vfx_StylizedOrb_v2_orange-blue	Assets/VFX Prefabs/vfx_StylizedOrb_v2_orange-blue.prefab
+vfx_StylizedOrb_v2_OrangeBlueWhite__d88ce58b69cf	vfx_StylizedOrb_v2_OrangeBlueWhite	Assets/VFX Prefabs/vfx_StylizedOrb_v2_OrangeBlueWhite.prefab
+vfx_StylizedOrb_v2_OrangeDarkBlue__d2c8884cfd63	vfx_StylizedOrb_v2_OrangeDarkBlue	Assets/VFX Prefabs/vfx_StylizedOrb_v2_OrangeDarkBlue.prefab
+vfx_StylizedOrb_v2_Pink__3c6e6abeb96b	vfx_StylizedOrb_v2_Pink	Assets/VFX Prefabs/vfx_StylizedOrb_v2_Pink.prefab
+vfx_StylizedOrb_v2_PinkBlue__735cfb0decb1	vfx_StylizedOrb_v2_PinkBlue	Assets/VFX Prefabs/vfx_StylizedOrb_v2_PinkBlue.prefab
+vfx_StylizedOrb_v2_purple__409bf97c6014	vfx_StylizedOrb_v2_purple	Assets/VFX Prefabs/vfx_StylizedOrb_v2_purple.prefab
+vfx_StylizedOrb_v2_purple-orange__20b67e3c5862	vfx_StylizedOrb_v2_purple-orange	Assets/VFX Prefabs/vfx_StylizedOrb_v2_purple-orange.prefab
+vfx_StylizedOrb_v2_Red__aa6f66b8484b	vfx_StylizedOrb_v2_Red	Assets/VFX Prefabs/vfx_StylizedOrb_v2_Red.prefab
+vfx_StylizedOrb_v2_RedWhiteBlue__306b880cb024	vfx_StylizedOrb_v2_RedWhiteBlue	Assets/VFX Prefabs/vfx_StylizedOrb_v2_RedWhiteBlue.prefab
+vfx_StylizedOrb_v2_WhiteOrange__3721044f4764	vfx_StylizedOrb_v2_WhiteOrange	Assets/VFX Prefabs/vfx_StylizedOrb_v2_WhiteOrange.prefab
+vfx_StylizedOrb_v2_YellowGreen__dbcc329963f3	vfx_StylizedOrb_v2_YellowGreen	Assets/VFX Prefabs/vfx_StylizedOrb_v2_YellowGreen.prefab
+vfx_SwordVFX_v1__cc52e75d3c43	vfx_SwordVFX_v1	Assets/VFX Prefabs/vfx_SwordVFX_v1.prefab
+vfx_SwordVFX_v10__ebdbc9db8e9a	vfx_SwordVFX_v10	Assets/VFX Prefabs/vfx_SwordVFX_v10.prefab
+vfx_SwordVFX_v2__297b4087b9f5	vfx_SwordVFX_v2	Assets/VFX Prefabs/vfx_SwordVFX_v2.prefab
+vfx_SwordVFX_v3__2c225c74bb30	vfx_SwordVFX_v3	Assets/VFX Prefabs/vfx_SwordVFX_v3.prefab
+vfx_SwordVFX_v4__f1fcdfc87d6d	vfx_SwordVFX_v4	Assets/VFX Prefabs/vfx_SwordVFX_v4.prefab
+vfx_SwordVFX_v5__0e964885f415	vfx_SwordVFX_v5	Assets/VFX Prefabs/vfx_SwordVFX_v5.prefab
+vfx_SwordVFX_v6__a9a82aa02bc6	vfx_SwordVFX_v6	Assets/VFX Prefabs/vfx_SwordVFX_v6.prefab
+vfx_SwordVFX_v7__623c6c41d3f9	vfx_SwordVFX_v7	Assets/VFX Prefabs/vfx_SwordVFX_v7.prefab
+vfx_SwordVFX_v8__c3fbb92ecc63	vfx_SwordVFX_v8	Assets/VFX Prefabs/vfx_SwordVFX_v8.prefab
+vfx_SwordVFX_v9__85974c1fc6c1	vfx_SwordVFX_v9	Assets/VFX Prefabs/vfx_SwordVFX_v9.prefab
+vfx_ToxicTornado_v1__69e464c33390	vfx_ToxicTornado_v1	Assets/VFX Prefabs/vfx_ToxicTornado_v1.prefab
+vfx_TsunamiWave_v1_blue_lite__3e38a2efe504	vfx_TsunamiWave_v1_blue_lite	Assets/VFX Prefabs/vfx_TsunamiWave_v1_blue_lite.prefab
+vfx_TsunamiWave_v2_blue__1d308568fbc6	vfx_TsunamiWave_v2_blue	Assets/VFX Prefabs/vfx_TsunamiWave_v2_blue.prefab
+vfx_TsunamiWave_v3_green__1a30720097a8	vfx_TsunamiWave_v3_green	Assets/VFX Prefabs/vfx_TsunamiWave_v3_green.prefab
+vfx_TsunamiWave_v4_blue__3c16de1257c7	vfx_TsunamiWave_v4_blue	Assets/VFX Prefabs/vfx_TsunamiWave_v4_blue.prefab
+vfx_TsunamiWave_v5_blue__2d6be5f034b5	vfx_TsunamiWave_v5_blue	Assets/VFX Prefabs/vfx_TsunamiWave_v5_blue.prefab
+vfx_TsunamiWave_v6_blue_greenish__7f6e78292890	vfx_TsunamiWave_v6_blue_greenish	Assets/VFX Prefabs/vfx_TsunamiWave_v6_blue_greenish.prefab
+vfx_TsunamiWave_v7_orange__c724ea9cb113	vfx_TsunamiWave_v7_orange	Assets/VFX Prefabs/vfx_TsunamiWave_v7_orange.prefab
+vfx_TsunamiWave_v8_blue__7c106ad340ea	vfx_TsunamiWave_v8_blue	Assets/VFX Prefabs/vfx_TsunamiWave_v8_blue.prefab
+vfx_Water_Burst_v1__aa09aea4de83	vfx_Water_Burst_v1	Assets/VFX Prefabs/vfx_Water_Burst_v1.prefab
+vfx_Water_Loop_v1__09c0a88e704e	vfx_Water_Loop_v1	Assets/VFX Prefabs/vfx_Water_Loop_v1.prefab
+vfx_WaterTornado_v1__70b133312d0b	vfx_WaterTornado_v1	Assets/VFX Prefabs/vfx_WaterTornado_v1.prefab
+VFX_Zap_01_Red__00dd6efc06d3	VFX_Zap_01_Red	Assets/VFX Prefabs/VFX_Zap_01_Red.prefab
+VFX_Zap_02_Blue__390cc74915d4	VFX_Zap_02_Blue	Assets/VFX Prefabs/VFX_Zap_02_Blue.prefab
+VFX_Zap_03_Yellow__6839a8d6998e	VFX_Zap_03_Yellow	Assets/VFX Prefabs/VFX_Zap_03_Yellow.prefab
+VFX_Zap_04_Green__3080c759db53	VFX_Zap_04_Green	Assets/VFX Prefabs/VFX_Zap_04_Green.prefab
+VFX_Zap_05_Purple__b9006bf1a0b6	VFX_Zap_05_Purple	Assets/VFX Prefabs/VFX_Zap_05_Purple.prefab
+VFX_Zap_06_White__543d521d2176	VFX_Zap_06_White	Assets/VFX Prefabs/VFX_Zap_06_White.prefab
+VFX_Zap_07_Black__6e19186c4255	VFX_Zap_07_Black	Assets/VFX Prefabs/VFX_Zap_07_Black.prefab
+vfxgraph_Earthbender_v1__938653fb73ab	vfxgraph_Earthbender_v1	Assets/VFX Prefabs/vfxgraph_Earthbender_v1.prefab
+vfxgraph_Earthbender_v10__e6b32711408c	vfxgraph_Earthbender_v10	Assets/VFX Prefabs/vfxgraph_Earthbender_v10.prefab
+vfxgraph_Earthbender_v2__6f3506f8ea81	vfxgraph_Earthbender_v2	Assets/VFX Prefabs/vfxgraph_Earthbender_v2.prefab
+vfxgraph_Earthbender_v3__0ba50622a9d3	vfxgraph_Earthbender_v3	Assets/VFX Prefabs/vfxgraph_Earthbender_v3.prefab
+vfxgraph_Earthbender_v4__16e82758aadb	vfxgraph_Earthbender_v4	Assets/VFX Prefabs/vfxgraph_Earthbender_v4.prefab
+vfxgraph_Earthbender_v5__7251383630bb	vfxgraph_Earthbender_v5	Assets/VFX Prefabs/vfxgraph_Earthbender_v5.prefab
+vfxgraph_Earthbender_v6__e7271791a91f	vfxgraph_Earthbender_v6	Assets/VFX Prefabs/vfxgraph_Earthbender_v6.prefab
+vfxgraph_Earthbender_v7__d2d8b72b5f06	vfxgraph_Earthbender_v7	Assets/VFX Prefabs/vfxgraph_Earthbender_v7.prefab
+vfxgraph_Earthbender_v8__69a29fa72c4e	vfxgraph_Earthbender_v8	Assets/VFX Prefabs/vfxgraph_Earthbender_v8.prefab
+vfxgraph_Earthbender_v9__b80951f9e951	vfxgraph_Earthbender_v9	Assets/VFX Prefabs/vfxgraph_Earthbender_v9.prefab
+vfxgraph_LightningStrike01_blue__70ccceb5a53a	vfxgraph_LightningStrike01_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike01_blue.prefab
+vfxgraph_LightningStrike01_lite__ee5970b0dbee	vfxgraph_LightningStrike01_lite	Assets/VFX Prefabs/vfxgraph_LightningStrike01_lite.prefab
+vfxgraph_LightningStrike01_yellow__db3e229b8c51	vfxgraph_LightningStrike01_yellow	Assets/VFX Prefabs/vfxgraph_LightningStrike01_yellow.prefab
+vfxgraph_LightningStrike02_blue__5f987aef81a4	vfxgraph_LightningStrike02_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike02_blue.prefab
+vfxgraph_LightningStrike02_yellow__c616510c563e	vfxgraph_LightningStrike02_yellow	Assets/VFX Prefabs/vfxgraph_LightningStrike02_yellow.prefab
+vfxgraph_LightningStrike03_blue__f3de4d1c5c1f	vfxgraph_LightningStrike03_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike03_blue.prefab
+vfxgraph_LightningStrike03_yellow__fd0ec4fd228f	vfxgraph_LightningStrike03_yellow	Assets/VFX Prefabs/vfxgraph_LightningStrike03_yellow.prefab
+vfxgraph_LightningStrike04_blue__fc30e58a0681	vfxgraph_LightningStrike04_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike04_blue.prefab
+vfxgraph_LightningStrike04_yellow__9bd43e45bf56	vfxgraph_LightningStrike04_yellow	Assets/VFX Prefabs/vfxgraph_LightningStrike04_yellow.prefab
+vfxgraph_LightningStrike05_blue__365447b41289	vfxgraph_LightningStrike05_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike05_blue.prefab
+vfxgraph_LightningStrike05_yellow__94c30e457558	vfxgraph_LightningStrike05_yellow	Assets/VFX Prefabs/vfxgraph_LightningStrike05_yellow.prefab
+vfxgraph_LightningStrike06_blue__c418769adf9c	vfxgraph_LightningStrike06_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike06_blue.prefab
+vfxgraph_LightningStrike06_yellow__3d3e9ee0e963	vfxgraph_LightningStrike06_yellow	Assets/VFX Prefabs/vfxgraph_LightningStrike06_yellow.prefab
+vfxgraph_LightningStrike07_blue__b6c1b8351e74	vfxgraph_LightningStrike07_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike07_blue.prefab
+vfxgraph_LightningStrike08_blue__24cdf9862428	vfxgraph_LightningStrike08_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike08_blue.prefab
+vfxgraph_LightningStrike08_yellow__96c17467aec0	vfxgraph_LightningStrike08_yellow	Assets/VFX Prefabs/vfxgraph_LightningStrike08_yellow.prefab
+vfxgraph_LightningStrike09_blue__6cb5cf362188	vfxgraph_LightningStrike09_blue	Assets/VFX Prefabs/vfxgraph_LightningStrike09_blue.prefab
+vfxgraph_LightningStrike09_yellow__fed77e3586f4	vfxgraph_LightningStrike09_yellow	Assets/VFX Prefabs/vfxgraph_LightningStrike09_yellow.prefab
+vfxgraph_StylizedSmoke_Impact_v1__762b94612fd2	vfxgraph_StylizedSmoke_Impact_v1	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_Impact_v1.prefab
+vfxgraph_StylizedSmoke_Impact_v2__91228e5d4bb7	vfxgraph_StylizedSmoke_Impact_v2	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_Impact_v2.prefab
+vfxgraph_StylizedSmoke_Impact_v3__b522d984418e	vfxgraph_StylizedSmoke_Impact_v3	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_Impact_v3.prefab
+vfxgraph_StylizedSmoke_Impact_v4_Fire__75f8b06096ea	vfxgraph_StylizedSmoke_Impact_v4_Fire	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_Impact_v4_Fire.prefab
+vfxgraph_StylizedSmoke_Impact_v5_Poison__6f42cd61acf6	vfxgraph_StylizedSmoke_Impact_v5_Poison	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_Impact_v5_Poison.prefab
+vfxgraph_StylizedSmoke_Impact_v6_Arcane__2eaac16abdaf	vfxgraph_StylizedSmoke_Impact_v6_Arcane	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_Impact_v6_Arcane.prefab
+vfxgraph_StylizedSmoke_Impact_v7__2e993d6aab5c	vfxgraph_StylizedSmoke_Impact_v7	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_Impact_v7.prefab
+vfxgraph_StylizedSmoke_Impact_v8__5da47b347d34	vfxgraph_StylizedSmoke_Impact_v8	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_Impact_v8.prefab
+vfxgraph_StylizedSmoke_v1.0__9448ee9a4a30	vfxgraph_StylizedSmoke_v1.0	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1.0.prefab
+vfxgraph_StylizedSmoke_v1.1__dec0449fb67a	vfxgraph_StylizedSmoke_v1.1	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1.1.prefab
+vfxgraph_StylizedSmoke_v1.2__c8cac5f8efcc	vfxgraph_StylizedSmoke_v1.2	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1.2.prefab
+vfxgraph_StylizedSmoke_v1.3__aa47cf668a48	vfxgraph_StylizedSmoke_v1.3	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1.3.prefab
+vfxgraph_StylizedSmoke_v1.4__44a4f2145042	vfxgraph_StylizedSmoke_v1.4	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1.4.prefab
+vfxgraph_StylizedSmoke_v1.5__457b46d7a841	vfxgraph_StylizedSmoke_v1.5	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1.5.prefab
+vfxgraph_StylizedSmoke_v1.6__67a731e53a24	vfxgraph_StylizedSmoke_v1.6	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1.6.prefab
+vfxgraph_StylizedSmoke_v1_Arcane__29a81c085aba	vfxgraph_StylizedSmoke_v1_Arcane	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1_Arcane.prefab
+vfxgraph_StylizedSmoke_v1_Blue__769cb3618e2a	vfxgraph_StylizedSmoke_v1_Blue	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1_Blue.prefab
+vfxgraph_StylizedSmoke_v1_Fire__7db00de82d6c	vfxgraph_StylizedSmoke_v1_Fire	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1_Fire.prefab
+vfxgraph_StylizedSmoke_v1_GoldBlue__efdd524fe299	vfxgraph_StylizedSmoke_v1_GoldBlue	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1_GoldBlue.prefab
+vfxgraph_StylizedSmoke_v1_Poison__a267974ba634	vfxgraph_StylizedSmoke_v1_Poison	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v1_Poison.prefab
+vfxgraph_StylizedSmoke_v2__c3c537557fb6	vfxgraph_StylizedSmoke_v2	Assets/VFX Prefabs/vfxgraph_StylizedSmoke_v2.prefab
+Water_Ball_Explosion__f66e2be959a7	Water_Ball_Explosion	Assets/VFX Prefabs/Water_Ball_Explosion.prefab
+Water_Beam__ca5678a67971	Water_Beam	Assets/VFX Prefabs/Water_Beam.prefab
+Water_blast_blue__155410a7086d	Water_blast_blue	Assets/VFX Prefabs/Water_blast_blue.prefab
+Water_blast_green__9d11447644b0	Water_blast_green	Assets/VFX Prefabs/Water_blast_green.prefab
+Water_Explosion__7a16f43b4abb	Water_Explosion	Assets/VFX Prefabs/Water_Explosion.prefab
+Water_Impact__f6573a110c19	Water_Impact	Assets/VFX Prefabs/Water_Impact.prefab
+Water_Splash_A__224c4574d4d2	Water_Splash_A	Assets/VFX Prefabs/Water_Splash_A.prefab
+Water_Splash_B__0b912e9003fb	Water_Splash_B	Assets/VFX Prefabs/Water_Splash_B.prefab
+Water_Splash_Multiple__bf97aaa7a02f	Water_Splash_Multiple	Assets/VFX Prefabs/Water_Splash_Multiple.prefab
+White Smoke Shield__2c2aecb3b6b1	White Smoke Shield	Assets/VFX Prefabs/White Smoke Shield.prefab
+YinYand attack__a1fb6dfef530	YinYand attack	Assets/VFX Prefabs/YinYand attack.prefab
