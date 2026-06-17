@@ -18,6 +18,9 @@ Unity CLI/.idea/
 Unity CLI/.agents/
 Unity CLI/VFXData/
 
+# Unity generated/restored plugin dependency binaries
+Unity CLI/Assets/Plugins/NuGet/
+
 # Auto-generated solution/project files
 Unity CLI/*.sln
 Unity CLI/*.csproj
