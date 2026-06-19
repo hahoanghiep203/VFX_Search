@@ -230,14 +230,16 @@ The full JPG breakdown across all nine prompt-menu intersections and five retrie
 
 | Timing Field | PNG | JPG |
 | :--- | ---: | ---: |
-| Total execution time | `51,894.68s` (~14.4h) | `55,333.22s` (~15.4h) |
-| Database stage | `11,064.17s` (~3.1h) | `27,344.32s` (~7.6h) |
+| Total execution time | `72,766s` (~20.2h wall) | `55,333.22s` (~15.4h) |
+| Database stage | `31,931s` (~8.9h wall) | `27,344.32s` (~7.6h) |
 | Qwen embedding stage | `186.68s` | `142.09s` |
 | Case generation stage | `1.19s` | `1.27s` |
 | Benchmark stage | `40,642.32s` (~11.3h) | `27,845.37s` (~7.7h) |
 | Average search time | `0.8846s` | `0.6025s` |
 
-The JPG benchmark had a slower database-description stage in this run, but faster per-query search during the benchmark stage. Since both runs used the same model family and local runtime, timing should be interpreted as a practical local-run measurement rather than a pure image-format efficiency result.
+The PNG run was paused and resumed during database construction. The benchmark-generated timing file reports only the final resume process for the PNG database stage (`11,064.17s`, or ~3.1h), so the table above uses log-derived wall time instead. The source database was built across three processes from `2026-06-17 16:30:31` to `2026-06-18 01:22:42`; per-effect JSON timestamps span `31,893s` (~8.9h). If obvious pause gaps are capped out, the active database-build estimate is approximately `30,803-31,344s` (~8.6-8.7h).
+
+The JPG benchmark appears to be a cleaner uninterrupted run, so its timing file is more directly usable. Since both runs used the same model family and local runtime, timing should still be interpreted as a practical local-run measurement rather than a pure image-format efficiency result.
 
 ---
 
