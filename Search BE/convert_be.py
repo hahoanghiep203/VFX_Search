@@ -825,22 +825,49 @@ class SemanticVisionClient:
         return f"VFX {effect_name} captured from gameplay-like frames."
 
 
-def _find_frames_for_effect(frames_root: Path, effect_name: str) -> List[str]:
-    direct_folder = frames_root / effect_name
+def _frame_files_from_folder(folder: Path) -> List[str]:
+    frame_files: List[str] = []
+    for pattern in ("*.png", "*.jpg", "*.jpeg", "*.webp"):
+        frame_files.extend([str(p) for p in sorted(folder.glob(pattern))])
+    return frame_files
+
+
+def _find_frames_for_effect(
+    frames_root: Path,
+    effect_name: str,
+    stage1: Dict[str, Any] | None = None,
+    source_file: Path | None = None,
+) -> List[str]:
     candidates: List[Path] = []
 
-    if direct_folder.exists() and direct_folder.is_dir():
-        candidates.append(direct_folder)
-    else:
-        effect_lower = effect_name.lower()
-        for sub in frames_root.iterdir():
-            if sub.is_dir() and effect_lower in sub.name.lower():
-                candidates.append(sub)
+    rendered_dir = str((stage1 or {}).get("renderedFrameDir", "") or "").replace("\\", "/").strip("/")
+    if rendered_dir:
+        rendered_name = Path(rendered_dir).name
+        if rendered_name:
+            candidates.append(frames_root / rendered_name)
+
+    if source_file is not None:
+        candidates.append(frames_root / source_file.stem)
+
+    candidates.append(frames_root / effect_name)
+
+    safe_prefix = f"{effect_name}__".lower()
+    for sub in frames_root.iterdir():
+        if sub.is_dir() and sub.name.lower().startswith(safe_prefix):
+            candidates.append(sub)
+
+    seen: set[Path] = set()
+    existing: List[Path] = []
+    for folder in candidates:
+        resolved = folder.resolve()
+        if resolved in seen or not folder.exists() or not folder.is_dir():
+            continue
+        seen.add(resolved)
+        existing.append(folder)
 
     frame_files: List[str] = []
-    for folder in candidates:
-        for pattern in ("*.png", "*.jpg", "*.jpeg", "*.webp"):
-            frame_files.extend([str(p) for p in sorted(folder.glob(pattern))])
+    for folder in existing:
+        frame_files.extend(_frame_files_from_folder(folder))
 
     return sorted(frame_files)
 
@@ -1029,7 +1056,7 @@ def run_conversion(args: argparse.Namespace) -> None:
             except json.JSONDecodeError:
                 print(f"[{idx}/{len(source_files)}] {effect_name}: existing output is invalid, regenerating")
 
-        frame_paths = _find_frames_for_effect(frames_root, effect_name)
+        frame_paths = _find_frames_for_effect(frames_root, effect_name, stage1=raw, source_file=file_path)
         selected_frames = _select_even_frames(frame_paths, args.max_frames)
         semantic_inputs = selected_frames
         layout_note = ""
