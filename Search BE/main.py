@@ -10,7 +10,7 @@ from typing import List
 
 SEARCH_BE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SEARCH_BE_DIR.parent
-DEFAULT_DATABASE = REPO_ROOT / "Search BE" / "benchmark_artifacts" / "database.local_gemma4_12b.qwen3_embedding_4b.generated.json"
+DEFAULT_DATABASE = SEARCH_BE_DIR / "database" / "jpg_clean999_qwen3_embedding_8b.json"
 
 
 def _load_local_env() -> None:

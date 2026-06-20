@@ -14,6 +14,7 @@ from k_menu import menu_options_from_database, menu_to_k
 
 SEARCH_BE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SEARCH_BE_DIR.parent
+DEFAULT_DATABASE = SEARCH_BE_DIR / "database" / "jpg_clean999_qwen3_embedding_8b.json"
 
 
 def _load_local_env() -> None:
@@ -201,7 +202,7 @@ def build_parser() -> argparse.ArgumentParser:
     _load_local_env()
 
     parser = argparse.ArgumentParser(description="Run HTTP server for Unity VFX search UI.")
-    default_database = str(REPO_ROOT / "Search BE" / "benchmark_artifacts" / "database.local_gemma4_12b.qwen3_embedding_4b.generated.json")
+    default_database = str(DEFAULT_DATABASE)
     default_llm_provider = os.getenv("LLM_PROVIDER", "ollama")
     default_llm_model = os.getenv("LLM_MODEL", "gemma4:12b")
     default_google_api_key = os.getenv("GOOGLE_API_KEY", "")
