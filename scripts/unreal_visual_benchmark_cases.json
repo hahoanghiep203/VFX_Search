@@ -1,0 +1,20 @@
+[
+  {
+    "query_type": "visual inspection",
+    "query_text": "Three thin luminous blue elliptical paths intersect around a small bright core, like orbital tracks.",
+    "k_menu": {"tags": {"color": ["blue"], "shape": ["circle"], "motion": ["orbit"]}},
+    "strict_targets": ["/Game/FreeNiagaraPack/Effects/NS_ActiveAtom.NS_ActiveAtom"]
+  },
+  {
+    "query_type": "visual inspection",
+    "query_text": "One wide ring of bright orange sparks with an open dark center and a rough granular edge.",
+    "k_menu": {"tags": {"color": ["orange"], "shape": ["circle"]}},
+    "strict_targets": ["/Game/FreeNiagaraPack/Effects/NS_EyeColor.NS_EyeColor"]
+  },
+  {
+    "query_type": "visual inspection",
+    "query_text": "A large rectangular field of closely spaced rows of bright cyan marks, forming a regular lattice.",
+    "k_menu": {"tags": {"color": ["cyan"], "shape": ["plane"]}},
+    "strict_targets": ["/Game/FreeNiagaraPack/Effects/NS_GridFigure.NS_GridFigure"]
+  }
+]

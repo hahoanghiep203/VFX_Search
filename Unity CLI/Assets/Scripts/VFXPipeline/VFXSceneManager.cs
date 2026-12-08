@@ -446,7 +446,7 @@ public class VFXSceneManager : MonoBehaviour
             foreach (var ps in instance.GetComponentsInChildren<ParticleSystem>())
             {
                 // simulate without updating children to avoid double simulation
-                ps.Simulate(step, true, false, false);
+                ps.Simulate(step, false, false, false);
             }
             
             foreach (var renderer in instance.GetComponentsInChildren<Renderer>())

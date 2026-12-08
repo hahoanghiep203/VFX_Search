@@ -30,6 +30,7 @@ public class VFXSearchUI : MonoBehaviour
     private class SearchResultPayload
     {
         public string id;
+        public string prefabPath;
         public float distance;
     }
 
@@ -67,6 +68,7 @@ public class VFXSearchUI : MonoBehaviour
 
     private Coroutine activeSearchRoutine;
     private Coroutine pendingDebounceRoutine;
+    private UnityWebRequest activeRequest;
     private string lastQuery = "";
 
     void Start()
@@ -110,6 +112,7 @@ public class VFXSearchUI : MonoBehaviour
     {
         if (string.IsNullOrWhiteSpace(query))
         {
+            CancelSearch();
             lastQuery = "";
             libraryPanel?.ClearVisibleCards();
             return;
@@ -154,6 +157,20 @@ public class VFXSearchUI : MonoBehaviour
         if (string.IsNullOrWhiteSpace(query))
             return;
 
+        CancelSearch();
+        libraryPanel?.ClearVisibleCards();
+        activeSearchRoutine = StartCoroutine(SearchRoutine(query));
+    }
+
+    void OnDisable()
+    {
+        CancelSearch();
+    }
+
+    void CancelSearch()
+    {
+        if (activeRequest != null)
+            activeRequest.Abort();
         if (pendingDebounceRoutine != null)
         {
             StopCoroutine(pendingDebounceRoutine);
@@ -166,7 +183,11 @@ public class VFXSearchUI : MonoBehaviour
             activeSearchRoutine = null;
         }
 
-        activeSearchRoutine = StartCoroutine(SearchRoutine(query));
+        if (activeRequest != null)
+        {
+            activeRequest.Dispose();
+            activeRequest = null;
+        }
     }
 
     IEnumerator SearchRoutine(string query)
@@ -189,12 +210,14 @@ public class VFXSearchUI : MonoBehaviour
         string bodyJson = JsonUtility.ToJson(payload);
         using (var request = new UnityWebRequest(backendSearchUrl, UnityWebRequest.kHttpVerbPOST))
         {
+            activeRequest = request;
             request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(bodyJson));
             request.downloadHandler = new DownloadHandlerBuffer();
             request.timeout = Mathf.Max(0, requestTimeoutSeconds);
             request.SetRequestHeader("Content-Type", "application/json");
 
             yield return request.SendWebRequest();
+            activeRequest = null;
 
             if (request.result != UnityWebRequest.Result.Success)
             {
@@ -227,8 +250,9 @@ public class VFXSearchUI : MonoBehaviour
             var topResultIds = new List<string>(response.results.Count);
             foreach (var result in response.results)
             {
-                if (!string.IsNullOrWhiteSpace(result.id))
-                    topResultIds.Add(result.id.Trim());
+                string assetKey = !string.IsNullOrWhiteSpace(result.prefabPath) ? result.prefabPath : result.id;
+                if (!string.IsNullOrWhiteSpace(assetKey))
+                    topResultIds.Add(assetKey.Trim());
             }
 
             libraryPanel?.ShowOnlyPrefabs(topResultIds);

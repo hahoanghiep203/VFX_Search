@@ -1,0 +1,256 @@
+GFX-Station Unreal FX/VFX non-VIP listings
+Checked 2026-11-20. 22 pages, 258 listings, 104 without a VIP badge.
+Engine versions are copied from listing titles where provided. Verify licensing and UE 5.7 availability with the publisher before importing.
+
+Page 1 — 0 non-VIP of 12
+
+Page 2 — 0 non-VIP of 12
+
+Page 3 — 0 non-VIP of 12
+
+Page 4 — 0 non-VIP of 12
+
+Page 5 — 0 non-VIP of 12
+
+Page 6 — 2 non-VIP of 12
+Cinematic Weapon VFX (4.27+)
+https://gfx-station.com/cinematic-weapon-vfx/
+Lightning VFX Bundle (4.27+)
+https://gfx-station.com/lightning-vfx-bundle/
+
+Page 7 — 3 non-VIP of 12
+Explosion VFX 2 (4.27+)
+https://gfx-station.com/explosion-vfx-2/
+Explosion VFX (4.27+)
+https://gfx-station.com/explosion-vfx/
+Elemental Auras VFX Pack (4.27+)
+https://gfx-station.com/elemental-auras-vfx-pack/
+
+Page 8 — 4 non-VIP of 12
+JA – Silent Hill 2 Fog VFX (5.4+)
+https://gfx-station.com/ja-silent-hill-2-fog-vfx/
+UE5 Character Absorb VFX (5.3+)
+https://gfx-station.com/ue5-character-absorb-vfx/
+Stylized VFX – Lightning (5.0+)
+https://gfx-station.com/stylized-vfx-lightning/
+Stylized VFX – Fire (5.0+)
+https://gfx-station.com/stylized-vfx-fire/
+
+Page 9 — 3 non-VIP of 12
+Weapon Slash FX (4.27+)
+https://gfx-station.com/weapon-slash-fx/
+Mechanical Damage FX (4.27+)
+https://gfx-station.com/mechanical-damage-fx/
+EMP FX (5.0+)
+https://gfx-station.com/emp-fx/
+
+Page 10 — 1 non-VIP of 12
+SPELLBIND | Demolitionist Gunner – Fire Shot VFX (5.5)
+https://gfx-station.com/spellbind-demolitionist-gunner-fire-shot-vfx/
+
+Page 11 — 4 non-VIP of 12
+Dash FX (5.0+)
+https://gfx-station.com/dash-fx/
+Abstract FX: Sprites (4.26+)
+https://gfx-station.com/abstract-fx-sprites/
+Shockwave Niagara FX (5.1+)
+https://gfx-station.com/shockwave-niagara-fx/
+Microscopic Organisms (5.0+)
+https://gfx-station.com/microscopic-organisms/
+
+Page 12 — 8 non-VIP of 12
+Good FX : UI Icon Trail v1 (4.18+)
+https://gfx-station.com/good-fx-ui-icon-trail/
+Art of Shader – Advanced Distortion (5.1+)
+https://gfx-station.com/art-of-shader-advanced-distortion/
+Holographic materials Vol 2 (4.27+)
+https://gfx-station.com/holographic-materials-vol-2/
+Slash Trail FX Elemental (5.2+)
+https://gfx-station.com/slash-trail-fx-elemental-2/
+Shield VFX v2 (5.2+)
+https://gfx-station.com/shield-vfx-v2/
+Transformation VFX Pack (5.0+)
+https://gfx-station.com/transformation-vfx-pack/
+Tether FX with Blueprint (5.2+)
+https://gfx-station.com/tether-fx-with-blueprint/
+Slash Trail FX Elemental (5.2+)
+https://gfx-station.com/slash-trail-fx-elemental/
+
+Page 13 — 11 non-VIP of 12
+Post Process Shader – World Effect (5.0+)
+https://gfx-station.com/post-process-shader-world-effect/
+Post Process Shader – Scan Effect (5.0+)
+https://gfx-station.com/post-process-shader-scan-effect/
+Matrix / Rain of Symbols – VFX (5.0+)
+https://gfx-station.com/matrix-rain-of-symbols-vfx/
+Atmospheric FX (5.0+)
+https://gfx-station.com/atmospheric-fx/
+Cinematic Fire (5.1+)
+https://gfx-station.com/cinematic-fire/
+Impact Explosion FX VDB (5.4+)
+https://gfx-station.com/impact-explosion-fx-vdb/
+Bullet Impact FX (5.0+)
+https://gfx-station.com/bullet-impact-fx/
+Military Vfx Pack (5.3+)
+https://gfx-station.com/military-vfx-pack/
+Fireworks Niagara FX (5.0+)
+https://gfx-station.com/fireworks-niagara-fx/
+Character Body FX Vol. 3 (5.0+)
+https://gfx-station.com/character-body-fx-vol-3/
+Advanced Fireworks System VFX (5.0+)
+https://gfx-station.com/advanced-fireworks-system-vfx/
+
+Page 14 — 8 non-VIP of 12
+Swarms VFX (5.0+)
+https://gfx-station.com/swarms-vfx/
+Advanced Edge Detection (v1.0)
+https://gfx-station.com/advanced-edge-detection/
+Nerves (5.2+)
+https://gfx-station.com/nerves/
+Toon Projectile VFX Pack (4.21+)
+https://gfx-station.com/toon-projectile-vfx-pack/
+Dynamic Dash Fx Pack (4.27+)
+https://gfx-station.com/dynamic-dash-fx-pack/
+Earth Magic Spells Niagara FX (4.27+)
+https://gfx-station.com/earth-magic-spells-niagara-fx/
+Tornado Generator – Niagara Fluids (5.3+)
+https://gfx-station.com/tornado-generator-niagara-fluids/
+Cy Bloom Kernel Bundle (4.26+)
+https://gfx-station.com/cy-bloom-kernel-bundle/
+
+Page 15 — 8 non-VIP of 12
+Realistic Water VFX (5.3+)
+https://gfx-station.com/realistic-water-vfx/
+LIQUID MATERIALS : VFX Pack (5.2+)
+https://gfx-station.com/liquid-materials-vfx-pack/
+Data Array Visualizers (5.0+)
+https://gfx-station.com/data-array-visualizers/
+SHADERSOURCE – Waterfall Tool (5.4)
+https://gfx-station.com/shadersource-waterfall-tool/
+Molecules and Organisms VFX (4.26+)
+https://gfx-station.com/molecules-and-organisms-vfx/
+Fire and Explosion FX Pack (4.26+)
+https://gfx-station.com/fire-and-explosion-fx-pack/
+Absorption FX (4.27+)
+https://gfx-station.com/absorption-fx/
+Magical Staff Auras VFX Pack (5.1+)
+https://gfx-station.com/magical-staff-auras-vfx-pack/
+
+Page 16 — 8 non-VIP of 12
+Geometry Fireworks VFX Pack (5.0+)
+https://gfx-station.com/geometry-fireworks-vfx-pack/
+Water VFX (5.0+)
+https://gfx-station.com/water-vfx/
+Abstract FX: Meshes
+https://gfx-station.com/abstract-fx-meshes/
+Hologram Shader (5.2+)
+https://gfx-station.com/hologram-shader/
+Smoke and Fire Spline Niagara Fluids
+https://gfx-station.com/smoke-and-fire-spline-niagara-fluids/
+Niagara Text Visualizers (4.27+)
+https://gfx-station.com/niagara-text-visualizers/
+Ice Magic Spells Niagara FX (5.0+)
+https://gfx-station.com/ice-magic-spells-niagara-fx/
+Niagara Slash and Sword Trails (4.27+)
+https://gfx-station.com/abandoned-chapel-2/
+
+Page 17 — 8 non-VIP of 12
+Niagara KI auras (4.27+)
+https://gfx-station.com/niagara-ki-auras/
+M5 VFX RPG2. Projectile(Niagara) UE 4.27+
+https://gfx-station.com/m5-vfx-rpg2-projectileniagara/
+Magic Projectiles Vol. 2 – Niagara (5.0+)
+https://gfx-station.com/magic-projectiles-vol-2-niagara/
+Niagara Toon Projectiles (5.0+)
+https://gfx-station.com/niagara-toon-projectiles/
+Niagara Bullet Impact Fx Pack (5.0+)
+https://gfx-station.com/niagara-bullet-impact-fx-pack/
+Niagara Media Visualizers (5.3)
+https://gfx-station.com/niagara-media-visualizers/
+Niagara Realistic Waterfall and Water Element VFX (4.27+)
+https://gfx-station.com/niagara-realistic-waterfall-and-water-element-vfx/
+Background Birds (5.1, 5.2, 5.3)
+https://gfx-station.com/background-birds/
+
+Page 18 — 6 non-VIP of 12
+Niagara Morph Effect (4.27+)
+https://gfx-station.com/niagara-morph-effect/
+Leartes Studios – VFX Explosion (5.0+)
+https://gfx-station.com/leartes-studios-vfx-explosion/
+Leartes Studios – Warzone VFX Pack (5.0+)
+https://gfx-station.com/leartes-studios-warzone-vfx-pack/
+Portal VFX Pack (4.26+)
+https://gfx-station.com/portal-vfx-pack/
+Star VFX Pack (5.0+)
+https://gfx-station.com/star-vfx-pack/
+Shots VFX (4.27+)
+https://gfx-station.com/shots-vfx/
+
+Page 19 — 9 non-VIP of 12
+Art Of Shader – Distortion And Glitches (UE4 & UE5)
+https://gfx-station.com/art-of-shader-distortion-and-glitches/
+Niagara Energy Beam Pack V2 (5.0+)
+https://gfx-station.com/niagara-energy-beam-pack-v2/
+Ice Skill VFX Interactive with Terrain (4.27+)
+https://gfx-station.com/ice-skill-vfx-interactive-with-terrain/
+Army VFX (5.0+)
+https://gfx-station.com/army-vfx/
+VFX Fire Pack (4.8+)
+https://gfx-station.com/vfx-fire-pack/
+Flamethrower Multiplayer Ready (4.26+)
+https://gfx-station.com/flamethrower-multiplayer-ready/
+Buff and Debuff VFX ( Include Sun ,Bubble, Tentacle ) (5.0+)
+https://gfx-station.com/buff-and-debuff-vfx/
+Kick Up FX (4.27+)
+https://gfx-station.com/kick-up-fx/
+Magic Sigil VFX/Material Pack (4.24, 4.27)
+https://gfx-station.com/magic-sigil-vfx-material-pack/
+
+Page 20 — 3 non-VIP of 12
+Upgrades and Power Ups. Games and Cinematics (5.3)
+https://gfx-station.com/upgrades-and-power-ups-games-and-cinematics/
+Shield Pack -Niagara VFX (4.26, 4.27+)
+https://gfx-station.com/shield-pack-niagara-vfx/
+AttackTrailFX01 (5.2)
+https://gfx-station.com/attacktrailfx01/
+
+Page 21 — 12 non-VIP of 12
+Niagara ReSpawn Character/Mesh Effect (4.27, 5.2, 5.3)
+https://gfx-station.com/niagara-respawn-character-mesh-effect/
+Energy Beam VFX ( with SFX ) – (5.2, 5.3)
+https://gfx-station.com/energy-beam-vfx-with-sfx/
+Niagara Stylized Footsteps (4.27+)
+https://gfx-station.com/niagara-stylized-footsteps/
+NiagaraExplosion01 (4.27, 5.0, 5.3)
+https://gfx-station.com/niagaraexplosion01/
+Niagara Curves and Surfaces (5.0, 5.3)
+https://gfx-station.com/niagara-curves-and-surfaces/
+GOOD FX : Footstep (4.26, 4.27, 5.0, 5.3)
+https://gfx-station.com/good-fx-footstep/
+Dark Orb VFX Pack (5.0, 5.3)
+https://gfx-station.com/dark-orb-vfx-pack/
+TITLE FX Pack (4.26+)
+https://gfx-station.com/title-fx-pack/
+Stylized Vfx Mix (Niagara) – (4.26+)
+https://gfx-station.com/stylized-vfx-mix-niagara/
+InteractFlareFx (4.27, 5.0, 5.2)
+https://gfx-station.com/interactflarefx/
+Magical Crystal VFX Pack (5.2)
+https://gfx-station.com/magical-crystal-vfx-pack/
+Gem(Jewelry) Shader VFX (4.21+)
+https://gfx-station.com/gemjewelry-shader-vfx/
+
+Page 22 — 6 non-VIP of 6
+Niagara Appearance Effect (4.27+)
+https://gfx-station.com/niagara-appearance-effect/
+WaterEffect (4.27+)
+https://gfx-station.com/watereffect/
+Niagara Weather (v4.27+)
+https://gfx-station.com/niagara-weather/
+VFX Weather Pack (4.5, 4.27, 5.0)
+https://gfx-station.com/vfx-weather-pack/
+Realistic Starter VFX Pack (4.18+)
+https://gfx-station.com/realistic-starter-vfx-pack-4-18/
+Flashlight Beam Pattern Pack (4.27+)
+https://gfx-station.com/flashlight-beam-pattern-pack-4-27/
+

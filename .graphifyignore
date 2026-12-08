@@ -1,0 +1,24 @@
+# Generated outputs, local datasets, and search vectors
+/Unity CLI/VFXData/
+/UE CLI/CaptureData/
+/graphify-out/
+/repos/
+
+# Asset libraries and static media
+/Unity CLI/Assets/All VFX component/
+/Unity CLI/Assets/VFX Prefabs/
+/UE CLI/Content/
+/UE CLI/VFX file/
+
+# Vendored Unity packages and template assets
+/Unity CLI/Assets/Plugins/
+/Unity CLI/Assets/TextMesh Pro/
+/Unity CLI/Assets/TutorialInfo/
+/Unity CLI/Packages/com.ivanmurzak.unity.mcp/
+/Unity CLI/Packages/extensions.unity.playerprefsex/
+/UE CLI/Plugins/UnrealMCPython/
+/UE CLI/MCP/
+
+# Research corpus and historical notes
+/docs/Note/
+/docs/Papers/

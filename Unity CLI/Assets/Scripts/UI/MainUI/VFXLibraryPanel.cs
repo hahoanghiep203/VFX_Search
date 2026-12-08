@@ -41,6 +41,9 @@ public class VFXLibraryPanel : MonoBehaviour
     private readonly Dictionary<string, GameObject> cardByPrefabName = new Dictionary<string, GameObject>(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, GameObject> prefabByName = new Dictionary<string, GameObject>(StringComparer.OrdinalIgnoreCase);
     private Coroutine activeResultRoutine;
+    private GameObject thumbnailCameraObject;
+    private GameObject thumbnailInstance;
+    private RenderTexture thumbnailRenderTexture;
 
     void Start()
     {
@@ -56,6 +59,11 @@ public class VFXLibraryPanel : MonoBehaviour
 
     void OnDisable()
     {
+        CancelResultLoading();
+    }
+
+    private void CancelResultLoading()
+    {
         if (activeResultRoutine != null)
         {
             StopCoroutine(activeResultRoutine);
@@ -65,6 +73,12 @@ public class VFXLibraryPanel : MonoBehaviour
     }
 
     public void ClearVisibleCards()
+    {
+        CancelResultLoading();
+        HideCards();
+    }
+
+    private void HideCards()
     {
         for (int i = 0; i < createdCards.Count; i++)
         {
@@ -87,7 +101,7 @@ public class VFXLibraryPanel : MonoBehaviour
 
         if (orderedPrefabNames.Count == 0)
         {
-            ClearVisibleCards();
+            HideCards();
             activeResultRoutine = null;
             yield break;
         }
@@ -108,6 +122,7 @@ public class VFXLibraryPanel : MonoBehaviour
         if (needsThumbnailCamera)
         {
             camGO = new GameObject("__ThumbnailCam__");
+            thumbnailCameraObject = camGO;
             camGO.SetActive(false);
             cam = camGO.AddComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
@@ -118,6 +133,7 @@ public class VFXLibraryPanel : MonoBehaviour
             cam.farClipPlane = 100f;
 
             rt = new RenderTexture(thumbnailResolution, thumbnailResolution, 24, RenderTextureFormat.ARGB32);
+            thumbnailRenderTexture = rt;
             cam.targetTexture = rt;
 
             for (int i = 0; i < orderedPrefabNames.Count; i++)
@@ -145,8 +161,10 @@ public class VFXLibraryPanel : MonoBehaviour
         }
         if (camGO != null)
             DestroyImmediate(camGO);
+        thumbnailCameraObject = null;
+        thumbnailRenderTexture = null;
 
-        ClearVisibleCards();
+        HideCards();
 
         int visibleIndex = 0;
         for (int i = 0; i < orderedPrefabNames.Count; i++)
@@ -170,6 +188,7 @@ public class VFXLibraryPanel : MonoBehaviour
     )
     {
         var instance = Instantiate(prefab, new Vector3(1000, 1000, 1000), Quaternion.identity);
+        thumbnailInstance = instance;
         instance.name = "__thumb_" + prefab.name;
         VFXPreviewGuard.GuardInstance(instance);
 
@@ -192,6 +211,7 @@ public class VFXLibraryPanel : MonoBehaviour
         RenderTexture.active = null;
 
         DestroyImmediate(instance);
+        thumbnailInstance = null;
         camGO.SetActive(false);
 
         onReady?.Invoke(tex);
@@ -212,6 +232,7 @@ public class VFXLibraryPanel : MonoBehaviour
             {
                 prefabRefs.Add(prefab);
                 prefabByName[prefab.name] = prefab;
+                prefabByName[path] = prefab;
             }
         }
         Debug.Log($"[VFXLibrary] Found {prefabRefs.Count} prefabs in {prefabFolderPath}");
@@ -286,7 +307,7 @@ public class VFXLibraryPanel : MonoBehaviour
         btn.onClick.AddListener(() => SpawnPrefab(capturedPrefab));
 
         createdCards.Add(card);
-        cardByPrefabName[prefab.name] = card;
+        cardByPrefabName[PrefabKey(prefab)] = card;
     }
 
     public void ShowAllCards()
@@ -300,12 +321,7 @@ public class VFXLibraryPanel : MonoBehaviour
 
     public void ShowOnlyPrefabs(IReadOnlyList<string> prefabNames)
     {
-        if (activeResultRoutine != null)
-        {
-            StopCoroutine(activeResultRoutine);
-            activeResultRoutine = null;
-            CleanupThumbnailCameraObjects();
-        }
+        CancelResultLoading();
 
         if (prefabNames == null || prefabNames.Count == 0)
         {
@@ -318,22 +334,29 @@ public class VFXLibraryPanel : MonoBehaviour
 
     private void CleanupThumbnailCameraObjects()
     {
-        var camGO = GameObject.Find("__ThumbnailCam__");
-        if (camGO == null)
-            return;
-
-        var cam = camGO.GetComponent<Camera>();
-        if (cam != null && cam.targetTexture != null)
+        if (thumbnailInstance != null)
+            DestroyImmediate(thumbnailInstance);
+        thumbnailInstance = null;
+        if (thumbnailRenderTexture != null)
         {
-            var rt = cam.targetTexture;
-            cam.targetTexture = null;
-            if (RenderTexture.active == rt)
+            if (RenderTexture.active == thumbnailRenderTexture)
                 RenderTexture.active = null;
-            rt.Release();
-            DestroyImmediate(rt);
+            thumbnailRenderTexture.Release();
+            DestroyImmediate(thumbnailRenderTexture);
         }
+        thumbnailRenderTexture = null;
+        if (thumbnailCameraObject != null)
+            DestroyImmediate(thumbnailCameraObject);
+        thumbnailCameraObject = null;
+    }
 
-        DestroyImmediate(camGO);
+    private static string PrefabKey(GameObject prefab)
+    {
+#if UNITY_EDITOR
+        string path = UnityEditor.AssetDatabase.GetAssetPath(prefab);
+        if (!string.IsNullOrEmpty(path)) return path;
+#endif
+        return prefab.name;
     }
 
     private bool TryResolvePrefab(string rawResultId, out string prefabName, out GameObject prefab)
@@ -346,7 +369,7 @@ public class VFXLibraryPanel : MonoBehaviour
         var cleaned = rawResultId.Trim();
         if (prefabByName.TryGetValue(cleaned, out prefab) && prefab != null)
         {
-            prefabName = prefab.name;
+            prefabName = PrefabKey(prefab);
             return true;
         }
 
@@ -355,7 +378,7 @@ public class VFXLibraryPanel : MonoBehaviour
             cleaned = cleaned.Substring(0, cleaned.Length - ".prefab".Length);
             if (prefabByName.TryGetValue(cleaned, out prefab) && prefab != null)
             {
-                prefabName = prefab.name;
+                prefabName = PrefabKey(prefab);
                 return true;
             }
         }

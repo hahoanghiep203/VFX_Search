@@ -1,0 +1,7 @@
+[
+ {"query_type":"visual inspection","query_text":"A broad orange burst with sparks and dusty brown smoke spreading out along the ground.","k_menu":{"tags":{"color":["orange"],"motion":["expand"]}},"strict_targets":["/Game/NiagaraExamples/FX_Explosions/NS_Explosion.NS_Explosion"]},
+ {"query_type":"visual inspection","query_text":"A narrow upright column of chunky yellow and white glowing puffs rising from one spot.","k_menu":{"tags":{"color":["yellow"],"motion":["rise"]}},"strict_targets":["/Game/VFX/Systems/NS_FireSmall.NS_FireSmall"]},
+ {"query_type":"visual inspection","query_text":"A compact green circular emblem made of many tiny bright specks.","k_menu":{"tags":{"color":["green"],"shape":["circle"]}},"strict_targets":["/Game/NSMayanGlyphsFree/Niagara/Mayan/NS_mayan_glyph_UB.NS_mayan_glyph_UB"]},
+ {"query_type":"visual inspection","query_text":"Thin jagged purple electrical branches flicker around a bright violet center.","k_menu":{"tags":{"color":["purple"]}},"strict_targets":["/Game/NiagaraExamples/FX_Ribbons/NS_TeslaCoil.NS_TeslaCoil"]},
+ {"query_type":"visual inspection","query_text":"A horizontal row of upright cyan luminous bands with space between them.","k_menu":{"tags":{"color":["cyan"]}},"strict_targets":["/Game/FreeNiagaraPack/Effects/NS_Worm-Hole.NS_Worm-Hole"]}
+]

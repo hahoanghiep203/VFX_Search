@@ -4512,9 +4512,9 @@ MonoBehaviour:
     m_Options:
     - m_Text: All
       m_Image: {fileID: 0}
-    - m_Text: Position
+    - m_Text: Shape
       m_Image: {fileID: 0}
-    - m_Text: Velocity
+    - m_Text: Motion
       m_Image: {fileID: 0}
     - m_Text: Color
       m_Image: {fileID: 0}

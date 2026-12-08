@@ -72,19 +72,32 @@ research writing/
 
 test1/
 
-# Survey runtime database
-Servey WS/data/
-*.sqlite3
-*.sqlite3-shm
-*.sqlite3-wal
-
-# Generated benchmark outputs
-Search BE/benchmark_artifacts/
+# Unreal generated files and capture exports
+/UE CLI/**/Binaries/
+/UE CLI/**/Intermediate/
+/UE CLI/**/DerivedDataCache/
+/UE CLI/Saved/
+/UE CLI/CaptureData/
 
 # Generated note HTML exports
-Note/*.html
-Note/**/*.html
-!Note/index.html
+docs/Note/*.html
+docs/Note/**/*.html
+!docs/Note/index.html
 
 # Local deploy keys
 .deploy_ssh/
+
+# Generated Graphify output
+/graphify-out/
+/.runtime/
+
+# Standalone repositories created from this checkout
+/repos/
+
+# Unreal heavy VFX asset packs (stored in Google Drive; keep VFXCapture map/material in Git)
+/UE CLI/Content/*
+!/UE CLI/Content/VFXCapture/
+/UE CLI/VFX file/
+
+# Pipeline capture/benchmark run outputs (keep summary markdown reports in docs/reports/)
+/output/

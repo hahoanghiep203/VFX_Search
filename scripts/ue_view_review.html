@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UE 5.7 · VFX camera review</title>
+  <style>
+    :root { color-scheme: dark; background: #101622; color: #ebf2ff; font: 16px/1.45 system-ui, sans-serif }
+    * { box-sizing: border-box }
+    main { max-width: 1272px; margin: auto; padding: 28px 24px 36px }
+    header { margin-bottom: 20px }
+    h1 { margin: 0; font-size: clamp(25px, 4vw, 38px); letter-spacing: -.035em }
+    p { margin: 6px 0; color: #afbdd2 }
+    .eyebrow { color: #a8c8ff; font-weight: 700; letter-spacing: .12em; font-size: 12px }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 14px;
+      border-radius: 12px; background: #202b3c; border: 1px solid #35445b }
+    label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; min-width: 0 }
+    .asset { flex: 1 1 260px }
+    input, select, button { font: inherit }
+    input:not([type=range]), select, button { background: #121b2b; border: 1px solid #526781;
+      border-radius: 7px; color: inherit; padding: 8px 10px; min-height: 39px }
+    input, select { min-width: 0 }
+    button { cursor: pointer }
+    button:disabled { cursor: default; opacity: .5 }
+    :focus-visible { outline: 3px solid #91c4ff; outline-offset: 3px }
+    .context { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 }
+    .context p { overflow-wrap: anywhere }
+    .timeline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap }
+    input[type=range] { min-width: 112px; accent-color: #91c4ff }
+    output { min-width: 56px; white-space: nowrap; font-variant-numeric: tabular-nums }
+    .views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px }
+    article { padding: 8px; background: #1b2535; border: 2px solid #374760; border-radius: 9px; min-width: 0 }
+    article:has(button[aria-pressed=true]) { border-color: #91c4ff }
+    article div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 5px; margin-bottom: 6px }
+    article button { font-size: 13px; padding: 4px 8px; min-height: 31px }
+    article button[aria-pressed=true] { background: #b7d6ff; color: #10203b }
+    a.frame { display: block; overflow: hidden; background: #cedce1; border-radius: 5px }
+    img { display: block; width: 100%; aspect-ratio: 1; border-radius: inherit; transform-origin: 0 0 }
+    .framing { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px }
+    .framing label { display: flex; align-items: center; gap: 6px }
+    .views[data-focus] { display: block; width: min(100%, 78dvh); margin-inline: auto }
+    .views[data-focus] article:not([data-focused]) { display: none }
+    main:fullscreen { max-width: none; width: 100%; background: #101622; overflow: auto; padding-top: 12px }
+    main:fullscreen header, main:fullscreen > small, main:fullscreen #package { display: none }
+    main:fullscreen .views[data-focus] { width: min(100%, calc(100dvh - 215px)) }
+    small { color: #afbdd2; display: block; margin-top: 14px }
+    [hidden] { display: none !important }
+    @media(max-width: 700px) { main { padding: 16px } .views { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">UNREAL ENGINE 5.7 · EDIT MODE CAPTURE</div>
+      <h1>VFX camera review</h1>
+      <p id="summary"></p>
+    </header>
+    <section class="toolbar" aria-label="Find an effect">
+      <label>Filter by effect or pack<input id="search" type="search" placeholder="e.g. Absorption, fire"></label>
+      <label class="asset">Effect<select id="asset"></select></label>
+      <button id="prev" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+      <button id="export" type="button">Export picks</button>
+    </section>
+    <div class="context">
+      <p id="package"></p>
+      <div class="timeline" id="timeline">
+        <label for="time">Time</label>
+        <input id="time" type="range" min="0" step="1">
+        <output id="timestamp" for="time"></output>
+        <button id="reset" type="button">Representative frame</button>
+      </div>
+    </div>
+    <section id="framing" class="framing" aria-label="View framing">
+      <button id="layout" type="button">Compare eight views</button>
+      <label id="angle-label">Camera <select id="angle"></select></label>
+      <label><input id="fit" type="checkbox" checked> Fit effect</label>
+      <label id="zoom-label">Zoom <input id="zoom" type="range" min="1" max="10" step="0.1" value="1">
+        <output id="zoom-value" for="zoom"></output></label>
+      <button id="fullscreen" type="button">Full screen</button>
+    </section>
+    <section id="views" class="views" aria-label="Eight simultaneous camera views"></section>
+    <p id="empty" hidden>No matching effects.</p>
+    <small>Fit effect zooms the preview; click an image for the untouched PNG. Compare shows all eight cameras at the same moment. Pick a view to save a favorite for that effect.</small>
+    <small id="status" aria-live="polite"></small>
+  </main>
+  <script id="capture-data" type="application/json">%%CAPTURE_DATA%%</script>
+  <script>
+    "use strict";
+    const dataset = JSON.parse(document.querySelector("#capture-data").textContent);
+    const by = id => document.getElementById(id);
+    const select = by("asset"), search = by("search"), time = by("time");
+    const angle = by("angle"), zoom = by("zoom"), fit = by("fit"), views = by("views");
+    const storageKey = "vfx-camera-review:" + dataset.run;
+    let picks = {};
+    try { picks = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch {}
+    let current = null;
+    let focused = true;
+    let manualZoom = false;
+    const tiles = dataset.views.map((view, i) => {
+      const tile = document.createElement("article"), head = document.createElement("div");
+      const name = document.createElement("strong"), button = document.createElement("button");
+      const link = document.createElement("a"), img = document.createElement("img");
+      name.textContent = view.name;
+      angle.add(new Option(view.name, i));
+      button.type = "button";
+      button.title = "Toggle " + view.name + " as your favorite";
+      button.setAttribute("aria-label", "Pick " + view.name + " view");
+      button.onclick = () => {
+        if (!current) return;
+        if (picks[current.path]?.view === view.name) delete picks[current.path];
+        else picks[current.path] = { view: view.name, seconds: current.frames[Number(time.value)].t };
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(picks));
+          by("status").textContent = "Picks saved in this browser.";
+        } catch {
+          by("status").textContent = "Browser storage unavailable. Export picks before closing.";
+        }
+        renderPicks();
+      };
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.className = "frame";
+      img.decoding = "async";
+      head.append(name, button);
+      link.append(img);
+      tile.append(head, link);
+      by("views").append(tile);
+      return { tile, button, link, img, view, i };
+    });
+    function renderFraming() {
+      if (!current) return;
+      const selected = Number(angle.value);
+      views.toggleAttribute("data-focus", focused);
+      by("angle-label").hidden = by("zoom-label").hidden = !focused;
+      by("layout").textContent = focused ? "Compare eight views" : "Focus one view";
+      const [, , selectedWidth] = current.fit?.[selected] || [0, 0, 1];
+      if (!manualZoom) zoom.value = fit.checked ? 1 / selectedWidth : 1;
+      by("zoom-value").textContent = Number(zoom.value).toFixed(1) + "×";
+      for (const {tile, img, i} of tiles) {
+        tile.toggleAttribute("data-focused", i === selected);
+        const [x, y, width] = fit.checked ? current.fit?.[i] || [0, 0, 1] : [0, 0, 1];
+        const scale = focused && i === selected && manualZoom ? Number(zoom.value) : 1 / width;
+        const extent = 1 / scale;
+        const crop = start => Math.max(0, Math.min(1 - extent, start + (width - extent) / 2));
+        img.style.transform = "translate(" + (-100 * scale * crop(x)) + "%,"
+          + (-100 * scale * crop(y)) + "%) scale(" + scale + ")";
+      }
+    }
+    function renderPicks() {
+      const pick = current && picks[current.path];
+      for (const {button, view} of tiles) {
+        const chosen = pick?.view === view.name;
+        button.setAttribute("aria-pressed", chosen);
+        button.textContent = chosen ? "Picked" : "Pick";
+      }
+      by("export").disabled = !Object.keys(picks).length;
+    }
+    function renderFrames() {
+      if (!current) return;
+      const frame = current.frames[Number(time.value)];
+      by("timestamp").textContent = frame.t.toFixed(2) + " s";
+      for (const {link, img, view, i} of tiles) {
+        img.alt = current.name + " — " + view.name + " at " + by("timestamp").textContent;
+        img.src = frame.images[i];
+        link.href = frame.images[i];
+      }
+    }
+    function show() {
+      current = select.value === "" ? null : dataset.effects[Number(select.value)];
+      by("views").hidden = by("timeline").hidden = by("framing").hidden = !current;
+      by("empty").hidden = !!current;
+      by("prev").disabled = select.selectedIndex <= 0;
+      by("next").disabled = !current || select.selectedIndex >= select.options.length - 1;
+      if (current) {
+        by("package").textContent = current.path;
+        time.max = current.frames.length - 1;
+        time.value = current.featured;
+        manualZoom = false;
+        renderFrames();
+        renderFraming();
+      } else by("package").textContent = "";
+      renderPicks();
+    }
+    function filter() {
+      const before = select.value, needle = search.value.trim().toLowerCase();
+      select.replaceChildren();
+      dataset.effects.forEach((item, i) => {
+        if (item.path.toLowerCase().includes(needle)) select.add(new Option(item.name + " · " + item.pack, i));
+      });
+      if ([...select.options].some(option => option.value === before)) select.value = before;
+      show();
+    }
+    select.onchange = show;
+    search.oninput = filter;
+    time.oninput = renderFrames;
+    angle.onchange = fit.onchange = () => { manualZoom = false; renderFraming(); };
+    zoom.oninput = () => { manualZoom = true; renderFraming(); };
+    by("layout").onclick = () => { focused = !focused; renderFraming(); };
+    by("fullscreen").onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.querySelector("main").requestFullscreen();
+      } catch {
+        by("status").textContent = "Full screen is unavailable here. Open this review in a browser.";
+      }
+    };
+    document.addEventListener("fullscreenchange", () => {
+      by("fullscreen").textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+    });
+    by("prev").onclick = () => { select.selectedIndex--; show(); };
+    by("next").onclick = () => { select.selectedIndex++; show(); };
+    by("reset").onclick = () => { time.value = current.featured; renderFrames(); };
+    by("export").onclick = () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify({run: dataset.run, picks}, null, 2)], {type: "application/json"}));
+      const a = document.createElement("a");
+      a.href = url; a.download = "ue-vfx-camera-picks.json"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    by("summary").textContent = dataset.effects.length + " rendered effects · eight views · floor opacity 50% · no background grid"
+      + (dataset.metadata_only ? " · " + dataset.metadata_only + " standalone emitters (metadata only)" : "")
+      + (dataset.incomplete ? " · " + dataset.incomplete + " incomplete captures" : "");
+    filter();
+  </script>
+</body>
+</html>
