@@ -1,0 +1,27 @@
+﻿# Python / SearchBE
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# WebFE
+WebFE/node_modules/
+WebFE/dist/
+
+# Unreal Engine 5.8
+VFXSearchHost/Binaries/
+VFXSearchHost/Intermediate/
+VFXSearchHost/Saved/
+VFXSearchHost/DerivedDataCache/
+VFXSearchHost/.vs/
+VFXSearchHost/Plugins/*/Binaries/
+VFXSearchHost/Plugins/*/Intermediate/
+*.sln
+*.slnx
+*.pdb
+
+# Heavy Data & Assets
+VFXData/
+VFXSearchHost/Content/
+benchmark_artifacts/
+.kombai/

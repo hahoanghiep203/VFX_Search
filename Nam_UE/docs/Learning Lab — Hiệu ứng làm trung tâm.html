@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+  @import url('https://cdn.jsdelivr.net/npm/lucide-static@1.48.0/font/lucide.css');
+
+  :root {
+    --apple-primary: #0066cc;
+    --apple-focus: #0071e3;
+    --apple-ink: #1d1d1f;
+    --apple-ink-80: #333333;
+    --apple-ink-48: #7a7a7a;
+    --apple-canvas: #ffffff;
+    --apple-parchment: #f5f5f7;
+    --apple-pearl: #fafafc;
+    --apple-hairline: #e0e0e0;
+    --apple-divider-soft: #f0f0f0;
+    --apple-black: #000000;
+  }
+
+  .v1-root {
+    font-family: 'SF Pro Text', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background-color: var(--apple-parchment);
+    color: var(--apple-ink);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss03";
+  }
+
+  .v1-display {
+    font-family: 'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .v1-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .v1-frosted {
+    background-color: rgba(245, 245, 247, 0.84);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  .v1-btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .v1-btn:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--apple-focus);
+    outline-offset: 1px;
+  }
+
+  /* Custom single-accent range slider */
+  input[type="range"].v1-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 9999px;
+    background: #d2d2d7;
+    cursor: pointer;
+  }
+
+  input[type="range"].v1-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #0066cc;
+    border: 2px solid #ffffff;
+  }
+
+  /* Thin subtle scrollbar inside independent columns */
+  .v1-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .v1-scroll::-webkit-scrollbar-thumb {
+    background: #d2d2d7;
+    border-radius: 9999px;
+  }
+  .v1-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+</style>
+<div class="v1-root relative flex h-[900px] w-[1440px] flex-col overflow-hidden select-none" data-kid="1" data-name="app layout root container">
+<!-- Global App Bar (44px, pure black) -->
+<header class="relative z-30 flex h-[44px] shrink-0 items-center justify-between bg-[#000000] px-[24px] text-[12px] text-white" data-kid="1-1" data-name="global app bar with connection status">
+<div class="flex items-center gap-[12px]" data-kid="1-1-1" data-name="app identification cluster">
+<span class="flex items-center gap-[8px] font-semibold tracking-[-0.01em] text-white" data-kid="1-1-1-1" data-name="app brand identity">
+<i class="icon-layers text-[15px] text-white" data-kid="1-1-1-1-1" data-name="stacked layers icon"></i>
+<span data-kid="1-1-1-1-2" data-name="app name text">Niagara VFX 3D Studio</span>
+</span>
+<span class="text-[#7a7a7a]" data-kid="1-1-1-2" data-name="brand separator pipe">|</span>
+<span class="text-[#cccccc]" data-kid="1-1-1-3" data-name="pipeline version label">UE 5.8 · S+K Retrieval</span>
+</div>
+<!-- Monochromatic status triggers (no green/red pills) -->
+<div class="relative flex items-center gap-[20px]" data-kid="1-1-2" data-name="connection status triggers">
+<button class="v1-btn flex h-[32px] items-center gap-[6px] rounded-[8px] px-[8px] text-[12px] font-normal text-[#cccccc] hover:text-white" data-kid="1-1-2-1" data-name="SearchBE connection status button" id="btn-status-searchbe" type="button">
+<span class="h-[6px] w-[6px] rounded-full bg-white" data-kid="1-1-2-1-1" data-name="SearchBE status dot"></span>
+<span class="v1-tabular" data-kid="1-1-2-1-2" data-name="SearchBE status text">SearchBE: Đã kết nối (248 VFX)</span>
+</button>
+<button class="v1-btn flex h-[32px] items-center gap-[6px] rounded-[8px] px-[8px] text-[12px] font-normal text-[#cccccc] hover:text-white" data-kid="1-1-2-2" data-name="UE5 live connection status button" id="btn-status-ue5" type="button">
+<span class="h-[6px] w-[6px] rounded-full bg-white" data-kid="1-1-2-2-1" data-name="UE5 status dot"></span>
+<span class="v1-tabular" data-kid="1-1-2-2-2" data-name="UE5 status text">UE5 Live: 1280×720</span>
+</button>
+<!-- Status Popover -->
+<div class="hidden absolute right-0 top-[40px] z-50 w-[300px] rounded-[11px] border border-[#e0e0e0] bg-[#ffffff] p-[17px] text-[#1d1d1f]" data-kid="1-1-2-3" data-name="system status popover" id="popover-status">
+<div class="mb-[12px] flex items-center justify-between border-b border-[#f0f0f0] pb-[8px]" data-kid="1-1-2-3-1" data-name="system status popover header">
+<span class="text-[14px] font-semibold" data-kid="1-1-2-3-1-1" data-name="system status popover title">Trạng thái hệ thống</span>
+<button aria-label="Đóng" class="v1-btn rounded-[8px] p-[4px] text-[#7a7a7a] hover:text-[#1d1d1f]" data-kid="1-1-2-3-1-2" data-name="popover close button" id="btn-close-status" type="button">
+<i class="icon-x text-[14px]" data-kid="1-1-2-3-1-2-1" data-name="close X icon"></i>
+</button>
+</div>
+<dl class="space-y-[8px] text-[12px]" data-kid="1-1-2-3-2" data-name="system endpoints list">
+<div class="flex justify-between gap-[8px]" data-kid="1-1-2-3-2-1" data-name="SearchBE endpoint row">
+<dt class="text-[#7a7a7a]" data-kid="1-1-2-3-2-1-1" data-name="SearchBE endpoint label">SearchBE Endpoint</dt>
+<dd class="v1-tabular font-semibold text-[#1d1d1f]" data-kid="1-1-2-3-2-1-2" data-name="SearchBE endpoint address">127.0.0.1:8008</dd>
+</div>
+<div class="flex justify-between gap-[8px]" data-kid="1-1-2-3-2-2" data-name="asset count row">
+<dt class="text-[#7a7a7a]" data-kid="1-1-2-3-2-2-1" data-name="asset count label">Số asset Niagara</dt>
+<dd class="v1-tabular font-semibold text-[#1d1d1f]" data-kid="1-1-2-3-2-2-2" data-name="asset count value">248 records</dd>
+</div>
+<div class="flex justify-between gap-[8px]" data-kid="1-1-2-3-2-3" data-name="WebRTC signalling row">
+<dt class="text-[#7a7a7a]" data-kid="1-1-2-3-2-3-1" data-name="WebRTC signalling label">WebRTC Signalling</dt>
+<dd class="v1-tabular font-semibold text-[#1d1d1f]" data-kid="1-1-2-3-2-3-2" data-name="WebRTC signalling address">127.0.0.1:8089</dd>
+</div>
+<div class="flex justify-between gap-[8px]" data-kid="1-1-2-3-2-4" data-name="UE5 live control row">
+<dt class="text-[#7a7a7a]" data-kid="1-1-2-3-2-4-1" data-name="UE5 live control label">UE5 Live Control</dt>
+<dd class="v1-tabular font-semibold text-[#1d1d1f]" data-kid="1-1-2-3-2-4-2" data-name="UE5 live control address">127.0.0.1:8009</dd>
+</div>
+<div class="flex justify-between gap-[8px]" data-kid="1-1-2-3-2-5" data-name="stream resolution row">
+<dt class="text-[#7a7a7a]" data-kid="1-1-2-3-2-5-1" data-name="stream resolution label">Độ phân giải stream</dt>
+<dd class="v1-tabular font-semibold text-[#1d1d1f]" data-kid="1-1-2-3-2-5-2" data-name="stream resolution value">1280 × 720</dd>
+</div>
+</dl>
+<div class="mt-[12px] border-t border-[#f0f0f0] pt-[12px]" data-kid="1-1-2-3-3" data-name="WebRTC reconnect section">
+<button class="v1-btn flex h-[36px] w-full items-center justify-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] text-[13px] font-semibold text-[#0066cc]" data-kid="1-1-2-3-3-1" data-name="reconnect WebRTC button" id="btn-reconnect-ue5" type="button">
+<i class="icon-refresh-cw text-[13px]" data-kid="1-1-2-3-3-1-1" data-name="refresh icon"></i>
+<span data-kid="1-1-2-3-3-1-2" data-name="reconnect label text">Kết nối lại WebRTC</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Sub-nav (52px, frosted parchment) -->
+<nav class="v1-frosted relative z-20 flex h-[52px] shrink-0 items-center justify-between border-b border-[#e0e0e0] px-[24px]" data-kid="1-2" data-name="workspace sub-navigation bar">
+<div class="flex items-center gap-[16px]" data-kid="1-2-1" data-name="sub-nav left group">
+<h1 class="v1-display text-[21px] font-semibold leading-[1.19] text-[#1d1d1f]" data-kid="1-2-1-1" data-name="workspace title text">Learning Lab</h1>
+</div>
+<div class="relative flex items-center gap-[8px]" data-kid="1-2-2" data-name="scene utility controls">
+<button class="v1-btn flex h-[36px] items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[12px] text-[14px] font-normal text-[#1d1d1f] disabled:opacity-40" data-kid="1-2-2-1" data-name="undo button" disabled="" id="btn-undo" type="button">
+<i class="icon-undo-2 text-[14px]" data-kid="1-2-2-1-1" data-name="undo arrow icon"></i>
+<span data-kid="1-2-2-1-2" data-name="undo label text">Hoàn tác</span>
+</button>
+<button class="v1-btn flex h-[36px] items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[12px] text-[14px] font-normal text-[#1d1d1f] disabled:opacity-40" data-kid="1-2-2-2" data-name="redo button" disabled="" id="btn-redo" type="button">
+<i class="icon-redo-2 text-[14px]" data-kid="1-2-2-2-1" data-name="redo arrow icon"></i>
+<span data-kid="1-2-2-2-2" data-name="redo label text">Làm lại</span>
+</button>
+<div class="mx-[4px] h-[20px] w-[1px] bg-[#e0e0e0]" data-kid="1-2-2-3" data-name="controls vertical divider"></div>
+<button class="v1-btn flex h-[36px] items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[14px] text-[14px] font-normal text-[#333333]" data-kid="1-2-2-4" data-name="scene file menu button" id="btn-scene-menu" type="button">
+<i class="icon-folder-cog text-[14px]" data-kid="1-2-2-4-1" data-name="folder with gear icon"></i>
+<span data-kid="1-2-2-4-2" data-name="scene file label text">Tệp Scene</span>
+<i class="icon-chevron-down text-[12px] text-[#7a7a7a]" data-kid="1-2-2-4-3" data-name="dropdown chevron icon"></i>
+</button>
+<!-- Scene Utility Menu -->
+<div class="hidden absolute right-0 top-[44px] z-40 w-[216px] rounded-[11px] border border-[#e0e0e0] bg-[#ffffff] p-[8px] text-[14px] text-[#1d1d1f]" data-kid="1-2-2-5" data-name="scene utility dropdown menu" id="menu-scene-utility">
+<button class="v1-btn flex h-[40px] w-full items-center gap-[8px] rounded-[8px] px-[12px] text-left hover:bg-[#f5f5f7]" data-kid="1-2-2-5-1" data-name="import Scene JSON menu item" type="button">
+<i class="icon-upload text-[14px] text-[#0066cc]" data-kid="1-2-2-5-1-1" data-name="upload icon"></i>
+<span data-kid="1-2-2-5-1-2" data-name="import JSON label">Nhập Scene JSON</span>
+</button>
+<button class="v1-btn flex h-[40px] w-full items-center gap-[8px] rounded-[8px] px-[12px] text-left hover:bg-[#f5f5f7]" data-kid="1-2-2-5-2" data-name="export Scene JSON menu item" type="button">
+<i class="icon-download text-[14px] text-[#0066cc]" data-kid="1-2-2-5-2-1" data-name="download icon"></i>
+<span data-kid="1-2-2-5-2-2" data-name="export JSON label">Xuất Scene JSON</span>
+</button>
+<div class="my-[4px] h-[1px] bg-[#f0f0f0]" data-kid="1-2-2-5-3" data-name="menu item divider line"></div>
+<button class="v1-btn flex h-[40px] w-full items-center gap-[8px] rounded-[8px] px-[12px] text-left text-[#7a7a7a] hover:bg-[#f5f5f7] hover:text-[#1d1d1f]" data-kid="1-2-2-5-4" data-name="clear entire scene menu item" type="button">
+<i class="icon-trash-2 text-[14px]" data-kid="1-2-2-5-4-1" data-name="trash icon"></i>
+<span data-kid="1-2-2-5-4-2" data-name="clear scene label">Xóa toàn bộ scene</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Workspace (804px height, 24px padding -> 1392 x 756) -->
+<main class="relative flex h-[804px] w-full gap-[24px] bg-[#f5f5f7] p-[24px]" data-kid="1-3" data-name="main three-column workspace">
+<!-- LEFT COLUMN: Thư viện (312px) -->
+<section class="relative flex h-full w-[312px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-[#e0e0e0] bg-[#ffffff]" data-kid="1-3-1" data-name="effect library panel">
+<!-- Fixed Library Header (224px) -->
+<div class="shrink-0 border-b border-[#e0e0e0] p-[17px]" data-kid="1-3-1-1" data-name="library search and filters header">
+<div class="mb-[12px] flex items-center justify-between" data-kid="1-3-1-1-1" data-name="library header title row">
+<h2 class="v1-display text-[17px] font-semibold text-[#1d1d1f]" data-kid="1-3-1-1-1-1" data-name="library title text">Thư viện hiệu ứng</h2>
+<button class="v1-btn rounded-[8px] px-[8px] py-[4px] text-[12px] font-semibold text-[#0066cc] hover:bg-[#f5f5f7]" data-dynamic="true" data-kid="1-3-1-1-1-2" data-name="suggest K filter button" data-reason="clicking infers or clears K filters per title, mutating filter state" id="btn-suggest-k" title="Suy luận bộ lọc K từ mô tả" type="button">
+            Gợi ý bộ lọc K
+          </button>
+</div>
+<!-- Pill Search Input + Primary Pill CTA -->
+<div class="flex items-center gap-[8px]" data-kid="1-3-1-1-2" data-name="search row with submit">
+<div class="relative flex-1" data-kid="1-3-1-1-2-1" data-name="search input wrapper">
+<i class="icon-search pointer-events-none absolute left-[12px] top-[13px] text-[14px] text-[#7a7a7a]" data-kid="1-3-1-1-2-1-1" data-name="search magnifier icon"></i>
+<input class="h-[40px] w-full rounded-full border border-[#e0e0e0] bg-[#ffffff] pl-[34px] pr-[12px] text-[14px] text-[#1d1d1f] placeholder:text-[#7a7a7a]" data-kid="1-3-1-1-2-1-2" data-name="effect name search input" id="input-search" placeholder="Tìm hiệu ứng VFX..." type="text" value="firework burst"/>
+</div>
+<button class="v1-btn h-[40px] shrink-0 rounded-full bg-[#0066cc] px-[16px] text-[14px] font-normal text-white" data-kid="1-3-1-1-2-2" data-name="search submit pill button" id="btn-search-submit" type="button">
+            Tìm
+          </button>
+</div>
+<!-- S/K Weight Slider -->
+<div class="mt-[14px]" data-kid="1-3-1-1-3" data-name="S/K weight slider block">
+<div class="v1-tabular mb-[6px] flex items-center justify-between text-[12px]" data-kid="1-3-1-1-3-1" data-name="weight slider label row">
+<span class="text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-1-1-3-1-1" data-name="Semantic S weight label" data-reason="S value text updated from slider input by script">Ngữ nghĩa (S: <strong class="font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-1-1-3-1-1-1" data-name="Semantic S weight value" data-reason="text rewritten from complement of slider value on input" id="val-ws">0.30</strong>)</span>
+<span class="text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-1-1-3-1-2" data-name="Kinetic K weight label" data-reason="K value text updated from slider value on input">Động học (K: <strong class="font-semibold text-[#0066cc]" data-dynamic="true" data-kid="1-3-1-1-3-1-2-1" data-name="Kinetic K weight value" data-reason="text rewritten from slider value on input" id="val-wk">0.70</strong>)</span>
+</div>
+<input aria-label="Trọng số S/K" class="v1-range w-full" data-kid="1-3-1-1-3-2" data-name="S/K weight range slider" id="slider-wk" max="1" min="0" step="0.05" type="range" value="0.7"/>
+</div>
+<!-- Pack Selector + K-Menu Sheet Trigger -->
+<div class="mt-[14px] flex items-center gap-[8px]" data-kid="1-3-1-1-4" data-name="pack selector and K menu row">
+<select aria-label="Gói VFX" class="h-[36px] min-w-0 flex-1 rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[10px] text-[13px] text-[#1d1d1f]" data-kid="1-3-1-1-4-1" data-name="VFX pack dropdown select" id="select-pack">
+<option data-kid="1-3-1-1-4-1-1" data-name="pack option: all" value="all">Tất cả Pack (248)</option>
+<option data-kid="1-3-1-1-4-1-2" data-name="pack option: StarterVFX" value="StarterVFX">StarterVFX (84)</option>
+<option data-kid="1-3-1-1-4-1-3" data-name="pack option: MagicPack" value="MagicPack">MagicPack (96)</option>
+<option data-kid="1-3-1-1-4-1-4" data-name="pack option: PyroLab" value="PyroLab">PyroLab (68)</option>
+</select>
+<button class="v1-btn flex h-[36px] shrink-0 items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[12px] text-[13px] font-semibold text-[#0066cc]" data-kid="1-3-1-1-4-2" data-name="K behavior filters toggle button" id="btn-kmenu-toggle" type="button">
+<i class="icon-sliders-horizontal text-[13px]" data-kid="1-3-1-1-4-2-1" data-name="knobs sliders icon"></i>
+<span data-kid="1-3-1-1-4-2-2" data-name="K filter label text">Bộ lọc K</span>
+<span class="v1-tabular rounded-full bg-[#0066cc] px-[6px] py-[1px] text-[11px] font-semibold text-white" data-dynamic="true" data-kid="1-3-1-1-4-2-3" data-name="active filter count badge" data-reason="count recomputed from active K chips and selects on change" id="kmenu-count-badge">2</span>
+</button>
+</div>
+</div>
+<!-- Results Header (40px) -->
+<div class="flex h-[40px] shrink-0 items-center justify-between border-b border-[#f0f0f0] bg-[#fafafc] px-[17px] text-[12px]" data-kid="1-3-1-2" data-name="results status header">
+<span class="v1-tabular font-semibold text-[#1d1d1f]" data-kid="1-3-1-2-1" data-name="results count text" id="results-count-text">4 kết quả phù hợp</span>
+<span class="v1-tabular text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-1-2-2" data-name="results S/K status text" data-reason="S/K ratio text rewritten from slider input" id="results-status-text">S 0.30 · K 0.70</span>
+</div>
+<!-- Results List (4 visible rows, hairline separated, no nested cards) -->
+<div class="v1-scroll flex-1 overflow-y-auto divide-y divide-[#f0f0f0]" data-kid="1-3-1-3" data-name="search results list" id="library-results-list">
+<!-- Row 1 (Selected) -->
+<div class="vfx-row cursor-pointer bg-[#f5f5f7] px-[17px] py-[11px]" data-effect-id="NS_FireworkBurst" data-kid="1-3-1-3-1" data-name="VFX result row selected" data-selected="true">
+<div class="flex items-start gap-[12px]" data-kid="1-3-1-3-1-1" data-name="result row content wrapper">
+<img alt="Ảnh xem trước NS_FireworkBurst" class="vfx-thumb h-[60px] w-[60px] shrink-0 rounded-[8px] border-2 border-[#0071e3] bg-[#000000] object-cover" data-kid="1-3-1-3-1-1-1" data-name="result effect thumbnail image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/684ca2c25294447e9f0b5cc02238795d.jpg"/>
+<div class="min-w-0 flex-1" data-kid="1-3-1-3-1-1-2" data-name="result detail block">
+<div class="flex items-center justify-between gap-[6px]" data-kid="1-3-1-3-1-1-2-1" data-name="result title row">
+<span class="vfx-title truncate text-[14px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-1-3-1-1-2-1-1" data-name="result effect title text" data-reason="font-weight toggled on selection by script">NS_FireworkBurst</span>
+<span class="v1-tabular shrink-0 text-[12px] font-semibold text-[#0066cc]" data-kid="1-3-1-3-1-1-2-1-2" data-name="selected state indicator">Đang mở</span>
+</div>
+<div class="mt-[2px] truncate text-[12px] text-[#7a7a7a]" data-kid="1-3-1-3-1-1-2-2" data-name="result pack and sim label">StarterVFX · Sim3D</div>
+<div class="v1-tabular mt-[4px] flex items-center gap-[12px] text-[12px] text-[#333333]" data-kid="1-3-1-3-1-1-2-3" data-name="result similarity metrics row">
+<span data-kid="1-3-1-3-1-1-2-3-1" data-name="semantic distance metric">d_sem <strong data-kid="1-3-1-3-1-1-2-3-1-1" data-name="semantic distance value">0.14</strong></span>
+<span data-kid="1-3-1-3-1-1-2-3-2" data-name="kinetic distance metric">d_kin <strong data-kid="1-3-1-3-1-1-2-3-2-1" data-name="kinetic distance value">0.08</strong></span>
+</div>
+</div>
+</div>
+<div class="mt-[8px] flex items-center gap-[8px] pl-[72px]" data-kid="1-3-1-3-1-2" data-name="result row action buttons">
+<button class="btn-spawn-row v1-btn flex h-[30px] shrink-0 items-center gap-[4px] whitespace-nowrap rounded-[8px] bg-[#0066cc] px-[10px] text-[12px] font-normal text-white" data-kid="1-3-1-3-1-2-1" data-name="add to scene button" type="button">
+<i class="icon-plus text-[12px]" data-kid="1-3-1-3-1-2-1-1" data-name="plus icon"></i>
+<span data-kid="1-3-1-3-1-2-1-2" data-name="add to scene label">Thêm vào scene</span>
+</button>
+<button class="btn-compare-row v1-btn flex h-[30px] shrink-0 items-center gap-[4px] whitespace-nowrap rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[10px] text-[12px] font-normal text-[#0066cc]" data-kid="1-3-1-3-1-2-2" data-name="compare effect button" type="button">
+<span data-kid="1-3-1-3-1-2-2-1" data-name="compare label">So sánh</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="vfx-row cursor-pointer bg-[#ffffff] px-[17px] py-[11px] hover:bg-[#fafafc]" data-effect-id="NS_ArcanePortal" data-kid="1-3-1-3-2" data-name="VFX result row unselected" data-selected="false">
+<div class="flex items-start gap-[12px]" data-kid="1-3-1-3-2-1" data-name="result row content wrapper">
+<img alt="Ảnh xem trước NS_ArcanePortal" class="vfx-thumb h-[60px] w-[60px] shrink-0 rounded-[8px] border border-[#e0e0e0] bg-[#000000] object-cover" data-kid="1-3-1-3-2-1-1" data-name="result effect thumbnail image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/b41352ab35274e85bdb7b1d648a65019.jpg"/>
+<div class="min-w-0 flex-1" data-kid="1-3-1-3-2-1-2" data-name="result detail block">
+<div class="flex items-center justify-between gap-[6px]" data-kid="1-3-1-3-2-1-2-1" data-name="result title row">
+<span class="vfx-title truncate text-[14px] font-normal text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-1-3-2-1-2-1-1" data-name="result effect title text" data-reason="font-weight toggled on selection by script">NS_ArcanePortal</span>
+</div>
+<div class="mt-[2px] truncate text-[12px] text-[#7a7a7a]" data-kid="1-3-1-3-2-1-2-2" data-name="result pack and sim label">MagicPack · Sim3D</div>
+<div class="v1-tabular mt-[4px] flex items-center gap-[12px] text-[12px] text-[#333333]" data-kid="1-3-1-3-2-1-2-3" data-name="result similarity metrics row">
+<span data-kid="1-3-1-3-2-1-2-3-1" data-name="semantic distance metric">d_sem <strong data-kid="1-3-1-3-2-1-2-3-1-1" data-name="semantic distance value">0.27</strong></span>
+<span data-kid="1-3-1-3-2-1-2-3-2" data-name="kinetic distance metric">d_kin <strong data-kid="1-3-1-3-2-1-2-3-2-1" data-name="kinetic distance value">0.19</strong></span>
+</div>
+</div>
+</div>
+<div class="mt-[8px] flex items-center gap-[8px] pl-[72px]" data-kid="1-3-1-3-2-2" data-name="result row action buttons">
+<button class="btn-spawn-row v1-btn flex h-[30px] shrink-0 items-center gap-[4px] whitespace-nowrap rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[10px] text-[12px] font-normal text-[#0066cc]" data-kid="1-3-1-3-2-2-1" data-name="add to scene button" type="button">
+<i class="icon-plus text-[12px]" data-kid="1-3-1-3-2-2-1-1" data-name="plus icon"></i>
+<span data-kid="1-3-1-3-2-2-1-2" data-name="add to scene label">Thêm vào scene</span>
+</button>
+<button class="btn-compare-row v1-btn flex h-[30px] shrink-0 items-center gap-[4px] whitespace-nowrap rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[10px] text-[12px] font-normal text-[#0066cc]" data-kid="1-3-1-3-2-2-2" data-name="compare effect button" type="button">
+<span data-kid="1-3-1-3-2-2-2-1" data-name="compare label">So sánh</span>
+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="vfx-row cursor-pointer bg-[#ffffff] px-[17px] py-[11px] hover:bg-[#fafafc]" data-effect-id="NS_HealingAura" data-kid="1-3-1-3-3" data-name="VFX result row unselected" data-selected="false">
+<div class="flex items-start gap-[12px]" data-kid="1-3-1-3-3-1" data-name="result row content wrapper">
+<img alt="Ảnh xem trước NS_HealingAura" class="vfx-thumb h-[60px] w-[60px] shrink-0 rounded-[8px] border border-[#e0e0e0] bg-[#000000] object-cover" data-kid="1-3-1-3-3-1-1" data-name="result effect thumbnail image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/bd1070ebd7244b4e92e1a8fd153cf3e0.jpg"/>
+<div class="min-w-0 flex-1" data-kid="1-3-1-3-3-1-2" data-name="result detail block">
+<div class="flex items-center justify-between gap-[6px]" data-kid="1-3-1-3-3-1-2-1" data-name="result title row">
+<span class="vfx-title truncate text-[14px] font-normal text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-1-3-3-1-2-1-1" data-name="result effect title text" data-reason="font-weight toggled on selection by script">NS_HealingAura</span>
+</div>
+<div class="mt-[2px] truncate text-[12px] text-[#7a7a7a]" data-kid="1-3-1-3-3-1-2-2" data-name="result pack and sim label">MagicPack · Sim3D</div>
+<div class="v1-tabular mt-[4px] flex items-center gap-[12px] text-[12px] text-[#333333]" data-kid="1-3-1-3-3-1-2-3" data-name="result similarity metrics row">
+<span data-kid="1-3-1-3-3-1-2-3-1" data-name="semantic distance metric">d_sem <strong data-kid="1-3-1-3-3-1-2-3-1-1" data-name="semantic distance value">0.34</strong></span>
+<span data-kid="1-3-1-3-3-1-2-3-2" data-name="kinetic distance metric">d_kin <strong data-kid="1-3-1-3-3-1-2-3-2-1" data-name="kinetic distance value">0.25</strong></span>
+</div>
+</div>
+</div>
+<div class="mt-[8px] flex items-center gap-[8px] pl-[72px]" data-kid="1-3-1-3-3-2" data-name="result row action buttons">
+<button class="btn-spawn-row v1-btn flex h-[30px] shrink-0 items-center gap-[4px] whitespace-nowrap rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[10px] text-[12px] font-normal text-[#0066cc]" data-kid="1-3-1-3-3-2-1" data-name="add to scene button" type="button">
+<i class="icon-plus text-[12px]" data-kid="1-3-1-3-3-2-1-1" data-name="plus icon"></i>
+<span data-kid="1-3-1-3-3-2-1-2" data-name="add to scene label">Thêm vào scene</span>
+</button>
+<button class="btn-compare-row v1-btn flex h-[30px] shrink-0 items-center gap-[4px] whitespace-nowrap rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[10px] text-[12px] font-normal text-[#0066cc]" data-kid="1-3-1-3-3-2-2" data-name="compare effect button" type="button">
+<span data-kid="1-3-1-3-3-2-2-1" data-name="compare label">So sánh</span>
+</button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="vfx-row cursor-pointer bg-[#ffffff] px-[17px] py-[11px] hover:bg-[#fafafc]" data-effect-id="NS_FlamePillar" data-kid="1-3-1-3-4" data-name="VFX result row unselected" data-selected="false">
+<div class="flex items-start gap-[12px]" data-kid="1-3-1-3-4-1" data-name="result row content wrapper">
+<img alt="Ảnh xem trước NS_FlamePillar" class="vfx-thumb h-[60px] w-[60px] shrink-0 rounded-[8px] border border-[#e0e0e0] bg-[#000000] object-cover" data-kid="1-3-1-3-4-1-1" data-name="result effect thumbnail image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/03d0c4c4df924acca865bb840eabdafa.jpg"/>
+<div class="min-w-0 flex-1" data-kid="1-3-1-3-4-1-2" data-name="result detail block">
+<div class="flex items-center justify-between gap-[6px]" data-kid="1-3-1-3-4-1-2-1" data-name="result title row">
+<span class="vfx-title truncate text-[14px] font-normal text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-1-3-4-1-2-1-1" data-name="result effect title text" data-reason="font-weight toggled on selection by script">NS_FlamePillar</span>
+</div>
+<div class="mt-[2px] truncate text-[12px] text-[#7a7a7a]" data-kid="1-3-1-3-4-1-2-2" data-name="result pack and sim label">PyroLab · Sim3D</div>
+<div class="v1-tabular mt-[4px] flex items-center gap-[12px] text-[12px] text-[#333333]" data-kid="1-3-1-3-4-1-2-3" data-name="result similarity metrics row">
+<span data-kid="1-3-1-3-4-1-2-3-1" data-name="semantic distance metric">d_sem <strong data-kid="1-3-1-3-4-1-2-3-1-1" data-name="semantic distance value">0.39</strong></span>
+<span data-kid="1-3-1-3-4-1-2-3-2" data-name="kinetic distance metric">d_kin <strong data-kid="1-3-1-3-4-1-2-3-2-1" data-name="kinetic distance value">0.31</strong></span>
+</div>
+</div>
+</div>
+<div class="mt-[8px] flex items-center gap-[8px] pl-[72px]" data-kid="1-3-1-3-4-2" data-name="result row action buttons">
+<button class="btn-spawn-row v1-btn flex h-[30px] shrink-0 items-center gap-[4px] whitespace-nowrap rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[10px] text-[12px] font-normal text-[#0066cc]" data-kid="1-3-1-3-4-2-1" data-name="add to scene button" type="button">
+<i class="icon-plus text-[12px]" data-kid="1-3-1-3-4-2-1-1" data-name="plus icon"></i>
+<span data-kid="1-3-1-3-4-2-1-2" data-name="add to scene label">Thêm vào scene</span>
+</button>
+<button class="btn-compare-row v1-btn flex h-[30px] shrink-0 items-center gap-[4px] whitespace-nowrap rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[10px] text-[12px] font-normal text-[#0066cc]" data-kid="1-3-1-3-4-2-2" data-name="compare effect button" type="button">
+<span data-kid="1-3-1-3-4-2-2-1" data-name="compare label">So sánh</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Library Footer (44px) -->
+<div class="flex h-[44px] shrink-0 items-center justify-between border-t border-[#e0e0e0] bg-[#fafafc] px-[17px]" data-kid="1-3-1-4" data-name="library footer">
+<span class="v1-tabular text-[12px] text-[#7a7a7a]" data-kid="1-3-1-4-1" data-name="visible results count text">Hiển thị 4 / 24</span>
+<button class="v1-btn text-[13px] font-semibold text-[#0066cc]" data-kid="1-3-1-4-2" data-name="load more results link" type="button">
+          Tải thêm kết quả
+        </button>
+</div>
+</section>
+<!-- K-Menu Sheet anchored beside Library Panel -->
+<div class="hidden absolute left-[348px] top-[24px] z-40 w-[344px] rounded-[18px] border border-[#e0e0e0] bg-[#ffffff] p-[20px]" data-kid="1-3-2" data-name="K behavior filter sheet" id="sheet-kmenu">
+<div class="mb-[14px] flex items-center justify-between border-b border-[#f0f0f0] pb-[10px]" data-kid="1-3-2-1" data-name="K filter sheet header">
+<div data-kid="1-3-2-1-1" data-name="K filter sheet title container">
+<h3 class="text-[15px] font-semibold text-[#1d1d1f]" data-kid="1-3-2-1-1-1" data-name="K filter sheet title">Bộ lọc hành vi K</h3>
+</div>
+<div class="flex items-center gap-[8px]" data-kid="1-3-2-1-2" data-name="K filter sheet actions">
+<button class="v1-btn text-[12px] font-semibold text-[#0066cc]" data-kid="1-3-2-1-2-1" data-name="clear K filters button" id="btn-clear-kmenu" type="button">Xóa bộ lọc</button>
+<button aria-label="Đóng bộ lọc" class="v1-btn rounded-[8px] p-[6px] text-[#7a7a7a] hover:bg-[#f5f5f7]" data-kid="1-3-2-1-2-2" data-name="close K filter sheet button" id="btn-close-kmenu" type="button">
+<i class="icon-x text-[14px]" data-kid="1-3-2-1-2-2-1" data-name="close X icon"></i>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-[10px] text-[12px]" data-kid="1-3-2-2" data-name="K filter attribute grid">
+<label class="space-y-[4px]" data-kid="1-3-2-2-1" data-name="Shape attribute select">
+<span class="block text-[#7a7a7a]" data-kid="1-3-2-2-1-1" data-name="Shape attribute label">Shape</span>
+<select class="kmenu-select h-[36px] w-full rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[8px] text-[13px] text-[#1d1d1f]" data-kid="1-3-2-2-1-2" data-name="Shape select dropdown">
+<option data-kid="1-3-2-2-1-2-1" data-name="Shape option: all" value="">Tất cả</option>
+<option data-kid="1-3-2-2-1-2-2" data-name="Shape option: Radial" selected="" value="Radial">Radial</option>
+<option data-kid="1-3-2-2-1-2-3" data-name="Shape option: Ring" value="Ring">Ring</option>
+<option data-kid="1-3-2-2-1-2-4" data-name="Shape option: Column" value="Column">Column</option>
+</select>
+</label>
+<label class="space-y-[4px]" data-kid="1-3-2-2-2" data-name="Role attribute select">
+<span class="block text-[#7a7a7a]" data-kid="1-3-2-2-2-1" data-name="Role attribute label">Role</span>
+<select class="kmenu-select h-[36px] w-full rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[8px] text-[13px] text-[#1d1d1f]" data-kid="1-3-2-2-2-2" data-name="Role select dropdown">
+<option data-kid="1-3-2-2-2-2-1" data-name="Role option: all" selected="" value="">Tất cả</option>
+<option data-kid="1-3-2-2-2-2-2" data-name="Role option: Burst" value="Burst">Burst</option>
+<option data-kid="1-3-2-2-2-2-3" data-name="Role option: Aura" value="Aura">Aura</option>
+<option data-kid="1-3-2-2-2-2-4" data-name="Role option: Trail" value="Trail">Trail</option>
+</select>
+</label>
+<label class="space-y-[4px]" data-kid="1-3-2-2-3" data-name="Motion attribute select">
+<span class="block text-[#7a7a7a]" data-kid="1-3-2-2-3-1" data-name="Motion attribute label">Motion</span>
+<select class="kmenu-select h-[36px] w-full rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[8px] text-[13px] text-[#1d1d1f]" data-kid="1-3-2-2-3-2" data-name="Motion select dropdown">
+<option data-kid="1-3-2-2-3-2-1" data-name="Motion option: all" value="">Tất cả</option>
+<option data-kid="1-3-2-2-3-2-2" data-name="Motion option: Expanding" selected="" value="Expanding">Expanding</option>
+<option data-kid="1-3-2-2-3-2-3" data-name="Motion option: Swirling" value="Swirling">Swirling</option>
+<option data-kid="1-3-2-2-3-2-4" data-name="Motion option: Rising" value="Rising">Rising</option>
+</select>
+</label>
+<label class="space-y-[4px]" data-kid="1-3-2-2-4" data-name="Color attribute select">
+<span class="block text-[#7a7a7a]" data-kid="1-3-2-2-4-1" data-name="Color attribute label">Color</span>
+<select class="kmenu-select h-[36px] w-full rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[8px] text-[13px] text-[#1d1d1f]" data-kid="1-3-2-2-4-2" data-name="Color select dropdown">
+<option data-kid="1-3-2-2-4-2-1" data-name="Color option: all" selected="" value="">Tất cả</option>
+<option data-kid="1-3-2-2-4-2-2" data-name="Color option: Warm" value="Warm">Warm</option>
+<option data-kid="1-3-2-2-4-2-3" data-name="Color option: Cool" value="Cool">Cool</option>
+<option data-kid="1-3-2-2-4-2-4" data-name="Color option: Multi" value="Multi">Multi</option>
+</select>
+</label>
+<label class="space-y-[4px]" data-kid="1-3-2-2-5" data-name="Speed attribute select">
+<span class="block text-[#7a7a7a]" data-kid="1-3-2-2-5-1" data-name="Speed attribute label">Speed</span>
+<select class="kmenu-select h-[36px] w-full rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[8px] text-[13px] text-[#1d1d1f]" data-kid="1-3-2-2-5-2" data-name="Speed select dropdown">
+<option data-kid="1-3-2-2-5-2-1" data-name="Speed option: all" selected="" value="">Tất cả</option>
+<option data-kid="1-3-2-2-5-2-2" data-name="Speed option: Fast" value="Fast">Fast (&gt;10 m/s)</option>
+<option data-kid="1-3-2-2-5-2-3" data-name="Speed option: Medium" value="Medium">Medium</option>
+<option data-kid="1-3-2-2-5-2-4" data-name="Speed option: Slow" value="Slow">Slow</option>
+</select>
+</label>
+<label class="space-y-[4px]" data-kid="1-3-2-2-6" data-name="Duration attribute select">
+<span class="block text-[#7a7a7a]" data-kid="1-3-2-2-6-1" data-name="Duration attribute label">Duration</span>
+<select class="kmenu-select h-[36px] w-full rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[8px] text-[13px] text-[#1d1d1f]" data-kid="1-3-2-2-6-2" data-name="Duration select dropdown">
+<option data-kid="1-3-2-2-6-2-1" data-name="Duration option: all" selected="" value="">Tất cả</option>
+<option data-kid="1-3-2-2-6-2-2" data-name="Duration option: Short" value="Short">Short (&lt;2s)</option>
+<option data-kid="1-3-2-2-6-2-3" data-name="Duration option: Medium" value="Medium">Medium (2-5s)</option>
+<option data-kid="1-3-2-2-6-2-4" data-name="Duration option: Loop" value="Loop">Loop</option>
+</select>
+</label>
+</div>
+<div class="mt-[16px] space-y-[10px] border-t border-[#f0f0f0] pt-[12px]" data-kid="1-3-2-3" data-name="K filter tags group">
+<div data-kid="1-3-2-3-1" data-name="Type filter tag group">
+<div class="mb-[6px] text-[12px] text-[#7a7a7a]" data-kid="1-3-2-3-1-1" data-name="Type filter label">Type</div>
+<div class="flex flex-wrap gap-[6px]" data-kid="1-3-2-3-1-2" data-name="type filter chip container">
+<button class="ktag-chip rounded-full border border-[#0071e3] bg-[#0066cc] px-[10px] py-[4px] text-[12px] text-white" data-active="true" data-dynamic="true" data-kid="1-3-2-3-1-2-1" data-name="Explosion type chip" data-reason="chip class and active state rewritten on click by filter script" type="button">Explosion</button>
+<button class="ktag-chip rounded-full border border-[#e0e0e0] bg-[#ffffff] px-[10px] py-[4px] text-[12px] text-[#1d1d1f]" data-active="false" data-dynamic="true" data-kid="1-3-2-3-1-2-2" data-name="Portal type chip" data-reason="chip class and active state rewritten on click by filter script" type="button">Portal</button>
+<button class="ktag-chip rounded-full border border-[#e0e0e0] bg-[#ffffff] px-[10px] py-[4px] text-[12px] text-[#1d1d1f]" data-active="false" data-dynamic="true" data-kid="1-3-2-3-1-2-3" data-name="Aura type chip" data-reason="chip class and active state rewritten on click by filter script" type="button">Aura</button>
+</div>
+</div>
+<div data-kid="1-3-2-3-2" data-name="Element filter tag group">
+<div class="mb-[6px] text-[12px] text-[#7a7a7a]" data-kid="1-3-2-3-2-1" data-name="Element filter label">Element</div>
+<div class="flex flex-wrap gap-[6px]" data-kid="1-3-2-3-2-2" data-name="element filter chip container">
+<button class="ktag-chip rounded-full border border-[#e0e0e0] bg-[#ffffff] px-[10px] py-[4px] text-[12px] text-[#1d1d1f]" data-active="false" data-dynamic="true" data-kid="1-3-2-3-2-2-1" data-name="Sparks element chip" data-reason="chip class and active state rewritten on click by filter script" type="button">Sparks</button>
+<button class="ktag-chip rounded-full border border-[#e0e0e0] bg-[#ffffff] px-[10px] py-[4px] text-[12px] text-[#1d1d1f]" data-active="false" data-dynamic="true" data-kid="1-3-2-3-2-2-2" data-name="Fire element chip" data-reason="chip class and active state rewritten on click by filter script" type="button">Fire</button>
+<button class="ktag-chip rounded-full border border-[#e0e0e0] bg-[#ffffff] px-[10px] py-[4px] text-[12px] text-[#1d1d1f]" data-active="false" data-dynamic="true" data-kid="1-3-2-3-2-2-3" data-name="Arcane element chip" data-reason="chip class and active state rewritten on click by filter script" type="button">Arcane</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CENTER COLUMN: Hiệu ứng đang quan sát (696px) -->
+<section class="flex h-full w-[696px] shrink-0 flex-col gap-[12px]" data-kid="1-3-3" data-name="center viewport column">
+<!-- Center Asset Header (64px) -->
+<div class="relative flex h-[64px] shrink-0 items-center justify-between rounded-[18px] border border-[#e0e0e0] bg-[#ffffff] px-[20px]" data-kid="1-3-3-1" data-name="center asset header">
+<div class="min-w-0" data-kid="1-3-3-1-1" data-name="center effect identity block">
+<h2 class="v1-display truncate text-[21px] font-semibold leading-[1.19] text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-3-1-1-1" data-name="center effect title" data-reason="title text replaced by script on result row selection" id="center-effect-title">
+            NS_FireworkBurst
+          </h2>
+<div class="v1-tabular mt-[2px] flex items-center gap-[12px] text-[13px] text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-3-1-1-2" data-name="center effect meta row" data-reason="children regenerated with selected effect metadata on selection" id="center-effect-meta">
+<span data-dynamic="true" data-kid="1-3-3-1-1-2-1" data-name="emitter count meta" data-reason="text regenerated from selected effect metadata">4 emitters</span>
+<span data-dynamic="true" data-kid="1-3-3-1-1-2-2" data-name="duration meta" data-reason="text regenerated from selected effect metadata">3.60s</span>
+<span data-dynamic="true" data-kid="1-3-3-1-1-2-3" data-name="frame count meta" data-reason="text regenerated from selected effect metadata">36 frames</span>
+</div>
+</div>
+<div class="flex items-center gap-[8px]" data-kid="1-3-3-1-2" data-name="compare pill and controls group">
+<div class="hidden items-center gap-[6px] rounded-full border border-[#e0e0e0] bg-[#f5f5f7] px-[12px] py-[6px] text-[12px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-3-1-2-1" data-name="active compare effect pill" data-reason="visible state and compare label text driven by click script" id="compare-active-pill">
+<span data-dynamic="true" data-kid="1-3-3-1-2-1-1" data-name="compare active effect name" data-reason="label text replaced with compare effect id on click" id="compare-active-label">So sánh: NS_ArcanePortal</span>
+<button class="v1-btn text-[#0066cc]" data-kid="1-3-3-1-2-1-2" data-name="close compare button" id="btn-clear-compare" type="button">Đóng</button>
+</div>
+<button class="v1-btn flex h-[36px] items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[12px] text-[13px] font-normal text-[#333333]" data-kid="1-3-3-1-2-2" data-name="3D controls help button" id="btn-help-controls" type="button">
+<i class="icon-help-circle text-[14px] text-[#7a7a7a]" data-kid="1-3-3-1-2-2-1" data-name="help circle icon"></i>
+<span data-kid="1-3-3-1-2-2-2" data-name="3D controls help label">Thao tác 3D</span>
+</button>
+</div>
+<!-- Mouse Controls Help Popover (instead of permanent overlay on video) -->
+<div class="hidden absolute right-[20px] top-[58px] z-40 w-[264px] rounded-[11px] border border-[#e0e0e0] bg-[#ffffff] p-[16px] text-[13px] text-[#1d1d1f]" data-kid="1-3-3-1-3" data-name="viewport 3D controls help popover" id="popover-help">
+<div class="mb-[8px] font-semibold" data-kid="1-3-3-1-3-1" data-name="help popover title">Điều khiển Viewport 3D</div>
+<dl class="space-y-[6px] text-[12px]" data-kid="1-3-3-1-3-2" data-name="help controls list">
+<div class="flex justify-between" data-kid="1-3-3-1-3-2-1" data-name="orbit control row"><dt class="text-[#7a7a7a]" data-kid="1-3-3-1-3-2-1-1" data-name="orbit control name">Kéo trái</dt><dd data-kid="1-3-3-1-3-2-1-2" data-name="orbit control description">Xoay Orbit / Gizmo</dd></div>
+<div class="flex justify-between" data-kid="1-3-3-1-3-2-2" data-name="pan control row"><dt class="text-[#7a7a7a]" data-kid="1-3-3-1-3-2-2-1" data-name="pan control name">Chuột phải / Shift+Kéo</dt><dd data-kid="1-3-3-1-3-2-2-2" data-name="pan control description">Di chuyển Pan</dd></div>
+<div class="flex justify-between" data-kid="1-3-3-1-3-2-3" data-name="zoom control row"><dt class="text-[#7a7a7a]" data-kid="1-3-3-1-3-2-3-1" data-name="zoom control name">Cuộn chuột</dt><dd data-kid="1-3-3-1-3-2-3-2" data-name="zoom control description">Phóng to / Thu nhỏ</dd></div>
+<div class="flex justify-between" data-kid="1-3-3-1-3-2-4" data-name="drop-spawn control row"><dt class="text-[#7a7a7a]" data-kid="1-3-3-1-3-2-4-1" data-name="drop-spawn control name">Kéo thả từ thư viện</dt><dd data-kid="1-3-3-1-3-2-4-2" data-name="drop-spawn control description">Đặt lên sàn 3D</dd></div>
+</dl>
+</div>
+</div>
+<!-- Viewport Container (548px: 44px camera toolbar + 504px video) -->
+<div class="flex h-[548px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-[#e0e0e0] bg-[#ffffff]" data-kid="1-3-3-2" data-name="3D viewport container">
+<!-- Camera & Transform Disclosure Toolbar (44px) -->
+<div class="flex h-[44px] shrink-0 items-center justify-between border-b border-[#e0e0e0] bg-[#fafafc] px-[12px]" data-kid="1-3-3-2-1" data-name="camera and transform toolbar">
+<div class="flex items-center gap-[4px]" data-kid="1-3-3-2-1-1" data-name="camera preset group">
+<span class="mr-[6px] flex items-center gap-[4px] text-[12px] text-[#7a7a7a]" data-kid="1-3-3-2-1-1-1" data-name="camera label prefix">
+<i class="icon-camera text-[14px]" data-kid="1-3-3-2-1-1-1-1" data-name="camera icon"></i>
+<span data-kid="1-3-3-2-1-1-1-2" data-name="camera label text">Góc nhìn</span>
+</span>
+<button class="cam-preset-btn v1-btn h-[32px] rounded-full bg-[#0066cc] px-[12px] text-[12px] font-normal text-white" data-dynamic="true" data-kid="1-3-3-2-1-1-2" data-name="view preset button: Perspective" data-preset="persp" data-reason="button class toggled to/from active state by preset script" type="button">Persp</button>
+<button class="cam-preset-btn v1-btn h-[32px] rounded-full px-[12px] text-[12px] font-normal text-[#333333] hover:bg-[#f0f0f0]" data-dynamic="true" data-kid="1-3-3-2-1-1-3" data-name="view preset button: Front" data-preset="front" data-reason="button class toggled to/from active state by preset script" type="button">Front</button>
+<button class="cam-preset-btn v1-btn h-[32px] rounded-full px-[12px] text-[12px] font-normal text-[#333333] hover:bg-[#f0f0f0]" data-dynamic="true" data-kid="1-3-3-2-1-1-4" data-name="view preset button: Top" data-preset="top" data-reason="button class toggled to/from active state by preset script" type="button">Top</button>
+<button class="cam-preset-btn v1-btn h-[32px] rounded-full px-[12px] text-[12px] font-normal text-[#333333] hover:bg-[#f0f0f0]" data-dynamic="true" data-kid="1-3-3-2-1-1-5" data-name="view preset button: Side" data-preset="side" data-reason="button class toggled to/from active state by preset script" type="button">Side</button>
+<div class="mx-[4px] h-[16px] w-[1px] bg-[#e0e0e0]" data-kid="1-3-3-2-1-1-6" data-name="camera toolbar divider"></div>
+<button class="v1-btn flex h-[32px] items-center gap-[4px] rounded-full px-[10px] text-[12px] text-[#333333] hover:bg-[#f0f0f0]" data-kid="1-3-3-2-1-1-7" data-name="auto orbit toggle button" id="btn-auto-orbit" type="button">
+<i class="icon-orbit text-[13px]" data-kid="1-3-3-2-1-1-7-1" data-name="orbit icon"></i>
+<span data-kid="1-3-3-2-1-1-7-2" data-name="auto orbit label">Tự xoay</span>
+</button>
+</div>
+<!-- Gizmo Disclosure ("Biến đổi") -->
+<div class="flex items-center gap-[6px]" data-kid="1-3-3-2-1-2" data-name="transform gizmo controls">
+<div class="hidden items-center gap-[4px]" data-kid="1-3-3-2-1-2-1" data-name="inline gizmo buttons group" id="gizmo-inline-group">
+<button class="gizmo-btn v1-btn h-[30px] rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[8px] text-[12px] text-[#333333]" data-dynamic="true" data-gizmo="translate" data-kid="1-3-3-2-1-2-1-1" data-name="gizmo mode: translate" data-reason="button class toggled active/inactive by gizmo script" type="button">W · Vị trí</button>
+<button class="gizmo-btn v1-btn h-[30px] rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[8px] text-[12px] text-[#333333]" data-dynamic="true" data-gizmo="rotate" data-kid="1-3-3-2-1-2-1-2" data-name="gizmo mode: rotate" data-reason="button class toggled active/inactive by gizmo script" type="button">E · Xoay</button>
+<button class="gizmo-btn v1-btn h-[30px] rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[8px] text-[12px] text-[#333333]" data-dynamic="true" data-gizmo="scale" data-kid="1-3-3-2-1-2-1-3" data-name="gizmo mode: scale" data-reason="button class toggled active/inactive by gizmo script" type="button">R · Tỷ lệ</button>
+</div>
+<button class="v1-btn flex h-[32px] items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[10px] text-[12px] font-semibold text-[#0066cc]" data-kid="1-3-3-2-1-2-2" data-name="transform gizmo disclosure button" id="btn-toggle-transform" type="button">
+<i class="icon-move-3d text-[13px]" data-kid="1-3-3-2-1-2-2-1" data-name="move 3D icon"></i>
+<span data-kid="1-3-3-2-1-2-2-2" data-name="transform label">Biến đổi</span>
+</button>
+</div>
+</div>
+<!-- Live UE5 Video Area (504px, rectangular #000000, zero shadow) -->
+<div class="relative h-[504px] w-full bg-[#000000]" data-kid="1-3-3-2-2" data-name="live UE5 viewport area">
+<img alt="UE5 Live Niagara Viewport" class="h-full w-full object-cover" data-dynamic="true" data-kid="1-3-3-2-2-1" data-name="main viewport render image" data-reason="src reinitialized with selected effect viewport image on selection" decoding="async" id="viewport-main-img" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/0dbe19d8930c49f2a3a4d354df5ede82.jpg"/>
+<!-- Optional Compare Split Image (hidden until compare active) -->
+<div class="hidden absolute inset-y-0 right-0 w-1/2 border-l border-white/30 bg-[#000000]" data-dynamic="true" data-kid="1-3-3-2-2-2" data-name="compare effect split overlay" data-reason="shown and image set by compare click script" id="viewport-compare-split">
+<img alt="Đối chiếu hiệu ứng B" class="h-full w-full object-cover" data-dynamic="true" data-kid="1-3-3-2-2-2-1" data-name="compare effect render image" data-reason="src replaced by selected compare effect on compare click" decoding="async" id="viewport-compare-img" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/b41352ab35274e85bdb7b1d648a65019.jpg"/>
+<div class="absolute left-[12px] top-[12px] rounded-full bg-black/75 px-[10px] py-[4px] text-[12px] text-white" data-kid="1-3-3-2-2-2-2" data-name="compare label overlay">
+              Đối chiếu: <span data-dynamic="true" data-kid="1-3-3-2-2-2-2-1" data-name="compare effect name" data-reason="name text replaced with compare effect id" id="viewport-compare-name">NS_ArcanePortal</span>
+</div>
+</div>
+<!-- Optional K-Overlay Diagnostic Bounding Box (hidden by default) -->
+<svg class="hidden pointer-events-none absolute inset-0 h-full w-full" data-kid="1-3-3-2-2-3" data-name="K diagnostic bounding overlay" id="viewport-k-overlay" viewbox="0 0 696 504">
+<rect fill="none" height="296" stroke="#2997ff" stroke-dasharray="6 4" stroke-width="1.5" width="260" x="218" y="88"></rect>
+<line stroke="#2997ff" stroke-width="2" x1="348" x2="438" y1="236" y2="148"></line>
+<circle cx="438" cy="148" fill="#2997ff" r="4"></circle>
+<text fill="#ffffff" font-family="Inter, sans-serif" font-size="11" x="226" y="106">AABB [2.4m × 2.8m] · v_r 9.8 m/s</text>
+</svg>
+<!-- Shared Frame/Time Signature Indicator (links visually with Right Reference header) -->
+<div class="v1-tabular pointer-events-none absolute left-[16px] top-[14px] flex items-center gap-[8px] rounded-full bg-black/70 px-[12px] py-[5px] text-[12px] text-white" data-kid="1-3-3-2-2-4" data-name="frame time signature chip">
+<span data-kid="1-3-3-2-2-4-1" data-name="frame time label prefix">UE5 Live</span>
+<span class="text-[#cccccc]" data-kid="1-3-3-2-2-4-2" data-name="frame time separator">·</span>
+<span class="font-semibold" data-dynamic="true" data-kid="1-3-3-2-2-4-3" data-name="current frame sync value" data-reason="frame and time text rewritten from scrubber by sync script" id="viewport-frame-sync">Frame 14/35 · 1.40s</span>
+</div>
+</div>
+</div>
+<!-- Transport Bar (120px) -->
+<div class="relative flex h-[120px] shrink-0 flex-col justify-between rounded-[18px] border border-[#e0e0e0] bg-[#ffffff] px-[17px] py-[12px]" data-kid="1-3-3-3" data-name="transport control bar">
+<!-- Row 1: Play/Pause + Restart + Scrubber + Frame/Time -->
+<div class="flex items-center gap-[12px]" data-kid="1-3-3-3-1" data-name="playback controls row">
+<button class="v1-btn flex h-[44px] shrink-0 items-center gap-[8px] rounded-full bg-[#0066cc] px-[18px] text-[14px] font-normal text-white" data-kid="1-3-3-3-1-1" data-name="play/pause toggle button" id="btn-play-toggle" type="button">
+<i class="icon-pause text-[15px]" data-dynamic="true" data-kid="1-3-3-3-1-1-1" data-name="play/pause icon" data-reason="icon class and glyph swap between play and pause on click" id="icon-play-toggle"></i>
+<span data-dynamic="true" data-kid="1-3-3-3-1-1-2" data-name="play/pause label text" data-reason="label text rewritten to Phot/Time on click" id="label-play-toggle">Tạm dừng</span>
+</button>
+<button class="v1-btn flex h-[44px] shrink-0 items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[12px] text-[13px] text-[#333333]" data-kid="1-3-3-3-1-2" data-name="restart from beginning button" id="btn-restart" type="button">
+<i class="icon-rotate-ccw text-[14px]" data-kid="1-3-3-3-1-2-1" data-name="restart arrow icon"></i>
+<span data-kid="1-3-3-3-1-2-2" data-name="restart label text">Từ đầu</span>
+</button>
+<div class="flex flex-1 items-center gap-[12px] px-[4px]" data-kid="1-3-3-3-1-3" data-name="frame scrubber group">
+<input aria-label="Thanh thời gian frame" class="v1-range w-full" data-kid="1-3-3-3-1-3-1" data-name="frame scrubber range slider" id="slider-frame" max="35" min="0" step="1" type="range" value="14"/>
+<span class="v1-tabular shrink-0 text-[13px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-3-3-1-3-2" data-name="transport time value" data-reason="frame/time text rewritten from scrubber by sync script" id="transport-time-label">
+              F14/35 · 1.40s / 3.60s
+            </span>
+</div>
+</div>
+<!-- Row 2: Speed + Reset View + Diagnostics Disclosure -->
+<div class="flex items-center justify-between border-t border-[#f0f0f0] pt-[10px]" data-kid="1-3-3-3-2" data-name="speed and diagnostic controls row">
+<div class="flex items-center gap-[10px]" data-kid="1-3-3-3-2-1" data-name="playback speed controls">
+<span class="text-[13px] text-[#7a7a7a]" data-kid="1-3-3-3-2-1-1" data-name="playback speed label">Tốc độ phát</span>
+<input aria-label="Tốc độ phát" class="v1-range w-[112px]" data-kid="1-3-3-3-2-1-2" data-name="playback speed slider" id="slider-speed" max="3.0" min="0.1" step="0.05" type="range" value="1.0"/>
+<span class="v1-tabular w-[42px] text-[13px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-3-3-2-1-3" data-name="playback speed value" data-reason="speed text rewritten from slider value on input" id="label-speed">1.00×</span>
+<button class="v1-btn rounded-[5px] border border-[#e0e0e0] bg-[#fafafc] px-[8px] py-[2px] text-[12px] text-[#333333]" data-kid="1-3-3-3-2-1-4" data-name="speed reset to 1x button" id="btn-speed-1x" type="button">1×
+            </button>
+</div>
+<div class="flex items-center gap-[8px]" data-kid="1-3-3-3-2-2" data-name="view reset and diagnostics group">
+<button class="v1-btn flex h-[34px] items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] px-[12px] text-[13px] text-[#333333]" data-kid="1-3-3-3-2-2-1" data-name="reset camera view button" id="btn-reset-cam" type="button">
+<i class="icon-focus text-[13px]" data-kid="1-3-3-3-2-2-1-1" data-name="focus icon"></i>
+<span data-kid="1-3-3-3-2-2-1-2" data-name="reset view label">Đặt lại góc nhìn</span>
+</button>
+<button class="v1-btn flex h-[34px] items-center gap-[6px] rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[12px] text-[13px] font-semibold text-[#0066cc]" data-kid="1-3-3-3-2-2-2" data-name="diagnostics and background toggle" id="btn-diagnostics-toggle" type="button">
+<i class="icon-sliders text-[13px]" data-kid="1-3-3-3-2-2-2-1" data-name="knobs sliders icon"></i>
+<span data-kid="1-3-3-3-2-2-2-2" data-name="diagnostics toggle label">Chẩn đoán &amp; Nền</span>
+</button>
+</div>
+</div>
+<!-- Diagnostics Popover -->
+<div class="hidden absolute bottom-[52px] right-[17px] z-40 w-[280px] rounded-[11px] border border-[#e0e0e0] bg-[#ffffff] p-[16px] text-[13px] text-[#1d1d1f]" data-kid="1-3-3-3-3" data-name="diagnostics popover" id="popover-diagnostics">
+<div class="mb-[10px] font-semibold" data-kid="1-3-3-3-3-1" data-name="diagnostics popover title">Lớp phủ chẩn đoán 3D</div>
+<div class="space-y-[8px]" data-kid="1-3-3-3-3-2" data-name="diagnostics option list">
+<label class="flex cursor-pointer items-center justify-between py-[2px]" data-kid="1-3-3-3-3-2-1" data-name="K-Overlay overlay option">
+<span data-kid="1-3-3-3-3-2-1-1" data-name="K-Overlay option label">Hộp bao &amp; Vector K (K-Overlay)</span>
+<input class="h-[16px] w-[16px] accent-[#0066cc]" data-kid="1-3-3-3-3-2-1-2" data-name="K-Overlay toggle checkbox" id="chk-k-overlay" type="checkbox"/>
+</label>
+<label class="flex cursor-pointer items-center justify-between py-[2px]" data-kid="1-3-3-3-3-2-2" data-name="surface grid option">
+<span data-kid="1-3-3-3-3-2-2-1" data-name="grid option label">Lưới mặt sàn (Grid)</span>
+<input checked="" class="h-[16px] w-[16px] accent-[#0066cc]" data-kid="1-3-3-3-3-2-2-2" data-name="grid toggle checkbox" type="checkbox"/>
+</label>
+<label class="flex cursor-pointer items-center justify-between py-[2px]" data-kid="1-3-3-3-3-2-3" data-name="hitbox option">
+<span data-kid="1-3-3-3-3-2-3-1" data-name="hitbox option label">Vùng va chạm (Hitbox)</span>
+<input class="h-[16px] w-[16px] accent-[#0066cc]" data-kid="1-3-3-3-3-2-3-2" data-name="hitbox toggle checkbox" type="checkbox"/>
+</label>
+<label class="flex cursor-pointer items-center justify-between py-[2px]" data-kid="1-3-3-3-3-2-4" data-name="refraction prop option">
+<span data-kid="1-3-3-3-3-2-4-1" data-name="refraction option label">Vật thể khúc xạ (Refraction Prop)</span>
+<input class="h-[16px] w-[16px] accent-[#0066cc]" data-kid="1-3-3-3-3-2-4-2" data-name="refraction toggle checkbox" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- RIGHT COLUMN: Inspector (336px, default open on "Tham chiếu") -->
+<aside class="flex h-full w-[336px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-[#e0e0e0] bg-[#ffffff]" data-kid="1-3-4" data-name="right inspector panel">
+<!-- Segmented Tabs (44px) -->
+<div class="shrink-0 border-b border-[#e0e0e0] p-[10px]" data-kid="1-3-4-1" data-name="inspector segmented tabs">
+<div class="grid h-[36px] grid-cols-3 rounded-[8px] bg-[#f5f5f7] p-[3px]" data-kid="1-3-4-1-1" data-name="inspector tab container">
+<button class="right-tab-btn v1-btn rounded-[6px] bg-[#ffffff] text-[13px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-4-1-1-1" data-name="Reference tab" data-reason="tab class toggled active state by tab switcher script" data-tab="reference" type="button">
+            Tham chiếu
+          </button>
+<button class="right-tab-btn v1-btn rounded-[6px] text-[13px] font-normal text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-4-1-1-2" data-name="K Analytics tab" data-reason="tab class toggled active state by tab switcher script" data-tab="analytics" type="button">
+            Phân tích K
+          </button>
+<button class="right-tab-btn v1-btn rounded-[6px] text-[13px] font-normal text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-4-1-1-3" data-name="Scene tab" data-reason="tab class toggled active state by tab switcher script" data-tab="scene" type="button">
+            Scene
+          </button>
+</div>
+</div>
+<!-- TAB 1: THAM CHIẾU (Default) -->
+<div class="v1-scroll flex-1 overflow-y-auto p-[17px]" data-kid="1-3-4-2" data-name="Reference tab panel" id="tab-panel-reference">
+<!-- Reference Block (256px) -->
+<div data-kid="1-3-4-2-1" data-name="reference render block">
+<div class="mb-[10px] flex items-center justify-between" data-kid="1-3-4-2-1-1" data-name="reference block header">
+<h3 class="text-[14px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-2-1-1-1" data-name="reference block title">Ảnh tham chiếu UE5</h3>
+<span class="v1-tabular text-[12px] font-semibold text-[#0066cc]" data-dynamic="true" data-kid="1-3-4-2-1-1-2" data-name="reference angle frame label" data-reason="angle and frame text rewritten by sync script on scrub or angle change" id="ref-sync-label">
+              Góc 1/8 · Frame 14
+            </span>
+</div>
+<!-- Reference Image (152px square centered, clean rectangular frame) -->
+<div class="flex h-[152px] w-full items-center justify-center rounded-[8px] border border-[#e0e0e0] bg-[#000000]" data-kid="1-3-4-2-1-2" data-name="reference render frame">
+<img alt="UE5 Reference Render góc 1" class="h-[150px] w-[150px] object-cover" data-dynamic="true" data-kid="1-3-4-2-1-2-1" data-name="reference render image" data-reason="src replaced with selected effect reference image on selection" decoding="async" id="ref-render-img" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/684ca2c25294447e9f0b5cc02238795d.jpg"/>
+</div>
+<!-- Angle Control (40px) -->
+<div class="mt-[8px] flex h-[40px] items-center justify-between" data-kid="1-3-4-2-1-3" data-name="reference angle controls">
+<button aria-label="Góc trước" class="v1-btn flex h-[36px] w-[36px] items-center justify-center rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] text-[#1d1d1f]" data-kid="1-3-4-2-1-3-1" data-name="previous angle button" id="btn-angle-prev" type="button">
+<i class="icon-chevron-left text-[15px]" data-kid="1-3-4-2-1-3-1-1" data-name="chevron left icon"></i>
+</button>
+<div class="flex items-center gap-[6px]" data-kid="1-3-4-2-1-3-2" data-name="angle dots and readout">
+<span class="flex items-center gap-[4px]" data-kid="1-3-4-2-1-3-2-1" data-name="angle indicator dots" id="ref-angle-dots">
+<span class="h-[6px] w-[6px] rounded-full bg-[#0066cc]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-1-1" data-name="active angle dot" data-reason="dot color class rewritten by sync script to mark active angle"></span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#d2d2d7]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-1-2" data-name="angle dot" data-reason="dot color class rewritten by sync script to mark active angle"></span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#d2d2d7]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-1-3" data-name="angle dot" data-reason="dot color class rewritten by sync script to mark active angle"></span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#d2d2d7]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-1-4" data-name="angle dot" data-reason="dot color class rewritten by sync script to mark active angle"></span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#d2d2d7]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-1-5" data-name="angle dot" data-reason="dot color class rewritten by sync script to mark active angle"></span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#d2d2d7]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-1-6" data-name="angle dot" data-reason="dot color class rewritten by sync script to mark active angle"></span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#d2d2d7]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-1-7" data-name="angle dot" data-reason="dot color class rewritten by sync script to mark active angle"></span>
+<span class="h-[6px] w-[6px] rounded-full bg-[#d2d2d7]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-1-8" data-name="angle dot" data-reason="dot color class rewritten by sync script to mark active angle"></span>
+</span>
+<span class="v1-tabular ml-[4px] text-[12px] text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-4-2-1-3-2-2" data-name="current angle text" data-reason="angle degree text rewritten by sync script" id="ref-angle-text">Góc 1/8 (0°)</span>
+</div>
+<button aria-label="Góc tiếp theo" class="v1-btn flex h-[36px] w-[36px] items-center justify-center rounded-[8px] border border-[#e0e0e0] bg-[#fafafc] text-[#1d1d1f]" data-kid="1-3-4-2-1-3-3" data-name="next angle button" id="btn-angle-next" type="button">
+<i class="icon-chevron-right text-[15px]" data-kid="1-3-4-2-1-3-3-1" data-name="chevron right icon"></i>
+</button>
+</div>
+</div>
+<!-- Emitters List (16px gap, hairline rows, no nested cards) -->
+<div class="mt-[14px] border-t border-[#e0e0e0] pt-[14px]" data-kid="1-3-4-2-2" data-name="emitter structure block">
+<div class="mb-[6px] flex h-[24px] items-center justify-between" data-kid="1-3-4-2-2-1" data-name="emitter block header">
+<h3 class="text-[14px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-2-2-1-1" data-name="emitter block title">Cấu trúc Emitter</h3>
+<span class="v1-tabular text-[12px] text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-4-2-2-1-2" data-name="emitter visible count" data-reason="visible emitter count text rewritten on eye toggle" id="emitter-visible-count">4 / 4 hiển thị</span>
+</div>
+<div class="divide-y divide-[#f0f0f0]" data-kid="1-3-4-2-2-2" data-name="emitter list" id="emitter-list">
+<!-- Emitter 1 -->
+<div class="emitter-item py-[3px]" data-emitter="Em_CoreFlash" data-kid="1-3-4-2-2-2-1" data-name="emitter row: CoreFlash" data-visible="true">
+<div class="flex min-h-[38px] items-center justify-between gap-[8px]" data-kid="1-3-4-2-2-2-1-1" data-name="emitter row header">
+<button class="emitter-disclosure-btn flex min-w-0 flex-1 items-center gap-[8px] text-left" data-kid="1-3-4-2-2-2-1-1-1" data-name="emitter disclosure button" type="button">
+<i class="icon-chevron-right text-[13px] text-[#7a7a7a] transition-transform" data-dynamic="true" data-kid="1-3-4-2-2-2-1-1-1-1" data-name="emitter disclosure chevron" data-reason="rotation applied by disclosure script"></i>
+<div class="min-w-0 flex-1" data-kid="1-3-4-2-2-2-1-1-1-2" data-name="emitter identity block">
+<div class="emitter-name truncate text-[13px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-4-2-2-2-1-1-1-2-1" data-name="emitter name" data-reason="line-through and color classes added on eye toggle">Em_CoreFlash</div>
+<div class="text-[12px] text-[#7a7a7a]" data-kid="1-3-4-2-2-2-1-1-1-2-2" data-name="emitter simulation label">Core · CPUSim</div>
+</div>
+</button>
+<button class="emitter-eye-btn v1-btn flex h-[36px] w-[36px] items-center justify-center rounded-[8px] text-[#0066cc]" data-kid="1-3-4-2-2-2-1-1-2" data-name="emitter visibility eye button" title="Ẩn/Hiện emitter" type="button">
+<i class="icon-eye text-[15px]" data-dynamic="true" data-kid="1-3-4-2-2-2-1-1-2-1" data-name="eye icon" data-reason="icon class swappable to eye-off on toggle"></i>
+</button>
+</div>
+<div class="emitter-details hidden pl-[21px] pb-[6px] pt-[2px] text-[12px] text-[#333333]" data-kid="1-3-4-2-2-2-1-2" data-name="emitter renderer details">
+                Renderer: Sprite · BlendMode: Additive
+              </div>
+</div>
+<!-- Emitter 2 -->
+<div class="emitter-item py-[3px]" data-emitter="Em_SparkBurst" data-kid="1-3-4-2-2-2-2" data-name="emitter row: SparkBurst" data-visible="true">
+<div class="flex min-h-[38px] items-center justify-between gap-[8px]" data-kid="1-3-4-2-2-2-2-1" data-name="emitter row header">
+<button class="emitter-disclosure-btn flex min-w-0 flex-1 items-center gap-[8px] text-left" data-kid="1-3-4-2-2-2-2-1-1" data-name="emitter disclosure button" type="button">
+<i class="icon-chevron-right text-[13px] text-[#7a7a7a] transition-transform" data-dynamic="true" data-kid="1-3-4-2-2-2-2-1-1-1" data-name="emitter disclosure chevron" data-reason="rotation applied by disclosure script"></i>
+<div class="min-w-0 flex-1" data-kid="1-3-4-2-2-2-2-1-1-2" data-name="emitter identity block">
+<div class="emitter-name truncate text-[13px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-4-2-2-2-2-1-1-2-1" data-name="emitter name" data-reason="line-through and color classes added on eye toggle">Em_SparkBurst</div>
+<div class="text-[12px] text-[#7a7a7a]" data-kid="1-3-4-2-2-2-2-1-1-2-2" data-name="emitter simulation label">Main · GPUSim</div>
+</div>
+</button>
+<button class="emitter-eye-btn v1-btn flex h-[36px] w-[36px] items-center justify-center rounded-[8px] text-[#0066cc]" data-kid="1-3-4-2-2-2-2-1-2" data-name="emitter visibility eye button" title="Ẩn/Hiện emitter" type="button">
+<i class="icon-eye text-[15px]" data-dynamic="true" data-kid="1-3-4-2-2-2-2-1-2-1" data-name="eye icon" data-reason="icon class swappable to eye-off on toggle"></i>
+</button>
+</div>
+<div class="emitter-details hidden pl-[21px] pb-[6px] pt-[2px] text-[12px] text-[#333333]" data-kid="1-3-4-2-2-2-2-2" data-name="emitter renderer details">
+                Renderer: Sprite (Velocity Aligned) · BlendMode: Additive
+              </div>
+</div>
+<!-- Emitter 3 -->
+<div class="emitter-item py-[3px]" data-emitter="Em_SubTrails" data-kid="1-3-4-2-2-2-3" data-name="emitter row: SubTrails" data-visible="true">
+<div class="flex min-h-[38px] items-center justify-between gap-[8px]" data-kid="1-3-4-2-2-2-3-1" data-name="emitter row header">
+<button class="emitter-disclosure-btn flex min-w-0 flex-1 items-center gap-[8px] text-left" data-kid="1-3-4-2-2-2-3-1-1" data-name="emitter disclosure button" type="button">
+<i class="icon-chevron-right text-[13px] text-[#7a7a7a] transition-transform" data-dynamic="true" data-kid="1-3-4-2-2-2-3-1-1-1" data-name="emitter disclosure chevron" data-reason="rotation applied by disclosure script"></i>
+<div class="min-w-0 flex-1" data-kid="1-3-4-2-2-2-3-1-1-2" data-name="emitter identity block">
+<div class="emitter-name truncate text-[13px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-4-2-2-2-3-1-1-2-1" data-name="emitter name" data-reason="line-through and color classes added on eye toggle">Em_SubTrails</div>
+<div class="text-[12px] text-[#7a7a7a]" data-kid="1-3-4-2-2-2-3-1-1-2-2" data-name="emitter simulation label">Trail · GPUSim</div>
+</div>
+</button>
+<button class="emitter-eye-btn v1-btn flex h-[36px] w-[36px] items-center justify-center rounded-[8px] text-[#0066cc]" data-kid="1-3-4-2-2-2-3-1-2" data-name="emitter visibility eye button" title="Ẩn/Hiện emitter" type="button">
+<i class="icon-eye text-[15px]" data-dynamic="true" data-kid="1-3-4-2-2-2-3-1-2-1" data-name="eye icon" data-reason="icon class swappable to eye-off on toggle"></i>
+</button>
+</div>
+<div class="emitter-details hidden pl-[21px] pb-[6px] pt-[2px] text-[12px] text-[#333333]" data-kid="1-3-4-2-2-2-3-2" data-name="emitter renderer details">
+                Renderer: Ribbon · BlendMode: Translucent
+              </div>
+</div>
+<!-- Emitter 4 -->
+<div class="emitter-item py-[3px]" data-emitter="Em_SmokeWisp" data-kid="1-3-4-2-2-2-4" data-name="emitter row: SmokeWisp" data-visible="true">
+<div class="flex min-h-[38px] items-center justify-between gap-[8px]" data-kid="1-3-4-2-2-2-4-1" data-name="emitter row header">
+<button class="emitter-disclosure-btn flex min-w-0 flex-1 items-center gap-[8px] text-left" data-kid="1-3-4-2-2-2-4-1-1" data-name="emitter disclosure button" type="button">
+<i class="icon-chevron-right text-[13px] text-[#7a7a7a] transition-transform" data-dynamic="true" data-kid="1-3-4-2-2-2-4-1-1-1" data-name="emitter disclosure chevron" data-reason="rotation applied by disclosure script"></i>
+<div class="min-w-0 flex-1" data-kid="1-3-4-2-2-2-4-1-1-2" data-name="emitter identity block">
+<div class="emitter-name truncate text-[13px] font-semibold text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-4-2-2-2-4-1-1-2-1" data-name="emitter name" data-reason="line-through and color classes added on eye toggle">Em_SmokeWisp</div>
+<div class="text-[12px] text-[#7a7a7a]" data-kid="1-3-4-2-2-2-4-1-1-2-2" data-name="emitter simulation label">Smoke · CPUSim</div>
+</div>
+</button>
+<button class="emitter-eye-btn v1-btn flex h-[36px] w-[36px] items-center justify-center rounded-[8px] text-[#0066cc]" data-kid="1-3-4-2-2-2-4-1-2" data-name="emitter visibility eye button" title="Ẩn/Hiện emitter" type="button">
+<i class="icon-eye text-[15px]" data-dynamic="true" data-kid="1-3-4-2-2-2-4-1-2-1" data-name="eye icon" data-reason="icon class swappable to eye-off on toggle"></i>
+</button>
+</div>
+<div class="emitter-details hidden pl-[21px] pb-[6px] pt-[2px] text-[12px] text-[#333333]" data-kid="1-3-4-2-2-2-4-2" data-name="emitter renderer details">
+                Renderer: Sprite · BlendMode: Translucent
+              </div>
+</div>
+</div>
+</div>
+<!-- Generated Asset Summary (15px reading cadence, explicitly labeled generated) -->
+<div class="mt-[14px] border-t border-[#e0e0e0] pt-[14px]" data-kid="1-3-4-2-3" data-name="generated summary block">
+<div class="mb-[6px] flex items-center justify-between gap-[8px]" data-kid="1-3-4-2-3-1" data-name="generated summary header">
+<h3 class="text-[14px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-2-3-1-1" data-name="generated summary title">Mô tả hiệu ứng</h3>
+<span class="rounded-full bg-[#f5f5f7] px-[8px] py-[2px] text-[11px] font-normal text-[#7a7a7a]" data-kid="1-3-4-2-3-1-2" data-name="generated content badge">Nội dung tạo sinh</span>
+</div>
+<p class="text-[14px] leading-[1.47] text-[#1d1d1f]" data-dynamic="true" data-kid="1-3-4-2-3-2" data-name="effect summary text" data-reason="summary text replaced with selected effect summary on selection" id="ref-generated-summary">
+            Vụ nổ tia lửa hướng tâm kích hoạt nhanh từ lõi sáng, tỏa vệt đuôi dài theo trọng lực và để lại lớp khói loãng ở cuối chu kỳ mô phỏng.
+          </p>
+</div>
+</div>
+<!-- TAB 2: PHÂN TÍCH K (Axis-labeled small multiples + Niagara Recipe) -->
+<div class="hidden v1-scroll flex-1 overflow-y-auto p-[17px]" data-kid="1-3-4-3" data-name="K Analytics tab panel" id="tab-panel-analytics">
+<div class="mb-[14px] flex items-center justify-between border-b border-[#f0f0f0] pb-[10px]" data-kid="1-3-4-3-1" data-name="analytics scope header">
+<span class="v1-tabular text-[12px] text-[#7a7a7a]" data-dynamic="true" data-kid="1-3-4-3-1-1" data-name="analytics scope label" data-reason="scope and frame text rewritten on emitter toggle and by frame sync" id="analytics-scope-label">Phạm vi: 4/4 emitter · Frame 14</span>
+<span class="v1-tabular text-[12px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-3-1-2" data-name="analytics frame range">0–35 F</span>
+</div>
+<!-- Small Multiple 1: Particle Count -->
+<div class="mb-[18px]" data-kid="1-3-4-3-2" data-name="particle count chart block">
+<div class="v1-tabular mb-[4px] flex items-baseline justify-between" data-kid="1-3-4-3-2-1" data-name="particle count chart header">
+<span class="text-[13px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-3-2-1-1" data-name="particle count chart title">Số hạt (Count)</span>
+<span class="text-[12px] text-[#0066cc] font-semibold" data-kid="1-3-4-3-2-1-2" data-name="particle count value">840 hạt</span>
+</div>
+<svg aria-label="Biểu đồ số hạt theo frame" class="w-full" data-kid="1-3-4-3-2-2" data-name="particle count line chart" role="img" viewbox="0 0 302 72">
+<line stroke="#e0e0e0" stroke-width="1" x1="34" x2="34" y1="8" y2="54"></line>
+<line stroke="#e0e0e0" stroke-width="1" x1="34" x2="296" y1="54" y2="54"></line>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="0" y="13">1420</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="14" y="54">0</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="34" y="68">F0</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="274" y="68">F35</text>
+<polyline fill="none" points="34,50 56,12 86,18 136,28 190,38 245,46 296,52" stroke="#1d1d1f" stroke-width="1.75"></polyline>
+<line class="analytics-playhead" stroke="#0066cc" stroke-width="1.5" x1="138" x2="138" y1="6" y2="54"></line>
+</svg>
+</div>
+<!-- Small Multiple 2: Mean Speed (m/s) -->
+<div class="mb-[18px] border-t border-[#f0f0f0] pt-[14px]" data-kid="1-3-4-3-3" data-name="mean speed chart block">
+<div class="v1-tabular mb-[4px] flex items-baseline justify-between" data-kid="1-3-4-3-3-1" data-name="speed chart header">
+<span class="text-[13px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-3-3-1-1" data-name="speed chart title">Tốc độ trung bình (m/s)</span>
+<span class="text-[12px] text-[#0066cc] font-semibold" data-kid="1-3-4-3-3-1-2" data-name="speed value">11.20 m/s</span>
+</div>
+<svg aria-label="Biểu đồ tốc độ theo frame" class="w-full" data-kid="1-3-4-3-3-2" data-name="speed line chart" role="img" viewbox="0 0 302 72">
+<line stroke="#e0e0e0" stroke-width="1" x1="34" x2="34" y1="8" y2="54"></line>
+<line stroke="#e0e0e0" stroke-width="1" x1="34" x2="296" y1="54" y2="54"></line>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="4" y="13">18.4</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="14" y="54">0</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="34" y="68">F0</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="274" y="68">F35</text>
+<polyline fill="none" points="34,12 68,18 118,26 168,35 225,44 296,50" stroke="#1d1d1f" stroke-width="1.75"></polyline>
+<line class="analytics-playhead" stroke="#0066cc" stroke-width="1.5" x1="138" x2="138" y1="6" y2="54"></line>
+</svg>
+</div>
+<!-- Small Multiple 3: Avg Scale (m) -->
+<div class="mb-[18px] border-t border-[#f0f0f0] pt-[14px]" data-kid="1-3-4-3-4" data-name="scale chart block">
+<div class="v1-tabular mb-[4px] flex items-baseline justify-between" data-kid="1-3-4-3-4-1" data-name="scale chart header">
+<span class="text-[13px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-3-4-1-1" data-name="scale chart title">Cỡ hạt trung bình (m)</span>
+<span class="text-[12px] text-[#0066cc] font-semibold" data-kid="1-3-4-3-4-1-2" data-name="scale value">0.34 m</span>
+</div>
+<svg aria-label="Biểu đồ kích thước theo frame" class="w-full" data-kid="1-3-4-3-4-2" data-name="scale line chart" role="img" viewbox="0 0 302 72">
+<line stroke="#e0e0e0" stroke-width="1" x1="34" x2="34" y1="8" y2="54"></line>
+<line stroke="#e0e0e0" stroke-width="1" x1="34" x2="296" y1="54" y2="54"></line>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="4" y="13">0.48</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="14" y="54">0</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="34" y="68">F0</text>
+<text fill="#7a7a7a" font-family="Inter, sans-serif" font-size="10" x="274" y="68">F35</text>
+<polyline fill="none" points="34,46 84,32 138,24 198,18 256,14 296,12" stroke="#1d1d1f" stroke-width="1.75"></polyline>
+<line class="analytics-playhead" stroke="#0066cc" stroke-width="1.5" x1="138" x2="138" y1="6" y2="54"></line>
+</svg>
+</div>
+<!-- Cylindrical Velocity Strip -->
+<div class="v1-tabular mb-[18px] flex items-center justify-between rounded-[8px] bg-[#f5f5f7] px-[12px] py-[8px] text-[12px]" data-kid="1-3-4-3-5" data-name="cylindrical velocity strip">
+<span class="text-[#7a7a7a]" data-kid="1-3-4-3-5-1" data-name="velocity strip label">Vận tốc trụ [r, z, θ]</span>
+<span class="font-semibold text-[#1d1d1f]" data-kid="1-3-4-3-5-2" data-name="velocity vector value">[9.84, 3.12, 1.45] m/s</span>
+</div>
+<!-- Niagara Learner Recipe -->
+<div class="border-t border-[#e0e0e0] pt-[16px]" data-kid="1-3-4-3-6" data-name="Niagara rebuild recipe block">
+<h3 class="mb-[10px] text-[14px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-3-6-1" data-name="recipe block title">Gợi ý dựng lại trong UE5 Niagara</h3>
+<div class="divide-y divide-[#f0f0f0] text-[13px]" data-kid="1-3-4-3-6-2" data-name="recipe list">
+<div class="py-[8px]" data-kid="1-3-4-3-6-2-1" data-name="recipe item: SparkBurst">
+<div class="flex items-center justify-between font-semibold text-[#1d1d1f]" data-kid="1-3-4-3-6-2-1-1" data-name="recipe item header">
+<span data-kid="1-3-4-3-6-2-1-1-1" data-name="recipe emitter name">Em_SparkBurst</span>
+<span class="text-[12px] font-normal text-[#7a7a7a]" data-kid="1-3-4-3-6-2-1-1-2" data-name="recipe emitter meta">GPUSim · Sprite</span>
+</div>
+<p class="mt-[4px] text-[13px] leading-[1.44] text-[#333333]" data-kid="1-3-4-3-6-2-1-2" data-name="recipe item description">
+                Peak 1,100 hạt · 18.4 m/s · Lực gợi ý: Point/Radial Velocity, Gravity Force (-Z).
+              </p>
+</div>
+<div class="py-[8px]" data-kid="1-3-4-3-6-2-2" data-name="recipe item: SubTrails">
+<div class="flex items-center justify-between font-semibold text-[#1d1d1f]" data-kid="1-3-4-3-6-2-2-1" data-name="recipe item header">
+<span data-kid="1-3-4-3-6-2-2-1-1" data-name="recipe emitter name">Em_SubTrails</span>
+<span class="text-[12px] font-normal text-[#7a7a7a]" data-kid="1-3-4-3-6-2-2-1-2" data-name="recipe emitter meta">GPUSim · Ribbon</span>
+</div>
+<p class="mt-[4px] text-[13px] leading-[1.44] text-[#333333]" data-kid="1-3-4-3-6-2-2-2" data-name="recipe item description">
+                Peak 220 hạt · 14.1 m/s · Lực gợi ý: Scale/Alpha over Life, Curl Noise nhẹ.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 3: SCENE (Outliner + Disclosures for Transforms & User Params) -->
+<div class="hidden v1-scroll flex-1 overflow-y-auto p-[17px]" data-kid="1-3-4-4" data-name="Scene tab panel" id="tab-panel-scene">
+<div class="mb-[10px] flex items-center justify-between" data-kid="1-3-4-4-1" data-name="scene outliner header">
+<h3 class="text-[14px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-4-1-1" data-name="scene outliner title">Scene Outliner (1)</h3>
+<span class="text-[12px] text-[#7a7a7a]" data-kid="1-3-4-4-1-2" data-name="local save label">Lưu cục bộ</span>
+</div>
+<div class="divide-y divide-[#f0f0f0] border-b border-[#e0e0e0] pb-[12px]" data-kid="1-3-4-4-2" data-name="scene outliner list">
+<div class="flex h-[44px] items-center justify-between rounded-[8px] bg-[#f5f5f7] px-[10px]" data-kid="1-3-4-4-2-1" data-name="outliner item row">
+<span class="truncate text-[13px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-4-2-1-1" data-name="outliner item name">NS_FireworkBurst #1</span>
+<div class="flex items-center gap-[4px]" data-kid="1-3-4-4-2-1-2" data-name="outliner item actions">
+<button class="v1-btn rounded-[6px] p-[6px] text-[#0066cc]" data-kid="1-3-4-4-2-1-2-1" data-name="focus camera button" title="Focus Camera" type="button"><i class="icon-crosshair text-[14px]" data-kid="1-3-4-4-2-1-2-1-1" data-name="crosshair icon"></i></button>
+<button class="v1-btn rounded-[6px] p-[6px] text-[#333333]" data-kid="1-3-4-4-2-1-2-2" data-name="duplicate button" title="Nhân bản" type="button"><i class="icon-copy text-[14px]" data-kid="1-3-4-4-2-1-2-2-1" data-name="copy icon"></i></button>
+<button class="v1-btn rounded-[6px] p-[6px] text-[#7a7a7a]" data-kid="1-3-4-4-2-1-2-3" data-name="delete button" title="Xóa" type="button"><i class="icon-trash-2 text-[14px]" data-kid="1-3-4-4-2-1-2-3-1" data-name="trash icon"></i></button>
+</div>
+</div>
+</div>
+<!-- Disclosure: Niagara User Params -->
+<details class="mt-[16px] border-b border-[#f0f0f0] pb-[14px]" data-kid="1-3-4-4-3" data-name="User Params disclosure" open="">
+<summary class="cursor-pointer text-[14px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-4-3-1" data-name="User Params summary header">Niagara User Params (3)</summary>
+<div class="mt-[12px] space-y-[12px] text-[13px]" data-kid="1-3-4-4-3-2" data-name="User Params content">
+<div data-kid="1-3-4-4-3-2-1" data-name="BurstCount param">
+<div class="v1-tabular mb-[4px] flex justify-between" data-kid="1-3-4-4-3-2-1-1" data-name="BurstCount header">
+<span data-kid="1-3-4-4-3-2-1-1-1" data-name="BurstCount label">BurstCount</span>
+<span class="font-semibold text-[#0066cc]" data-kid="1-3-4-4-3-2-1-1-2" data-name="BurstCount value">180</span>
+</div>
+<input class="v1-range w-full" data-kid="1-3-4-4-3-2-1-2" data-name="BurstCount slider" max="400" min="20" type="range" value="180"/>
+</div>
+<div data-kid="1-3-4-4-3-2-2" data-name="RadialSpeed param">
+<div class="v1-tabular mb-[4px] flex justify-between" data-kid="1-3-4-4-3-2-2-1" data-name="RadialSpeed header">
+<span data-kid="1-3-4-4-3-2-2-1-1" data-name="RadialSpeed label">RadialSpeed</span>
+<span class="font-semibold text-[#0066cc]" data-kid="1-3-4-4-3-2-2-1-2" data-name="RadialSpeed value">12.5</span>
+</div>
+<input class="v1-range w-full" data-kid="1-3-4-4-3-2-2-2" data-name="RadialSpeed slider" max="30" min="1" step="0.5" type="range" value="12.5"/>
+</div>
+<label class="flex cursor-pointer items-center justify-between" data-kid="1-3-4-4-3-2-3" data-name="EnableTrails toggle">
+<span data-kid="1-3-4-4-3-2-3-1" data-name="EnableTrails label">EnableTrails</span>
+<input checked="" class="h-[16px] w-[16px] accent-[#0066cc]" data-kid="1-3-4-4-3-2-3-2" data-name="EnableTrails checkbox" type="checkbox"/>
+</label>
+</div>
+</details>
+<!-- Disclosure: Transforms & Timing -->
+<details class="mt-[14px] border-b border-[#f0f0f0] pb-[14px]" data-kid="1-3-4-4-4" data-name="Transforms disclosure">
+<summary class="cursor-pointer text-[14px] font-semibold text-[#1d1d1f]" data-kid="1-3-4-4-4-1" data-name="Transforms summary header">Vị trí, Xoay &amp; Tỷ lệ</summary>
+<div class="v1-tabular mt-[10px] space-y-[8px] text-[12px]" data-kid="1-3-4-4-4-2" data-name="Transforms content">
+<div class="grid grid-cols-3 gap-[6px]" data-kid="1-3-4-4-4-2-1" data-name="transform axis grid">
+<div class="rounded-[8px] border border-[#e0e0e0] px-[8px] py-[6px]" data-kid="1-3-4-4-4-2-1-1" data-name="X axis value cell">X: 0.00</div>
+<div class="rounded-[8px] border border-[#e0e0e0] px-[8px] py-[6px]" data-kid="1-3-4-4-4-2-1-2" data-name="Y axis value cell">Y: 0.00</div>
+<div class="rounded-[8px] border border-[#e0e0e0] px-[8px] py-[6px]" data-kid="1-3-4-4-4-2-1-3" data-name="Z axis value cell">Z: 0.00</div>
+</div>
+</div>
+</details>
+</div>
+</aside>
+</main>
+</div>
+<script>
+  (function () {
+    const effects = {
+      NS_FireworkBurst: {
+        meta: '4 emitters · 3.60s · 36 frames',
+        viewport: 'https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/0dbe19d8930c49f2a3a4d354df5ede82.jpg',
+        ref: 'https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/684ca2c25294447e9f0b5cc02238795d.jpg',
+        summary: 'Vụ nổ tia lửa hướng tâm kích hoạt nhanh từ lõi sáng, tỏa vệt đuôi dài theo trọng lực và để lại lớp khói loãng ở cuối chu kỳ mô phỏng.',
+      },
+      NS_ArcanePortal: {
+        meta: '3 emitters · 5.00s · 40 frames',
+        viewport: 'https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/b41352ab35274e85bdb7b1d648a65019.jpg',
+        ref: 'https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/b41352ab35274e85bdb7b1d648a65019.jpg',
+        summary: 'Vòng xoáy năng lượng vận tốc góc cao kết hợp dải hạt quỹ đạo quanh tâm cổng không gian.',
+      },
+      NS_HealingAura: {
+        meta: '2 emitters · 4.00s · 36 frames',
+        viewport: 'https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/bd1070ebd7244b4e92e1a8fd153cf3e0.jpg',
+        ref: 'https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/bd1070ebd7244b4e92e1a8fd153cf3e0.jpg',
+        summary: 'Vòng năng lượng nâng nhẹ theo trục dọc với các hạt phát sáng phân rã chậm.',
+      },
+      NS_FlamePillar: {
+        meta: '3 emitters · 3.20s · 32 frames',
+        viewport: 'https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/03d0c4c4df924acca865bb840eabdafa.jpg',
+        ref: 'https://kombai-assets.b-cdn.net/generated_assets/fd4addc7-49ce-43f5-a726-1a2d8245579a/03d0c4c4df924acca865bb840eabdafa.jpg',
+        summary: 'Trụ lửa bốc thẳng đứng kèm tàn lửa bay lên theo lực nâng nhiệt và nhiễu loạn Curl Noise.',
+      },
+    };
+
+    // Status popover
+    const popoverStatus = document.getElementById('popover-status');
+    document.getElementById('btn-status-searchbe').addEventListener('click', () => popoverStatus.classList.toggle('hidden'));
+    document.getElementById('btn-status-ue5').addEventListener('click', () => popoverStatus.classList.toggle('hidden'));
+    document.getElementById('btn-close-status').addEventListener('click', () => popoverStatus.classList.add('hidden'));
+
+    // Scene utility menu
+    const menuScene = document.getElementById('menu-scene-utility');
+    document.getElementById('btn-scene-menu').addEventListener('click', () => menuScene.classList.toggle('hidden'));
+
+    // Help & Diagnostics popovers
+    const popHelp = document.getElementById('popover-help');
+    document.getElementById('btn-help-controls').addEventListener('click', () => popHelp.classList.toggle('hidden'));
+    const popDiag = document.getElementById('popover-diagnostics');
+    document.getElementById('btn-diagnostics-toggle').addEventListener('click', () => popDiag.classList.toggle('hidden'));
+
+    // K-Overlay checkbox
+    const kOverlay = document.getElementById('viewport-k-overlay');
+    document.getElementById('chk-k-overlay').addEventListener('change', (e) => {
+      kOverlay.classList.toggle('hidden', !e.target.checked);
+    });
+
+    // K-Menu sheet
+    const sheetKmenu = document.getElementById('sheet-kmenu');
+    document.getElementById('btn-kmenu-toggle').addEventListener('click', () => sheetKmenu.classList.toggle('hidden'));
+    document.getElementById('btn-close-kmenu').addEventListener('click', () => sheetKmenu.classList.add('hidden'));
+
+    function updateFilterBadge() {
+      let count = 0;
+      document.querySelectorAll('.kmenu-select').forEach((s) => { if (s.value) count++; });
+      document.querySelectorAll('.ktag-chip').forEach((c) => { if (c.dataset.active === 'true') count++; });
+      const badge = document.getElementById('kmenu-count-badge');
+      badge.textContent = String(count);
+      badge.classList.toggle('hidden', count === 0);
+    }
+
+    document.querySelectorAll('.kmenu-select').forEach((s) => s.addEventListener('change', updateFilterBadge));
+    document.querySelectorAll('.ktag-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const active = chip.dataset.active === 'true';
+        chip.dataset.active = active ? 'false' : 'true';
+        chip.className = !active
+          ? 'ktag-chip rounded-full border border-[#0071e3] bg-[#0066cc] px-[10px] py-[4px] text-[12px] text-white'
+          : 'ktag-chip rounded-full border border-[#e0e0e0] bg-[#ffffff] px-[10px] py-[4px] text-[12px] text-[#1d1d1f]';
+        updateFilterBadge();
+      });
+    });
+
+    document.getElementById('btn-clear-kmenu').addEventListener('click', () => {
+      document.querySelectorAll('.kmenu-select').forEach((s) => { s.value = ''; });
+      document.querySelectorAll('.ktag-chip').forEach((chip) => {
+        chip.dataset.active = 'false';
+        chip.className = 'ktag-chip rounded-full border border-[#e0e0e0] bg-[#ffffff] px-[10px] py-[4px] text-[12px] text-[#1d1d1f]';
+      });
+      updateFilterBadge();
+    });
+
+    // S/K Weight slider
+    const sliderWk = document.getElementById('slider-wk');
+    sliderWk.addEventListener('input', () => {
+      const k = parseFloat(sliderWk.value);
+      const s = Math.max(0, 1 - k);
+      document.getElementById('val-wk').textContent = k.toFixed(2);
+      document.getElementById('val-ws').textContent = s.toFixed(2);
+      document.getElementById('results-status-text').textContent = `S ${s.toFixed(2)} · K ${k.toFixed(2)}`;
+    });
+
+    // Library row selection & compare
+    document.querySelectorAll('.vfx-row').forEach((row) => {
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-spawn-row') || e.target.closest('.btn-compare-row')) return;
+        const id = row.dataset.effectId;
+        const data = effects[id];
+        if (!data) return;
+
+        document.querySelectorAll('.vfx-row').forEach((r) => {
+          r.dataset.selected = 'false';
+          r.className = 'vfx-row cursor-pointer bg-[#ffffff] px-[17px] py-[14px] hover:bg-[#fafafc]';
+          r.querySelector('.vfx-title').classList.remove('font-semibold');
+          r.querySelector('.vfx-title').classList.add('font-normal');
+          const th = r.querySelector('.vfx-thumb');
+          th.classList.remove('border-2', 'border-[#0071e3]');
+          th.classList.add('border', 'border-[#e0e0e0]');
+        });
+
+        row.dataset.selected = 'true';
+        row.className = 'vfx-row cursor-pointer bg-[#f5f5f7] px-[17px] py-[14px]';
+        row.querySelector('.vfx-title').classList.add('font-semibold');
+        row.querySelector('.vfx-title').classList.remove('font-normal');
+        const thumb = row.querySelector('.vfx-thumb');
+        thumb.classList.add('border-2', 'border-[#0071e3]');
+        thumb.classList.remove('border', 'border-[#e0e0e0]');
+
+        document.getElementById('center-effect-title').textContent = id;
+        document.getElementById('center-effect-meta').innerHTML = data.meta.split(' · ').map((x) => `<span>${x}</span>`).join('');
+        document.getElementById('viewport-main-img').src = data.viewport;
+        document.getElementById('ref-render-img').src = data.ref;
+        document.getElementById('ref-generated-summary').textContent = data.summary;
+      });
+    });
+
+    document.querySelectorAll('.btn-compare-row').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.closest('.vfx-row').dataset.effectId;
+        const data = effects[id];
+        document.getElementById('viewport-compare-split').classList.remove('hidden');
+        document.getElementById('viewport-compare-img').src = data.viewport;
+        document.getElementById('viewport-compare-name').textContent = id;
+        document.getElementById('compare-active-label').textContent = 'So sánh: ' + id;
+        const pill = document.getElementById('compare-active-pill');
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+      });
+    });
+
+    document.getElementById('btn-clear-compare').addEventListener('click', () => {
+      document.getElementById('viewport-compare-split').classList.add('hidden');
+      const pill = document.getElementById('compare-active-pill');
+      pill.classList.add('hidden');
+      pill.classList.remove('flex');
+    });
+
+    // Camera presets & Transform gizmo disclosure
+    document.querySelectorAll('.cam-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-preset-btn').forEach((b) => {
+          b.className = 'cam-preset-btn v1-btn h-[32px] rounded-full px-[12px] text-[12px] font-normal text-[#333333] hover:bg-[#f0f0f0]';
+        });
+        btn.className = 'cam-preset-btn v1-btn h-[32px] rounded-full bg-[#0066cc] px-[12px] text-[12px] font-normal text-white';
+      });
+    });
+
+    document.getElementById('btn-toggle-transform').addEventListener('click', () => {
+      const grp = document.getElementById('gizmo-inline-group');
+      grp.classList.toggle('hidden');
+      grp.classList.toggle('flex');
+    });
+
+    document.querySelectorAll('.gizmo-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isOn = btn.classList.contains('bg-[#0066cc]');
+        document.querySelectorAll('.gizmo-btn').forEach((b) => {
+          b.className = 'gizmo-btn v1-btn h-[30px] rounded-[8px] border border-[#e0e0e0] bg-[#ffffff] px-[8px] text-[12px] text-[#333333]';
+        });
+        if (!isOn) {
+          btn.className = 'gizmo-btn v1-btn h-[30px] rounded-[8px] border border-[#0066cc] bg-[#0066cc] px-[8px] text-[12px] text-white';
+        }
+      });
+    });
+
+    // Right inspector tabs
+    const panels = {
+      reference: document.getElementById('tab-panel-reference'),
+      analytics: document.getElementById('tab-panel-analytics'),
+      scene: document.getElementById('tab-panel-scene'),
+    };
+    document.querySelectorAll('.right-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.right-tab-btn').forEach((b) => {
+          b.className = 'right-tab-btn v1-btn rounded-[6px] text-[13px] font-normal text-[#7a7a7a]';
+        });
+        btn.className = 'right-tab-btn v1-btn rounded-[6px] bg-[#ffffff] text-[13px] font-semibold text-[#1d1d1f]';
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle('hidden', k !== target);
+        });
+      });
+    });
+
+    // Frame scrubber sync across Center Viewport, Transport, Reference Header, and Analytics Playhead
+    let currentAngle = 1;
+    let currentFrame = 14;
+    function syncFrameAndAngle() {
+      const sec = ((currentFrame / 35) * 3.6).toFixed(2);
+      document.getElementById('viewport-frame-sync').textContent = `Frame ${currentFrame}/35 · ${sec}s`;
+      document.getElementById('transport-time-label').textContent = `F${currentFrame}/35 · ${sec}s / 3.60s`;
+      document.getElementById('ref-sync-label').textContent = `Góc ${currentAngle}/8 · Frame ${currentFrame}`;
+      document.getElementById('ref-angle-text').textContent = `Góc ${currentAngle}/8 (${(currentAngle - 1) * 45}°)`;
+      const xPos = 34 + (currentFrame / 35) * 262;
+      document.querySelectorAll('.analytics-playhead').forEach((line) => {
+        line.setAttribute('x1', xPos.toFixed(1));
+        line.setAttribute('x2', xPos.toFixed(1));
+      });
+      const dots = document.getElementById('ref-angle-dots').children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = i === currentAngle - 1 ? 'h-[6px] w-[6px] rounded-full bg-[#0066cc]' : 'h-[6px] w-[6px] rounded-full bg-[#d2d2d7]';
+      }
+    }
+
+    document.getElementById('slider-frame').addEventListener('input', (e) => {
+      currentFrame = parseInt(e.target.value, 10);
+      syncFrameAndAngle();
+    });
+
+    document.getElementById('btn-angle-prev').addEventListener('click', () => {
+      currentAngle = currentAngle === 1 ? 8 : currentAngle - 1;
+      syncFrameAndAngle();
+    });
+    document.getElementById('btn-angle-next').addEventListener('click', () => {
+      currentAngle = currentAngle === 8 ? 1 : currentAngle + 1;
+      syncFrameAndAngle();
+    });
+
+    // Play/Pause toggle & Speed slider
+    let playing = true;
+    document.getElementById('btn-play-toggle').addEventListener('click', () => {
+      playing = !playing;
+      document.getElementById('label-play-toggle').textContent = playing ? 'Tạm dừng' : 'Phát';
+      document.getElementById('icon-play-toggle').className = playing ? 'icon-pause text-[15px]' : 'icon-play text-[15px]';
+    });
+
+    const sliderSpeed = document.getElementById('slider-speed');
+    sliderSpeed.addEventListener('input', () => {
+      document.getElementById('label-speed').textContent = parseFloat(sliderSpeed.value).toFixed(2) + '×';
+    });
+    document.getElementById('btn-speed-1x').addEventListener('click', () => {
+      sliderSpeed.value = '1.0';
+      document.getElementById('label-speed').textContent = '1.00×';
+    });
+
+    // Emitter disclosures & visibility toggles
+    document.querySelectorAll('.emitter-disclosure-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.emitter-item');
+        const details = item.querySelector('.emitter-details');
+        const icon = btn.querySelector('i');
+        const hidden = details.classList.toggle('hidden');
+        icon.style.transform = hidden ? 'rotate(0deg)' : 'rotate(90deg)';
+      });
+    });
+
+    document.querySelectorAll('.emitter-eye-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.emitter-item');
+        const vis = item.dataset.visible === 'true';
+        item.dataset.visible = vis ? 'false' : 'true';
+        const nameEl = item.querySelector('.emitter-name');
+        const icon = btn.querySelector('i');
+        if (vis) {
+          nameEl.classList.add('text-[#7a7a7a]', 'line-through');
+          nameEl.classList.remove('text-[#1d1d1f]');
+          btn.classList.replace('text-[#0066cc]', 'text-[#7a7a7a]');
+          icon.className = 'icon-eye-off text-[15px]';
+        } else {
+          nameEl.classList.remove('text-[#7a7a7a]', 'line-through');
+          nameEl.classList.add('text-[#1d1d1f]');
+          btn.classList.replace('text-[#7a7a7a]', 'text-[#0066cc]');
+          icon.className = 'icon-eye text-[15px]';
+        }
+        const total = document.querySelectorAll('.emitter-item').length;
+        const activeCount = document.querySelectorAll('.emitter-item[data-visible="true"]').length;
+        document.getElementById('emitter-visible-count').textContent = `${activeCount} / ${total} hiển thị`;
+        document.getElementById('analytics-scope-label').textContent = `Phạm vi: ${activeCount}/${total} emitter · Frame ${currentFrame}`;
+      });
+    });
+  })();
+</script>
+</div>
+</body></html>

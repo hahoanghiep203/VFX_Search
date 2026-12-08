@@ -1,0 +1,32 @@
+{
+	"FileVersion": 3,
+	"Version": 2,
+	"VersionName": "2.0",
+	"FriendlyName": "VFX Search (Niagara AI Retrieval)",
+	"Description": "Black-box Niagara telemetry extractor (UNiagaraSimCache), multi-view capture, and dual Semantic-Kinematic VFX search UI for Unreal Engine 5.",
+	"Category": "FX",
+	"CreatedBy": "VFXSearch Research Team",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "VFXSearchEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "Niagara",
+			"Enabled": true
+		},
+		{
+			"Name": "NiagaraSimCaching",
+			"Enabled": true
+		}
+	]
+}
